@@ -2,8 +2,11 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Fluxairum | Console de Pilotage</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#25D366">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,257 +17,981 @@
             --bg: #030303; 
             --surface: #0a0a0a; 
             --surface-light: #111111;
+            --surface-hover: #161616;
             --accent: #25D366; 
+            --accent-dim: #1a9e4a;
             --accent-soft: rgba(37, 211, 102, 0.08);
             --accent-glow: rgba(37, 211, 102, 0.15);
+            --accent-glow-strong: rgba(37, 211, 102, 0.3);
             --red: #ff4d4d;
+            --orange: #ff9f43;
+            --blue: #4da6ff;
             --border: #1a1a1a;
+            --border-light: #222;
             --text: #ffffff; 
-            --text-dim: #555;
+            --text-dim: #666;
             --text-muted: #333;
             --font-display: 'Syncopate', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             --font-body: 'Outfit', sans-serif;
-            --sidebar-w: 340px;
+            --sidebar-w: 360px;
+            --radius: 14px;
+            --radius-sm: 10px;
         }
         
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
         
-        body { background: var(--bg); color: var(--text); font-family: var(--font-body); display: flex; height: 100vh; overflow: hidden; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: var(--font-body); 
+            display: flex; 
+            height: 100vh; 
+            height: 100dvh;
+            overflow: hidden;
+        }
 
-        /* ─── LOADING SCREEN ─── */
-        .loading-screen { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: opacity 0.5s, visibility 0.5s; }
+        /* ═══════════════════════════════════════
+           LOADING SCREEN
+           ═══════════════════════════════════════ */
+        .loading-screen { 
+            position: fixed; inset: 0; background: var(--bg); z-index: 9999; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; 
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s; 
+        }
         .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loading-logo { font-family: var(--font-display); font-size: 1rem; color: var(--accent); animation: loadPulse 1.5s ease-in-out infinite; }
+        .loading-logo { 
+            font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); 
+            letter-spacing: -0.5px; animation: loadPulse 1.5s ease-in-out infinite; 
+        }
+        .loading-sub { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
         @keyframes loadPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-        .loading-bar { width: 120px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
-        .loading-bar-inner { width: 40%; height: 100%; background: var(--accent); animation: loadSlide 1s ease-in-out infinite; }
+        .loading-bar { width: 140px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+        .loading-bar-inner { width: 40%; height: 100%; background: var(--accent); border-radius: 2px; animation: loadSlide 1s ease-in-out infinite; }
         @keyframes loadSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
 
-        /* ─── SIDEBAR ─── */
-        .sidebar { width: var(--sidebar-w); min-width: var(--sidebar-w); border-right: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; z-index: 10; }
-        .sidebar-header { padding: 28px 24px; border-bottom: 1px solid var(--border); }
-        .sidebar-brand { font-family: var(--font-display); font-size: 0.85rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-        .brand-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent-glow); animation: dotPulse 2.5s ease-in-out infinite; }
-        @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        /* ═══════════════════════════════════════
+           SESSION EXPIRED MODAL
+           ═══════════════════════════════════════ */
+        .session-modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(20px);
+            z-index: 10000; display: none; align-items: center; justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .session-modal.show { display: flex; }
+        .session-modal-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+            padding: 40px; text-align: center; max-width: 380px; width: 90%;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+        }
+        .session-modal-card h3 { font-family: var(--font-display); font-size: 0.75rem; color: var(--orange); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .session-modal-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 24px; }
+        .session-modal-card button {
+            padding: 14px 32px; background: var(--accent); border: none; border-radius: 12px;
+            color: #000; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+        }
 
-        /* ─── STATS ─── */
-        .stats-wrapper { padding: 20px; border-bottom: 1px solid var(--border); }
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-        .stat-card { background: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 14px; border: 1px solid var(--border); position: relative; }
-        .stat-val { display: block; font-size: 1.4rem; font-weight: 700; color: var(--accent); font-family: var(--font-mono); }
-        .stat-label { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-top: 4px; }
-        .roi-card { background: linear-gradient(135deg, var(--accent-soft), rgba(37, 211, 102, 0.03)); border: 1px solid rgba(37, 211, 102, 0.12); padding: 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; }
-        .roi-val { font-size: 1.6rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
-        .roi-icon { width: 44px; height: 44px; background: rgba(37, 211, 102, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        /* ═══════════════════════════════════════
+           SIDEBAR
+           ═══════════════════════════════════════ */
+        .sidebar { 
+            width: var(--sidebar-w); min-width: var(--sidebar-w); 
+            border-right: 1px solid var(--border); background: var(--surface); 
+            display: flex; flex-direction: column; z-index: 10;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .sidebar-header { 
+            padding: 22px 24px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .sidebar-brand { 
+            font-family: var(--font-display); font-size: 0.8rem; color: var(--accent); 
+            display: flex; align-items: center; gap: 8px; letter-spacing: -0.5px;
+        }
+        .brand-dot { 
+            width: 7px; height: 7px; background: var(--accent); border-radius: 50%; 
+            box-shadow: 0 0 10px var(--accent-glow-strong); animation: dotPulse 2.5s ease-in-out infinite; 
+        }
+        @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        
+        .session-timer {
+            font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted);
+            padding: 4px 10px; background: rgba(255,255,255,0.02); border-radius: 20px;
+            border: 1px solid var(--border); transition: color 0.3s;
+        }
+        .session-timer.warning { color: var(--orange); border-color: rgba(255, 159, 67, 0.2); }
+        .session-timer.danger { color: var(--red); border-color: rgba(255, 77, 77, 0.2); animation: timerPulse 1s infinite; }
+        @keyframes timerPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* ─── TABS ─── */
+        .sidebar-tabs {
+            display: flex; border-bottom: 1px solid var(--border);
+        }
+        .sidebar-tab {
+            flex: 1; padding: 14px; text-align: center; font-size: 0.65rem; 
+            text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+            color: var(--text-muted); cursor: pointer; border: none; background: none;
+            position: relative; transition: color 0.3s;
+        }
+        .sidebar-tab.active { color: var(--accent); }
+        .sidebar-tab.active::after {
+            content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 2px;
+            background: var(--accent); border-radius: 2px;
+        }
+
+        /* ─── STATS PANEL ─── */
+        .tab-content { display: none; flex: 1; overflow-y: auto; }
+        .tab-content.active { display: flex; flex-direction: column; }
+
+        .stats-wrapper { padding: 20px; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        
+        .stat-card { 
+            background: rgba(255, 255, 255, 0.02); padding: 18px; border-radius: var(--radius); 
+            border: 1px solid var(--border); position: relative; overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stat-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--accent-soft), transparent); opacity: 0; transition: opacity 0.3s;
+        }
+        .stat-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+        .stat-card:hover::before { opacity: 1; }
+        .stat-val { 
+            display: block; font-size: 1.5rem; font-weight: 700; color: var(--accent); 
+            font-family: var(--font-mono); position: relative; z-index: 1;
+        }
+        .stat-label { 
+            font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; 
+            font-weight: 600; letter-spacing: 0.5px; margin-top: 4px; position: relative; z-index: 1;
+        }
+        .stat-trend {
+            font-size: 0.6rem; font-family: var(--font-mono); margin-top: 6px;
+            position: relative; z-index: 1;
+        }
+        .stat-trend.up { color: var(--accent); }
+        .stat-trend.down { color: var(--red); }
+
+        .roi-card { 
+            background: linear-gradient(135deg, var(--accent-soft), rgba(37, 211, 102, 0.03)); 
+            border: 1px solid rgba(37, 211, 102, 0.12); padding: 20px; border-radius: var(--radius); 
+            display: flex; justify-content: space-between; align-items: center;
+            position: relative; overflow: hidden; margin-bottom: 16px;
+        }
+        .roi-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.3), transparent);
+        }
+        .roi-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+        .roi-icon { 
+            width: 48px; height: 48px; background: rgba(37, 211, 102, 0.1); border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+        }
+
+        /* ─── CHART ─── */
+        .chart-section { padding: 0 20px 20px; }
+        .chart-title {
+            font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase;
+            letter-spacing: 1px; font-weight: 600; margin-bottom: 12px;
+        }
+        .chart-container {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 20px 16px 12px; height: 160px; position: relative;
+        }
+        .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 100px; }
+        .chart-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .chart-bar {
+            width: 100%; border-radius: 4px 4px 0 0; min-height: 2px;
+            transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .chart-bar.outbound { background: var(--accent); opacity: 0.8; }
+        .chart-bar.inbound { background: var(--blue); opacity: 0.6; }
+        .chart-label { font-size: 0.5rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: 8px; }
+        .chart-legend { display: flex; gap: 16px; justify-content: center; margin-top: 12px; }
+        .chart-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.6rem; color: var(--text-dim); }
+        .chart-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+        /* ─── RESPONSE RATE ─── */
+        .rate-card {
+            margin: 0 20px 20px; padding: 18px; background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            display: flex; align-items: center; gap: 16px;
+        }
+        .rate-ring {
+            width: 52px; height: 52px; border-radius: 50%; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .rate-ring svg { position: absolute; transform: rotate(-90deg); }
+        .rate-ring-val { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+        .rate-info { flex: 1; }
+        .rate-label { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+        .rate-desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
         /* ─── CONTACTS ─── */
-        .search-area { padding: 16px 20px; }
-        #contactSearch { width: 100%; background: var(--surface-light); border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-family: var(--font-body); outline: none; }
-        #contactSearch:focus { border-color: var(--accent); }
-        .contact-list { overflow-y: auto; flex: 1; padding: 0 12px; }
-        .contact-item { padding: 14px; border-radius: 12px; margin-bottom: 4px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
-        .contact-item:hover, .contact-item.active { background: var(--surface-light); border: 1px solid var(--border); }
-        .phone-num { font-size: 0.85rem; font-weight: 500; }
+        .search-area { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+        .search-wrap { position: relative; }
+        .search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
+        #contactSearch { 
+            width: 100%; background: var(--surface-light); border: 1px solid var(--border); 
+            color: #fff; padding: 12px 12px 12px 42px; border-radius: 12px; 
+            font-family: var(--font-body); font-size: 0.85rem; outline: none; transition: 0.3s;
+        }
+        #contactSearch:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+        
+        .contact-list { overflow-y: auto; flex: 1; padding: 8px 12px; }
+        .contact-item { 
+            padding: 14px 16px; border-radius: 12px; margin-bottom: 4px; cursor: pointer; 
+            display: flex; align-items: center; gap: 14px; transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .contact-item:hover { background: var(--surface-hover); }
+        .contact-item.active { background: var(--surface-light); border-color: var(--border); }
+        
+        .contact-avatar {
+            width: 42px; height: 42px; border-radius: 50%; 
+            background: linear-gradient(135deg, rgba(37,211,102,0.15), rgba(37,211,102,0.05));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; color: var(--accent);
+            flex-shrink: 0; border: 1px solid rgba(37,211,102,0.1);
+        }
+        .contact-info { flex: 1; min-width: 0; }
+        .contact-name { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .contact-preview { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .contact-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+        .contact-time { font-size: 0.6rem; color: var(--text-muted); font-family: var(--font-mono); }
+        .unread-badge {
+            background: var(--accent); color: #000; font-size: 0.55rem; font-weight: 800;
+            min-width: 20px; height: 20px; border-radius: 10px; display: flex;
+            align-items: center; justify-content: center; padding: 0 6px;
+        }
 
-        /* ─── CHAT AREA ─── */
+        /* ─── BOTTOM ACTIONS ─── */
+        .sidebar-actions {
+            padding: 16px 20px; border-top: 1px solid var(--border);
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .btn-injection { 
+            width: 100%; padding: 14px; background: var(--accent); color: #000; border: none; 
+            border-radius: 12px; font-weight: 800; cursor: pointer; text-transform: uppercase; 
+            font-size: 0.75rem; letter-spacing: 0.5px; transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .btn-injection:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.2); }
+        .btn-injection:active { transform: translateY(0); }
+        .btn-logout { 
+            background: transparent; border: 1px solid var(--border); color: var(--text-muted); 
+            font-size: 0.7rem; cursor: pointer; padding: 10px; width: 100%; border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .btn-logout:hover { color: var(--red); border-color: rgba(255,77,77,0.2); background: rgba(255,77,77,0.03); }
+
+        /* ═══════════════════════════════════════
+           CHAT AREA
+           ═══════════════════════════════════════ */
         .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); min-width: 0; }
-        .chat-header { padding: 20px 32px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; justify-content: space-between; align-items: center; }
-        .messages-container { flex: 1; padding: 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-        .msg { max-width: 60%; padding: 14px 18px; border-radius: 18px; font-size: 0.9rem; line-height: 1.6; position: relative; }
-        .msg.inbound { align-self: flex-start; background: var(--surface-light); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-        .msg.outbound { align-self: flex-end; background: #064E3B; border: 1px solid rgba(37, 211, 102, 0.1); border-bottom-right-radius: 4px; }
-        .msg-time { font-size: 0.6rem; color: var(--text-muted); margin-top: 6px; }
+        
+        .chat-header { 
+            padding: 16px 28px; border-bottom: 1px solid var(--border); background: var(--surface); 
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        }
+        .chat-header-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .mobile-back {
+            display: none; background: none; border: none; color: var(--text-dim); cursor: pointer;
+            padding: 8px; margin: -8px; margin-right: 4px;
+        }
+        .chat-avatar-sm {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(37,211,102,0.15), rgba(37,211,102,0.05));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.75rem; color: var(--accent); flex-shrink: 0;
+            border: 1px solid rgba(37,211,102,0.1);
+        }
+        .chat-header-info { min-width: 0; }
+        .chat-title { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chat-subtitle { font-size: 0.65rem; color: var(--text-muted); margin-top: 1px; }
+        .status-pill { 
+            display: flex; align-items: center; gap: 8px; padding: 6px 14px;
+            background: rgba(37,211,102,0.06); border: 1px solid rgba(37,211,102,0.1);
+            border-radius: 20px; flex-shrink: 0;
+        }
+        .status-dot { 
+            width: 6px; height: 6px; background: var(--accent); border-radius: 50%; 
+            box-shadow: 0 0 6px var(--accent-glow); animation: dotPulse 2.5s ease-in-out infinite;
+        }
+        .status-pill span { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ─── MESSAGES ─── */
+        .messages-container { 
+            flex: 1; padding: 28px; overflow-y: auto; display: flex; 
+            flex-direction: column; gap: 8px; scroll-behavior: smooth;
+        }
+        .msg-date-separator {
+            text-align: center; margin: 16px 0 8px; font-size: 0.6rem; color: var(--text-muted);
+            font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 1px;
+        }
+        .msg { 
+            max-width: 65%; padding: 14px 18px; border-radius: 20px; font-size: 0.88rem; 
+            line-height: 1.65; position: relative; animation: msgAppear 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes msgAppear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .msg.inbound { 
+            align-self: flex-start; background: var(--surface-light); 
+            border: 1px solid var(--border); border-bottom-left-radius: 6px; 
+        }
+        .msg.outbound { 
+            align-self: flex-end; background: #064E3B; 
+            border: 1px solid rgba(37, 211, 102, 0.1); border-bottom-right-radius: 6px; 
+        }
+        .msg-content { word-break: break-word; }
+        .msg-footer { display: flex; align-items: center; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+        .msg-time { font-size: 0.58rem; color: var(--text-muted); font-family: var(--font-mono); }
+        .msg-status { font-size: 0.65rem; }
+
+        .empty-state { 
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+            opacity: 0.5;
+        }
+        .empty-icon { font-size: 3rem; }
+        .empty-title { font-size: 0.85rem; color: var(--text-dim); }
+        .empty-sub { font-size: 0.7rem; color: var(--text-muted); }
 
         /* ─── INPUT ─── */
-        .input-area { padding: 24px 32px; background: var(--surface); border-top: 1px solid var(--border); display: flex; gap: 12px; }
-        .input-area input { flex: 1; background: #000; border: 1px solid var(--border); color: #fff; padding: 14px; border-radius: 14px; outline: none; }
-        .btn-send { background: var(--accent); color: #000; border: none; padding: 0 28px; border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-        .btn-send:hover { transform: scale(1.04); }
+        .input-area { 
+            padding: 20px 28px; background: var(--surface); border-top: 1px solid var(--border); 
+            display: flex; gap: 12px; align-items: center;
+        }
+        .input-area input { 
+            flex: 1; background: #000; border: 1px solid var(--border); color: #fff; 
+            padding: 14px 18px; border-radius: var(--radius); outline: none; font-family: var(--font-body);
+            font-size: 0.88rem; transition: 0.3s;
+        }
+        .input-area input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .input-area input:disabled { opacity: 0.3; }
+        .btn-send { 
+            background: var(--accent); color: #000; border: none; width: 48px; height: 48px;
+            border-radius: 50%; cursor: pointer; transition: all 0.2s; display: flex;
+            align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .btn-send:hover:not(:disabled) { transform: scale(1.08); box-shadow: 0 4px 16px rgba(37,211,102,0.3); }
+        .btn-send:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-send svg { width: 20px; height: 20px; }
 
-        .btn-injection { width: 100%; padding: 15px; background: var(--accent); color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 10px; text-transform: uppercase; font-size: 0.8rem; }
-        .btn-logout { background: transparent; border: none; color: var(--text-muted); font-size: 0.7rem; cursor: pointer; padding: 8px; width: 100%; }
-        .btn-logout:hover { color: var(--red); }
+        /* ═══════════════════════════════════════
+           TOAST
+           ═══════════════════════════════════════ */
+        .toast {
+            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 14px 24px; font-size: 0.8rem; display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5); z-index: 999;
+            opacity: 0; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* ═══════════════════════════════════════
+           SCROLLBAR
+           ═══════════════════════════════════════ */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #222; }
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE MOBILE
+           ═══════════════════════════════════════ */
+        @media (max-width: 768px) {
+            :root { --sidebar-w: 100vw; }
+            
+            .sidebar {
+                position: fixed; inset: 0; width: 100%; min-width: 100%; 
+                z-index: 100; transform: translateX(0);
+            }
+            .sidebar.hidden-mobile { transform: translateX(-100%); }
+            
+            .chat-area { width: 100%; }
+            .chat-area.hidden-mobile { display: none; }
+            
+            .mobile-back { display: block; }
+            .status-pill { display: none; }
+            
+            .messages-container { padding: 16px; }
+            .msg { max-width: 85%; }
+            .input-area { padding: 14px 16px; }
+            .chat-header { padding: 14px 16px; }
+            
+            .stat-card { padding: 14px; }
+            .stat-val { font-size: 1.2rem; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
+    <!-- LOADING -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loading-logo">FLUXAIRUM</div>
+        <div class="loading-sub">Initialisation du système</div>
         <div class="loading-bar"><div class="loading-bar-inner"></div></div>
     </div>
 
-    <aside class="sidebar">
+    <!-- SESSION EXPIRED MODAL -->
+    <div class="session-modal" id="sessionModal">
+        <div class="session-modal-card">
+            <h3>Session expirée</h3>
+            <p>Votre session a expiré pour des raisons de sécurité. Reconnectez-vous pour continuer.</p>
+            <button onclick="window.location.href='/login.html'">Se reconnecter</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-brand" id="businessName"><span class="brand-dot"></span>Fluxairum_</div>
+            <div class="session-timer" id="sessionTimer" title="Temps de session restant">--:--</div>
         </div>
         
-        <div class="stats-wrapper">
-            <div class="stats-grid">
-                <div class="stat-card"><span id="sentCount" class="stat-val">0</span><span class="stat-label">Envoyés</span></div>
-                <div class="stat-card"><span id="receivedCount" class="stat-val">0</span><span class="stat-label">Réponses</span></div>
+        <div class="sidebar-tabs">
+            <button class="sidebar-tab active" data-tab="chats" onclick="switchTab('chats')">Conversations</button>
+            <button class="sidebar-tab" data-tab="stats" onclick="switchTab('stats')">Statistiques</button>
+        </div>
+
+        <!-- TAB: CHATS -->
+        <div class="tab-content active" id="tab-chats">
+            <div class="search-area">
+                <div class="search-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="contactSearch" placeholder="Rechercher un client..." onkeyup="filterContacts()">
+                </div>
             </div>
-            <div class="roi-card">
-                <div><span class="stat-label">Opportunités Cash</span><div id="leadsCount" class="roi-val">0</div></div>
-                <div class="roi-icon">💰</div>
+            <div class="contact-list" id="contactList"></div>
+        </div>
+
+        <!-- TAB: STATS -->
+        <div class="tab-content" id="tab-stats">
+            <div class="stats-wrapper">
+                <div class="roi-card">
+                    <div>
+                        <span class="stat-label">Opportunités Cash</span>
+                        <div id="leadsCount" class="roi-val">0</div>
+                    </div>
+                    <div class="roi-icon">💰</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span id="sentCount" class="stat-val">0</span>
+                        <span class="stat-label">Envoyés</span>
+                        <div id="sentTrend" class="stat-trend up"></div>
+                    </div>
+                    <div class="stat-card">
+                        <span id="receivedCount" class="stat-val">0</span>
+                        <span class="stat-label">Réponses</span>
+                        <div id="receivedTrend" class="stat-trend up"></div>
+                    </div>
+                    <div class="stat-card">
+                        <span id="contactCount" class="stat-val">0</span>
+                        <span class="stat-label">Contacts</span>
+                    </div>
+                    <div class="stat-card">
+                        <span id="todayCount" class="stat-val">0</span>
+                        <span class="stat-label">Aujourd'hui</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESPONSE RATE -->
+            <div class="rate-card">
+                <div class="rate-ring">
+                    <svg width="52" height="52" viewBox="0 0 52 52">
+                        <circle cx="26" cy="26" r="22" fill="none" stroke="var(--border)" stroke-width="4"/>
+                        <circle id="rateCircle" cx="26" cy="26" r="22" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke-linecap="round" style="transition: stroke-dashoffset 1s ease"/>
+                    </svg>
+                    <span class="rate-ring-val" id="rateVal">0%</span>
+                </div>
+                <div class="rate-info">
+                    <div class="rate-label">Taux de réponse</div>
+                    <div class="rate-desc" id="rateDesc">0 réponses sur 0 envoyés</div>
+                </div>
+            </div>
+
+            <!-- CHART -->
+            <div class="chart-section">
+                <div class="chart-title">Activité des 7 derniers jours</div>
+                <div class="chart-container">
+                    <div class="chart-bars" id="chartBars"></div>
+                    <div class="chart-legend">
+                        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--accent)"></div>Envoyés</div>
+                        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--blue)"></div>Reçus</div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="search-area">
-            <input type="text" id="contactSearch" placeholder="Rechercher un client..." onkeyup="filterContacts()">
-        </div>
-
-        <div class="contact-list" id="contactList"></div>
-
-        <div style="padding: 16px 20px;">
+        <div class="sidebar-actions">
             <button onclick="requestCampaign()" class="btn-injection">🚀 Injecter du Cash</button>
             <button onclick="logout()" class="btn-logout">Fermer la session</button>
         </div>
     </aside>
 
-    <main class="chat-area">
-        <header class="chat-header">
-            <span class="chat-title" id="chatHeader">Sélectionnez une discussion</span>
-            <div class="status-pill"><div class="status-dot"></div><span>Système : <b style="color:#fff">Prêt</b></span></div>
+    <!-- CHAT AREA -->
+    <main class="chat-area" id="chatArea">
+        <header class="chat-header" id="chatHeader">
+            <div class="chat-header-left">
+                <button class="mobile-back" onclick="showSidebar()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <div class="chat-avatar-sm" id="chatAvatar" style="display:none"></div>
+                <div class="chat-header-info">
+                    <div class="chat-title" id="chatTitle">Sélectionnez une discussion</div>
+                    <div class="chat-subtitle" id="chatSubtitle"></div>
+                </div>
+            </div>
+            <div class="status-pill">
+                <div class="status-dot"></div>
+                <span>Système actif</span>
+            </div>
         </header>
 
         <div class="messages-container" id="messagesContainer">
             <div class="empty-state" id="emptyState">
-                <div style="font-size: 2rem; margin-bottom: 10px;">💬</div>
-                <div style="color: var(--text-dim)">Sélectionnez un contact pour chatter</div>
+                <div class="empty-icon">💬</div>
+                <div class="empty-title">Bienvenue dans votre console</div>
+                <div class="empty-sub">Sélectionnez un contact pour démarrer</div>
             </div>
         </div>
 
         <form class="input-area" id="replyForm">
-            <input type="text" id="replyInput" placeholder="Répondre..." required disabled>
-            <button type="submit" class="btn-send" id="sendBtn" disabled>Envoyer</button>
+            <input type="text" id="replyInput" placeholder="Écrire un message..." required disabled autocomplete="off">
+            <button type="submit" class="btn-send" id="sendBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
         </form>
     </main>
 
+    <div class="toast" id="toast"></div>
+
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script>
+        // ═══════════════════════════════════════
+        // CONFIGURATION
+        // ═══════════════════════════════════════
         const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
         const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
         const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
 
+        const SESSION_DURATION = 60 * 60 * 1000; // 1 heure
+        const SESSION_WARNING  = 5  * 60 * 1000;  // Alerte à 5 min
+
         let user = null;
         let currentClient = null;
         let selectedPhone = null;
+        let allMessages = [];
+        let sessionStart = Date.now();
+        let sessionInterval = null;
+        let activityTimeout = null;
+        const notificationSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3');
 
+        // ═══════════════════════════════════════
+        // INIT
+        // ═══════════════════════════════════════
         document.addEventListener('DOMContentLoaded', async () => {
             try {
-                const { data: { user: activeUser } } = await _supabase.auth.getUser();
-                if (!activeUser) { window.location.href = '/login.html'; return; }
+                const { data: { user: activeUser }, error } = await _supabase.auth.getUser();
+                if (error || !activeUser) { window.location.href = '/login.html'; return; }
                 user = activeUser;
                 
                 await loadClientData();
                 setupRealtime();
+                startSessionTimer();
+                setupActivityTracker();
             } catch (e) {
-                console.error(e);
+                console.error('Init error:', e);
                 hideLoader();
             }
         });
 
+        // ═══════════════════════════════════════
+        // SESSION & SECURITY
+        // ═══════════════════════════════════════
+        function startSessionTimer() {
+            sessionStart = Date.now();
+            const timerEl = document.getElementById('sessionTimer');
+            
+            sessionInterval = setInterval(() => {
+                const elapsed = Date.now() - sessionStart;
+                const remaining = SESSION_DURATION - elapsed;
+                
+                if (remaining <= 0) {
+                    clearInterval(sessionInterval);
+                    expireSession();
+                    return;
+                }
+                
+                const mins = Math.floor(remaining / 60000);
+                const secs = Math.floor((remaining % 60000) / 1000);
+                timerEl.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+                
+                timerEl.classList.remove('warning', 'danger');
+                if (remaining <= SESSION_WARNING) timerEl.classList.add('danger');
+                else if (remaining <= SESSION_WARNING * 2) timerEl.classList.add('warning');
+            }, 1000);
+        }
+
+        function setupActivityTracker() {
+            const resetActivity = () => {
+                clearTimeout(activityTimeout);
+                activityTimeout = setTimeout(() => {
+                    expireSession();
+                }, 30 * 60 * 1000); // 30 min d'inactivité
+            };
+            ['click', 'keydown', 'mousemove', 'touchstart'].forEach(ev => 
+                document.addEventListener(ev, resetActivity, { passive: true })
+            );
+            resetActivity();
+        }
+
+        async function expireSession() {
+            clearInterval(sessionInterval);
+            document.getElementById('sessionModal').classList.add('show');
+            await _supabase.auth.signOut();
+        }
+
+        // ═══════════════════════════════════════
+        // DATA LOADING
+        // ═══════════════════════════════════════
         async function loadClientData() {
             const { data: client } = await _supabase.from('clients').select('*').eq('user_id', user.id).single();
             if (client) {
                 currentClient = client;
                 document.getElementById('businessName').innerHTML = `<span class="brand-dot"></span>${client.business_name || 'Fluxairum_'}`;
-                await loadStats();
-                await loadContactList();
+                await loadAllMessages();
+                renderContacts();
+                renderStats();
+                renderChart();
+            } else {
+                showToast('Profil non configuré', '⚠️');
             }
             hideLoader();
         }
 
-        async function loadStats() {
+        async function loadAllMessages() {
             if (!currentClient) return;
-            const { data: messages } = await _supabase.from('messages').select('direction').eq('client_id', currentClient.id);
-            if (messages) {
-                const sent = messages.filter(m => m.direction === 'outbound').length;
-                const received = messages.filter(m => m.direction === 'inbound').length;
-                document.getElementById('sentCount').textContent = sent;
-                document.getElementById('receivedCount').textContent = received;
-                document.getElementById('leadsCount').textContent = Math.floor(received * 0.8); // Estimation
-            }
+            const { data } = await _supabase.from('messages')
+                .select('*')
+                .eq('client_id', currentClient.id)
+                .order('created_at', { ascending: true });
+            allMessages = data || [];
         }
 
-        async function loadContactList() {
-            const { data: messages } = await _supabase.from('messages').select('customer_phone').eq('client_id', currentClient.id);
-            if (!messages) return;
+        // ═══════════════════════════════════════
+        // CONTACTS
+        // ═══════════════════════════════════════
+        function renderContacts() {
+            const contactsMap = {};
+            allMessages.forEach(m => {
+                if (!m.customer_phone) return;
+                if (!contactsMap[m.customer_phone]) {
+                    contactsMap[m.customer_phone] = { phone: m.customer_phone, messages: [], unread: 0, lastMsg: null, lastTime: null };
+                }
+                const c = contactsMap[m.customer_phone];
+                c.messages.push(m);
+                c.lastMsg = m.content;
+                c.lastTime = m.created_at;
+                if (m.direction === 'inbound' && !m.is_read) c.unread++;
+            });
 
-            const uniquePhones = [...new Set(messages.map(m => m.customer_phone))].filter(p => p);
+            const contacts = Object.values(contactsMap).sort((a, b) => 
+                new Date(b.lastTime) - new Date(a.lastTime)
+            );
+
             const list = document.getElementById('contactList');
-            list.innerHTML = uniquePhones.map(phone => `
-                <div class="contact-item" onclick="selectContact('${phone}')" id="contact-${phone}">
-                    <div class="phone-num">${phone}</div>
-                </div>
-            `).join('');
+            if (contacts.length === 0) {
+                list.innerHTML = '<div style="padding:40px 20px;text-align:center;color:var(--text-muted);font-size:0.8rem">Aucun contact</div>';
+                return;
+            }
+
+            list.innerHTML = contacts.map(c => {
+                const initials = getInitials(c.phone);
+                const timeStr = c.lastTime ? formatRelativeTime(new Date(c.lastTime)) : '';
+                const preview = c.lastMsg ? (c.lastMsg.length > 35 ? c.lastMsg.substring(0, 35) + '…' : c.lastMsg) : '';
+                return `
+                <div class="contact-item ${selectedPhone === c.phone ? 'active' : ''}" onclick="selectContact('${c.phone}')" id="contact-${c.phone}">
+                    <div class="contact-avatar">${initials}</div>
+                    <div class="contact-info">
+                        <div class="contact-name">${formatPhone(c.phone)}</div>
+                        <div class="contact-preview">${escapeHtml(preview)}</div>
+                    </div>
+                    <div class="contact-meta">
+                        <div class="contact-time">${timeStr}</div>
+                        ${c.unread > 0 ? `<div class="unread-badge">${c.unread}</div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.getElementById('contactCount').textContent = contacts.length;
         }
 
         async function selectContact(phone) {
             selectedPhone = phone;
-            document.querySelectorAll('.contact-item').forEach(el => el.classList.remove('active'));
-            document.getElementById(`contact-${phone}`).classList.add('active');
-            document.getElementById('chatHeader').textContent = "Chat avec " + phone;
+            
+            // Mobile: switch view
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.add('hidden-mobile');
+                document.getElementById('chatArea').classList.remove('hidden-mobile');
+            }
+            
+            const initials = getInitials(phone);
+            document.getElementById('chatAvatar').style.display = 'flex';
+            document.getElementById('chatAvatar').textContent = initials;
+            document.getElementById('chatTitle').textContent = formatPhone(phone);
+            
+            const msgs = allMessages.filter(m => m.customer_phone === phone);
+            const msgCount = msgs.length;
+            document.getElementById('chatSubtitle').textContent = `${msgCount} message${msgCount > 1 ? 's' : ''}`;
+            
             document.getElementById('replyInput').disabled = false;
             document.getElementById('sendBtn').disabled = false;
-            loadMessages();
+
+            // Mark as read
+            await _supabase.from('messages').update({ is_read: true })
+                .eq('customer_phone', phone).eq('direction', 'inbound').eq('client_id', currentClient.id);
+            
+            allMessages.forEach(m => { if (m.customer_phone === phone && m.direction === 'inbound') m.is_read = true; });
+            
+            renderContacts();
+            renderMessages();
         }
 
-        async function loadMessages() {
-            if (!currentClient || !selectedPhone) return;
-            const { data: messages } = await _supabase.from('messages')
-                .select('*')
-                .eq('client_id', currentClient.id)
-                .eq('customer_phone', selectedPhone)
-                .order('created_at', { ascending: true });
+        function showSidebar() {
+            document.getElementById('sidebar').classList.remove('hidden-mobile');
+        }
 
+        // ═══════════════════════════════════════
+        // MESSAGES
+        // ═══════════════════════════════════════
+        function renderMessages() {
             const container = document.getElementById('messagesContainer');
-            if (messages && messages.length > 0) {
-                container.innerHTML = messages.map(msg => `
-                    <div class="msg ${msg.direction}">
-                        <div>${msg.content}</div>
-                        <div class="msg-time">${new Date(msg.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
-                    </div>
-                `).join('');
-                container.scrollTop = container.scrollHeight;
+            const msgs = allMessages.filter(m => m.customer_phone === selectedPhone);
+            
+            if (msgs.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">💬</div><div class="empty-title">Aucun message</div></div>';
+                return;
             }
+
+            let html = '';
+            let lastDate = '';
+            
+            msgs.forEach(msg => {
+                const date = new Date(msg.created_at);
+                const dateStr = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+                
+                if (dateStr !== lastDate) {
+                    html += `<div class="msg-date-separator">${dateStr}</div>`;
+                    lastDate = dateStr;
+                }
+
+                const time = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                const status = msg.direction === 'outbound' ? (msg.is_read ? '✓✓' : '✓') : '';
+                
+                html += `
+                <div class="msg ${msg.direction}">
+                    <div class="msg-content">${escapeHtml(msg.content)}</div>
+                    <div class="msg-footer">
+                        <span class="msg-time">${time}</span>
+                        ${status ? `<span class="msg-status">${status}</span>` : ''}
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
         }
 
+        // ═══════════════════════════════════════
+        // SEND MESSAGE
+        // ═══════════════════════════════════════
         document.getElementById('replyForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const input = document.getElementById('replyInput');
             const content = input.value.trim();
-            if (!content || !selectedPhone) return;
+            if (!content || !selectedPhone || !currentClient) return;
 
             input.value = '';
-            await _supabase.from('messages').insert([{
-                client_id: currentClient.id,
-                customer_phone: selectedPhone,
-                content: content,
-                direction: 'outbound'
+            
+            const tempMsg = {
+                client_id: currentClient.id, customer_phone: selectedPhone,
+                content, direction: 'outbound', created_at: new Date().toISOString(), is_read: false
+            };
+            allMessages.push(tempMsg);
+            renderMessages();
+
+            const { error } = await _supabase.from('messages').insert([{
+                client_id: currentClient.id, customer_phone: selectedPhone,
+                content, direction: 'outbound'
             }]);
-            loadMessages();
+            
+            if (error) {
+                showToast('Erreur d\'envoi', '❌');
+                allMessages.pop();
+                renderMessages();
+            }
         });
 
+        // ═══════════════════════════════════════
+        // STATS
+        // ═══════════════════════════════════════
+        function renderStats() {
+            const sent = allMessages.filter(m => m.direction === 'outbound').length;
+            const received = allMessages.filter(m => m.direction === 'inbound').length;
+            const today = allMessages.filter(m => {
+                const d = new Date(m.created_at);
+                const now = new Date();
+                return d.toDateString() === now.toDateString();
+            }).length;
+
+            animateValue('sentCount', sent);
+            animateValue('receivedCount', received);
+            animateValue('leadsCount', Math.floor(received * 0.8));
+            animateValue('todayCount', today);
+
+            // Response rate
+            const rate = sent > 0 ? Math.round((received / sent) * 100) : 0;
+            const circumference = 138.2;
+            const offset = circumference - (rate / 100) * circumference;
+            document.getElementById('rateCircle').style.strokeDashoffset = offset;
+            document.getElementById('rateVal').textContent = rate + '%';
+            document.getElementById('rateDesc').textContent = `${received} réponses sur ${sent} envoyés`;
+        }
+
+        function renderChart() {
+            const bars = document.getElementById('chartBars');
+            const days = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(); d.setDate(d.getDate() - i);
+                days.push(d);
+            }
+
+            let maxVal = 1;
+            const dayData = days.map(d => {
+                const dateStr = d.toDateString();
+                const out = allMessages.filter(m => m.direction === 'outbound' && new Date(m.created_at).toDateString() === dateStr).length;
+                const inb = allMessages.filter(m => m.direction === 'inbound' && new Date(m.created_at).toDateString() === dateStr).length;
+                if (out > maxVal) maxVal = out;
+                if (inb > maxVal) maxVal = inb;
+                return { date: d, out, inb };
+            });
+
+            bars.innerHTML = dayData.map(d => {
+                const label = d.date.toLocaleDateString('fr-FR', { weekday: 'short' }).substring(0, 2);
+                const outH = (d.out / maxVal) * 80;
+                const inbH = (d.inb / maxVal) * 80;
+                return `
+                <div class="chart-bar-group">
+                    <div style="display:flex;gap:3px;align-items:flex-end;width:100%;height:80px;">
+                        <div class="chart-bar outbound" style="height:${outH}px;flex:1"></div>
+                        <div class="chart-bar inbound" style="height:${inbH}px;flex:1"></div>
+                    </div>
+                    <div class="chart-label">${label}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function animateValue(id, target) {
+            const el = document.getElementById(id);
+            const start = parseInt(el.textContent) || 0;
+            if (start === target) return;
+            const duration = 600;
+            const startTime = performance.now();
+            function step(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(start + (target - start) * eased);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        // ═══════════════════════════════════════
+        // REALTIME
+        // ═══════════════════════════════════════
         function setupRealtime() {
-            _supabase.channel('changes').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
-                if (currentClient && payload.new.client_id === currentClient.id) {
-                    loadStats();
-                    if (payload.new.customer_phone === selectedPhone) loadMessages();
-                    else loadContactList();
-                }
-            }).subscribe();
+            _supabase.channel('msg-changes')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+                    if (!currentClient || payload.new.client_id !== currentClient.id) return;
+                    
+                    allMessages.push(payload.new);
+                    
+                    if (payload.new.direction === 'inbound') {
+                        try { notificationSound.play(); } catch(e) {}
+                        showToast(`Nouveau message de ${formatPhone(payload.new.customer_phone)}`, '💬');
+                    }
+                    
+                    if (payload.new.customer_phone === selectedPhone) renderMessages();
+                    renderContacts();
+                    renderStats();
+                    renderChart();
+                })
+                .subscribe();
+        }
+
+        // ═══════════════════════════════════════
+        // TABS
+        // ═══════════════════════════════════════
+        function switchTab(tab) {
+            document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+
+        // ═══════════════════════════════════════
+        // HELPERS
+        // ═══════════════════════════════════════
+        function formatPhone(phone) {
+            if (!phone) return 'Inconnu';
+            if (phone.startsWith('33') && phone.length === 11) {
+                return '0' + phone.substring(2).replace(/(.{2})/g, '$1 ').trim();
+            }
+            if (phone.length > 8) return '+' + phone.replace(/(.{2,3})(?=.)/g, '$1 ');
+            return phone;
+        }
+
+        function getInitials(phone) {
+            if (!phone) return '?';
+            return phone.slice(-2);
+        }
+
+        function formatRelativeTime(date) {
+            const now = new Date();
+            const diff = now - date;
+            if (diff < 60000) return 'Mnt';
+            if (diff < 3600000) return Math.floor(diff / 60000) + 'm';
+            if (diff < 86400000) return Math.floor(diff / 3600000) + 'h';
+            if (diff < 172800000) return 'Hier';
+            return date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            const el = document.createElement('span');
+            el.textContent = text || '';
+            return el.innerHTML;
+        }
+
+        function showToast(msg, icon = '✓') {
+            const t = document.getElementById('toast');
+            t.innerHTML = `<span>${icon}</span> ${msg}`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
         }
 
         function hideLoader() {
-            const screen = document.getElementById('loadingScreen');
-            screen.classList.add('hidden');
+            document.getElementById('loadingScreen').classList.add('hidden');
         }
 
-        async function logout() {
-            await _supabase.auth.signOut();
-            window.location.href = '/login.html';
+        async function logout() { 
+            clearInterval(sessionInterval);
+            await _supabase.auth.signOut(); 
+            window.location.href = '/login.html'; 
         }
 
         function filterContacts() {
@@ -275,7 +1002,7 @@
         }
 
         function requestCampaign() {
-            alert("Requête d'injection de cash envoyée au système !");
+            showToast('Requête d\'injection envoyée !', '🚀');
         }
     </script>
 </body>
