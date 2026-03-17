@@ -10,29 +10,27 @@ exports.handler = async (event) => {
         return { statusCode: 403, body: "Forbidden" };
     }
 
-    // B. Réception de données (POST)
-    console.log("--- NOUVEL APPEL REÇU ---");
-    const data = JSON.parse(event.body || "{}");
-    await supabase.from('debug_logs').insert([{ message: "Appel reçu", payload: data }]);
-    console.log("Payload complet :", JSON.stringify(data));
+    const payload = JSON.parse(event.body || "{}");
 
-    // C. Vérification de la structure Meta
-    if (data.object === "whatsapp_business_account") {
+    // ON ÉCRIT TOUT CE QUI ARRIVE DANS SUPABASE
+    await supabase.from('debug_logs').insert([{ 
+        etape: "APPEL REÇU", 
+        info: "Meta a envoyé quelque chose", 
+        donnees: payload 
+    }]);
+
+    if (payload.object === "whatsapp_business_account") {
         try {
-            const entry = data.entry?.[0];
-            const changes = entry?.changes?.[0];
-            const value = changes?.value;
-
+            const value = payload.entry?.[0]?.changes?.[0]?.value;
             if (value && value.messages) {
-                const message = value.messages[0];
-                const phoneId = value.metadata.phone_number_id; // L'ID envoyé par Meta
-                const text = message.text?.body || "Média";
+                const phoneId = value.metadata.phone_number_id;
+                
+                // LOG DE L'ID REÇU
+                await supabase.from('debug_logs').insert([{ 
+                    etape: "ANALYSE ID", 
+                    info: `ID reçu de Meta : ${phoneId}` 
+                }]);
 
-                console.log("ID reçu de Meta :", phoneId);
-                console.log("Message de l'utilisateur :", text);
-
-                // D. Recherche du client dans Supabase
-                console.log("Recherche du client dans Supabase...");
                 const { data: client, error: clientErr } = await supabase
                     .from('clients')
                     .select('id')
@@ -40,32 +38,37 @@ exports.handler = async (event) => {
                     .single();
 
                 if (clientErr || !client) {
-                    console.error("ERREUR : Aucun client trouvé avec l'ID", phoneId);
-                    console.error("Détail erreur Supabase :", clientErr?.message);
-                    return { statusCode: 200, body: "ID inconnu" };
+                    await supabase.from('debug_logs').insert([{ 
+                        etape: "ERREUR CLIENT", 
+                        info: `ID ${phoneId} non trouvé dans la table clients`,
+                        donnees: { error: clientErr?.message }
+                    }]);
+                    return { statusCode: 200, body: "Client inconnu" };
                 }
 
-                console.log("Client trouvé ! ID interne :", client.id);
-
-                // E. Insertion du message
+                // TENTATIVE D'INSERTION DU MESSAGE
                 const { error: insertErr } = await supabase.from('messages').insert([{
                     client_id: client.id,
-                    customer_phone: message.from,
-                    content: text,
+                    customer_phone: value.messages[0].from,
+                    content: value.messages[0].text?.body || "Média",
                     direction: 'inbound',
-                    wa_message_id: message.id
+                    wa_message_id: value.messages[0].id
                 }]);
 
                 if (insertErr) {
-                    console.error("ERREUR INSERTION :", insertErr.message);
+                    await supabase.from('debug_logs').insert([{ 
+                        etape: "ERREUR INSERTION", 
+                        info: insertErr.message 
+                    }]);
                 } else {
-                    console.log("SUCCÈS : Message enregistré en base !");
+                    await supabase.from('debug_logs').insert([{ 
+                        etape: "SUCCÈS", 
+                        info: "Message enregistré !" 
+                    }]);
                 }
-            } else {
-                console.log("Info : Notification reçue (statut, etc.) mais pas de message.");
             }
         } catch (err) {
-            console.error("CRASH :", err.message);
+            await supabase.from('debug_logs').insert([{ etape: "CRASH", info: err.message }]);
         }
     }
 
