@@ -1,10 +1,8 @@
 const { createClient } = require('@supabase/supabase-js');
-const axios = require('axios');
-
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 exports.handler = async (event) => {
-    // 1. VÉRIFICATION META (GET)
+    // A. Validation Meta (GET)
     if (event.httpMethod === "GET") {
         const token = event.queryStringParameters["hub.verify_token"];
         const challenge = event.queryStringParameters["hub.challenge"];
@@ -12,46 +10,12 @@ exports.handler = async (event) => {
         return { statusCode: 403, body: "Forbidden" };
     }
 
+    // B. Réception de données (POST)
+    console.log("--- NOUVEL APPEL REÇU ---");
     const data = JSON.parse(event.body || "{}");
-    
-    // --- LOGS DE DIAGNOSTIC ---
-    console.log("--- PAYLOAD REÇU ---");
-    console.log(JSON.stringify(data, null, 2));
-    // --------------------------
+    console.log("Payload complet :", JSON.stringify(data));
 
-    // 2. INSCRIPTION (NEW_CLIENT)
-    if (data.type === 'NEW_CLIENT') {
-        const { email, token } = data;
-        try {
-            const metaRes = await axios.get(`https://graph.facebook.com/v18.0/me/whatsapp_business_accounts?access_token=${token}`);
-            const wabaId = metaRes.data.data[0].id;
-            const phoneRes = await axios.get(`https://graph.facebook.com/v18.0/${wabaId}/phone_numbers?access_token=${token}`);
-            const phoneId = phoneRes.data.data[0].id;
-
-            let userId;
-            const { data: authUser, error: authError } = await supabase.auth.admin.createUser({ email, email_confirm: true });
-
-            if (authError && authError.message.includes('already exists')) {
-                const { data: users } = await supabase.auth.admin.listUsers();
-                userId = users.users.find(u => u.email === email).id;
-            } else {
-                userId = authUser.user.id;
-            }
-
-            await supabase.from('clients').upsert({ 
-                business_name: "Nouveau Client", waba_id: wabaId, phone_number_id: phoneId,
-                access_token: token, user_id: userId, campaign_status: 'Prête'
-            }, { onConflict: 'waba_id' });
-
-            await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: 'https://www.fluxairum.com/dashboard.html' } });
-            return { statusCode: 200, body: JSON.stringify({ status: "success" }) };
-        } catch (err) {
-            console.error("Erreur inscription:", err.message);
-            return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
-        }
-    }
-
-    // 3. RÉCEPTION DES MESSAGES WHATSAPP (NOUVEAU)
+    // C. Vérification de la structure Meta
     if (data.object === "whatsapp_business_account") {
         try {
             const entry = data.entry?.[0];
@@ -60,13 +24,14 @@ exports.handler = async (event) => {
 
             if (value && value.messages) {
                 const message = value.messages[0];
-                const phoneId = value.metadata.phone_number_id; // L'ID Meta qui reçoit
-                const customerPhone = message.from;
-                const text = message.text?.body || "Message média/autre";
+                const phoneId = value.metadata.phone_number_id; // L'ID envoyé par Meta
+                const text = message.text?.body || "Média";
 
-                console.log(`Message détecté de ${customerPhone} vers ID ${phoneId}`);
+                console.log("ID reçu de Meta :", phoneId);
+                console.log("Message de l'utilisateur :", text);
 
-                // A. On cherche si cet ID existe dans notre table 'clients'
+                // D. Recherche du client dans Supabase
+                console.log("Recherche du client dans Supabase...");
                 const { data: client, error: clientErr } = await supabase
                     .from('clients')
                     .select('id')
@@ -74,27 +39,32 @@ exports.handler = async (event) => {
                     .single();
 
                 if (clientErr || !client) {
-                    console.error("Client introuvable dans Supabase pour l'ID :", phoneId);
-                    return { statusCode: 200, body: "Client non reconnu" };
+                    console.error("ERREUR : Aucun client trouvé avec l'ID", phoneId);
+                    console.error("Détail erreur Supabase :", clientErr?.message);
+                    return { statusCode: 200, body: "ID inconnu" };
                 }
 
-                // B. On enregistre le message
+                console.log("Client trouvé ! ID interne :", client.id);
+
+                // E. Insertion du message
                 const { error: insertErr } = await supabase.from('messages').insert([{
                     client_id: client.id,
-                    customer_phone: customerPhone,
+                    customer_phone: message.from,
                     content: text,
                     direction: 'inbound',
                     wa_message_id: message.id
                 }]);
 
                 if (insertErr) {
-                    console.error("Erreur insertion Supabase :", insertErr.message);
+                    console.error("ERREUR INSERTION :", insertErr.message);
                 } else {
-                    console.log("Message inséré avec succès !");
+                    console.log("SUCCÈS : Message enregistré en base !");
                 }
+            } else {
+                console.log("Info : Notification reçue (statut, etc.) mais pas de message.");
             }
         } catch (err) {
-            console.error("Erreur critique Webhook :", err.message);
+            console.error("CRASH :", err.message);
         }
     }
 
