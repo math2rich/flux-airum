@@ -13,6 +13,7 @@ exports.handler = async (event) => {
     // B. Réception de données (POST)
     console.log("--- NOUVEL APPEL REÇU ---");
     const data = JSON.parse(event.body || "{}");
+    await supabase.from('debug_logs').insert([{ message: "Appel reçu", payload: data }]);
     console.log("Payload complet :", JSON.stringify(data));
 
     // C. Vérification de la structure Meta
