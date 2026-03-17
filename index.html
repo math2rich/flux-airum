@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatisation WhatsApp PME | Réactivation Clients Dormants | Fluxairum</title>
+  <meta name="description" content="Réactivez vos clients dormants par WhatsApp automatisé. 98% d'ouverture, RGPD, API Meta officielle. Dentistes, garages, esthétique. Garantie résultat 60 jours. Audit gratuit en 15 min.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.fluxairum.com/">
+  <meta property="og:title" content="Vos anciens clients vous doivent de l'argent. On va le récupérer. | Fluxairum">
+  <meta property="og:description" content="Ne cherchez plus de nouveaux prospects. Automatisez le retour de vos anciens clients via WhatsApp. Résultats dès J+9. Garantie 60 jours.">
+  <meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Mathys Dumillier — Fluxairum">
+  <meta name="geo.region" content="FR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
+  <link rel="canonical" href="https://www.fluxairum.com/">
+
+  <!-- ═══════════════════════════════════
+       JSON-LD : SoftwareApplication + Organization + FAQ
+  ═══════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"SoftwareApplication",
+        "name":"Fluxairum",
+        "applicationCategory":"BusinessApplication",
+        "operatingSystem":"Web",
+        "description":"Plateforme d'automatisation WhatsApp pour la réactivation de clients dormants des PME françaises. Infrastructure de rétention client conforme RGPD sur API Meta officielle.",
+        "url":"https://www.fluxairum.com",
+        "offers":{
+          "@type":"AggregateOffer",
+          "lowPrice":"147",
+          "highPrice":"1190",
+          "priceCurrency":"EUR"
+        },
+        "aggregateRating":{
+          "@type":"AggregateRating",
+          "ratingValue":"5",
+          "reviewCount":"3"
+        },
+        "featureList":["WhatsApp Business API officielle","Séquences automatisées J+1 à M+24","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure par secteur","Rapport mensuel de performance"]
+      },
+      {
+        "@type":"Organization",
+        "name":"Fluxairum",
+        "url":"https://www.fluxairum.com",
+        "telephone":"+33649454532",
+        "email":"contact@fluxairum.com",
+        "founder":{"@type":"Person","name":"Mathys Dumillier"},
+        "areaServed":["FR","AU","BE","CH"],
+        "priceRange":"€€",
+        "knowsAbout":["WhatsApp Business API","Customer Retention Automation","CRM Integration","RGPD Compliance","PME Marketing"],
+        "sameAs":["https://www.instagram.com/fluxairum","https://www.linkedin.com/company/fluxairum"]
+      },
+      {
+        "@type":"FAQPage",
+        "mainEntity":[
+          {"@type":"Question","name":"Mes clients ont-ils donné leur accord pour recevoir des messages WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement conforme RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages."}},
+          {"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois."}},
+          {"@type":"Question","name":"Y a-t-il des frais de mise en place ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans le premier mois."}},
+          {"@type":"Question","name":"Comment fonctionne la garantie résultat ?","acceptedAnswer":{"@type":"Answer","text":"Si aucun client ne répond positivement dans les 60 premiers jours, le 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+/* ─── VARIABLES ─────────────────────────────── */
+:root {
+  --bg:#030303;--surface:#0a0a0a;--surface-2:#0f0f0f;
+  --text:#ffffff;--text-muted:#999;--accent:#25D366;
+  --accent-glow:rgba(37,211,102,0.15);--border:#222;
+  --font-display:'Syncopate',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --font-body:'Inter',sans-serif;
+  --nav-h:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+/* ─── HERO ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes redPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,77,.2);}60%{box-shadow:0 0 20px 4px rgba(255,77,77,.15);}}
+.hero-red{color:#ff4d4d;-webkit-text-fill-color:#ff4d4d;text-shadow:0 0 32px rgba(255,77,77,.25);}
+.hero h1{animation:fadeUp .65s ease both;}
+.hero p{animation:fadeUp .65s .12s ease both;}
+.hero>div>div:has(.btn){animation:fadeUp .65s .22s ease both;}
+.cost-counter-wrap{animation:fadeUp .65s .35s ease both,redPulse 3.5s 1s ease-in-out infinite;}
+/* ─── NAV TRANSPARENT → OPAQUE ─── */
+.navbar{background:rgba(3,3,3,0)!important;border-bottom-color:transparent!important;}
+.navbar.scrolled{background:rgba(3,3,3,.97)!important;border-bottom-color:var(--border)!important;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.reveal{transition:none!important;}.hero h1,.hero p,.hero>div>div:has(.btn),.cost-counter-wrap{animation:none!important;}}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
+
+/* ─── BACKGROUNDS ─── */
+.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:80px 80px;opacity:.35;pointer-events:none;}
+.bg-glow{position:fixed;top:-20vh;left:-10vw;width:55vw;height:55vw;
+  background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);
+  z-index:-1;filter:blur(80px);pointer-events:none;}
+
+/* ─── LAYOUT ─── */
+.container{max-width:1280px;margin:0 auto;padding:0 56px;}
+.section{padding:112px 0;border-bottom:1px solid var(--border);}
+.text-center{text-align:center;display:flex;flex-direction:column;align-items:center;}
+
+/* ─── TYPOGRAPHY ─── */
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.8rem);
+   line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:28px;text-align:center;letter-spacing:-1px;}
+h2{font-family:var(--font-display);font-size:clamp(1.2rem,3.5vw,2.2rem);margin-bottom:18px;
+   text-transform:uppercase;text-align:center;letter-spacing:-0.5px;}
+.section-subtitle{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);margin-bottom:12px;
+   text-transform:uppercase;letter-spacing:1px;text-align:center;width:100%;display:block;font-weight:700;}
+p{color:var(--text-muted);font-size:1.05rem;max-width:680px;margin:0 auto 24px;text-align:center;}
+
+/* ─── BUTTONS ─── */
+.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:14px 28px;
+  text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;
+  border-radius:4px;border:1px solid var(--accent);transition:all .25s ease;letter-spacing:1px;
+  position:relative;overflow:hidden;z-index:1;white-space:nowrap;}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:#fff;transition:all .25s ease;z-index:-1;}
+.btn:hover::before{left:0;}
+.btn:hover{color:#000;border-color:#fff;box-shadow:0 6px 20px var(--accent-glow);}
+.btn-ghost{background:transparent;border-color:#444;color:#fff;}
+.btn-ghost::before{background:#fff;}
+.btn-ghost:hover{color:#000;border-color:#fff;}
+.btn-full{width:100%;text-align:center;display:block;}
+
+/* ─── NAV ─── */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;
+  border-bottom:1px solid var(--border);background:rgba(3,3,3,.95);
+  transition:background .3s,box-shadow .3s;height:var(--nav-h);}
+.navbar.scrolled{background:rgba(3,3,3,.99);box-shadow:0 4px 24px rgba(0,0,0,.8);}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;
+  height:100%;align-items:center;padding:0 56px;}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;
+  text-decoration:none;letter-spacing:-1px;white-space:nowrap;}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;align-items:center;gap:12px;}
+.nav-link-item{font-family:var(--font-mono);font-size:.72rem;color:#888;text-decoration:none;
+  padding:6px 11px;border:1px solid var(--border);border-radius:4px;transition:.2s;white-space:nowrap;}
+.nav-link-item:hover{color:var(--accent);border-color:var(--accent);}
+.lang-switch{background:none;border:1px solid var(--border);color:#fff;padding:6px 10px;
+  font-family:var(--font-mono);font-size:.72rem;cursor:pointer;border-radius:4px;transition:.3s;white-space:nowrap;}
+.lang-switch:hover{border-color:var(--accent);color:var(--accent);}
+.nav-cta{padding:9px 18px!important;font-size:.75rem!important;}
+
+/* ─── HERO ─── */
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;
+  padding-top:var(--nav-h);position:relative;}
+.tag{font-size:.68rem;color:var(--accent);letter-spacing:3px;font-weight:700;text-transform:uppercase;
+  margin-bottom:22px;display:inline-block;padding:7px 14px;border-radius:50px;border:1px solid var(--accent);}
+
+/* ─── COST COUNTER ─── */
+.cost-counter-wrap{background:rgba(255,77,77,.05);border:1px solid rgba(255,77,77,.25);
+  border-radius:8px;padding:16px 24px;margin:28px auto 0;max-width:580px;text-align:center;}
+.cost-counter-label{font-family:var(--font-mono);font-size:.72rem;color:#ff4d4d;
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;display:block;}
+.cost-counter-value{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);
+  color:#ff4d4d;line-height:1;}
+.cost-counter-sub{font-size:.75rem;color:#666;margin-top:4px;display:block;}
+
+/* ─── SCROLL ARROW ─── */
+.scroll-arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;text-decoration:none;opacity:.5;transition:opacity .3s;}
+.scroll-arrow:hover{opacity:1;}
+.scroll-arrow span{display:block;width:9px;height:9px;border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);transform:rotate(45deg);animation:bounce 1.4s ease-in-out infinite;}
+.scroll-arrow span:nth-child(2){animation-delay:.2s;margin-top:-5px;}
+.scroll-arrow span:nth-child(3){animation-delay:.4s;margin-top:-5px;}
+@keyframes bounce{
+  0%,100%{opacity:.2;transform:rotate(45deg) translate(-3px,-3px);}
+  50%{opacity:1;transform:rotate(45deg) translate(3px,3px);}
+}
+
+/* ─── GUARANTEE BANNER ─── */
+.guarantee-banner{background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,rgba(37,211,102,.02) 100%);
+  border:1.5px solid rgba(37,211,102,.35);border-radius:10px;padding:22px 28px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:0;}
+
+/* ─── CARDS ─── */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-top:40px;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem;margin-top:40px;}
+.card-dark{background:var(--surface);padding:2.8rem 2.2rem;border:1px solid var(--border);
+  text-align:left;border-radius:8px;transition:all .4s cubic-bezier(.2,.8,.2,1);}
+.card-dark:hover{border-color:rgba(37,211,102,.4);transform:translateY(-4px);
+  box-shadow:0 10px 24px rgba(0,0,0,.4);}
+.card-title{font-family:var(--font-mono);font-weight:700;color:#fff;margin-bottom:12px;font-size:1.1rem;}
+.card-dark p{text-align:left;margin-bottom:0;font-size:.95rem;}
+.tech-icon{display:inline-flex;justify-content:center;align-items:center;width:50px;height:50px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;
+  color:var(--accent);margin-bottom:22px;}
+
+/* ─── PRICING ─── */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start;margin-top:8px;}
+.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:28px 22px;position:relative;transition:all .35s ease;display:flex;flex-direction:column;}
+.plan-card:hover{border-color:#444;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4);}
+.plan-card.featured{border-color:var(--accent);
+  background:linear-gradient(180deg,rgba(37,211,102,.06) 0%,var(--surface) 100%);
+  box-shadow:0 20px 48px rgba(0,0,0,.6);}
+.plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#000;font-size:.65rem;font-weight:800;
+  padding:4px 14px;border-radius:20px;white-space:nowrap;letter-spacing:.5px;}
+.plan-tier{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block;}
+.plan-name{font-family:var(--font-display);font-size:1.25rem;color:#fff;
+  margin-bottom:4px;text-transform:uppercase;line-height:1;}
+.plan-price{font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1;font-family:var(--font-display);}
+.plan-price span{font-size:.9rem;color:var(--text-muted);font-weight:400;font-family:var(--font-body);}
+.plan-commit-savings{font-family:var(--font-mono);font-size:.72rem;color:#25D366;
+  background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);
+  border-radius:4px;padding:4px 10px;display:inline-block;margin:10px 0 14px;}
+.plan-sub{font-family:var(--font-mono);font-size:.7rem;color:#555;margin-bottom:18px;display:block;line-height:1.5;}
+.plan-features{list-style:none;margin-bottom:20px;flex:1;}
+.plan-features li{border-top:1px solid var(--border);padding:10px 0;font-size:.87rem;
+  color:#ccc;display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
+.plan-features li::before{content:'→';color:var(--accent);font-family:var(--font-mono);flex-shrink:0;}
+.omnichannel-pack{background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);
+  border-radius:6px;padding:12px 14px;margin:14px 0;}
+.omni-label{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block;}
+.omni-row{display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-top:1px solid rgba(255,255,255,.05);}
+.omni-row:first-of-type{border-top:none;}
+.omni-channel{font-size:.8rem;color:#bbb;}
+.omni-price{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);}
+.omni-total{display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:8px;border-top:1px solid rgba(37,211,102,.2);}
+.omni-total-label{font-family:var(--font-mono);font-size:.7rem;color:#fff;font-weight:700;}
+.omni-total-price{font-family:var(--font-mono);font-size:.82rem;color:var(--accent);font-weight:700;}
+.enterprise-row{grid-column:1/-1;background:linear-gradient(135deg,rgba(37,211,102,.03) 0%,rgba(255,255,255,.01) 100%);
+  border:1px solid rgba(37,211,102,.22);border-radius:10px;padding:28px 32px;}
+.enterprise-inner{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:36px;align-items:center;}
+.commit-banner{display:flex;align-items:center;justify-content:center;gap:10px;
+  background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.25);
+  border-radius:6px;padding:11px 20px;margin:12px auto 24px;max-width:700px;}
+.commit-banner span{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);}
+.currency-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:0 auto 16px;}
+.cur-btn{font-family:var(--font-mono);font-size:.72rem;padding:7px 16px;background:none;
+  color:#888;border:none;cursor:pointer;transition:.25s;}
+.cur-btn.active{background:var(--accent);color:#000;font-weight:700;}
+
+/* ─── ROI CALCULATOR ─── */
+.roi-calculator{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:48px 40px;margin-top:48px;position:relative;overflow:hidden;}
+.roi-calculator::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),transparent);}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.roi-inputs h3{font-family:var(--font-mono);font-size:.95rem;color:var(--accent);margin-bottom:28px;letter-spacing:1px;}
+.roi-slider-group{margin-bottom:28px;}
+.roi-slider-group label{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;font-size:.82rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.roi-slider-group label span{font-family:var(--font-mono);color:var(--accent);font-size:.95rem;}
+.roi-slider{-webkit-appearance:none;width:100%;height:3px;background:var(--border);
+  border-radius:2px;outline:none;cursor:pointer;}
+.roi-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
+  background:var(--accent);border-radius:50%;cursor:pointer;transition:.2s;
+  box-shadow:0 0 10px var(--accent-glow);}
+.roi-slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
+.roi-results{background:#000;border:1px solid #1a1a1a;border-radius:8px;padding:32px;}
+.roi-results h3{font-family:var(--font-mono);font-size:.8rem;color:#666;margin-bottom:22px;
+  letter-spacing:2px;text-transform:uppercase;}
+.roi-metric{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid #111;}
+.roi-metric:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.roi-metric-label{font-size:.75rem;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.roi-metric-value{font-family:var(--font-display);font-size:1.9rem;color:var(--accent);line-height:1;}
+.roi-metric-value.red{color:#ff4d4d;}
+.roi-metric-sub{font-size:.75rem;color:#555;margin-top:4px;}
+
+/* ─── RGPD ─── */
+.rgpd-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.04);
+  border:1px solid rgba(37,211,102,.25);border-radius:6px;padding:8px 14px;
+  font-size:.75rem;color:var(--accent);font-family:var(--font-mono);letter-spacing:.5px;margin:4px;transition:.3s;}
+.rgpd-badge:hover{background:rgba(37,211,102,.1);border-color:var(--accent);}
+.rgpd-badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:28px;}
+
+/* ─── FAQ ─── */
+.faq-list{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(37,211,102,.3);}
+.faq-question{width:100%;background:none;border:none;color:#fff;padding:16px 20px;text-align:left;
+  font-family:var(--font-body);font-size:.92rem;font-weight:600;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;transition:.2s;}
+.faq-question:hover{color:var(--accent);}
+.faq-icon{color:var(--accent);font-size:1.1rem;flex-shrink:0;transition:transform .2s;font-family:var(--font-mono);}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-answer-inner{padding:0 20px 14px;color:var(--text-muted);font-size:.87rem;line-height:1.65;
+  border-top:1px solid var(--border);padding-top:12px;margin:0;text-align:left;max-width:none;}
+
+/* ─── CONTACT ─── */
+.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.contact-text h2,.contact-text p{text-align:left;margin-left:0;}
+.clean-form{background:#050505;border:1px solid var(--border);padding:36px;border-radius:8px;text-align:left;}
+.input-group{margin-bottom:18px;}
+.input-group label{display:block;margin-bottom:7px;color:#ccc;font-size:.75rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:1px;}
+.input-group input,.input-group select{width:100%;padding:13px;
+  background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);
+  font-size:.95rem;border-radius:4px;transition:.3s;}
+.input-group input:focus,.input-group select:focus{border-color:var(--accent);outline:none;}
+.input-group select{appearance:none;cursor:pointer;}
+.highlight-select{border-color:var(--accent)!important;box-shadow:0 0 15px var(--accent-glow);}
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:40px;}
+
+/* ─── FOOTER ─── */
+footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
+.footer-top{max-width:1280px;margin:0 auto 52px;padding:0 56px;
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:36px;text-align:left;}
+.footer-brand p{color:#555;font-size:.85rem;margin-top:12px;max-width:260px;text-align:left;}
+.footer-title{color:#fff;font-family:var(--font-mono);font-size:.8rem;margin-bottom:18px;display:block;font-weight:700;}
+.footer-links{list-style:none;padding:0;margin:0;}
+.footer-links li{margin-bottom:10px;}
+.footer-links a{color:#666;text-decoration:none;font-size:.85rem;transition:.3s;}
+.footer-links a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid #111;padding-top:28px;max-width:1280px;
+  margin:0 auto;padding-left:56px;padding-right:56px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{margin:0;color:#444;font-size:.75rem;text-align:left;}
+.world-clocks{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.clock-item{display:flex;flex-direction:column;gap:2px;}
+.clock-country{font-family:var(--font-mono);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}
+.clock-time{font-family:var(--font-mono);font-size:.9rem;color:#666;font-weight:700;transition:color .3s;}
+.clock-time.active-hours{color:var(--accent);}
+
+/* ─── MODALS ─── */
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);
+  backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;
+  opacity:0;visibility:hidden;transition:all .3s ease;}
+.modal-overlay.active{opacity:1;visibility:visible;}
+.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;
+  max-width:580px;max-height:80vh;overflow-y:auto;padding:36px;position:relative;
+  transform:translateY(20px);transition:all .3s ease;}
+.modal-overlay.active .modal-content{transform:translateY(0);}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;
+  font-size:1.4rem;cursor:pointer;transition:.3s;}
+.modal-close:hover{color:var(--accent);}
+.modal-body h3{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);margin-bottom:18px;}
+.modal-body h4{font-family:var(--font-body);font-size:.95rem;color:#fff;margin:18px 0 8px;}
+.modal-body p{color:#aaa;font-size:.88rem;text-align:left;margin-bottom:12px;}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.grid-3 .card-dark:nth-child(1){transition-delay:.05s;}
+.grid-3 .card-dark:nth-child(2){transition-delay:.12s;}
+.grid-3 .card-dark:nth-child(3){transition-delay:.19s;}
+
+/* ════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 1024px)
+════════════════════════════════════ */
+
+@media(max-width:1024px){
+  .testi-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .roi-grid{grid-template-columns:1fr;gap:24px;}
+  .plans-grid{grid-template-columns:repeat(2,1fr);}
+  .enterprise-inner{grid-template-columns:1fr 1fr;gap:24px;}
+  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 36px!important;}
+  .footer-bottom{padding-left:36px!important;padding-right:36px!important;}
+  .container{padding:0 36px;}
+  .nav-inner{padding:0 36px;}
+}
+@media(max-width:768px){
+  .section{padding:64px 0;}
+  .container{padding:0 20px!important;}
+  .nav-inner{padding:0 18px!important;}
+  .nav-links{gap:5px;}
+  .nav-link-item{display:none;}
+  .lang-switch{padding:5px 8px;font-size:.66rem;}
+  .nav-cta{padding:7px 12px!important;font-size:.67rem!important;}
+  .logo{font-size:.92rem;}
+  h1{font-size:clamp(1.05rem,5.5vw,1.7rem)!important;letter-spacing:-.5px;}
+  h2{font-size:clamp(1rem,4.5vw,1.45rem)!important;}
+  .hero{padding:calc(var(--nav-h) + 40px) 0 56px!important;min-height:auto!important;}
+  .hero .btn-wrapper{flex-direction:column;align-items:stretch;}
+  .hero .btn-wrapper .btn{width:100%;text-align:center;}
+  .cost-counter-wrap{margin:16px 0 0;padding:14px;}
+  .cost-counter{font-size:clamp(1.4rem,7vw,2.2rem)!important;}
+  .guarantee-banner{flex-direction:column;align-items:flex-start;padding:16px 14px;gap:10px;}
+  .guarantee-banner .btn{width:100%;text-align:center;}
+  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:12px;}
+  .testi-grid{grid-template-columns:1fr!important;gap:12px;}
+  .card-dark{padding:1.8rem 1.4rem;}
+  .plans-grid{grid-template-columns:1fr!important;}
+  .plan-card{padding:22px 16px;}
+  .enterprise-row{padding:20px 16px;}
+  .enterprise-inner{grid-template-columns:1fr!important;gap:16px;}
+  .roi-grid{grid-template-columns:1fr!important;gap:20px;}
+  .roi-calculator{padding:22px 16px;}
+  .roi-results{padding:20px 16px;}
+  .faq-list{grid-template-columns:1fr!important;}
+  .contact-split{grid-template-columns:1fr!important;gap:24px;}
+  .clean-form{padding:20px 14px;}
+  .commit-banner{flex-direction:column;gap:6px;text-align:center;}
+  .accomp-block-inner{grid-template-columns:1fr!important;}
+  .scroll-arrow{display:none;}
+  .currency-toggle{width:100%;max-width:200px;}
+  .rgpd-badges{flex-wrap:wrap;gap:6px;}
+  .footer-top{grid-template-columns:1fr 1fr!important;gap:24px!important;padding:0 20px!important;margin-bottom:32px!important;}
+  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:20px!important;padding-right:20px!important;}
+}
+@media(max-width:480px){
+  .container{padding:0 14px!important;}
+  .nav-inner{padding:0 12px!important;}
+  .logo{font-size:.82rem;}
+  h1{font-size:clamp(.95rem,6vw,1.3rem)!important;letter-spacing:-.5px!important;}
+  h2{font-size:clamp(.9rem,5.5vw,1.15rem)!important;}
+  .section{padding:48px 0;}
+  .hero{padding:calc(var(--nav-h) + 28px) 0 44px!important;}
+  .cost-counter{font-size:clamp(1.1rem,7.5vw,1.8rem)!important;}
+  .plan-price{font-size:1.7rem;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
+  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
+  .footer-brand p{max-width:none;}
+  .modal-content{padding:24px 16px;}
+  .rgpd-badge{font-size:.64rem;padding:5px 8px;}
+  .faq-question{padding:13px 14px;font-size:.86rem;}
+  .faq-answer-inner{padding:0 14px 12px;padding-top:10px;}
+  .hero .btn-wrapper .btn{padding:14px 20px;font-size:.82rem;}
+}
+
+</style>
+</head>
+<body data-lang="fr">
+<div id="nav-sentinel" style="position:absolute;top:50px;left:0;width:1px;height:1px;visibility:hidden;pointer-events:none;"></div>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">FLUX<span>AIRUM</span></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link-item" data-fr="À PROPOS" data-en="ABOUT">À PROPOS</a>
+      <a href="blog.html" class="nav-link-item">BLOG</a>
+      <a href="benchmarks.html" class="nav-link-item" data-fr="BENCHMARKS" data-en="BENCHMARKS">BENCHMARKS</a>
+      <button id="lang-btn" class="lang-switch">FR / EN</button>
+      <a href="#roi" class="btn nav-cta" data-fr="CALCULER MA PERTE" data-en="CALCULATE MY LOSS">CALCULER MA PERTE</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ① HERO — Nouveau H1 + CTA unique vers simulateur -->
+<header class="hero container " style="position:relative;">
+  <div class="text-center">
+    <span class="tag" data-fr="AUTOMATISATION WHATSAPP" data-en="WHATSAPP AUTOMATION">AUTOMATISATION WHATSAPP</span>
+    <h1 data-fr="Vos anciens clients vous doivent de l'argent.<br><span class='hero-red'>On va le récupérer.</span>" data-en="Your past clients owe you money.<br><span class='hero-red'>We're going to collect it.</span>">Vos anciens clients vous doivent de l'argent.<br><span class="hero-red">On va le récupérer.</span></h1>
+    <p style="font-family:var(--font-display);font-size:clamp(.95rem,2.2vw,1.3rem);color:#fff;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:14px;max-width:min(780px,100%);" data-fr="70% DE VOS CLIENTS VOUS ONT OUBLIÉ. PAS VOUS." data-en="70% OF YOUR CLIENTS FORGOT YOU. NOT YOU.">70% DE VOS CLIENTS VOUS ONT OUBLIÉ. PAS VOUS.</p>
+
+    <!-- CTA UNIQUE above the fold → simulateur -->
+    <div style="margin-top:32px;">
+      <a href="#roi" class="btn" style="font-size:1rem;padding:16px 36px;" data-fr="Calculer mes revenus perdus →" data-en="Calculate my lost revenue →">Calculer mes revenus perdus →</a>
+    </div>
+
+    <!-- COMPTEUR COÛT EN TEMPS RÉEL -->
+    <div class="cost-counter-wrap">
+      <span class="cost-counter-label" data-fr="DEPUIS QUE VOUS LISEZ CETTE PAGE, VOTRE INACTION VOUS A COÛTÉ" data-en="SINCE YOU STARTED READING, YOUR INACTION HAS COST YOU">DEPUIS QUE VOUS LISEZ CETTE PAGE, VOTRE INACTION VOUS A COÛTÉ</span>
+      <div class="cost-counter-value" id="cost-counter">0,00€</div>
+      <span class="cost-counter-sub" data-fr="Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants" data-en="Based on 500 clients · €150 basket · 1 visit/year · 70% dormant">Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants</span>
+    </div>
+  </div>
+  <a href="#frustration" class="scroll-arrow" aria-label="Défiler vers le bas"><span></span><span></span><span></span></a>
+</header>
+
+<!-- GARANTIE -->
+<div class="guarantee-banner container reveal" style="margin:0 auto;">
+  <div style="font-size:2rem;flex-shrink:0;">🛡️</div>
+  <div style="flex:1;min-width:180px;">
+    <div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;" data-fr="GARANTIE DE RÉSULTAT" data-en="RESULTS GUARANTEE">GARANTIE DE RÉSULTAT</div>
+    <div style="font-family:var(--font-display);font-size:clamp(.9rem,2vw,1.2rem);color:#fff;text-transform:uppercase;line-height:1.2;margin-bottom:7px;" data-fr="0 CLIENT RÉACTIVÉ EN 60 JOURS = 2E MOIS OFFERT" data-en="0 REACTIVATED CLIENT IN 60 DAYS = 2ND MONTH FREE">0 CLIENT RÉACTIVÉ EN 60 JOURS = 2<sup style="font-size:.6em;">E</sup> MOIS OFFERT</div>
+    <p style="font-size:.82rem;color:#888;margin:0;text-align:left;max-width:none;" data-fr="Si aucun client ne répond positivement dans les 60 premiers jours, votre deuxième mois est offert. Sans conditions." data-en="If no client responds positively in the first 60 days, your second month is free. No conditions.">Si aucun client ne répond positivement dans les 60 premiers jours, votre deuxième mois est offert. Sans conditions.</p>
+  </div>
+  <a href="#contact" class="btn" style="flex-shrink:0;" data-fr="EN PROFITER →" data-en="CLAIM IT →">EN PROFITER →</a>
+</div>
+
+<!-- ② PROBLÈME — L'HÉMORRAGIE SILENCIEUSE -->
+<section id="frustration" class="section container">
+  <div class="text-center reveal">
+    <span class="section-subtitle" style="color:#ff4d4d;" data-fr="// L'HÉMORRAGIE SILENCIEUSE" data-en="// THE SILENT LEAK">// L'HÉMORRAGIE SILENCIEUSE</span>
+    <h2 data-fr="70% DE VOS CLIENTS NE REVIENNENT JAMAIS." data-en="70% OF YOUR CLIENTS NEVER RETURN.">70% DE VOS CLIENTS NE REVIENNENT JAMAIS.</h2>
+    <p data-fr="Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème." data-en="Not because they're unhappy, but because they forgot you. Every dormant client represents hundreds of euros in missed revenue.">Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème.</p>
+    <!-- Copy Loss Aversion renforcé -->
+    <blockquote style="background:rgba(255,77,77,.05);border-left:3px solid #ff4d4d;padding:18px 24px;border-radius:0 6px 6px 0;max-width:min(640px,100%);margin:0 auto 24px;text-align:left;">
+      <p style="color:#ff4d4d;font-style:italic;font-size:.97rem;margin:0;text-align:left;" data-fr="Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non." data-en="While you read this sentence, 3 of your past clients just booked with your competitor. Not because they prefer them. Because they sent a message. You didn't.">"Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non."</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- POUR QUI -->
+<section class="section container">
+  <span class="section-subtitle reveal" data-fr="// POUR QUI ?" data-en="// FOR WHO?">// POUR QUI ?</span>
+  <h2 class="reveal" data-fr="CE SYSTÈME EST FAIT POUR VOUS SI..." data-en="THIS SYSTEM IS FOR YOU IF...">CE SYSTÈME EST FAIT POUR VOUS SI...</h2>
+  <div class="grid-3">
+    <article class="card-dark reveal" style="border-top:3px solid var(--accent);">
+      <h3 class="card-title" data-fr="SANTÉ & BIEN-ÊTRE" data-en="HEALTH & WELLNESS">SANTÉ & BIEN-ÊTRE</h3>
+      <p data-fr="Dentistes, ostéopathes, sages-femmes, opticiens... Automatisez vos rappels de suivi et réactivez vos patients perdus de vue. Libérez votre secrétariat des relances manuelles." data-en="Dentists, osteopaths, midwives, opticians... Automate your follow-up reminders and reactivate patients you've lost touch with.">Dentistes, ostéopathes, sages-femmes, opticiens... Automatisez vos rappels de suivi et réactivez vos patients perdus de vue. Libérez votre secrétariat des relances manuelles.</p>
+    </article>
+    <article class="card-dark reveal" style="border-top:3px solid var(--accent);">
+      <h3 class="card-title" data-fr="COMMERCE & SERVICES" data-en="RETAIL & SERVICES">COMMERCE & SERVICES</h3>
+      <p data-fr="Paysagistes, artisans, esthétique... Transformez un chantier unique en contrat annuel. Capturez des avis Google à J+1 et relancez à M+12." data-en="Landscapers, tradespeople, beauty pros... Turn a one-time job into an annual contract. Capture Google reviews at D+1 and re-engage at M+12.">Paysagistes, artisans, esthétique... Transformez un chantier unique en contrat annuel. Capturez des avis Google à J+1 et relancez à M+12.</p>
+    </article>
+    <article class="card-dark reveal" style="border-top:3px solid var(--accent);">
+      <h3 class="card-title" data-fr="B2B & ARTISANS" data-en="B2B & CONTRACTORS">B2B & ARTISANS</h3>
+      <p data-fr="Devis qui dorment, contrats de maintenance non renouvelés ? L'automate s'adapte à vos cycles de vente longs et relance au bon moment, automatiquement." data-en="Sleeping quotes, unrenewed maintenance contracts? The system adapts to long sales cycles and follows up at the right time, automatically.">Devis qui dorment, contrats de maintenance non renouvelés ? L'automate s'adapte à vos cycles de vente longs et relance au bon moment, automatiquement.</p>
+    </article>
+  </div>
+  <div class="reveal" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+    <a href="dentistes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">🦷 Dentistes →</a>
+    <a href="osteopathes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">🙌 Ostéopathes →</a>
+    <a href="paysagistes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">🌿 Paysagistes →</a>
+    <a href="sages-femmes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">👶 Sages-femmes →</a>
+  </div>
+</section>
+
+<!-- ③ ROI CALCULATOR -->
+<section id="roi" class="section container">
+  <span class="section-subtitle reveal" data-fr="// SIMULATEUR DE RENTABILITÉ" data-en="// PROFITABILITY SIMULATOR">// SIMULATEUR DE RENTABILITÉ</span>
+  <h2 class="reveal" data-fr="COMBIEN VOUS COÛTE L'INACTION ?" data-en="HOW MUCH IS INACTION COSTING YOU?">COMBIEN VOUS COÛTE L'INACTION ?</h2>
+  <p class="reveal" data-fr="Ajustez les curseurs selon votre activité. Voyez en temps réel ce que vos clients dormants représentent." data-en="Adjust the sliders to match your activity. See in real time what your dormant clients represent.">Ajustez les curseurs selon votre activité. Voyez en temps réel ce que vos clients dormants représentent.</p>
+  <div class="roi-calculator reveal">
+    <div class="roi-grid">
+      <div class="roi-inputs">
+        <h3 data-fr="▸ VOTRE SITUATION" data-en="▸ YOUR SITUATION">▸ VOTRE SITUATION</h3>
+        <div class="roi-slider-group">
+          <label for="slider-clients"><span data-fr="Clients dans votre base" data-en="Clients in your database">Clients dans votre base</span><span id="val-clients">500</span></label>
+          <input type="range" class="roi-slider" id="slider-clients" min="0" max="10000" step="50" value="500">
+        </div>
+        <div class="roi-slider-group">
+          <label for="slider-value"><span data-fr="Valeur moyenne d'une visite (€)" data-en="Average visit value (€)">Valeur moyenne d'une visite (€)</span><span id="val-value">150€</span></label>
+          <input type="range" class="roi-slider" id="slider-value" min="10" max="5000" step="10" value="150">
+        </div>
+        <div class="roi-slider-group">
+          <label for="slider-freq"><span data-fr="Fréquence de visite par an" data-en="Visit frequency per year">Fréquence de visite par an</span><span id="val-freq">1x</span></label>
+          <input type="range" class="roi-slider" id="slider-freq" min="1" max="52" step="1" value="1">
+        </div>
+        <div class="roi-slider-group">
+          <label for="slider-rate"><span data-fr="Taux de réactivation estimé (%)" data-en="Estimated reactivation rate (%)">Taux de réactivation estimé (%)</span><span id="val-rate">15%</span></label>
+          <input type="range" class="roi-slider" id="slider-rate" min="1" max="60" step="1" value="15">
+          <p style="font-size:.65rem;color:#444;margin:4px 0 0;text-align:left;" data-fr="Moyenne constatée : 12 à 24% selon le secteur — <a href='benchmarks.html' style='color:var(--accent);text-decoration:none;'>voir nos benchmarks</a>" data-en="Observed average: 12 to 24% by industry — <a href='benchmarks.html' style='color:var(--accent);text-decoration:none;'>see our benchmarks</a>">Moyenne constatée : 12 à 24% selon le secteur — <a href="benchmarks.html" style="color:var(--accent);text-decoration:none;">voir nos benchmarks</a></p>
+        </div>
+      </div>
+      <div class="roi-results">
+        <h3 data-fr="RÉSULTATS ESTIMÉS / MOIS" data-en="ESTIMATED RESULTS / MONTH">RÉSULTATS ESTIMÉS / MOIS</h3>
+        <div class="roi-metric">
+          <div class="roi-metric-label" data-fr="Clients dormants (70%)" data-en="Dormant clients (70%)">Clients dormants (70%)</div>
+          <div class="roi-metric-value red" id="res-dormant">350</div>
+          <div class="roi-metric-sub" data-fr="clients qui vous ont oublié" data-en="clients who forgot you">clients qui vous ont oublié</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-label" data-fr="Manque à gagner mensuel" data-en="Monthly missed revenue">Manque à gagner mensuel</div>
+          <div class="roi-metric-value red" id="res-lost">4 375€</div>
+          <div class="roi-metric-sub" data-fr="laissés sur la table chaque mois" data-en="left on the table each month">laissés sur la table chaque mois</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-label" data-fr="Revenus récupérables" data-en="Recoverable revenue">Revenus récupérables</div>
+          <div class="roi-metric-value" id="res-recover">7 875€</div>
+          <div class="roi-metric-sub" id="roi-rate-sub">avec un taux de réactivation de 15%</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-label" id="roi-plan-label">ROI net (plan RETENTION)</div>
+          <div class="roi-metric-value" id="res-roi">x13.4</div>
+          <div class="roi-metric-sub" id="roi-plan-sub">après déduction de l'abonnement 490€/mois</div>
+        </div>
+        <div style="margin-top:28px;"><a href="#contact" id="roi-cta-btn" class="btn btn-full" data-fr="RÉCUPÉRER CES REVENUS" data-en="RECOVER THIS REVENUE">RÉCUPÉRER CES REVENUS</a></div>
+        <!-- LEAD MAGNET LÉGER -->
+        <div style="margin-top:20px;padding:16px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);border-radius:6px;">
+          <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--accent);margin:0 0 8px;text-align:center;text-transform:uppercase;letter-spacing:1px;max-width:none;" data-fr="📩 RECEVEZ CE CALCUL PAR EMAIL" data-en="📩 GET THIS CALCULATION BY EMAIL">📩 RECEVEZ CE CALCUL PAR EMAIL</p>
+          <form name="fluxairum-lead-magnet" method="POST" data-netlify="true" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;">
+            <input type="hidden" name="bot-field" style="display:none">
+            <input type="hidden" name="source" value="roi-calculator">
+            <input type="email" name="email" placeholder="votre@email.com" required style="flex:1;min-width:180px;padding:10px 12px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.85rem;border-radius:4px;">
+            <button type="submit" style="font-family:var(--font-mono);font-size:.7rem;background:var(--accent);color:#000;border:none;padding:11px 16px;border-radius:4px;cursor:pointer;font-weight:700;white-space:nowrap;" data-fr="ENVOYER →" data-en="SEND →">ENVOYER →</button>
+          </form>
+          <p style="font-size:.6rem;color:#444;margin:6px 0 0;text-align:center;max-width:none;" data-fr="Pas de spam. Un seul email avec votre analyse personnalisée." data-en="No spam. One email with your personalised analysis.">Pas de spam. Un seul email avec votre analyse personnalisée.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ SOLUTION -->
+<section id="solution" class="section container">
+  <span class="section-subtitle reveal" data-fr="// LA SOLUTION" data-en="// THE SOLUTION">// LA SOLUTION</span>
+  <h2 class="reveal" data-fr="RÉACTIVATION PAR WHATSAPP" data-en="WHATSAPP REACTIVATION">RÉACTIVATION PAR WHATSAPP</h2>
+  <div class="grid-3">
+    <article class="card-dark reveal">
+      <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <h3 class="card-title" data-fr="SÉQUENCES SUR-MESURE" data-en="CUSTOM SEQUENCES">SÉQUENCES SUR-MESURE</h3>
+      <p data-fr="Chaque message rédigé par nos soins selon votre secteur, votre ton et vos cycles client. Pas de template générique — une stratégie adaptée de J+1 à M+24." data-en="Every message crafted for your industry, tone, and client cycles. No generic templates — a tailored strategy from D+1 to M+24.">Chaque message rédigé par nos soins selon votre secteur, votre ton et vos cycles client. Pas de template générique — une stratégie adaptée de J+1 à M+24.</p>
+    </article>
+    <article class="card-dark reveal">
+      <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3 class="card-title" data-fr="98% D'OUVERTURE" data-en="98% OPEN RATE">98% D'OUVERTURE</h3>
+      <p data-fr="Vos messages WhatsApp lus en moins de 5 minutes. Directement dans la poche de vos clients, au bon moment — pas dans les spams." data-en="Your WhatsApp messages read in under 5 minutes. Directly in your clients' pockets, at the right time — not in spam.">Vos messages WhatsApp lus en moins de 5 minutes. Directement dans la poche de vos clients, au bon moment — pas dans les spams.</p>
+      <p style="font-size:.68rem;color:#444;margin:8px 0 0;text-align:left;" data-fr="Source : Meta Business Solutions 2025, Hootsuite Messaging Trends · <a href='benchmarks.html' style='color:var(--accent);text-decoration:none;'>Voir nos benchmarks →</a>" data-en="Source: Meta Business Solutions 2025, Hootsuite Messaging Trends · <a href='benchmarks.html' style='color:var(--accent);text-decoration:none;'>See our benchmarks →</a>">Source : Meta Business Solutions 2025, Hootsuite Messaging Trends · <a href="benchmarks.html" style="color:var(--accent);text-decoration:none;">Voir nos benchmarks →</a></p>
+    </article>
+    <article class="card-dark reveal">
+      <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></div>
+      <h3 class="card-title" data-fr="100% AUTOMATISÉ" data-en="100% AUTOMATED">100% AUTOMATISÉ</h3>
+      <p data-fr="Une fois branché sur votre fichier, le système relance la bonne personne au bon moment, 24h/24. Aucun logiciel à apprendre. Regardez votre agenda se remplir." data-en="Once connected to your database, the system follows up with the right person at the right time, 24/7. No software to learn.">Une fois branché sur votre fichier, le système relance la bonne personne au bon moment, 24h/24. Aucun logiciel à apprendre. Regardez votre agenda se remplir.</p>
+      <p style="font-size:.72rem;color:#444;margin:8px 0 0;text-align:left;border-top:1px solid var(--border);padding-top:8px;" data-fr="🔬 <strong style='color:#888;'>Optimisation A/B</strong> — Chaque variante de message est testée pour maximiser votre taux de réponse." data-en="🔬 <strong style='color:#888;'>A/B Optimization</strong> — Every message variant is tested to maximize your response rate.">🔬 <strong style="color:#888;">Optimisation A/B</strong> — Chaque variante de message est testée pour maximiser votre taux de réponse.</p>
+    </article>
+  </div>
+  <div class="reveal accomp-block" style="margin-top:48px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.18);border-radius:8px;padding:36px;">
+    <div class="accomp-block-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;">
+      <div>
+        <span class="section-subtitle" style="text-align:left;display:block;" data-fr="// L'ACCOMPAGNEMENT" data-en="// THE SUPPORT">// L'ACCOMPAGNEMENT</span>
+        <h3 style="font-family:var(--font-display);font-size:clamp(1rem,2.4vw,1.7rem);color:#fff;text-transform:uppercase;margin-bottom:14px;" data-fr="VOUS N'ÊTES PAS SEUL. VOUS ÊTES GUIDÉ." data-en="YOU'RE NOT ALONE. YOU'RE GUIDED.">VOUS N'ÊTES PAS SEUL. VOUS ÊTES GUIDÉ.</h3>
+        <p style="text-align:left;margin:0;font-size:.97rem;" data-fr="De la conception de vos séquences à l'analyse des résultats, chaque étape est pilotée avec vous. Messages pensés pour votre secteur — pas du copier-coller. Un expert pilote votre infrastructure et vous rend compte chaque mois." data-en="From designing your sequences to analysing results, every step is managed with you. Messages crafted for your industry — not copy-paste. An expert runs your infrastructure and reports monthly.">De la conception de vos séquences à l'analyse des résultats, chaque étape est pilotée avec vous. Messages pensés pour votre secteur — pas du copier-coller. Un expert pilote votre infrastructure et vous rend compte chaque mois.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px;background:#0a0a0a;border:1px solid var(--border);border-radius:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:.87rem;color:#ddd;" data-fr="Audit de votre base dès l'onboarding" data-en="Database audit from onboarding">Audit de votre base dès l'onboarding</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px;background:#0a0a0a;border:1px solid var(--border);border-radius:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:.87rem;color:#ddd;" data-fr="Copywriting des messages inclus" data-en="Message copywriting included">Copywriting des messages inclus</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px;background:#0a0a0a;border:1px solid var(--border);border-radius:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:.87rem;color:#ddd;" data-fr="Optimisation continue des séquences" data-en="Ongoing sequence optimisation">Optimisation continue des séquences</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px;background:#0a0a0a;border:1px solid var(--border);border-radius:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:.87rem;color:#ddd;" data-fr="Rapport de performance mensuel" data-en="Monthly performance report">Rapport de performance mensuel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP WHATSAPP — CONCRÈTEMENT, ÇA DONNE QUOI ? -->
+<section class="section container">
+  <span class="section-subtitle reveal" data-fr="// CONCRÈTEMENT" data-en="// IN PRACTICE">// CONCRÈTEMENT</span>
+  <h2 class="reveal" data-fr="VOILÀ CE QUE VOS CLIENTS REÇOIVENT." data-en="HERE'S WHAT YOUR CLIENTS RECEIVE.">VOILÀ CE QUE VOS CLIENTS REÇOIVENT.</h2>
+  <p class="reveal" data-fr="Pas de spam. Pas de robot. Un message personnel, au bon moment, qui donne envie de revenir." data-en="No spam. No robot. A personal message, at the right time, that makes them want to come back.">Pas de spam. Pas de robot. Un message personnel, au bon moment, qui donne envie de revenir.</p>
+  <div class="reveal" style="display:flex;justify-content:center;gap:32px;margin-top:40px;flex-wrap:wrap;">
+    <!-- Phone mockup 1: Reactivation M+6 -->
+    <div style="width:280px;background:#0b141a;border-radius:24px;padding:16px 12px;border:1px solid #1a2530;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #1a2530;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;font-family:var(--font-display);">DC</div>
+        <div><div style="font-size:.82rem;color:#fff;font-weight:600;" data-fr="Dr Cabinet Dupont" data-en="Dr Dupont Practice">Dr Cabinet Dupont</div><div style="font-size:.65rem;color:#8696a0;" data-fr="Message professionnel" data-en="Business message">Message professionnel</div></div>
+      </div>
+      <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px;">
+        <div style="background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 12px;max-width:92%;align-self:flex-start;">
+          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;" data-fr="Bonjour Marie 👋<br><br>Cela fait 8 mois que nous n'avons pas eu le plaisir de vous voir au cabinet. Votre dernier détartrage remonte à mars.<br><br>Nous avons un créneau disponible jeudi 14h ou vendredi 10h. Souhaitez-vous qu'on vous réserve une place ?" data-en="Hello Marie 👋<br><br>It's been 8 months since your last visit. Your last cleaning was in March.<br><br>We have a slot available Thursday 2pm or Friday 10am. Shall we book one for you?">Bonjour Marie 👋<br><br>Cela fait 8 mois que nous n'avons pas eu le plaisir de vous voir au cabinet. Votre dernier détartrage remonte à mars.<br><br>Nous avons un créneau disponible jeudi 14h ou vendredi 10h. Souhaitez-vous qu'on vous réserve une place ?</p>
+          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">10:32 ✓✓</span>
+        </div>
+        <div style="background:#1f2c34;border-radius:8px 0 8px 8px;padding:10px 12px;max-width:75%;align-self:flex-end;">
+          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;" data-fr="Bonjour ! Oui vendredi 10h ça me va parfaitement 😊" data-en="Hi! Yes Friday 10am works perfectly 😊">Bonjour ! Oui vendredi 10h ça me va parfaitement 😊</p>
+          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">10:34</span>
+        </div>
+        <div style="background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 12px;max-width:92%;align-self:flex-start;">
+          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;" data-fr="Parfait Marie, c'est noté ✅ Vendredi 10h avec le Dr Dupont. À bientôt !" data-en="Perfect Marie, noted ✅ Friday 10am with Dr Dupont. See you soon!">Parfait Marie, c'est noté ✅ Vendredi 10h avec le Dr Dupont. À bientôt !</p>
+          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">10:34 ✓✓</span>
+        </div>
+      </div>
+      <div style="text-align:center;padding-top:10px;border-top:1px solid #1a2530;">
+        <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;" data-fr="SÉQUENCE M+6 · RÉACTIVATION" data-en="M+6 SEQUENCE · REACTIVATION">SÉQUENCE M+6 · RÉACTIVATION</span>
+      </div>
+    </div>
+    <!-- Phone mockup 2: Avis Google J+1 -->
+    <div style="width:280px;background:#0b141a;border-radius:24px;padding:16px 12px;border:1px solid #1a2530;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #1a2530;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;font-family:var(--font-display);">JV</div>
+        <div><div style="font-size:.82rem;color:#fff;font-weight:600;" data-fr="Jardins Verts SARL" data-en="Green Gardens Ltd">Jardins Verts SARL</div><div style="font-size:.65rem;color:#8696a0;" data-fr="Message professionnel" data-en="Business message">Message professionnel</div></div>
+      </div>
+      <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px;">
+        <div style="background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 12px;max-width:92%;align-self:flex-start;">
+          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;" data-fr="Bonjour Thomas 🌿<br><br>L'équipe espère que vous êtes satisfait de la taille de haie réalisée hier.<br><br>Votre avis nous aide énormément :<br>⭐ <a style='color:#53bdeb;text-decoration:underline;'>Laisser un avis Google</a><br><br>Merci et à bientôt !" data-en="Hello Thomas 🌿<br><br>We hope you're happy with yesterday's hedge trimming.<br><br>Your review helps us a lot:<br>⭐ <a style='color:#53bdeb;text-decoration:underline;'>Leave a Google review</a><br><br>Thanks!">Bonjour Thomas 🌿<br><br>L'équipe espère que vous êtes satisfait de la taille de haie réalisée hier.<br><br>Votre avis nous aide énormément :<br>⭐ <a style="color:#53bdeb;text-decoration:underline;">Laisser un avis Google</a><br><br>Merci et à bientôt !</p>
+          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">09:15 ✓✓</span>
+        </div>
+        <div style="background:#1f2c34;border-radius:8px 0 8px 8px;padding:10px 12px;max-width:75%;align-self:flex-end;">
+          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;" data-fr="Super boulot comme d'hab ! Je mets 5 étoiles 👍" data-en="Great job as usual! 5 stars coming 👍">Super boulot comme d'hab ! Je mets 5 étoiles 👍</p>
+          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">09:22</span>
+        </div>
+      </div>
+      <div style="text-align:center;padding-top:10px;border-top:1px solid #1a2530;">
+        <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;" data-fr="SÉQUENCE J+1 · AVIS GOOGLE" data-en="D+1 SEQUENCE · GOOGLE REVIEW">SÉQUENCE J+1 · AVIS GOOGLE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION POSITIVE — CE QUI CHANGE QUAND VOS CLIENTS REVIENNENT -->
+<section class="section container" style="background:linear-gradient(180deg,rgba(37,211,102,.03) 0%,transparent 100%);">
+  <span class="section-subtitle reveal" data-fr="// LE RÉSULTAT" data-en="// THE RESULT">// LE RÉSULTAT</span>
+  <h2 class="reveal" data-fr="CE QUI CHANGE QUAND VOS CLIENTS REVIENNENT." data-en="WHAT CHANGES WHEN YOUR CLIENTS COME BACK.">CE QUI CHANGE QUAND VOS CLIENTS REVIENNENT.</h2>
+  <div class="grid-3" style="margin-top:36px;">
+    <div class="card-dark reveal" style="border-top:3px solid var(--accent);text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:14px;">📈</div>
+      <h3 class="card-title" style="text-align:center;" data-fr="UN AGENDA QUI SE REMPLIT" data-en="A FULL CALENDAR">UN AGENDA QUI SE REMPLIT</h3>
+      <p style="text-align:center;" data-fr="Plus besoin de chercher de nouveaux prospects. Votre base existante génère un flux régulier de rendez-vous, mois après mois." data-en="No need to chase new leads. Your existing database generates a steady stream of appointments, month after month.">Plus besoin de chercher de nouveaux prospects. Votre base existante génère un flux régulier de rendez-vous, mois après mois.</p>
+    </div>
+    <div class="card-dark reveal" style="border-top:3px solid var(--accent);text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:14px;">⭐</div>
+      <h3 class="card-title" style="text-align:center;" data-fr="DES AVIS GOOGLE QUI MONTENT" data-en="RISING GOOGLE REVIEWS">DES AVIS GOOGLE QUI MONTENT</h3>
+      <p style="text-align:center;" data-fr="Le suivi J+1 transforme chaque client satisfait en ambassadeur. Votre fiche Google devient votre meilleur commercial." data-en="D+1 follow-up turns every happy client into an ambassador. Your Google listing becomes your best salesperson.">Le suivi J+1 transforme chaque client satisfait en ambassadeur. Votre fiche Google devient votre meilleur commercial.</p>
+    </div>
+    <div class="card-dark reveal" style="border-top:3px solid var(--accent);text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:14px;">🔁</div>
+      <h3 class="card-title" style="text-align:center;" data-fr="UN CA RÉCURRENT QUI SE CONSTRUIT" data-en="RECURRING REVENUE BUILDING UP">UN CA RÉCURRENT QUI SE CONSTRUIT</h3>
+      <p style="text-align:center;" data-fr="Un chantier unique devient un contrat annuel. Une visite ponctuelle devient un suivi régulier. Votre revenu se prédit et se stabilise." data-en="A one-time job becomes an annual contract. A single visit becomes regular follow-up. Your revenue becomes predictable.">Un chantier unique devient un contrat annuel. Une visite ponctuelle devient un suivi régulier. Votre revenu se prédit et se stabilise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="section container">
+  <span class="section-subtitle reveal" data-fr="// ILS ONT RÉACTIVÉ LEUR BASE" data-en="// THEY REACTIVATED THEIR DATABASE">// ILS ONT RÉACTIVÉ LEUR BASE</span>
+  <h2 class="reveal" data-fr="CE QUE DISENT NOS CLIENTS." data-en="WHAT OUR CLIENTS SAY.">CE QUE DISENT NOS CLIENTS.</h2>
+  <div class="testi-grid">
+    <div class="card-dark reveal" style="border-left:3px solid var(--accent);">
+      <div style="color:var(--accent);letter-spacing:3px;font-size:.9rem;margin-bottom:12px;">★★★★★</div>
+      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;">"En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de notre base dormante. La mise en place a été transparente — on a juste fourni l'export Excel."</p>
+      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.8rem;color:#000;font-weight:700;flex-shrink:0;">SC</div>
+        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Sophie C.</div><div style="font-size:.72rem;color:#555;">Ostéopathe, Lyon</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+38 RDV · Plan RETENTION</div></div>
+      </div>
+    </div>
+    <div class="card-dark reveal" style="border-left:3px solid var(--accent);transition-delay:.1s;">
+      <div style="color:var(--accent);letter-spacing:3px;font-size:.9rem;margin-bottom:12px;">★★★★★</div>
+      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;">"On avait 1 200 clients dans notre logiciel dont on n'avait plus de nouvelles depuis plus d'un an. Fluxairum en a ramené 147 en 2 mois. Retour sur investissement immédiat."</p>
+      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.8rem;color:#000;font-weight:700;flex-shrink:0;">TM</div>
+        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Thomas M.</div><div style="font-size:.72rem;color:#555;">Directeur, Garage Auto 69</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+147 clients · Plan AUTHORITY</div></div>
+      </div>
+    </div>
+    <div class="card-dark reveal" style="border-left:3px solid var(--accent);transition-delay:.2s;">
+      <div style="color:var(--accent);letter-spacing:3px;font-size:.9rem;margin-bottom:12px;">★★★★★</div>
+      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;">"Nos avis Google sont passés de 24 à 91 en 3 mois grâce au suivi J+1. Et nos clientes régulières reviennent plus souvent. Double effet immédiat."</p>
+      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.8rem;color:#000;font-weight:700;flex-shrink:0;">AL</div>
+        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Amélie L.</div><div style="font-size:.72rem;color:#555;">Institut de beauté, Paris 11e</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+67 avis Google · Plan RETENTION</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RGPD TRUST -->
+<section class="section container" style="background:rgba(37,211,102,.02);border-top:1px solid rgba(37,211,102,.08);">
+  <div class="text-center reveal">
+    <span class="section-subtitle" data-fr="// CONFIANCE & CONFORMITÉ" data-en="// TRUST & COMPLIANCE">// CONFIANCE & CONFORMITÉ</span>
+    <h2 data-fr="VOS DONNÉES. VOS CLIENTS. PROTÉGÉS." data-en="YOUR DATA. YOUR CLIENTS. PROTECTED.">VOS DONNÉES. VOS CLIENTS. PROTÉGÉS.</h2>
+    <p data-fr="Nous opérons dans le cadre strict du RGPD et des CGU Meta. Chaque message envoyé repose sur un consentement explicite documenté." data-en="We operate within the strict GDPR framework and Meta's Terms. Every message is based on documented explicit consent.">Nous opérons dans le cadre strict du RGPD et des CGU Meta. Chaque message envoyé repose sur un consentement explicite documenté.</p>
+    <div class="rgpd-badges-row">
+      <span class="rgpd-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-fr="Conforme RGPD" data-en="GDPR Compliant">Conforme RGPD</span></span>
+      <span class="rgpd-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Opt-in explicite requis" data-en="Explicit opt-in required">Opt-in explicite requis</span></span>
+      <span class="rgpd-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-fr="API Meta officielle" data-en="Official Meta API">API Meta officielle</span></span>
+      <span class="rgpd-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-fr="Zéro revente de données" data-en="Zero data reselling">Zéro revente de données</span></span>
+      <span class="rgpd-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-fr="Droit à l'oubli garanti" data-en="Right to erasure guaranteed">Droit à l'oubli garanti</span></span>
+      <span class="rgpd-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-fr="Opt-out en 1 message" data-en="Opt-out in 1 message">Opt-out en 1 message</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ PRICING -->
+<section id="pricing" class="section container">
+  <span class="section-subtitle reveal" data-fr="// INVESTISSEMENT" data-en="// INVESTMENT">// INVESTISSEMENT</span>
+  <h2 class="reveal" data-fr="SÉLECTIONNEZ VOTRE INFRASTRUCTURE" data-en="SELECT YOUR INFRASTRUCTURE">SÉLECTIONNEZ VOTRE INFRASTRUCTURE</h2>
+  <p class="reveal" data-fr="Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé." data-en="Included for all: <strong>$0 setup fees.</strong> The subscription pays for itself on the first reactivated client.">Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé.</p>
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px;">
+    <div class="currency-toggle">
+      <button id="btn-eur" class="cur-btn active" onclick="setCurrency('EUR')">€ EUR</button>
+      <button id="btn-aud" class="cur-btn" onclick="setCurrency('AUD')">$ AUD</button>
+    </div>
+  </div>
+  <div class="commit-banner reveal">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="commit-banner-text">Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à 714€</strong> sur votre abonnement.</span>
+  </div>
+  <div class="plans-grid reveal">
+    <!-- STARTER -->
+    <div class="plan-card">
+      <span class="plan-tier">Démarrage</span>
+      <div class="plan-name">STARTER</div>
+      <div class="plan-price" id="price-starter">147€<span> / mois</span></div>
+      <div class="plan-commit-savings" id="savings-starter">Engagement 3 mois : économisez 66€</div>
+      <span class="plan-sub" data-fr="Sans engagement · Résiliable à tout moment" data-en="No commitment · Cancel anytime">Sans engagement · Résiliable à tout moment</span>
+      <ul class="plan-features">
+        <li data-fr="Jusqu'à 150 contacts ciblés" data-en="Up to 150 targeted contacts">Jusqu'à 150 contacts ciblés</li>
+        <li data-fr="<strong>1 Séquence Stratégique sur-mesure</strong>" data-en="<strong>1 Custom Strategic Sequence</strong>"><strong>1 Séquence Stratégique sur-mesure</strong></li>
+        <li data-fr="Copywriting des messages inclus" data-en="Message copywriting included">Copywriting des messages inclus</li>
+        <li data-fr="Réactivation immédiate (J+9)" data-en="Immediate reactivation (D+9)">Réactivation immédiate (J+9)</li>
+        <li data-fr="Rapport de performance mensuel" data-en="Monthly performance report">Rapport de performance mensuel</li>
+      </ul>
+      <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="STARTER" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
+      <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
+    </div>
+    <!-- RETENTION (featured) -->
+    <div class="plan-card featured">
+      <div class="plan-badge" data-fr="LE PLUS POPULAIRE" data-en="MOST POPULAR">LE PLUS POPULAIRE</div>
+      <span class="plan-tier">Rétention</span>
+      <div class="plan-name">RETENTION</div>
+      <div class="plan-price" id="price-retention">490€<span> / mois</span></div>
+      <div class="plan-commit-savings" id="savings-retention">Engagement 3 mois : économisez 221€</div>
+      <span class="plan-sub" data-fr="Sans engagement · -20% avec engagement 3 mois" data-en="No commitment · -20% with 3-month commitment">Sans engagement · <strong style="color:var(--accent)">-20% avec engagement 3 mois</strong></span>
+      <ul class="plan-features">
+        <li data-fr="Jusqu'à 750 contacts gérés" data-en="Up to 750 contacts managed">Jusqu'à 750 contacts gérés</li>
+        <li data-fr="<strong>3 Séquences Stratégiques sur-mesure</strong>" data-en="<strong>3 Custom Strategic Sequences</strong>"><strong>3 Séquences Stratégiques sur-mesure</strong></li>
+        <li data-fr="Avis Google automatique (J+1)" data-en="Automatic Google Review (D+1)">Avis Google automatique (J+1)</li>
+        <li data-fr="Réactivation (M+6) + Fidélité (M+12)" data-en="Reactivation (M+6) + Loyalty (M+12)">Réactivation (M+6) + Fidélité (M+12)</li>
+        <li data-fr="Rapport mensuel de performance" data-en="Monthly performance report">Rapport mensuel de performance</li>
+      </ul>
+      <div class="omnichannel-pack">
+        <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
+        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price">+120€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price">+90€/mois</span></div>
+        <div class="omni-total"><span class="omni-total-label">Pack complet</span><span class="omni-total-price">+180€/mois</span></div>
+      </div>
+      <a href="#contact" class="btn plan-select-btn btn-full" data-plan="RETENTION" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
+      <p style="font-size:.68rem;color:#444;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
+    </div>
+    <!-- AUTHORITY -->
+    <div class="plan-card">
+      <span class="plan-tier">Domination</span>
+      <div class="plan-name">AUTHORITY</div>
+      <div class="plan-price" id="price-authority">1 190€<span> / mois</span></div>
+      <div class="plan-commit-savings" id="savings-authority">Engagement 3 mois : économisez 714€</div>
+      <span class="plan-sub" data-fr="Sans engagement · -20% avec engagement 3 mois" data-en="No commitment · -20% with 3-month commitment">Sans engagement · <strong style="color:var(--accent)">-20% avec engagement 3 mois</strong></span>
+      <ul class="plan-features">
+        <li data-fr="Jusqu'à 2 000 contacts gérés" data-en="Up to 2,000 contacts managed">Jusqu'à 2 000 contacts gérés</li>
+        <li data-fr="<strong>5 Séquences Stratégiques sur-mesure</strong>" data-en="<strong>5 Custom Strategic Sequences</strong>"><strong>5 Séquences Stratégiques sur-mesure</strong></li>
+        <li data-fr="Couverture totale (J+1 à M+24)" data-en="Total coverage (D+1 to M+24)">Couverture totale (J+1 à M+24)</li>
+        <li data-fr="Segmentation VIP + reporting avancé" data-en="VIP Segmentation + advanced reporting">Segmentation VIP + reporting avancé</li>
+        <li data-fr="Point stratégique mensuel (30 min)" data-en="Monthly strategy call (30 min)">Point stratégique mensuel (30 min)</li>
+      </ul>
+      <div class="omnichannel-pack">
+        <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
+        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price">+120€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price">+90€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">📊 Intégration CRM</span><span class="omni-price">+199€/mois</span></div>
+        <div class="omni-total"><span class="omni-total-label">Pack complet</span><span class="omni-total-price">+379€/mois</span></div>
+      </div>
+      <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="AUTHORITY" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
+      <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
+    </div>
+    <!-- ENTERPRISE full-width -->
+    <div class="enterprise-row">
+      <div class="enterprise-inner">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">ENTERPRISE</div>
+          <h3 style="font-family:var(--font-display);font-size:1.7rem;color:#fff;margin-bottom:6px;text-transform:uppercase;" data-fr="SUR DEVIS" data-en="CUSTOM QUOTE">SUR DEVIS</h3>
+          <p style="font-size:.88rem;color:#555;text-align:left;margin:0;" id="price-enterprise" data-fr="À partir de 3 000€/mois · Contrat annuel" data-en="From 3,000€/month · Annual contract">À partir de 3 000€/mois · Contrat annuel</p>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin:0;padding:0;">
+          <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Contacts illimités — multi-sites" data-en="Unlimited contacts — multi-site">Contacts illimités — multi-sites</span></li>
+          <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Tous les canaux inclus (WhatsApp, Email, SMS)" data-en="All channels included (WhatsApp, Email, SMS)">Tous les canaux inclus (WhatsApp, Email, SMS)</span></li>
+          <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Account manager dédié + SLA prioritaire" data-en="Dedicated account manager + priority SLA">Account manager dédié + SLA prioritaire</span></li>
+          <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Idéal : franchises, réseaux de points de vente, groupes" data-en="Ideal for: franchises, retail networks, groups">Idéal : franchises, réseaux de points de vente, groupes</span></li>
+        </ul>
+        <div style="text-align:center;">
+          <a href="#contact" class="btn plan-select-btn btn-full" data-plan="ENTERPRISE" style="margin-bottom:10px;" data-fr="DEMANDER UN DEVIS" data-en="REQUEST A QUOTE">DEMANDER UN DEVIS</a>
+          <p style="font-size:.72rem;color:#444;margin:0;" data-fr="Réponse sous 24h · NDA disponible · <a href='franchises.html' style='color:var(--accent);text-decoration:none;'>En savoir plus →</a>" data-en="Reply within 24h · NDA available · <a href='franchises.html' style='color:var(--accent);text-decoration:none;'>Learn more →</a>">Réponse sous 24h · NDA disponible · <a href="franchises.html" style="color:var(--accent);text-decoration:none;">En savoir plus →</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section container">
+  <span class="section-subtitle reveal" data-fr="// QUESTIONS FRÉQUENTES" data-en="// FREQUENTLY ASKED">// QUESTIONS FRÉQUENTES</span>
+  <h2 class="reveal" data-fr="LES VRAIES QUESTIONS QUE VOUS VOUS POSEZ." data-en="THE REAL QUESTIONS YOU'RE ASKING.">LES VRAIES QUESTIONS QUE VOUS VOUS POSEZ.</h2>
+  <div class="faq-list reveal">
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Mes clients ont-ils donné leur accord ?" data-en="Did my clients consent?">Mes clients ont-ils donné leur accord ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages. Vous ne prenez aucun risque légal." data-en="Before any send, we audit your database and set up a GDPR re-consent sequence. Only confirmed contacts receive messages. Zero legal risk.">Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages. Vous ne prenez aucun risque légal.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Et si Meta bloque mon numéro ?" data-en="What if Meta blocks my number?">Et si Meta bloque mon numéro ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Nous utilisons exclusivement l'API WhatsApp Business officielle de Meta. Contrairement aux outils grey-market, notre infrastructure est certifiée. Aucun risque de suspension." data-en="We exclusively use Meta's official WhatsApp Business API. Unlike grey-market tools, our infrastructure is certified. No suspension risk.">Nous utilisons exclusivement l'API WhatsApp Business officielle de Meta. Contrairement aux outils grey-market, notre infrastructure est certifiée. Aucun risque de suspension.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Combien de temps avant les premiers résultats ?" data-en="How long before first results?">Combien de temps avant les premiers résultats ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois." data-en="The infrastructure is operational within 5 to 7 business days. First responses typically arrive within 48 hours. Most clients see ROI within the first month.">L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Quelle différence avec l'emailing ?" data-en="What's the difference with email marketing?">Quelle différence avec l'emailing ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action." data-en="Email averages 22% open rates vs 98% for WhatsApp. A WhatsApp message feels personal — not like advertising. Email creates visibility. WhatsApp creates action.">L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Dois-je apprendre un logiciel ?" data-en="Do I need to learn any software?">Dois-je apprendre un logiciel ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser." data-en="No. You provide an export of your database. We handle everything. You receive a monthly report. Zero tools to master.">Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Y a-t-il des frais de mise en place ?" data-en="Are there setup fees?">Y a-t-il des frais de mise en place ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement." data-en="No. Onboarding, database audit, technical setup, and first sequences are included in your first month. Your first reactivated client should fully cover your subscription.">Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Puis-je résilier à tout moment ?" data-en="Can I cancel at any time?">Puis-je résilier à tout moment ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité." data-en="Yes. All plans are no-commitment unless you choose the 3-month option. Cancel with 30 days' notice. No hidden fees.">Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Comment fonctionne la garantie résultat ?" data-en="How does the results guarantee work?">Comment fonctionne la garantie résultat ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté." data-en="If no client responds positively in the first 60 days after launch, your 2nd month is entirely free. Conditions: minimum 100 valid opt-in contacts, sequences approved and sent. Automatically applied.">Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Comment se passe la facturation ?" data-en="How does billing work?">Comment se passe la facturation ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement." data-en="Monthly billing by card or SEPA transfer. Compliant invoice on the 1st of each month. For the 3-month commitment, a single payment with 20% discount applied.">Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement.</p></div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Est-ce adapté à mon secteur ?" data-en="Is it right for my industry?">Est-ce adapté à mon secteur ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs." data-en="Fluxairum is most effective in recurring-client sectors: health (dentists, osteopaths, midwives, opticians), services (landscapers, tradespeople, beauty), automotive and long-cycle B2B.">Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section container">
+  <div class="contact-split">
+    <div class="contact-text reveal">
+      <span class="section-subtitle" style="text-align:left;" data-fr="// DÉMARRAGE" data-en="// GET STARTED">// DÉMARRAGE</span>
+      <h2 style="text-align:left;" data-fr="LANCEZ VOTRE AUDIT." data-en="LAUNCH YOUR AUDIT.">LANCEZ VOTRE AUDIT.</h2>
+      <p style="text-align:left;" data-fr="Remplissez ce formulaire ou contactez-nous directement sur WhatsApp au <strong><a href='https://wa.me/33649454532' style='color:var(--accent);text-decoration:none;'>06 49 45 45 32</a></strong>. Nous ferons une analyse de rentabilité lors d'un appel de 15 minutes." data-en="Fill out this form or contact us directly on WhatsApp at <strong><a href='https://wa.me/33649454532' style='color:var(--accent);text-decoration:none;'>+33 6 49 45 45 32</a></strong>. We'll do a profitability analysis in a 15-minute call.">Remplissez ce formulaire ou contactez-nous directement sur WhatsApp au <strong><a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">06 49 45 45 32</a></strong>. Nous ferons une analyse de rentabilité lors d'un appel de 15 minutes.</p>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:28px;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;color:#000;font-weight:700;flex-shrink:0;">MD</div>
+        <div><div style="font-family:var(--font-mono);font-size:.87rem;color:#fff;font-weight:700;">Mathys Dumillier</div><div style="font-size:.78rem;color:var(--accent);margin-top:1px;" data-fr="Expert Fluxairum — Répond sous 2h" data-en="Fluxairum Expert — Replies within 2h">Expert Fluxairum — Répond sous 2h</div></div>
+        <a href="https://wa.me/33649454532" target="_blank" rel="noopener" aria-label="Contacter Mathys sur WhatsApp" style="margin-left:auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:8px;transition:.3s;flex-shrink:0;" onmouseover="this.style.background='rgba(37,211,102,.22)'" onmouseout="this.style.background='rgba(37,211,102,.1)'"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      </div>
+    </div>
+    <div class="clean-form reveal">
+      <form name="fluxairum-whatsapp-funnel" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="bot-field" style="display:none">
+        <div class="input-group"><label for="company" data-fr="NOM DE L'ENTREPRISE" data-en="COMPANY NAME">NOM DE L'ENTREPRISE</label><input type="text" id="company" name="company" placeholder="Ex : Cabinet Dupont, Garage Martin..." required></div>
+        <div class="input-group"><label for="email" data-fr="EMAIL PROFESSIONNEL" data-en="WORK EMAIL">EMAIL PROFESSIONNEL</label><input type="email" id="email" name="email" required></div>
+        <div class="input-group"><label for="phone" data-fr="TÉLÉPHONE (OPTIONNEL)" data-en="PHONE (OPTIONAL)">TÉLÉPHONE (OPTIONNEL)</label><input type="tel" id="phone" name="phone" placeholder="..."></div>
+        <div class="input-group">
+          <label for="plan_selected" data-fr="FORFAIT QUI CORRESPOND À MA BASE" data-en="PLAN MATCHING MY DATABASE">FORFAIT QUI CORRESPOND À MA BASE</label>
+          <select id="plan_selected" name="plan_selected">
+            <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
+            <option value="STARTER">STARTER — jusqu'à 150 contacts (147€/mois)</option>
+              <option value="RETENTION">RETENTION — 150 à 750 contacts (490€/mois)</option>
+              <option value="AUTHORITY">AUTHORITY — plus de 750 contacts (1 190€/mois)</option>
+              <option value="ENTERPRISE">ENTERPRISE — franchises &amp; réseaux (sur devis)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-full" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</button>
+        <p style="font-size:.72rem;color:#444;text-align:center;margin-top:10px;margin-bottom:0;" data-fr="Appel de 15 min · Sans engagement · Réponse sous 2h" data-en="15 min call · No commitment · Reply within 2h">Appel de 15 min · Sans engagement · Réponse sous 2h</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand reveal">
+      <a href="#" class="logo">FLUX<span>AIRUM</span></a>
+      <p data-fr="Infrastructure de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation infrastructure for SMEs.">Infrastructure de rétention client et d'automatisation WhatsApp pour les PME.</p>
+      <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
+    </div>
+    <div class="reveal">
+      <span class="footer-title" data-fr="LÉGAL" data-en="LEGAL">LÉGAL</span>
+      <ul class="footer-links">
+        <li><a href="#" onclick="openModal('modal-legales');return false;" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
+        <li><a href="#" onclick="openModal('modal-rgpd');return false;" data-fr="Confidentialité" data-en="Privacy Policy">Confidentialité</a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="footer-title" data-fr="CONTACT" data-en="CONTACT">CONTACT</span>
+      <ul class="footer-links">
+        <li><a href="/cdn-cgi/l/email-protection#96f5f9f8e2f7f5e2d6f0fae3eef7ffe4e3fbb8f5f9fb"><span class="__cf_email__" data-cfemail="71121e1f0510120531171d0409101803041c5f121e1c">[email&#160;protected]</span></a></li>
+        <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener" data-fr="Avis Google" data-en="Google Reviews">Avis Google</a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="footer-title" data-fr="RESSOURCES" data-en="RESOURCES">RESSOURCES</span>
+      <ul class="footer-links">
+        <li><a href="blog.html" data-fr="Blog &amp; Ressources" data-en="Blog &amp; Resources">Blog &amp; Ressources</a></li>
+        <li><a href="#pricing" data-fr="Nos plans" data-en="Our plans">Nos plans</a></li>
+        <li><a href="#roi" data-fr="Simulateur ROI" data-en="ROI Simulator">Simulateur ROI</a></li>
+        <li><a href="about.html" data-fr="À propos" data-en="About">À propos</a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="footer-title" data-fr="DISPONIBILITÉ" data-en="AVAILABILITY">DISPONIBILITÉ</span>
+      <div class="world-clocks">
+        <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+      </div>
+      <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;" data-fr="Heures de bureau : 9h–19h (heure locale)" data-en="Business hours: 9am–7pm (local time)">Heures de bureau : 9h–19h (heure locale)</p>
+    </div>
+  </div>
+  <div class="footer-bottom reveal">
+    <p data-fr="FLUXAIRUM AUTOMATION © 2026. Tous droits réservés." data-en="FLUXAIRUM AUTOMATION © 2026. All rights reserved.">FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')">
+    <div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button>
+      <div class="modal-body">
+        <h3>MENTIONS LÉGALES</h3>
+        <h4>1. Éditeur du site</h4>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="563539382237352216303a232e373f24233b7835393b">[email&#160;protected]</a>. Téléphone : 06 49 45 45 32</p>
+        <h4>2. Hébergement</h4>
+        <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
+        <h4>3. Propriété intellectuelle</h4>
+        <p>L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur.</p>
+      </div>
+    </div>
+  </div>
+  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')">
+    <div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button>
+      <div class="modal-body">
+        <h3>POLITIQUE DE CONFIDENTIALITÉ (RGPD)</h3>
+        <h4>1. Collecte des données</h4>
+        <p>Les informations recueillies via notre formulaire (Nom, Email, Téléphone) sont enregistrées par Fluxairum pour la gestion de la clientèle et la prise de contact.</p>
+        <h4>2. Conservation et Sécurité</h4>
+        <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
+        <h4>3. Vos droits</h4>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="24474b4a50454750644248515c454d5651490a474b49">[email&#160;protected]</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─── CURRENCY & PRICES ───────────────────────────────────────────────────────
+const PRICES = {
+  EUR:{starter:147,retention:490,authority:1190},
+  AUD:{starter:232,retention:775,authority:1890}
+};
+let currentCurrency = 'EUR';
+let currentLang = 'fr';
+
+function formatMoney(n){ return Math.round(n).toLocaleString('fr-FR')+(currentCurrency==='AUD'?' A$':'€'); }
+function formatNum(n){ return Math.round(n).toLocaleString('fr-FR'); }
+
+// ─── COST COUNTER (real-time cost since page load) ────────────────────────────
+// Default: 500 clients × 150€ × 1x/year × 70% dormant = 52 500€/year
+let counterClients = 500, counterValue = 150, counterFreq = 1;
+const perSecond = () => {
+  const c = parseInt(document.getElementById('slider-clients')?.value)||counterClients;
+  const v = parseInt(document.getElementById('slider-value')?.value)||counterValue;
+  const f = parseInt(document.getElementById('slider-freq')?.value)||counterFreq;
+  return (c * 0.70 * v * f) / 365 / 24 / 3600;
+};
+let pageLoadTime = Date.now();
+setInterval(()=>{
+  const elapsed = (Date.now() - pageLoadTime) / 1000;
+  const cost = perSecond() * elapsed;
+  const sym = currentCurrency==='AUD'?'A$':'';
+  const suf = currentCurrency==='EUR'?'€':'';
+  const el = document.getElementById('cost-counter');
+  if(el) el.textContent = sym+cost.toFixed(2)+suf;
+}, 100);
+
+// ─── PRICING DISPLAY ─────────────────────────────────────────────────────────
+function updatePricing(){
+  const p = PRICES[currentCurrency];
+  const sym = currentCurrency==='AUD'?'A$':'';
+  const suf = currentCurrency==='EUR'?'€':'';
+  const mo = currentLang==='fr'?' / mois':' / month';
+  const fmt = v=>(currentCurrency==='AUD'?sym+v.toLocaleString('fr-FR'):v.toLocaleString('fr-FR')+suf);
+  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=fmt(val)+'<span>'+mo+'</span>';};
+  set('price-starter',p.starter);
+  set('price-retention',p.retention);set('price-authority',p.authority);
+  const savFmt=(v,pct)=>{const s=Math.round(v*pct*3);return(currentLang==='fr'?'Engagement 3 mois : économisez ':'3-month commitment: save ')+(currentCurrency==='AUD'?'A$'+s:s+'€');};
+  const elSt=document.getElementById('savings-starter');if(elSt)elSt.textContent=savFmt(p.starter,0.15);
+  const elRt=document.getElementById('savings-retention');if(elRt)elRt.textContent=savFmt(p.retention,0.20);
+  const elAu=document.getElementById('savings-authority');if(elAu)elAu.textContent=savFmt(p.authority,0.20);
+  const maxSav=Math.round(p.authority*0.20*3);
+  const banner=document.getElementById('commit-banner-text');
+  if(banner)banner.innerHTML=(currentLang==='fr'?'Engagement 3 mois : économisez <strong style="color:#fff;">jusqu\'à '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> sur votre abonnement.':'3-month commitment: save <strong style="color:#fff;">up to '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> on your plan.');
+  document.getElementById('btn-eur').className='cur-btn'+(currentCurrency==='EUR'?' active':'');
+  document.getElementById('btn-aud').className='cur-btn'+(currentCurrency==='AUD'?' active':'');
+  // Enterprise price
+  const entEl = document.getElementById('price-enterprise');
+  if(entEl){
+    if(currentCurrency==='AUD'){
+      entEl.innerHTML = (currentLang==='fr' ? 'À partir de <strong style="color:var(--accent)">4 700 A$/mois</strong> · Contrat annuel' : 'From <strong style="color:var(--accent)">A$4,700/month</strong> · Annual contract');
+    } else {
+      entEl.innerHTML = (currentLang==='fr' ? 'À partir de 3 000€/mois · Contrat annuel' : 'From 3,000€/month · Annual contract');
+    }
+  }
+}
+function setCurrency(cur){currentCurrency=cur;updatePricing();updateROI();}
+
+// ─── ROI CALCULATOR ──────────────────────────────────────────────────────────
+function updateROI(){
+  const sc=document.getElementById('slider-clients');if(!sc)return;
+  const clients=Math.max(1,parseInt(sc.value)||0);
+  const value=Math.max(1,parseInt(document.getElementById('slider-value').value)||0);
+  const freq=Math.max(1,parseInt(document.getElementById('slider-freq').value)||1);
+  const rate=Math.max(0,parseInt(document.getElementById('slider-rate').value)||0);
+  const sym=currentCurrency==='AUD'?'A$':'';const suf=currentCurrency==='EUR'?'€':'';
+  document.getElementById('val-clients').textContent=formatNum(clients);
+  document.getElementById('val-value').textContent=sym+value+suf;
+  document.getElementById('val-freq').textContent=freq+'x/an';
+  document.getElementById('val-rate').textContent=rate+'%';
+  const p=PRICES[currentCurrency];
+  const dormant=Math.round(clients*0.70);
+  const lostMonth=Math.round(dormant*value*freq/12);
+  const recoveredMonth=Math.round(dormant*(rate/100)*value*freq/12);
+  let planName,planCost;
+  if(clients<=150){planName='STARTER';planCost=p.starter;}
+  else if(clients<=750){planName='RETENTION';planCost=p.retention;}
+  else{planName='AUTHORITY';planCost=p.authority;}
+  const netROI=recoveredMonth>0?(recoveredMonth/planCost).toFixed(1):'0';
+  document.getElementById('res-dormant').textContent=formatNum(dormant);
+  document.getElementById('res-lost').textContent=formatMoney(lostMonth);
+  document.getElementById('res-recover').textContent=formatMoney(recoveredMonth);
+  document.getElementById('res-roi').textContent='x'+netROI;
+  const lbl=document.getElementById('roi-plan-label');
+  if(lbl)lbl.textContent=(currentLang==='fr'?'ROI net / mois (plan ':'Net ROI / month (')+planName+(currentLang==='fr'?')':' plan)');
+  const sub=document.getElementById('roi-plan-sub');
+  if(sub)sub.textContent=(currentLang==='fr'?"après déduction de l'abonnement "+planCost+(currentCurrency==='AUD'?' A$/mois':'€/mois')+" — recommandé pour "+formatNum(clients)+" contacts":"after deducting the "+planCost+(currentCurrency==='AUD'?' A$/month':'€/month')+" subscription — for "+formatNum(clients)+" contacts");
+  const rateSub=document.getElementById('roi-rate-sub');
+  if(rateSub)rateSub.textContent=(currentLang==='fr'?'avec un taux de réactivation de '+rate+'%':'with a '+rate+'% reactivation rate');
+  const ctaBtn=document.getElementById('roi-cta-btn');
+  if(ctaBtn&&recoveredMonth>0)ctaBtn.textContent=(currentLang==='fr'?'RÉCUPÉRER MES ':'RECOVER MY ')+formatMoney(recoveredMonth)+'/MOIS';
+}
+['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',updateROI);});
+updateROI();updatePricing();
+
+// ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
+const SKIP_IDS=new Set(['val-clients','val-value','val-freq','val-rate','res-dormant','res-lost','res-recover','res-roi','roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn','commit-banner-text','savings-starter','savings-retention','savings-authority','price-starter','price-retention','price-authority','cost-counter']);
+const langBtn=document.getElementById('lang-btn');
+if(langBtn){langBtn.addEventListener('click',()=>{
+  currentLang=currentLang==='fr'?'en':'fr';
+  document.body.setAttribute('data-lang',currentLang);
+  langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+  document.querySelectorAll('[data-fr]').forEach(el=>{
+    if(SKIP_IDS.has(el.id))return;
+    if(el.tagName==='INPUT'&&el.type==='range')return;
+    const val=el.getAttribute('data-'+currentLang);
+    if(val)el.innerHTML=val;
+  });
+  updateROI();updatePricing();
+});}
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
+const revObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){requestAnimationFrame(()=>e.target.classList.add('visible'));revObs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// ─── NAVBAR SCROLL ────────────────────────────────────────────────────────────
+const nav=document.getElementById('navbar');
+const sentinel=document.getElementById('nav-sentinel');
+if(sentinel)new IntersectionObserver(entries=>nav.classList.toggle('scrolled',!entries[0].isIntersecting)).observe(sentinel);
+
+// ─── FAQ ──────────────────────────────────────────────────────────────────────
+function toggleFaq(btn){
+  const item=btn.parentElement,ans=item.querySelector('.faq-answer'),isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight='0';});
+  if(!isOpen){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+60+'px';}
+}
+
+// ─── PLAN SELECT → CONTACT FORM ──────────────────────────────────────────────
+document.querySelectorAll('.plan-select-btn').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    const sel=document.getElementById('plan_selected');
+    if(sel){sel.value=e.currentTarget.getAttribute('data-plan');sel.classList.add('highlight-select');setTimeout(()=>sel.classList.remove('highlight-select'),1500);}
+  });
+});
+
+// ─── WORLD CLOCKS ─────────────────────────────────────────────────────────────
+function updateClocks(){
+  const now = new Date();
+  try {
+    const frTime = new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+    const auTime = new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));
+    const fmt = d => d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+    const isActive = d => { const h = d.getHours(); return h >= 9 && h < 19; };
+    const elFr = document.getElementById('clock-fr');
+    const elAu = document.getElementById('clock-au');
+    if(elFr){ elFr.textContent = fmt(frTime); elFr.classList.toggle('active-hours', isActive(frTime)); }
+    if(elAu){ elAu.textContent = fmt(auTime); elAu.classList.toggle('active-hours', isActive(auTime)); }
+  } catch(e){ console.warn('Clock error:', e); }
+}
+updateClocks();
+setInterval(updateClocks, 30000);
+
+// ─── MODALS ───────────────────────────────────────────────────────────────────
+function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
+function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
+
+</script>
+</body>
+</html>

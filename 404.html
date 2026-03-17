@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>404 — Page introuvable | Fluxairum</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
+<style>
+:root{--bg:#030303;--accent:#25D366;--border:#222;--font-display:'Syncopate',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-body:'Inter',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:#fff;font-family:var(--font-body);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;}
+.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.2;pointer-events:none;}
+.code{font-family:var(--font-display);font-size:clamp(5rem,15vw,12rem);color:rgba(37,211,102,.12);line-height:1;margin-bottom:16px;}
+h1{font-family:var(--font-display);font-size:clamp(1rem,3vw,1.6rem);text-transform:uppercase;margin-bottom:12px;letter-spacing:-1px;}
+p{color:#666;font-size:1rem;margin-bottom:32px;max-width:400px;}
+.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:14px 28px;text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-block;border-radius:4px;font-size:.85rem;letter-spacing:1px;transition:all .25s;border:1px solid var(--accent);}.btn:hover{background:#fff;border-color:#fff;}
+.links{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.links a{font-family:var(--font-mono);font-size:.72rem;color:#555;text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:4px;transition:.2s;}
+.links a:hover{color:var(--accent);border-color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="code">404</div>
+<h1>Cette page n'existe pas.</h1>
+<p>La page que vous cherchez a peut-être été déplacée ou n'a jamais existé. Mais vos clients dormants, eux, existent toujours.</p>
+<a href="/" class="btn">RETOUR À L'ACCUEIL →</a>
+<div class="links">
+  <a href="/blog.html">Blog</a>
+  <a href="/about.html">À propos</a>
+  <a href="/benchmarks.html">Benchmarks</a>
+  <a href="/#contact">Contact</a>
+</div>
+</body>
+</html>

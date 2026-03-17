@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.fluxairum.com/sitemap.xml

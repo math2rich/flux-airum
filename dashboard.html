@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluxairum | Console de Pilotage</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --bg: #030303; 
+            --surface: #0a0a0a; 
+            --surface-light: #111111;
+            --accent: #25D366; 
+            --accent-soft: rgba(37, 211, 102, 0.08);
+            --accent-glow: rgba(37, 211, 102, 0.15);
+            --red: #ff4d4d;
+            --border: #1a1a1a;
+            --text: #ffffff; 
+            --text-dim: #555;
+            --text-muted: #333;
+            --font-display: 'Syncopate', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-body: 'Outfit', sans-serif;
+            --sidebar-w: 340px;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        
+        body { background: var(--bg); color: var(--text); font-family: var(--font-body); display: flex; height: 100vh; overflow: hidden; }
+
+        /* ─── LOADING SCREEN ─── */
+        .loading-screen { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: opacity 0.5s, visibility 0.5s; }
+        .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loading-logo { font-family: var(--font-display); font-size: 1rem; color: var(--accent); animation: loadPulse 1.5s ease-in-out infinite; }
+        @keyframes loadPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .loading-bar { width: 120px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+        .loading-bar-inner { width: 40%; height: 100%; background: var(--accent); animation: loadSlide 1s ease-in-out infinite; }
+        @keyframes loadSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar { width: var(--sidebar-w); min-width: var(--sidebar-w); border-right: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; z-index: 10; }
+        .sidebar-header { padding: 28px 24px; border-bottom: 1px solid var(--border); }
+        .sidebar-brand { font-family: var(--font-display); font-size: 0.85rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+        .brand-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent-glow); animation: dotPulse 2.5s ease-in-out infinite; }
+        @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* ─── STATS ─── */
+        .stats-wrapper { padding: 20px; border-bottom: 1px solid var(--border); }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .stat-card { background: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 14px; border: 1px solid var(--border); position: relative; }
+        .stat-val { display: block; font-size: 1.4rem; font-weight: 700; color: var(--accent); font-family: var(--font-mono); }
+        .stat-label { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-top: 4px; }
+        .roi-card { background: linear-gradient(135deg, var(--accent-soft), rgba(37, 211, 102, 0.03)); border: 1px solid rgba(37, 211, 102, 0.12); padding: 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .roi-val { font-size: 1.6rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+        .roi-icon { width: 44px; height: 44px; background: rgba(37, 211, 102, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+
+        /* ─── CONTACTS ─── */
+        .search-area { padding: 16px 20px; }
+        #contactSearch { width: 100%; background: var(--surface-light); border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-family: var(--font-body); outline: none; }
+        #contactSearch:focus { border-color: var(--accent); }
+        .contact-list { overflow-y: auto; flex: 1; padding: 0 12px; }
+        .contact-item { padding: 14px; border-radius: 12px; margin-bottom: 4px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+        .contact-item:hover, .contact-item.active { background: var(--surface-light); border: 1px solid var(--border); }
+        .phone-num { font-size: 0.85rem; font-weight: 500; }
+
+        /* ─── CHAT AREA ─── */
+        .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); min-width: 0; }
+        .chat-header { padding: 20px 32px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; justify-content: space-between; align-items: center; }
+        .messages-container { flex: 1; padding: 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .msg { max-width: 60%; padding: 14px 18px; border-radius: 18px; font-size: 0.9rem; line-height: 1.6; position: relative; }
+        .msg.inbound { align-self: flex-start; background: var(--surface-light); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+        .msg.outbound { align-self: flex-end; background: #064E3B; border: 1px solid rgba(37, 211, 102, 0.1); border-bottom-right-radius: 4px; }
+        .msg-time { font-size: 0.6rem; color: var(--text-muted); margin-top: 6px; }
+
+        /* ─── INPUT ─── */
+        .input-area { padding: 24px 32px; background: var(--surface); border-top: 1px solid var(--border); display: flex; gap: 12px; }
+        .input-area input { flex: 1; background: #000; border: 1px solid var(--border); color: #fff; padding: 14px; border-radius: 14px; outline: none; }
+        .btn-send { background: var(--accent); color: #000; border: none; padding: 0 28px; border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-send:hover { transform: scale(1.04); }
+
+        .btn-injection { width: 100%; padding: 15px; background: var(--accent); color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 10px; text-transform: uppercase; font-size: 0.8rem; }
+        .btn-logout { background: transparent; border: none; color: var(--text-muted); font-size: 0.7rem; cursor: pointer; padding: 8px; width: 100%; }
+        .btn-logout:hover { color: var(--red); }
+    </style>
+</head>
+<body>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">FLUXAIRUM</div>
+        <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand" id="businessName"><span class="brand-dot"></span>Fluxairum_</div>
+        </div>
+        
+        <div class="stats-wrapper">
+            <div class="stats-grid">
+                <div class="stat-card"><span id="sentCount" class="stat-val">0</span><span class="stat-label">Envoyés</span></div>
+                <div class="stat-card"><span id="receivedCount" class="stat-val">0</span><span class="stat-label">Réponses</span></div>
+            </div>
+            <div class="roi-card">
+                <div><span class="stat-label">Opportunités Cash</span><div id="leadsCount" class="roi-val">0</div></div>
+                <div class="roi-icon">💰</div>
+            </div>
+        </div>
+
+        <div class="search-area">
+            <input type="text" id="contactSearch" placeholder="Rechercher un client..." onkeyup="filterContacts()">
+        </div>
+
+        <div class="contact-list" id="contactList"></div>
+
+        <div style="padding: 16px 20px;">
+            <button onclick="requestCampaign()" class="btn-injection">🚀 Injecter du Cash</button>
+            <button onclick="logout()" class="btn-logout">Fermer la session</button>
+        </div>
+    </aside>
+
+    <main class="chat-area">
+        <header class="chat-header">
+            <span class="chat-title" id="chatHeader">Sélectionnez une discussion</span>
+            <div class="status-pill"><div class="status-dot"></div><span>Système : <b style="color:#fff">Prêt</b></span></div>
+        </header>
+
+        <div class="messages-container" id="messagesContainer">
+            <div class="empty-state" id="emptyState">
+                <div style="font-size: 2rem; margin-bottom: 10px;">💬</div>
+                <div style="color: var(--text-dim)">Sélectionnez un contact pour chatter</div>
+            </div>
+        </div>
+
+        <form class="input-area" id="replyForm">
+            <input type="text" id="replyInput" placeholder="Répondre..." required disabled>
+            <button type="submit" class="btn-send" id="sendBtn" disabled>Envoyer</button>
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script>
+        const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        let user = null;
+        let currentClient = null;
+        let selectedPhone = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const { data: { user: activeUser } } = await _supabase.auth.getUser();
+                if (!activeUser) { window.location.href = '/login.html'; return; }
+                user = activeUser;
+                
+                await loadClientData();
+                setupRealtime();
+            } catch (e) {
+                console.error(e);
+                hideLoader();
+            }
+        });
+
+        async function loadClientData() {
+            const { data: client } = await _supabase.from('clients').select('*').eq('user_id', user.id).single();
+            if (client) {
+                currentClient = client;
+                document.getElementById('businessName').innerHTML = `<span class="brand-dot"></span>${client.business_name || 'Fluxairum_'}`;
+                await loadStats();
+                await loadContactList();
+            }
+            hideLoader();
+        }
+
+        async function loadStats() {
+            if (!currentClient) return;
+            const { data: messages } = await _supabase.from('messages').select('direction').eq('client_id', currentClient.id);
+            if (messages) {
+                const sent = messages.filter(m => m.direction === 'outbound').length;
+                const received = messages.filter(m => m.direction === 'inbound').length;
+                document.getElementById('sentCount').textContent = sent;
+                document.getElementById('receivedCount').textContent = received;
+                document.getElementById('leadsCount').textContent = Math.floor(received * 0.8); // Estimation
+            }
+        }
+
+        async function loadContactList() {
+            const { data: messages } = await _supabase.from('messages').select('customer_phone').eq('client_id', currentClient.id);
+            if (!messages) return;
+
+            const uniquePhones = [...new Set(messages.map(m => m.customer_phone))].filter(p => p);
+            const list = document.getElementById('contactList');
+            list.innerHTML = uniquePhones.map(phone => `
+                <div class="contact-item" onclick="selectContact('${phone}')" id="contact-${phone}">
+                    <div class="phone-num">${phone}</div>
+                </div>
+            `).join('');
+        }
+
+        async function selectContact(phone) {
+            selectedPhone = phone;
+            document.querySelectorAll('.contact-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`contact-${phone}`).classList.add('active');
+            document.getElementById('chatHeader').textContent = "Chat avec " + phone;
+            document.getElementById('replyInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            loadMessages();
+        }
+
+        async function loadMessages() {
+            if (!currentClient || !selectedPhone) return;
+            const { data: messages } = await _supabase.from('messages')
+                .select('*')
+                .eq('client_id', currentClient.id)
+                .eq('customer_phone', selectedPhone)
+                .order('created_at', { ascending: true });
+
+            const container = document.getElementById('messagesContainer');
+            if (messages && messages.length > 0) {
+                container.innerHTML = messages.map(msg => `
+                    <div class="msg ${msg.direction}">
+                        <div>${msg.content}</div>
+                        <div class="msg-time">${new Date(msg.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    </div>
+                `).join('');
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        document.getElementById('replyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('replyInput');
+            const content = input.value.trim();
+            if (!content || !selectedPhone) return;
+
+            input.value = '';
+            await _supabase.from('messages').insert([{
+                client_id: currentClient.id,
+                customer_phone: selectedPhone,
+                content: content,
+                direction: 'outbound'
+            }]);
+            loadMessages();
+        });
+
+        function setupRealtime() {
+            _supabase.channel('changes').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+                if (currentClient && payload.new.client_id === currentClient.id) {
+                    loadStats();
+                    if (payload.new.customer_phone === selectedPhone) loadMessages();
+                    else loadContactList();
+                }
+            }).subscribe();
+        }
+
+        function hideLoader() {
+            const screen = document.getElementById('loadingScreen');
+            screen.classList.add('hidden');
+        }
+
+        async function logout() {
+            await _supabase.auth.signOut();
+            window.location.href = '/login.html';
+        }
+
+        function filterContacts() {
+            const val = document.getElementById('contactSearch').value.toLowerCase();
+            document.querySelectorAll('.contact-item').forEach(el => {
+                el.style.display = el.textContent.toLowerCase().includes(val) ? 'flex' : 'none';
+            });
+        }
+
+        function requestCampaign() {
+            alert("Requête d'injection de cash envoyée au système !");
+        }
+    </script>
+</body>
+</html>

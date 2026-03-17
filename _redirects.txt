@@ -1,0 +1,4 @@
+# Force le trafic vers le domaine principal pour le SEO
+https://fluxairum.fr/* https://www.fluxairum.com/:splat 301!
+https://www.fluxairum.fr/* https://www.fluxairum.com/:splat 301!
+https://fluxairum.com/* https://www.fluxairum.com/:splat 301!

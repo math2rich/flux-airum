@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Fluxairum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030303; --surface: #0a0a0a; --accent: #25D366; --accent-glow: rgba(37, 211, 102, 0.15);
+            --border: #1a1a1a; --text: #fff; --font-display: 'Syncopate', sans-serif; --font-body: 'Outfit', sans-serif;
+        }
+        body { background: var(--bg); color: var(--text); font-family: var(--font-body); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; overflow: hidden; }
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(37, 211, 102, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 211, 102, 0.03) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black, transparent); pointer-events: none; }
+        .login-card { background: var(--surface); padding: 40px; border: 1px solid var(--border); border-radius: 24px; width: 400px; position: relative; z-index: 1; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5); }
+        .card-logo { font-family: var(--font-display); font-size: 0.9rem; color: var(--accent); text-align: center; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        h2 { font-family: var(--font-display); font-size: 0.7rem; text-align: center; margin-bottom: 30px; color: #888; text-transform: uppercase; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.6rem; color: #444; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        input { width: 100%; padding: 14px; background: #000; border: 1px solid var(--border); border-radius: 12px; color: #fff; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+        .btn-login { width: 100%; padding: 16px; background: var(--accent); border: none; border-radius: 12px; font-weight: 800; cursor: pointer; color: #000; text-transform: uppercase; margin-top: 10px; }
+        .divider { margin: 25px 0; border-bottom: 1px solid var(--border); position: relative; text-align: center; }
+        .divider span { background: var(--surface); padding: 0 15px; color: #444; font-size: 10px; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); }
+        .btn-signup { width: 100%; padding: 14px; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.65rem; font-family: var(--font-display); }
+        .error-msg { color: #ff6b6b; font-size: 0.8rem; text-align: center; margin-bottom: 15px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="login-card">
+        <div class="card-logo">FLUXAIRUM</div>
+        <h2>Accès Console</h2>
+        <div id="errorMsg" class="error-msg"></div>
+        <div class="input-group"><label>Email</label><input type="email" id="email" placeholder="nom@entreprise.fr"></div>
+        <div class="input-group"><label>Mot de passe</label><input type="password" id="password" placeholder="••••••••"></div>
+        <button onclick="login()" id="loginBtn" class="btn-login">Se connecter</button>
+        <div class="divider"><span>OU</span></div>
+        <div style="text-align: center;">
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Vous n'avez pas d'identifiants ?</p>
+            <button class="btn-signup" onclick="launchWhatsAppSignup()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="16"> CONNECTER VOTRE ENTREPRISE
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/fr_FR/sdk.js"></script>
+    <script>
+        const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        window.fbAsyncInit = function() { FB.init({ appId: '2154730798689809', cookie: true, xfbml: true, version: 'v18.0' }); };
+
+        async function login() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('loginBtn');
+            if (!email || !password) return;
+            btn.disabled = true; btn.textContent = 'Vérification...';
+            const { error } = await _supabase.auth.signInWithPassword({ email, password });
+            if (error) { document.getElementById('errorMsg').textContent = "Erreur : " + error.message; document.getElementById('errorMsg').style.display = 'block'; btn.disabled = false; btn.textContent = 'Se connecter'; }
+            else { window.location.href = '/dashboard.html'; }
+        }
+
+        function launchWhatsAppSignup() {
+            const email = document.getElementById('email').value.trim();
+            if(!email) { alert("Saisissez votre email d'abord."); return; }
+            FB.login(function(response) {
+                if (response.authResponse) {
+                    fetch('/.netlify/functions/webhook', { method: 'POST', body: JSON.stringify({ type: 'NEW_CLIENT', token: response.authResponse.accessToken, email: email }) })
+                    .then(() => alert("Inscription envoyée ! Attendez le lien par email."));
+                }
+            }, { scope: 'whatsapp_business_management,whatsapp_business_messaging', extras: { feature: 'whatsapp_embedded_signup' } });
+        }
+    </script>
+</body>
+</html>
