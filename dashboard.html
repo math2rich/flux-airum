@@ -528,11 +528,22 @@ async function loadContactNotes() {
     contactNotes = {}; (data||[]).forEach(n => { contactNotes[n.customer_phone] = n; });
 }
 function setupRealtime() {
-    _supabase.channel('msg-changes').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'}, payload => {
-        if (payload.new.client_id !== currentClient.id) return;
-        allMessages.push(payload.new);
-        if (payload.new.customer_phone === selectedPhone) renderMessages();
-        renderContacts(); renderStats();
+    _supabase.channel('msg-changes')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+        // On vérifie que le message appartient bien au client actuel
+        if (currentClient && payload.new.client_id === currentClient.id) {
+            // Éviter les doublons (si le message a déjà été ajouté par l'optimistic UI)
+            const exists = allMessages.some(m => m.wa_message_id === payload.new.wa_message_id);
+            if (!exists) {
+                allMessages.push(payload.new);
+                // Si on est sur la discussion du bon client, on rafraîchit
+                if (payload.new.customer_phone === selectedPhone) {
+                    renderMessages();
+                }
+                renderContacts();
+                renderStats();
+            }
+        }
     }).subscribe();
 }
 function renderContacts() {
