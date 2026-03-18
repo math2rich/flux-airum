@@ -420,7 +420,32 @@ body {
   margin-top: 2px;
   padding: 0 2px;
   letter-spacing: .3px;
+  display: flex; align-items: center; gap: 3px;
 }
+/* Double coche statut */
+.msg-status { font-size: .62rem; line-height: 1; }
+.msg-status.sent     { color: var(--text-sub); }
+.msg-status.delivered{ color: var(--text-sub); }
+.msg-status.read     { color: #25D366; }
+
+/* Filtre tags sidebar */
+.tag-filters {
+  padding: 0 8px 8px;
+  display: flex; gap: 4px; flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.tag-filter-btn {
+  padding: 4px 9px;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono); font-size: .58rem; font-weight: 700;
+  letter-spacing: .3px; text-transform: uppercase;
+  cursor: pointer; transition: .15s;
+}
+.tag-filter-btn:hover { border-color: var(--border-hi); color: var(--text); }
+.tag-filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
 
 .msg-media { border-radius: 3px; overflow: hidden; line-height: 0; }
 .msg-media img {
@@ -807,6 +832,13 @@ body {
     <input type="text" id="contactSearch" class="search-input" placeholder="→ Rechercher..." onkeyup="filterContacts()">
   </div>
 
+  <div class="tag-filters">
+    <button class="tag-filter-btn active" data-filter="all"       onclick="setTagFilter('all')">Tous</button>
+    <button class="tag-filter-btn"        data-filter="hot"       onclick="setTagFilter('hot')">🔥</button>
+    <button class="tag-filter-btn"        data-filter="warm"      onclick="setTagFilter('warm')">🌤</button>
+    <button class="tag-filter-btn"        data-filter="converted" onclick="setTagFilter('converted')">✅</button>
+  </div>
+
   <div id="contactList"></div>
 
   <div class="sidebar-footer">
@@ -968,6 +1000,7 @@ const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 let user = null, currentClient = null, selectedPhone = null, currentTag = 'new';
 let allMessages = [], contactNotes = {};
 let sessionStart = Date.now();
+let activeTagFilter = 'all'; // filtre tag actif
 const sfx = new Audio('https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3');
 
 /* ══════════════════ UTILS ══════════════════ */
@@ -1105,14 +1138,23 @@ function renderContacts() {
 
   const list = Object.values(map).sort((a, b) => new Date(b.time) - new Date(a.time));
 
-  document.getElementById('contactList').innerHTML = list.map(c => {
+  // Appliquer filtre tag
+  const filtered = activeTagFilter === 'all' ? list : list.filter(c => {
+    const info = contactNotes[c.phone];
+    return info?.tag === activeTagFilter;
+  });
+
+  const tagEmoji = { hot: '🔥', warm: '🌤', converted: '✅' };
+
+  document.getElementById('contactList').innerHTML = filtered.map(c => {
     const info = contactNotes[c.phone];
     const name = info?.contact_name || fmtPhone(c.phone);
+    const tagBadge = info?.tag && info.tag !== 'new' ? `<span style="font-size:.65rem;opacity:.7;">${tagEmoji[info.tag] || ''}</span>` : '';
     return `
       <div class="contact-item ${selectedPhone === c.phone ? 'active' : ''}" onclick="selectContact('${c.phone}')">
         <div class="avatar">${name.charAt(0).toUpperCase()}</div>
         <div class="contact-info">
-          <div class="contact-name">${escapeHTML(name)}</div>
+          <div class="contact-name" style="display:flex;align-items:center;gap:4px;">${escapeHTML(name)}${tagBadge}</div>
           <div class="contact-preview">${escapeHTML(c.last)}</div>
         </div>
         ${c.unread > 0 ? `<div class="badge">${c.unread}</div>` : ''}
@@ -1187,12 +1229,20 @@ function renderMessages() {
     const imgOnly = media && !hasContent;
     const time = new Date(m.created_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
 
+    // Double coche statut pour messages outbound
+    let statusHtml = '';
+    if (out) {
+      const st = m.wa_status || 'sent';
+      const checks = st === 'read' ? '✓✓' : st === 'delivered' ? '✓✓' : '✓';
+      statusHtml = `<span class="msg-status ${st}">${checks}</span>`;
+    }
+
     html += `
       <div class="msg-wrap ${dir}">
         <div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}">
           ${media}${hasContent ? escapeHTML(m.content) : ''}
         </div>
-        <div class="msg-time">${time}</div>
+        <div class="msg-time">${time}${statusHtml}</div>
       </div>`;
   });
 
@@ -1251,6 +1301,7 @@ async function saveFullContactInfo() {
 /* ══════════════════ REALTIME ══════════════════ */
 function setupRealtime() {
   _sb.channel('public:messages')
+    // Nouveaux messages
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
       if (payload.new.client_id !== currentClient.id) return;
       if (allMessages.some(m => m.wa_message_id === payload.new.wa_message_id)) return;
@@ -1260,10 +1311,42 @@ function setupRealtime() {
         sfx.play().catch(() => {});
         const name = contactNotes[payload.new.customer_phone]?.contact_name || fmtPhone(payload.new.customer_phone);
         showToast(`${t('msgFrom')} ${name}`, '💬');
+        // Notification push navigateur
+        sendPushNotification(name, payload.new.content || '📎 Média');
       }
       if (payload.new.customer_phone === selectedPhone) renderMessages();
       renderContacts();
-    }).subscribe();
+    })
+    // Mise à jour statut (wa_status: sent → delivered → read)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages' }, payload => {
+      if (payload.new.client_id !== currentClient.id) return;
+      const idx = allMessages.findIndex(m => m.wa_message_id === payload.new.wa_message_id);
+      if (idx !== -1) {
+        allMessages[idx] = { ...allMessages[idx], ...payload.new };
+        if (payload.new.customer_phone === selectedPhone) renderMessages();
+      }
+    })
+    .subscribe();
+}
+
+/* ══════════════════ PUSH NOTIFICATIONS ══════════════════ */
+async function requestNotificationPermission() {
+  if ('Notification' in window && Notification.permission === 'default') {
+    await Notification.requestPermission();
+  }
+}
+
+function sendPushNotification(name, body) {
+  if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+    const n = new Notification(`💬 ${name}`, {
+      body: body.length > 80 ? body.slice(0, 80) + '…' : body,
+      icon: '/apple-touch-icon.png',
+      badge: '/apple-touch-icon.png',
+      tag: 'fluxairum-msg',  // regroupe les notifs du même contact
+      renotify: true
+    });
+    n.onclick = () => { window.focus(); n.close(); };
+  }
 }
 
 /* ══════════════════ SEND ══════════════════ */
@@ -1360,15 +1443,27 @@ function closeConfirmModal() {
 }
 
 /* ══════════════════ FILTER ══════════════════ */
+function setTagFilter(tag) {
+  activeTagFilter = tag;
+  document.querySelectorAll('.tag-filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === tag);
+  });
+  renderContacts();
+}
+
 function filterContacts() {
   const term = document.getElementById('contactSearch').value.toLowerCase();
   document.querySelectorAll('.contact-item').forEach(el => {
-    el.style.display = el.querySelector('.contact-name').textContent.toLowerCase().includes(term) ? 'flex' : 'none';
+    const name = el.querySelector('.contact-name').textContent.toLowerCase();
+    el.style.display = name.includes(term) ? 'flex' : 'none';
   });
 }
 
 /* ══════════════════ BOOT ══════════════════ */
-document.addEventListener('DOMContentLoaded', loadClientData);
+document.addEventListener('DOMContentLoaded', () => {
+  loadClientData();
+  requestNotificationPermission();
+});
 </script>
 </body>
 </html>
