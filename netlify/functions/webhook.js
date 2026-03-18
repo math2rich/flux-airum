@@ -12,20 +12,24 @@ const headers = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 };
 
-async function downloadAndStore(mediaId, customerPhone, mimeType) {
+// Le token vient de la table clients (comme dans send-message.js)
+async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
   try {
+    // 1. Obtenir l'URL de téléchargement
     const metaRes = await axios.get(
       `https://graph.facebook.com/v21.0/${mediaId}`,
-      { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` } }
+      { headers: { Authorization: `Bearer ${accessToken}` } }
     );
     const downloadUrl = metaRes.data?.url;
     const mime = mimeType || metaRes.data?.mime_type || 'image/jpeg';
 
+    // 2. Télécharger le binaire
     const mediaRes = await axios.get(downloadUrl, {
       responseType: 'arraybuffer',
-      headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` }
+      headers: { Authorization: `Bearer ${accessToken}` }
     });
 
+    // 3. Extension
     const extMap = {
       'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif',
       'image/webp': 'webp', 'video/mp4': 'mp4', 'audio/ogg': 'ogg',
@@ -34,6 +38,7 @@ async function downloadAndStore(mediaId, customerPhone, mimeType) {
     const ext = extMap[mime] || 'bin';
     const path = `chat-media/${customerPhone}/${Date.now()}_${mediaId}.${ext}`;
 
+    // 4. Upload Supabase Storage
     const { error: upErr } = await supabase.storage
       .from('chat-media')
       .upload(path, Buffer.from(mediaRes.data), {
@@ -43,7 +48,7 @@ async function downloadAndStore(mediaId, customerPhone, mimeType) {
 
     if (upErr) {
       console.error('Storage upload error:', upErr.message);
-      return { url: downloadUrl, stored: false };
+      return { url: null, stored: false };
     }
 
     const { data: { publicUrl } } = supabase.storage
@@ -77,9 +82,7 @@ exports.handler = async (event) => {
 
   if (event.httpMethod === 'POST') {
     try {
-      // ← UN SEUL parse, dans le try
       const data = JSON.parse(event.body);
-      console.log('MSG TYPE:', data?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.type);
 
       if (data.object !== 'whatsapp_business_account') {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
@@ -95,6 +98,22 @@ exports.handler = async (event) => {
       const customerPhone = message.from;
       const msgType       = message.type;
 
+      console.log('MSG TYPE:', msgType, '| FROM:', customerPhone);
+
+      // ── Récupérer le client ET son access_token ──────────────────────────
+      const { data: client } = await supabase
+        .from('clients')
+        .select('id, access_token')   // ← on récupère access_token comme send-message.js
+        .eq('phone_number_id', phoneId)
+        .single();
+
+      if (!client) {
+        console.warn('Client not found for phone_number_id:', phoneId);
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
+      const accessToken = client.access_token; // ← le vrai token
+
       let messageContent = null;
       let mediaId        = null;
       let mediaUrl       = null;
@@ -107,61 +126,50 @@ exports.handler = async (event) => {
         mediaId = message.image.id;
         messageContent = message.image.caption || null;
         mediaType = 'image';
-        console.log('Image reçue, mediaId:', mediaId);
-        const r = await downloadAndStore(mediaId, customerPhone, 'image/jpeg');
+        console.log('Image mediaId:', mediaId);
+        const r = await downloadAndStore(mediaId, customerPhone, 'image/jpeg', accessToken);
         mediaUrl = r.url;
-        console.log('Image URL finale:', mediaUrl);
 
       } else if (msgType === 'document') {
         mediaId = message.document.id;
         messageContent = message.document.filename || null;
         mediaType = 'document';
-        const r = await downloadAndStore(mediaId, customerPhone, message.document.mime_type);
+        const r = await downloadAndStore(mediaId, customerPhone, message.document.mime_type, accessToken);
         mediaUrl = r.url;
 
       } else if (msgType === 'video') {
         mediaId = message.video.id;
         mediaType = 'video';
-        const r = await downloadAndStore(mediaId, customerPhone, 'video/mp4');
+        const r = await downloadAndStore(mediaId, customerPhone, 'video/mp4', accessToken);
         mediaUrl = r.url;
 
       } else if (msgType === 'audio') {
         mediaId = message.audio.id;
         mediaType = 'audio';
-        const r = await downloadAndStore(mediaId, customerPhone, 'audio/ogg');
+        const r = await downloadAndStore(mediaId, customerPhone, 'audio/ogg', accessToken);
         mediaUrl = r.url;
 
       } else if (msgType === 'sticker') {
         mediaId = message.sticker.id;
         mediaType = 'image';
-        const r = await downloadAndStore(mediaId, customerPhone, 'image/webp');
+        const r = await downloadAndStore(mediaId, customerPhone, 'image/webp', accessToken);
         mediaUrl = r.url;
       }
 
-      const { data: client } = await supabase
-        .from('clients')
-        .select('id')
-        .eq('phone_number_id', phoneId)
-        .single();
+      const { error: insertErr } = await supabase.from('messages').upsert([{
+        client_id:      client.id,
+        customer_phone: customerPhone,
+        content:        messageContent,
+        direction:      'inbound',
+        wa_message_id:  message.id,
+        media_id:       mediaId,
+        media_url:      mediaUrl,
+        media_type:     mediaType,
+        is_read:        false
+      }], { onConflict: 'wa_message_id' });
 
-      if (client) {
-        const { error: insertErr } = await supabase.from('messages').upsert([{
-          client_id:      client.id,
-          customer_phone: customerPhone,
-          content:        messageContent,
-          direction:      'inbound',
-          wa_message_id:  message.id,
-          media_id:       mediaId,
-          media_url:      mediaUrl,
-          media_type:     mediaType,
-          is_read:        false
-        }], { onConflict: 'wa_message_id' });
-
-        if (insertErr) console.error('Insert error:', insertErr.message);
-        else console.log('Message inséré OK, type:', msgType);
-      } else {
-        console.warn('Client not found for phone_number_id:', phoneId);
-      }
+      if (insertErr) console.error('Insert error:', insertErr.message);
+      else console.log('Inséré OK — type:', msgType, '| media_url:', mediaUrl);
 
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
 
