@@ -9,168 +9,244 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     
     <style>
         /* ═══════════════════════════════════════
-           Nouveau Design "Fluxairum Pro" 
+           THEME ULTRA-MODERNE (DARK PREMIUM)
            ═══════════════════════════════════════ */
         :root {
-            --bg: #111113; --surface: #19191c; --surface-light: #222226; --surface-hover: #29292e;
-            --accent: #25D366; --accent-hover: #21ba5a; --accent-soft: rgba(37, 211, 102, 0.1);
-            --border: #2c2c31; --text: #e1e1e6; --text-dim: #9999ac; --text-muted: #62626e;
-            --font-display: 'Montserrat', sans-serif; --font-body: 'Outfit', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace; --sidebar-w: 360px; --radius-lg: 18px; --radius-md: 12px;
-            --msg-out-bg: #075e54;
+            --bg-app: #09090B;          /* Fond principal très sombre */
+            --bg-panel: #18181B;        /* Fond des panneaux (sidebar, fiches) */
+            --bg-hover: #27272A;        /* Survol des éléments */
+            --border: #3F3F46;          /* Bordures subtiles */
+            
+            --accent: #25D366;          /* Vert WhatsApp / Fluxairum */
+            --accent-hover: #1EA952;
+            --accent-glow: rgba(37, 211, 102, 0.2);
+            
+            --text-main: #FAFAFA;       /* Texte blanc cassé */
+            --text-muted: #A1A1AA;      /* Texte secondaire gris */
+            
+            --msg-in: #27272A;          /* Bulle reçue */
+            --msg-out: #064E3B;         /* Bulle envoyée (Vert émeraude profond) */
+            
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; scrollbar-width: thin; scrollbar-color: #2c2c31 transparent;}
-        body { background: var(--bg); color: var(--text); font-family: var(--font-body); display: flex; height: 100vh; overflow: hidden; }
-
-        /* Utilitaires de structure */
-        .loading-screen { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; transition: opacity 0.5s; }
-        .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .toast { position: fixed; top: 20px; right: 20px; background: var(--surface-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 20px; z-index: 10000; opacity: 0; transform: translateY(-20px); transition: 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28); pointer-events: none; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
-        .toast.show { opacity: 1; transform: translateY(0); }
-        .panel-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 1900; display: none; }
-        .panel-overlay.show { display: block; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+        body { background: var(--bg-app); color: var(--text-main); font-family: var(--font-body); display: flex; height: 100vh; overflow: hidden; -webkit-font-smoothing: antialiased; }
 
         /* ═══════════════════════════════════════
-           LAYOUT & NAV MOBILE
+           ANIMATIONS
            ═══════════════════════════════════════ */
-        .sidebar { width: var(--sidebar-w); min-width: var(--sidebar-w); border-right: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; z-index: 100; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
-        .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); position: relative; }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            70% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        @keyframes loadProgress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+
+        /* ═══════════════════════════════════════
+           STRUCTURE & RESPONSIVE
+           ═══════════════════════════════════════ */
+        .sidebar { width: 340px; min-width: 340px; background: var(--bg-panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .chat-area { flex: 1; display: flex; flex-direction: column; position: relative; background: var(--bg-app); }
 
         @media (max-width: 768px) {
             .sidebar { position: absolute; inset: 0; width: 100%; z-index: 1000; }
             .sidebar.hidden-mobile { transform: translateX(-100%); }
-            #mobileBack { display: flex !important; align-items: center; gap: 8px; background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 1rem; transition: 0.2s; }
-            #mobileBack:hover { color: var(--accent); }
+            .mobile-back { display: flex !important; align-items: center; gap: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; font-weight: 600; font-family: var(--font-body); }
+            .mobile-back:hover { color: var(--accent); }
         }
 
         /* ═══════════════════════════════════════
-           COMPONENTS - DESIGN MODERNE
+           COMPOSANTS UI
            ═══════════════════════════════════════ */
-        .sidebar-brand { font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
-        .search-input { width: 100%; background: var(--surface-light); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); padding: 12px 16px; outline: none; transition: 0.2s; font-size: 0.85rem; }
-        .search-input:focus { border-color: var(--accent); background: var(--surface-hover); }
+        /* Boutons globaux */
+        .btn-primary { width: 100%; padding: 14px; background: var(--accent); color: #000; border: none; border-radius: var(--radius-md); font-weight: 800; text-transform: uppercase; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-title); }
+        .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 4px 15px var(--accent-glow); transform: translateY(-2px); }
+        .btn-secondary { width: 100%; padding: 12px; background: transparent; color: var(--text-muted); border: 1px solid var(--border); border-radius: var(--radius-md); font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: 0.2s; font-family: var(--font-body); }
+        .btn-secondary:hover { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border-color: #ff4d4d; }
 
-        .contact-item { padding: 16px; border-radius: var(--radius-lg); cursor: pointer; display: flex; align-items: center; gap: 14px; transition: 0.2s ease; border: 1px solid transparent; }
-        .contact-item:hover { background: var(--surface-hover); }
-        .contact-item.active { background: var(--surface-light); border-color: var(--border); }
-        .contact-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--surface-hover); display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 700; font-size: 0.9rem; font-family: var(--font-display); border: 2px solid var(--border); }
+        /* Liste des contacts */
+        .search-input { width: 100%; background: var(--bg-app); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-main); padding: 12px 16px; outline: none; font-size: 0.9rem; transition: 0.2s; font-family: var(--font-body); }
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+        
+        .contact-item { padding: 14px 16px; border-radius: var(--radius-md); cursor: pointer; display: flex; align-items: center; gap: 14px; transition: 0.2s; border: 1px solid transparent; margin-bottom: 4px; }
+        .contact-item:hover { background: var(--bg-hover); }
+        .contact-item.active { background: var(--bg-hover); border-color: var(--border); }
+        .contact-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-app); display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 700; font-size: 1rem; border: 1px solid var(--border); text-transform: uppercase; }
+        .unread-badge { background: var(--accent); color: #000; font-size: 0.65rem; font-weight: 800; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 10px; padding: 0 6px; animation: pulseGlow 2s infinite; }
 
-        .chat-header, .input-area { background: rgba(25, 25, 28, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-        .input-area { border-top: 1px solid var(--border); border-bottom: none; }
-        #replyInput { flex: 1; background: transparent; border: none; color: var(--text); outline: none; font-size: 0.9rem; resize: none; max-height: 120px; padding: 5px 0; }
+        /* Zone de Chat */
+        .chat-header { padding: 16px 24px; background: rgba(24, 24, 27, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .messages-container { flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        
+        .msg-wrap { display: flex; flex-direction: column; animation: slideInUp 0.3s ease-out forwards; }
+        .msg-bubble { max-width: 75%; padding: 12px 18px; border-radius: var(--radius-lg); position: relative; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .msg-bubble.outbound { background: var(--msg-out); border-bottom-right-radius: 4px; align-self: flex-end; color: #fff; }
+        .msg-bubble.inbound { background: var(--msg-in); border-bottom-left-radius: 4px; align-self: flex-start; border: 1px solid var(--border); }
+        .msg-time { font-size: 0.65rem; color: var(--text-muted); margin-top: 4px; padding: 0 6px; }
+        
+        .msg-media { margin-bottom: 8px; border-radius: var(--radius-sm); overflow: hidden; }
+        .msg-media img { max-width: 100%; max-height: 250px; display: block; cursor: zoom-in; object-fit: cover; }
+        .msg-file-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); color: var(--accent); text-decoration: none; font-size: 0.85rem; border: 1px solid var(--border); }
 
-        .msg-bubble { max-width: 70%; padding: 14px 18px; border-radius: var(--radius-lg); position: relative; border: 1px solid var(--border); white-space: pre-wrap; word-break: break-word; font-size: 0.9rem; line-height: 1.5; }
-        .msg-bubble.outbound { background: var(--msg-out-bg); border-color: rgba(37,211,102,0.2); }
-        .msg-bubble.inbound { background: var(--surface); }
+        /* Zone de Saisie */
+        .input-area { padding: 16px 24px; background: var(--bg-panel); border-top: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-end; }
+        .btn-attach { background: var(--bg-hover); border: 1px solid var(--border); color: var(--text-muted); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; font-size: 1.1rem; flex-shrink: 0; }
+        .btn-attach:hover { color: var(--accent); border-color: var(--accent); }
+        
+        .input-container { flex: 1; background: var(--bg-app); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 16px; transition: 0.2s; display: flex; align-items: center; }
+        .input-container:focus-within { border-color: var(--accent); }
+        #replyInput { width: 100%; background: transparent; border: none; color: var(--text-main); outline: none; font-family: var(--font-body); font-size: 0.95rem; resize: none; max-height: 120px; line-height: 1.4; }
+        
+        .btn-send { background: var(--accent); color: #000; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.2s; flex-shrink: 0; }
+        .btn-send:not(:disabled):hover { transform: scale(1.05); box-shadow: 0 4px 10px var(--accent-glow); }
+        .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
 
         /* ═══════════════════════════════════════
-           FICHE CONTACT & BOUTONS ACTIFS
+           FICHE CLIENT (PANEL)
            ═══════════════════════════════════════ */
-        .contact-panel { position: fixed; top: 0; right: 0; width: 380px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); z-index: 2000; transform: translateX(100%); transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+        .contact-panel { position: fixed; top: 0; right: 0; width: 380px; height: 100%; background: var(--bg-panel); border-left: 1px solid var(--border); z-index: 2000; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.5); }
         .contact-panel.open { transform: translateX(0); }
         
-        .panel-input-label { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 6px; display: block; }
-        .panel-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); padding: 12px 16px; outline: none; font-size: 0.85rem; font-family: var(--font-body); transition: 0.2s; }
+        .panel-input-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; display: block; font-family: var(--font-title); }
+        .panel-input { width: 100%; background: var(--bg-app); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-main); padding: 12px 14px; outline: none; font-size: 0.9rem; font-family: var(--font-body); transition: 0.2s; }
         .panel-input:focus { border-color: var(--accent); }
 
-        .active-btn { padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
-        .active-btn:hover { transform: translateY(-1px); }
-        
-        .btn-call { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(37,211,102,0.3); }
+        .action-btn { padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.7rem; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; font-family: var(--font-title); cursor: pointer; }
+        .btn-call { background: rgba(37, 211, 102, 0.1); color: var(--accent); border: 1px solid var(--accent); }
         .btn-call:hover { background: var(--accent); color: #000; }
-        .btn-maps { background: #3c4043; color: #fff; border: 1px solid #4f5357; }
-        .btn-maps:hover { background: #4f5357; }
-        
-        .btn-injection { width: 100%; padding: 15px; background: var(--accent); color: #000; border: none; border-radius: var(--radius-md); font-weight: 800; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; cursor: pointer; transition: 0.2s; }
-        .btn-injection:hover { background: var(--accent-hover); box-shadow: 0 4px 20px rgba(37,211,102,0.3); }
+        .btn-maps { background: var(--bg-hover); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-maps:hover { background: #3F3F46; }
+
+        /* Écrans de chargement et Toasts */
+        .loading-screen { position: fixed; inset: 0; background: var(--bg-app); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: opacity 0.5s; }
+        .loading-screen.hidden { opacity: 0; pointer-events: none; }
+        .toast { position: fixed; top: 24px; right: 24px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 20px; z-index: 10000; opacity: 0; transform: translateY(-20px); transition: 0.3s; pointer-events: none; display: flex; align-items: center; gap: 10px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .panel-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 1900; display: none; }
+        .panel-overlay.show { display: block; }
     </style>
 </head>
 <body>
 
 <div class="loading-screen" id="loadingScreen">
-    <div class="sidebar-brand" style="font-size:1.5rem;">FLUXAIRUM</div>
-    <div style="width:200px; height:3px; background:var(--surface); border-radius:10px; overflow:hidden;"><div style="width:30%; height:100%; background:var(--accent); animation:loadSlide 1s infinite;"></div></div>
+    <div style="font-family:var(--font-title); font-weight:800; font-size:1.8rem; color:var(--text-main); letter-spacing:2px;">
+        FLUX<span style="color:var(--accent);">AIRUM</span>
+    </div>
+    <div style="width:200px; height:4px; background:var(--border); border-radius:10px; overflow:hidden;">
+        <div style="width:40%; height:100%; background:var(--accent); animation:loadProgress 1.2s infinite ease-in-out;"></div>
+    </div>
 </div>
 
 <div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
 <div class="contact-panel" id="contactPanel">
-    <div style="padding:20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="font-family:var(--font-display); font-weight:700; font-size:0.85rem; text-transform:uppercase;">Fiche Client</h3>
-        <button onclick="closePanel()" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:1.2rem;">✕</button>
+    <div style="padding:24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:rgba(24,24,27,0.5);">
+        <h3 style="font-family:var(--font-title); font-weight:800; font-size:1rem; color:var(--text-main);">Fiche Client</h3>
+        <button onclick="closePanel()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.5rem; transition:0.2s;">&times;</button>
     </div>
-    <div style="padding:24px; flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:20px;">
+    
+    <div style="padding:24px; flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:24px;">
         <div>
-            <label class="panel-input-label">Nom du contact</label>
-            <input type="text" id="panelName" class="panel-input" placeholder="Ex: Jean Dupont">
+            <label class="panel-input-label">Identité</label>
+            <input type="text" id="panelName" class="panel-input" placeholder="Nom complet ou pseudo">
         </div>
+        
         <div>
-            <label class="panel-input-label">Téléphone</label>
-            <div style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-light); padding:10px; border-radius:var(--radius-md); border:1px solid var(--border); margin-top:5px;">
-                <div id="panelPhone" style="font-family:var(--font-mono); font-size:0.95rem; color:var(--text);"></div>
-                <a id="btnCall" href="#" class="active-btn btn-call">📞 APPEL</a>
+            <label class="panel-input-label">Contact</label>
+            <div style="display:flex; align-items:center; justify-content:space-between; background:var(--bg-app); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                <div id="panelPhone" style="font-family:var(--font-mono); font-size:1rem; color:var(--accent); font-weight:600;"></div>
+                <a id="btnCall" href="#" class="action-btn btn-call">📞 APPELER</a>
             </div>
         </div>
+        
         <div>
-            <label class="panel-input-label">Email</label>
-            <input type="email" id="panelEmail" class="panel-input" placeholder="client@mail.com">
+            <label class="panel-input-label">Email Professionnel</label>
+            <input type="email" id="panelEmail" class="panel-input" placeholder="contact@email.com">
         </div>
+        
         <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
-                <label class="panel-input-label" style="margin-bottom:0;">Adresse</label>
-                <a id="btnMaps" href="#" target="_blank" class="active-btn btn-maps" style="padding: 6px 10px; font-size: 0.6rem;">🗺 MAPS</a>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                <label class="panel-input-label" style="margin-bottom:0;">Adresse de livraison</label>
+                <a id="btnMaps" href="#" target="_blank" class="action-btn btn-maps" style="display:none;">🗺 MAPS</a>
             </div>
-            <textarea id="panelAddress" class="panel-input" style="min-height:80px;" placeholder="Adresse complète..."></textarea>
+            <textarea id="panelAddress" class="panel-input" style="min-height:90px; resize:vertical;" placeholder="Saisir l'adresse complète..."></textarea>
         </div>
+        
         <div>
-            <label class="panel-input-label">Statut</label>
-            <div id="tagGrid" style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="tag-btn" data-tag="hot" onclick="selectTag('hot')" style="padding:8px 14px; border-radius:20px; border:1px solid var(--border); background:var(--surface-light); color:var(--text-dim); font-size:0.7rem; cursor:pointer; transition:0.2s;">🔥 Chaud</button>
-                <button class="tag-btn" data-tag="warm" onclick="selectTag('warm')" style="padding:8px 14px; border-radius:20px; border:1px solid var(--border); background:var(--surface-light); color:var(--text-dim); font-size:0.7rem; cursor:pointer; transition:0.2s;">🌤 Tiède</button>
-                <button class="tag-btn" data-tag="converted" onclick="selectTag('converted')" style="padding:8px 14px; border-radius:20px; border:1px solid var(--border); background:var(--surface-light); color:var(--text-dim); font-size:0.7rem; cursor:pointer; transition:0.2s;">✅ Client</button>
+            <label class="panel-input-label">Qualification</label>
+            <div id="tagGrid" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="tag-btn" data-tag="hot" onclick="selectTag('hot')" style="padding:10px 16px; border-radius:20px; border:1px solid var(--border); background:var(--bg-app); color:var(--text-muted); font-size:0.75rem; cursor:pointer; font-family:var(--font-title); font-weight:600; transition:0.2s;">🔥 Chaud</button>
+                <button class="tag-btn" data-tag="warm" onclick="selectTag('warm')" style="padding:10px 16px; border-radius:20px; border:1px solid var(--border); background:var(--bg-app); color:var(--text-muted); font-size:0.75rem; cursor:pointer; font-family:var(--font-title); font-weight:600; transition:0.2s;">🌤 Tiède</button>
+                <button class="tag-btn" data-tag="converted" onclick="selectTag('converted')" style="padding:10px 16px; border-radius:20px; border:1px solid var(--border); background:var(--bg-app); color:var(--text-muted); font-size:0.75rem; cursor:pointer; font-family:var(--font-title); font-weight:600; transition:0.2s;">✅ Client</button>
             </div>
         </div>
     </div>
-    <div style="padding:20px; border-top:1px solid var(--border); background:var(--surface-light);">
-        <button onclick="saveFullContactInfo()" style="width:100%; padding:15px; background:var(--accent); color:#000; border:none; border-radius:var(--radius-md); font-weight:800; cursor:pointer; text-transform:uppercase; font-size:0.75rem; font-family:var(--font-display);">Mettre à jour la fiche</button>
+    
+    <div style="padding:24px; border-top:1px solid var(--border); background:var(--bg-panel);">
+        <button onclick="saveFullContactInfo()" class="btn-primary">Sauvegarder la fiche</button>
     </div>
 </div>
 
 <aside class="sidebar" id="sidebar">
-    <div style="padding:18px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-        <div class="sidebar-brand">Fluxairum</div>
-        <div id="sessionTimer" style="font-family:var(--font-mono); font-size:0.6rem; color:var(--text-muted);">00:00</div>
+    <div style="padding:24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-family:var(--font-title); font-weight:800; font-size:1.1rem; letter-spacing:1px;">FLUX<span style="color:var(--accent);">AIRUM</span></div>
+        <div id="sessionTimer" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); background:var(--bg-app); padding:4px 8px; border-radius:6px; border:1px solid var(--border);">00:00</div>
     </div>
-    <div style="padding:15px;"><input type="text" id="contactSearch" class="search-input" placeholder="Rechercher..." onkeyup="filterContacts()"></div>
-    <div id="contactList" style="flex:1; overflow-y:auto; padding:10px;"></div>
-    <div style="padding:20px; border-top:1px solid var(--border);">
-        <button onclick="requestCampaign()" class="btn-injection">📢 Campagne Directe</button>
-        <button onclick="handleLogout()" class="btn-logout">Fermer la Console</button>
+    
+    <div style="padding:16px 20px;"><input type="text" id="contactSearch" class="search-input" placeholder="🔍 Rechercher un contact..." onkeyup="filterContacts()"></div>
+    
+    <div id="contactList" style="flex:1; overflow-y:auto; padding:0 12px 12px 12px;">
+        </div>
+    
+    <div style="padding:20px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:12px;">
+        <button onclick="requestCampaign()" class="btn-primary">📢 Campagne Directe</button>
+        <button onclick="handleLogout()" class="btn-secondary">Déconnexion</button>
     </div>
 </aside>
 
 <main class="chat-area">
-    <header class="chat-header" style="padding:15px 20px; display:flex; justify-content:space-between; align-items:center;">
-        <div style="display:flex; align-items:center; gap:12px;">
-            <button id="mobileBack" onclick="showSidebar()" style="display:none;">←</button>
-            <div id="chatTitle" style="font-weight:600; font-size:0.9rem;">Sélectionnez une conversation</div>
+    <header class="chat-header">
+        <div style="display:flex; align-items:center; gap:16px;">
+            <button id="mobileBack" onclick="showSidebar()" class="mobile-back" style="display:none;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div id="chatTitle" style="font-family:var(--font-title); font-weight:700; font-size:1.1rem;">Sélectionnez une discussion</div>
         </div>
-        <button id="btnContactInfo" onclick="openPanel()" style="display:none; background:var(--surface-light); border:1px solid var(--border); color:var(--text-dim); border-radius:50%; width:36px; height:36px; cursor:pointer; font-weight:700;">i</button>
+        <button id="btnContactInfo" onclick="openPanel()" style="display:none; background:var(--bg-hover); border:1px solid var(--border); color:var(--text-main); border-radius:var(--radius-sm); width:40px; height:40px; cursor:pointer; font-weight:700; transition:0.2s; font-family:var(--font-title);">i</button>
     </header>
 
-    <div class="messages-container" id="messagesContainer" style="padding:24px;"></div>
-
-    <div class="input-area" style="padding:15px 20px; display:flex; gap:12px; align-items:center;">
-        <input type="file" id="fileInput" hidden onchange="handleFileUpload(this)">
-        <button onclick="document.getElementById('fileInput').click()" style="background:none; border:none; color:var(--text-dim); font-size:1.3rem; cursor:pointer;">📎</button>
-        <div style="flex:1; background:var(--surface-light); border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 15px;">
-            <textarea id="replyInput" rows="1" placeholder="Écrire votre réponse..." disabled oninput="autoResize(this)" onkeydown="handleInputKeyDown(event)"></textarea>
+    <div class="messages-container" id="messagesContainer">
         </div>
-        <button id="sendBtn" onclick="handleSendMessage()" disabled style="background:var(--accent); color:#000; border:none; width:44px; height:44px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.1rem; transition:0.2s;">➤</button>
+
+    <div class="input-area">
+        <input type="file" id="fileInput" hidden onchange="handleFileUpload(this)">
+        <button onclick="document.getElementById('fileInput').click()" class="btn-attach" title="Joindre un fichier">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        
+        <div class="input-container">
+            <textarea id="replyInput" rows="1" placeholder="Écrivez votre message..." disabled oninput="autoResize(this)" onkeydown="handleInputKeyDown(event)"></textarea>
+        </div>
+        
+        <button id="sendBtn" onclick="handleSendMessage()" disabled class="btn-send">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: translateX(2px);"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
     </div>
 </main>
 
@@ -179,7 +255,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 <script>
 // ═══════════════════════════════════════
-// CLOUD SYNC & CONFIG
+// CONFIGURATION SUPABASE
 // ═══════════════════════════════════════
 const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
 const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
@@ -191,7 +267,7 @@ let sessionStart = Date.now();
 const notificationSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3');
 
 // ═══════════════════════════════════════
-// UI ENGINE & UX
+// OUTILS & UTILITAIRES
 // ═══════════════════════════════════════
 function fmtPhone(p) {
     if(!p) return '';
@@ -200,22 +276,39 @@ function fmtPhone(p) {
     return '+' + c;
 }
 
-function autoResize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
-
-function showToast(m, i='✓') {
-    const t = document.getElementById('toast'); t.innerHTML = `<span>${i}</span> ${m}`;
-    t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000);
+function autoResize(textarea) { 
+    textarea.style.height = 'auto'; 
+    textarea.style.height = textarea.scrollHeight + 'px'; 
 }
 
-function handleInputKeyDown(e) { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } }
+function showToast(msg, icon='✓') {
+    const toast = document.getElementById('toast'); 
+    toast.innerHTML = `<span style="font-size:1.2rem;">${icon}</span> <span>${msg}</span>`;
+    toast.classList.add('show'); 
+    setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+}
+
+function handleInputKeyDown(e) { 
+    if(e.key === 'Enter' && !e.shiftKey) { 
+        e.preventDefault(); 
+        handleSendMessage(); 
+    } 
+}
 
 // ═══════════════════════════════════════
-// SESSION CORE
+// GESTION DE SESSION
 // ═══════════════════════════════════════
 function startSessionTimer() {
     setInterval(() => {
         const diff = Date.now() - sessionStart;
-        const m = Math.floor(diff/60000), s = Math.floor((diff%60000)/1000);
+        const m = Math.floor(diff / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
         document.getElementById('sessionTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
     }, 1000);
 }
@@ -226,12 +319,16 @@ async function handleLogout() {
     window.location.href = '/login.html';
 }
 
-function requestCampaign() { showToast("Interface de campagne active", "🚀"); }
+function requestCampaign() { 
+    showToast("Interface de campagne prête (Bientôt disponible)", "🚀"); 
+}
 
-function showSidebar() { document.getElementById('sidebar').classList.remove('hidden-mobile'); }
+function showSidebar() { 
+    document.getElementById('sidebar').classList.remove('hidden-mobile'); 
+}
 
 // ═══════════════════════════════════════
-// DATA STRATEGY
+// CHARGEMENT DES DONNÉES
 // ═══════════════════════════════════════
 async function loadClientData() {
     const { data: { user: u } } = await _supabase.auth.getUser();
@@ -245,6 +342,7 @@ async function loadClientData() {
         renderContacts();
         setupRealtime();
     }
+    
     document.getElementById('loadingScreen').classList.add('hidden');
     startSessionTimer();
 }
@@ -261,7 +359,7 @@ async function loadContactNotes() {
 }
 
 // ═══════════════════════════════════════
-// UI RENDERING ENGINE
+// MOTEUR D'AFFICHAGE (RENDERING)
 // ═══════════════════════════════════════
 function renderContacts() {
     const map = {};
@@ -273,18 +371,20 @@ function renderContacts() {
     });
 
     const list = Object.values(map).sort((a,b) => new Date(b.time) - new Date(a.time));
+    
     document.getElementById('contactList').innerHTML = list.map(c => {
         const info = contactNotes[c.phone];
         const displayName = info?.contact_name || fmtPhone(c.phone);
         const activeClass = selectedPhone === c.phone ? 'active' : '';
+        
         return `
             <div class="contact-item ${activeClass}" onclick="selectContact('${c.phone}')">
-                <div class="contact-avatar">${displayName.charAt(0).toUpperCase()}</div>
+                <div class="contact-avatar">${displayName.charAt(0)}</div>
                 <div style="flex:1; overflow:hidden;">
-                    <div style="font-weight:600; font-size:0.85rem; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
-                    <div style="font-size:0.7rem; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">${c.last || '---'}</div>
+                    <div style="font-weight:600; font-size:0.9rem; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(displayName)}</div>
+                    <div style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">${escapeHTML(c.last) || 'Fichier joint'}</div>
                 </div>
-                ${c.unread > 0 ? `<div style="background:var(--accent); color:#000; font-size:0.6rem; font-weight:800; width:18px; height:18px; display:flex; align-items:center; justify-content:center; border-radius:50%;">${c.unread}</div>` : ''}
+                ${c.unread > 0 ? `<div class="unread-badge">${c.unread}</div>` : ''}
             </div>
         `;
     }).join('');
@@ -292,16 +392,26 @@ function renderContacts() {
 
 async function selectContact(phone) {
     selectedPhone = phone;
-    if(window.innerWidth <= 768) document.getElementById('sidebar').classList.add('hidden-mobile');
+    
+    // Ferme la sidebar sur mobile
+    if(window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.add('hidden-mobile');
+    }
     
     const info = contactNotes[phone];
     document.getElementById('chatTitle').textContent = info?.contact_name || fmtPhone(phone);
     document.getElementById('replyInput').disabled = false;
     document.getElementById('sendBtn').disabled = false;
-    document.getElementById('btnContactInfo').style.display = 'block';
+    
+    const btnContact = document.getElementById('btnContactInfo');
+    btnContact.style.display = 'block';
+    
+    // Effet visuel au clic sur info
+    btnContact.onmouseover = () => btnContact.style.background = 'var(--accent)';
+    btnContact.onmouseout = () => btnContact.style.background = 'var(--bg-hover)';
 
-    // Auto mark as read
-    await _supabase.from('messages').update({is_read:true}).eq('customer_phone', phone).eq('direction', 'inbound');
+    // Marquer les messages entrants comme lus
+    await _supabase.from('messages').update({is_read: true}).eq('customer_phone', phone).eq('direction', 'inbound');
     allMessages.forEach(m => { if(m.customer_phone === phone) m.is_read = true; });
     
     renderContacts();
@@ -313,26 +423,35 @@ function renderMessages() {
     const msgs = allMessages.filter(m => m.customer_phone === selectedPhone);
     
     container.innerHTML = msgs.map(m => {
-        let media = '';
-        if(m.media_url) media = `<div class="msg-media"><img src="${m.media_url}" onclick="window.open('${m.media_url}')"></div>`;
-        const state = m.direction === 'inbound' ? 'inbound' : 'outbound';
-        const align = m.direction === 'inbound' ? 'flex-start' : 'flex-end';
+        let mediaHtml = '';
+        if(m.media_url) {
+            mediaHtml = `<div class="msg-media"><img src="${m.media_url}" onclick="window.open('${m.media_url}', '_blank')"></div>`;
+        } else if (m.content && m.content.match(/\.(pdf|doc|zip|xls)/i)) {
+            mediaHtml = `<a href="${m.content}" target="_blank" class="msg-file-link">📄 Voir le document</a>`;
+        }
+        
+        const isOutbound = m.direction === 'outbound';
+        const stateClass = isOutbound ? 'outbound' : 'inbound';
+        const alignClass = isOutbound ? 'flex-end' : 'flex-start';
+        const timeStr = new Date(m.created_at).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
         
         return `
-            <div style="display:flex; flex-direction:column; align-items:${align}; margin-bottom:10px;">
-                <div class="msg-bubble ${state}">
-                    ${media}
-                    <div class="msg-content">${esc(m.content)}</div>
+            <div class="msg-wrap" style="align-items: ${alignClass};">
+                <div class="msg-bubble ${stateClass}">
+                    ${mediaHtml}
+                    ${escapeHTML(m.content) ? `<div>${escapeHTML(m.content)}</div>` : ''}
                 </div>
-                <div style="font-size:0.5rem; color:var(--text-muted); margin-top:4px; padding:0 10px; font-family:var(--font-mono);">${new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>
+                <div class="msg-time" style="align-self: ${isOutbound ? 'flex-end' : 'flex-start'}">${timeStr}</div>
             </div>
         `;
     }).join('');
-    container.scrollTop = container.scrollHeight;
+    
+    // Scroll tout en bas
+    setTimeout(() => { container.scrollTop = container.scrollHeight; }, 10);
 }
 
 // ═══════════════════════════════════════
-// FICHE CLIENT MECHANICS
+// LOGIQUE FICHE CLIENT (PANEL)
 // ═══════════════════════════════════════
 function openPanel() {
     const info = contactNotes[selectedPhone];
@@ -343,26 +462,22 @@ function openPanel() {
     document.getElementById('panelAddress').value = address;
     document.getElementById('panelPhone').textContent = fmtPhone(selectedPhone);
     
-    // Config boutons actifs
+    // Configuration du lien d'appel
     const cleanPhone = selectedPhone.startsWith('+') ? selectedPhone : '+' + selectedPhone;
     document.getElementById('btnCall').href = `tel:${cleanPhone}`;
     
-    // Config Google Maps bouton
+    // Configuration du bouton Google Maps
     const mapsBtn = document.getElementById('btnMaps');
     if (address.trim()) {
-        mapsBtn.style.display = 'flex';
+        mapsBtn.style.display = 'inline-flex';
+        // Format d'URL Google Maps corrigé et propre
         mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     } else {
         mapsBtn.style.display = 'none';
     }
 
-    // Gestion Tags
-    currentTag = info?.tag || 'new';
-    document.querySelectorAll('.tag-btn').forEach(btn => {
-        btn.style.background = btn.dataset.tag === currentTag ? 'var(--accent)' : 'var(--surface-light)';
-        btn.style.color = btn.dataset.tag === currentTag ? '#000' : 'var(--text-dim)';
-        btn.style.borderColor = btn.dataset.tag === currentTag ? 'var(--accent)' : 'var(--border)';
-    });
+    // Mise à jour visuelle des tags
+    selectTag(info?.tag || 'new');
 
     document.getElementById('contactPanel').classList.add('open');
     document.getElementById('panelOverlay').classList.add('show');
@@ -373,12 +488,18 @@ function closePanel() {
     document.getElementById('panelOverlay').classList.remove('show');
 }
 
-function selectTag(t) {
-    currentTag = t;
+function selectTag(tagName) {
+    currentTag = tagName;
     document.querySelectorAll('.tag-btn').forEach(btn => {
-        btn.style.background = btn.dataset.tag === t ? 'var(--accent)' : 'var(--surface-light)';
-        btn.style.color = btn.dataset.tag === t ? '#000' : 'var(--text-dim)';
-        btn.style.borderColor = btn.dataset.tag === t ? 'var(--accent)' : 'var(--border)';
+        if(btn.dataset.tag === tagName) {
+            btn.style.background = 'var(--accent)';
+            btn.style.color = '#000';
+            btn.style.borderColor = 'var(--accent)';
+        } else {
+            btn.style.background = 'var(--bg-app)';
+            btn.style.color = 'var(--text-muted)';
+            btn.style.borderColor = 'var(--border)';
+        }
     });
 }
 
@@ -398,78 +519,127 @@ async function saveFullContactInfo() {
     }, { onConflict: 'client_id,customer_phone' });
 
     if(!error) {
-        showToast("Fiche mise à jour", "✅");
+        showToast("Fiche client mise à jour", "✅");
         await loadContactNotes();
         renderContacts();
         closePanel();
         document.getElementById('chatTitle').textContent = name || fmtPhone(selectedPhone);
+    } else {
+        showToast("Erreur d'enregistrement", "❌");
     }
 }
 
 // ═══════════════════════════════════════
-// WEBHOOK & RÉALTIME
+// ÉVÉNEMENTS TEMPS RÉEL (REALTIME)
 // ═══════════════════════════════════════
 function setupRealtime() {
-    _supabase.channel('msgs').on('postgres_changes', {event:'INSERT', schema:'public', table:'messages'}, payload => {
-        if(payload.new.client_id !== currentClient.id) return;
-        
-        // Empêcher doublons de l'UI optimiste
-        const exists = allMessages.some(m => m.wa_message_id === payload.new.wa_message_id);
-        if(!exists) {
-            allMessages.push(payload.new);
-            if(!isInitialLoad && payload.new.direction === 'inbound') {
-                notificationSound.play().catch(()=>{});
-                const name = contactNotes[payload.new.customer_phone]?.contact_name || fmtPhone(payload.new.customer_phone);
-                showToast(`Message de ${name}`, "💬");
+    _supabase.channel('public:messages')
+        .on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'messages'}, payload => {
+            if(payload.new.client_id !== currentClient.id) return;
+            
+            // Empêche les doublons (si l'envoi vient de notre UI optimiste)
+            const exists = allMessages.some(m => m.wa_message_id === payload.new.wa_message_id);
+            if(!exists) {
+                allMessages.push(payload.new);
+                
+                if(!isInitialLoad && payload.new.direction === 'inbound') {
+                    notificationSound.play().catch(()=>{});
+                    const contactName = contactNotes[payload.new.customer_phone]?.contact_name || fmtPhone(payload.new.customer_phone);
+                    showToast(`Message de ${contactName}`, "💬");
+                }
+                
+                if(payload.new.customer_phone === selectedPhone) renderMessages();
+                renderContacts();
             }
-            if(payload.new.customer_phone === selectedPhone) renderMessages();
-            renderContacts();
-        }
-    }).subscribe(() => {
-        setTimeout(() => isInitialLoad = false, 2500); // Protection chargement initial
-    });
+        }).subscribe(() => {
+            // Désactive le blocage des notifications après 2 secondes
+            setTimeout(() => { isInitialLoad = false; }, 2000); 
+        });
 }
 
 // ═══════════════════════════════════════
-// MESSAGING ACTIONS
+// ENVOI DE MESSAGES & FICHIERS
 // ═══════════════════════════════════════
 async function handleSendMessage() {
     const input = document.getElementById('replyInput');
     const content = input.value.trim();
     if(!content || !selectedPhone) return;
 
-    input.value = ''; input.style.height = 'auto';
+    input.value = ''; 
+    input.style.height = 'auto'; // Reset hauteur
     
-    // UI Optimiste
+    // UI Optimiste : on affiche le message instantanément
     const tempId = 'temp-' + Date.now();
-    const tempMsg = { wa_message_id: tempId, customer_phone: selectedPhone, content, direction: 'outbound', created_at: new Date().toISOString() };
-    allMessages.push(tempMsg); renderMessages();
+    const tempMsg = { 
+        wa_message_id: tempId, 
+        customer_phone: selectedPhone, 
+        content: content, 
+        direction: 'outbound', 
+        created_at: new Date().toISOString() 
+    };
+    allMessages.push(tempMsg); 
+    renderMessages();
 
     try {
         const response = await fetch('/api/send-message', {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content })
         });
         if(!response.ok) throw new Error();
     } catch (e) { 
-        showToast("Échec de l'envoi", "❌"); 
+        showToast("Erreur réseau", "⚠️"); 
+        // En cas d'échec, on retire le faux message
         allMessages = allMessages.filter(m => m.wa_message_id !== tempId);
         renderMessages();
     }
 }
 
+async function handleFileUpload(input) {
+    const file = input.files[0];
+    if (!file || !selectedPhone) return;
+
+    showToast('Envoi du fichier...', '⏳');
+    const path = `chat-media/${selectedPhone}/${Date.now()}_${file.name}`;
+
+    try {
+        const { error } = await _supabase.storage.from('chat-media').upload(path, file);
+        if (error) throw error;
+        
+        const { data: { publicUrl } } = _supabase.storage.from('chat-media').getPublicUrl(path);
+        
+        // On envoie l'URL générée comme texte à l'API Netlify (à adapter côté webhook si besoin)
+        await fetch('/api/send-message', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl })
+        });
+        
+        showToast('Fichier envoyé', '✅');
+        // Un refresh local peut être forcé ici ou laissé au soin du webhook
+    } catch (e) { 
+        showToast('Erreur upload', '❌'); 
+    }
+    input.value = ''; // Reset l'input file
+}
+
+// Recherche dans les contacts
 function filterContacts() {
-    const v = document.getElementById('contactSearch').value.toLowerCase();
+    const term = document.getElementById('contactSearch').value.toLowerCase();
     document.querySelectorAll('.contact-item').forEach(el => {
-        const text = el.querySelector('div:nth-child(2)').textContent.toLowerCase();
-        el.style.display = text.includes(v) ? 'flex' : 'none';
+        // Le nom du contact est le premier div dans le container flex à côté de l'avatar
+        const contactName = el.querySelector('div > div:first-child').textContent.toLowerCase();
+        if(contactName.includes(term)) {
+            el.style.display = 'flex';
+        } else {
+            el.style.display = 'none';
+        }
     });
 }
 
-function esc(t){const e=document.createElement('span');e.textContent=t||'';return e.innerHTML;}
-@keyframes loadSlide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
-
+// Initialisation de l'App
 document.addEventListener('DOMContentLoaded', loadClientData);
+
 </script>
 </body>
 </html>
