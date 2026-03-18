@@ -874,6 +874,87 @@ body {
   letter-spacing: .5px; text-transform: uppercase; padding: 1px 5px;
   border: 1px solid var(--border); border-radius: 3px;
 }
+
+/* ═══ QUOTE REPLY ═══ */
+.quote-bar {
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.quote-bar.show { display: flex; }
+.quote-text {
+  flex: 1;
+  font-size: .75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-style: italic;
+}
+.quote-cancel {
+  background: none; border: none; color: var(--text-sub);
+  cursor: pointer; font-size: 1rem; line-height: 1; flex-shrink: 0;
+  transition: color .15s; padding: 0 2px;
+}
+.quote-cancel:hover { color: #ff4d4d; }
+
+/* Quote inside bubble */
+.msg-quote {
+  background: rgba(0,0,0,.2);
+  border-left: 2px solid var(--accent);
+  border-radius: 2px;
+  padding: 4px 8px;
+  margin-bottom: 5px;
+  font-size: .75rem;
+  color: var(--text-muted);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Click to quote */
+.msg-bubble { cursor: pointer; }
+.msg-bubble:active { opacity: .85; }
+
+/* ═══ VOCAL ═══ */
+.btn-vocal {
+  width: 34px; height: 34px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: .15s; flex-shrink: 0;
+  margin-bottom: 1px;
+}
+.btn-vocal:hover { color: var(--accent); border-color: var(--accent-border); }
+.btn-vocal.recording {
+  background: rgba(255,77,77,.1);
+  border-color: rgba(255,77,77,.4);
+  color: #ff4d4d;
+  animation: recPulse 1s infinite;
+}
+@keyframes recPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,77,77,.3); }
+  50%      { box-shadow: 0 0 0 5px rgba(255,77,77,0); }
+}
+
+/* Audio player dans bulle */
+.msg-audio {
+  display: flex; align-items: center; gap: 8px;
+  min-width: 160px;
+}
+.msg-audio audio {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--accent);
+}
 </style>
 </head>
 <body>
@@ -997,6 +1078,13 @@ body {
 
   <div class="messages-container" id="messagesContainer" style="display:none;"></div>
 
+  <!-- Quote bar (apparaît au-dessus de l'input quand on cite) -->
+  <div class="quote-bar" id="quoteBar">
+    <span style="font-family:var(--font-mono);font-size:.58rem;color:var(--accent);font-weight:700;white-space:nowrap;">↩ Répondre</span>
+    <span class="quote-text" id="quoteText"></span>
+    <button class="quote-cancel" onclick="clearQuote()">×</button>
+  </div>
+
   <div class="input-area">
     <input type="file" id="fileInput" hidden onchange="handleFileUpload(this)">
     <button class="btn-attach" onclick="document.getElementById('fileInput').click()" title="Joindre">
@@ -1008,6 +1096,10 @@ body {
         oninput="autoResize(this)"
         onkeydown="handleInputKeyDown(event)"></textarea>
     </div>
+    <!-- Bouton vocal (micro) -->
+    <button id="vocalBtn" class="btn-vocal" onclick="toggleRecording()" disabled title="Message vocal">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
     <button id="sendBtn" onclick="handleSendMessage()" disabled class="btn-send">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(1px)"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
     </button>
@@ -1412,6 +1504,7 @@ async function selectContact(phone) {
   const input = document.getElementById('replyInput');
   input.disabled = false; input.focus();
   document.getElementById('sendBtn').disabled = false;
+  document.getElementById('vocalBtn').disabled = false;
   document.getElementById('btnContactInfo').style.display = 'flex';
   document.getElementById('emptyState').style.display = 'none';
   document.getElementById('messagesContainer').style.display = 'flex';
@@ -1476,10 +1569,25 @@ function renderMessages() {
       statusHtml = `<span class="msg-status ${st}">${checks}</span>`;
     }
 
+    // Audio message
+    let audioHtml = '';
+    if (m.media_type === 'audio' && m.media_url) {
+      audioHtml = `<div class="msg-audio"><audio controls src="${m.media_url}" preload="none"></audio></div>`;
+      media = ''; // pas de lien fichier pour l'audio
+    }
+
+    // Citation (quote)
+    const quoteHtml = m.quoted_text
+      ? `<div class="msg-quote">${escapeHTML(m.quoted_text)}</div>`
+      : '';
+
+    // Clic sur bulle inbound → citation
+    const clickAttr = !out ? `onclick="quoteMessage('${m.wa_message_id}', this)"` : '';
+
     html += `
       <div class="msg-wrap ${dir}">
-        <div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}">
-          ${media}${hasContent ? escapeHTML(m.content) : ''}
+        <div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}" ${clickAttr}>
+          ${quoteHtml}${audioHtml}${media}${hasContent ? escapeHTML(m.content) : ''}
         </div>
         <div class="msg-time">${time}${statusHtml}</div>
       </div>`;
@@ -1598,14 +1706,17 @@ async function handleSendMessage() {
   if (!content || !selectedPhone) return;
   input.value = ''; input.style.height = 'auto';
 
+  const quotedText = currentQuote || null;
+  clearQuote();
+
   const tempId = 'temp-' + Date.now();
-  allMessages.push({ wa_message_id: tempId, customer_phone: selectedPhone, content, direction: 'outbound', created_at: new Date().toISOString() });
+  allMessages.push({ wa_message_id: tempId, customer_phone: selectedPhone, content, quoted_text: quotedText, direction: 'outbound', created_at: new Date().toISOString() });
   renderMessages();
 
   try {
     const res = await fetch('/api/send-message', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content })
+      body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content, quotedText })
     });
     if (!res.ok) throw new Error();
     // Remplacer le tempId par le vrai wa_message_id pour éviter les doublons realtime
@@ -1922,12 +2033,113 @@ async function saveAssign() {
   } else { showToast('Erreur', '❌'); }
 }
 
+/* ══════════════════ QUOTE ══════════════════ */
+let currentQuote = null;
+
+function quoteMessage(waId, bubbleEl) {
+  const text = bubbleEl.innerText.trim();
+  if (!text) return;
+  currentQuote = text.slice(0, 120); // max 120 chars
+  document.getElementById('quoteText').textContent = currentQuote;
+  document.getElementById('quoteBar').classList.add('show');
+  document.getElementById('replyInput').focus();
+}
+
+function clearQuote() {
+  currentQuote = null;
+  document.getElementById('quoteBar').classList.remove('show');
+  document.getElementById('quoteText').textContent = '';
+}
+
+/* ══════════════════ VOCAL ══════════════════ */
+let mediaRecorder = null;
+let audioChunks   = [];
+let isRecording   = false;
+
+async function toggleRecording() {
+  if (isRecording) {
+    // Arrêter
+    mediaRecorder.stop();
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks  = [];
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = async () => {
+      isRecording = false;
+      document.getElementById('vocalBtn').classList.remove('recording');
+      stream.getTracks().forEach(t => t.stop());
+
+      const blob = new Blob(audioChunks, { type: 'audio/ogg; codecs=opus' });
+      const file = new File([blob], `vocal_${Date.now()}.ogg`, { type: 'audio/ogg' });
+      await sendVocalMessage(file);
+    };
+
+    mediaRecorder.start();
+    isRecording = true;
+    document.getElementById('vocalBtn').classList.add('recording');
+    showToast('Enregistrement… Cliquez pour arrêter', '🎙');
+
+  } catch (err) {
+    showToast('Micro non disponible', '❌');
+    console.error('Micro error:', err);
+  }
+}
+
+async function sendVocalMessage(file) {
+  showToast('Envoi du vocal…', '⏳');
+  const path = `chat-media/${selectedPhone}/${Date.now()}.ogg`;
+
+  try {
+    const { error: upErr } = await _sb.storage.from('chat-media').upload(path, file, { contentType: 'audio/ogg', upsert: false });
+    if (upErr) throw upErr;
+
+    const { data: { publicUrl } } = _sb.storage.from('chat-media').getPublicUrl(path);
+
+    const tempId = 'temp-audio-' + Date.now();
+    allMessages.push({ wa_message_id: tempId, customer_phone: selectedPhone, content: '', media_url: publicUrl, media_type: 'audio', direction: 'outbound', created_at: new Date().toISOString() });
+    renderMessages();
+
+    const res = await fetch('/api/send-message', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl, mediaType: 'audio' })
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.messageId) {
+        const msg = allMessages.find(m => m.wa_message_id === tempId);
+        if (msg) msg.wa_message_id = json.messageId;
+      }
+    }
+    showToast('Vocal envoyé', '✅');
+  } catch (err) {
+    console.error(err); showToast(t('error'), '❌');
+  }
+}
+
 /* ══════════════════ BOOT ══════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   loadClientData();
   requestNotificationPermission();
   scheduleReminderCheck();
+  registerSW();
 });
+
+/* ══════════════════ PWA SERVICE WORKER ══════════════════ */
+function registerSW() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.warn('SW error:', err));
+  }
+}
 </script>
 </body>
 </html>
