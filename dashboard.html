@@ -1235,7 +1235,7 @@ body {
     <div class="confirm-title">Envoyer ce fichier ?</div>
     <div class="confirm-filename" id="confirmFileName"></div>
     <div class="confirm-actions">
-      <button onclick="closeConfirmModal()" class="btn-ghost">Annuler</button>
+      <button onclick="cancelSendFile()" class="btn-ghost">Annuler</button>
       <button onclick="confirmSendFile()" class="btn-primary"><span>Envoyer</span></button>
     </div>
   </div>
@@ -1750,9 +1750,12 @@ function handleFileUpload(inputEl) {
 }
 
 async function confirmSendFile() {
+  // Récupérer le fichier AVANT de fermer la modale (closeConfirmModal efface _pendingFile)
+  const pending = window._pendingFile;
+  window._pendingFile = null;
   closeConfirmModal();
-  const { file, inputEl } = window._pendingFile || {};
-  if (!file) return;
+  if (!pending?.file) return;
+  const { file, inputEl } = pending;
 
   showToast(t('uploading'), '⏳');
   const ext = file.name.split('.').pop().toLowerCase();
@@ -1789,10 +1792,16 @@ async function confirmSendFile() {
 
 function closeConfirmModal() {
   document.getElementById('confirmModal').style.display = 'none';
+  // Ne pas effacer _pendingFile ici — confirmSendFile le fait lui-même
+  // Si l'utilisateur annule, on remet à zéro
+}
+
+function cancelSendFile() {
   if (window._pendingFile) {
     window._pendingFile.inputEl.value = '';
     window._pendingFile = null;
   }
+  closeConfirmModal();
 }
 
 /* ══════════════════ FILTER ══════════════════ */
