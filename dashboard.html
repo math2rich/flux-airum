@@ -352,7 +352,7 @@
         .messages-container {
             flex: 1;
             overflow-y: auto;
-            padding: 14px 20px;
+            padding: 8px 6px;
             display: flex;
             flex-direction: column;
             gap: 3px;
@@ -360,7 +360,7 @@
         }
 
         @media (max-width: 720px) {
-            .messages-container { padding: 12px 10px; }
+            .messages-container { padding: 6px 4px; }
         }
 
         .messages-inner {
@@ -410,14 +410,18 @@
             padding: 0 4px;
         }
 
-        .msg-media { margin-bottom: 6px; border-radius: var(--r-sm); overflow: hidden; }
+        .msg-media { border-radius: var(--r-sm); overflow: hidden; line-height: 0; }
         .msg-media img {
-            max-width: 100%;
-            max-height: 220px;
+            max-width: 260px;
+            max-height: 200px;
+            width: auto;
+            height: auto;
             display: block;
             cursor: zoom-in;
             object-fit: cover;
+            border-radius: var(--r-sm);
         }
+        .msg-media img[src=""] , .msg-media img:not([src]) { display: none; }
 
         .msg-file {
             display: inline-flex;
@@ -435,8 +439,8 @@
 
         /* ═══════════════════════════ INPUT AREA ═══════════════════════ */
         .input-area {
-            padding: 10px 20px;
-            padding-bottom: max(10px, env(safe-area-inset-bottom));
+            padding: 8px 6px;
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
             background: var(--surface);
             border-top: 1px solid var(--border);
             display: flex;
@@ -1115,21 +1119,30 @@ function renderMessages() {
     document.getElementById('messagesInner').innerHTML = msgs.map(m => {
         let media = '';
         if (m.media_url) {
-            const isImg = /\.(jpg|jpeg|gif|png|webp)/i.test(m.media_url) ||
-                          (m.media_type && m.media_type.includes('image'));
-            media = isImg
-                ? `<div class="msg-media"><img src="${m.media_url}" alt="image" loading="lazy" onclick="window.open('${m.media_url}','_blank')"></div>`
-                : `<a href="${m.media_url}" target="_blank" class="msg-file">${docText}</a>`;
+            // Priority: use stored media_type, then fallback to URL regex
+            const mtype = (m.media_type || '').toLowerCase();
+            const isImg = mtype === 'image' ||
+                          mtype.startsWith('image/') ||
+                          /\.(jpg|jpeg|gif|png|webp)(\?|$)/i.test(m.media_url);
+            if (isImg) {
+                media = `<div class="msg-media"><img src="${m.media_url}" alt="" loading="lazy" onclick="window.open('${m.media_url}','_blank')"></div>`;
+            } else {
+                media = `<a href="${m.media_url}" target="_blank" class="msg-file">${docText}</a>`;
+            }
         }
 
         const out = m.direction === 'outbound';
         const time = new Date(m.created_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+        const hasContent = m.content && m.content.trim();
+
+        // If no media and no content — skip rendering this message
+        if (!media && !hasContent) return '';
 
         return `
             <div class="msg-wrap" style="align-items:${out ? 'flex-end' : 'flex-start'}">
-                <div class="msg-bubble ${out ? 'out' : 'in'}">
+                <div class="msg-bubble ${out ? 'out' : 'in'}" ${media && !hasContent ? 'style="padding:4px;"' : ''}>
                     ${media}
-                    ${m.content ? `<span>${escapeHTML(m.content)}</span>` : ''}
+                    ${hasContent ? `<span>${escapeHTML(m.content)}</span>` : ''}
                 </div>
                 <div class="msg-time" style="align-self:${out ? 'flex-end' : 'flex-start'}">${time}</div>
             </div>`;
