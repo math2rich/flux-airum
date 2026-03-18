@@ -1,4 +1,8 @@
-# Force le trafic vers le domaine principal pour le SEO
-https://fluxairum.fr/* https://www.fluxairum.com/:splat 301!
-https://www.fluxairum.fr/* https://www.fluxairum.com/:splat 301!
-https://fluxairum.com/* https://www.fluxairum.com/:splat 301!
+# 1. Priorité absolue : Laisser passer les fonctions et l'API sans redirection
+/.netlify/functions/* /.netlify/functions/:splat  200
+/api/* /.netlify/functions/:splat  200
+
+# 2. Ensuite, tes redirections SEO pour le reste du site
+https://fluxairum.fr/* https://www.fluxairum.com/:splat  301!
+https://www.fluxairum.fr/* https://www.fluxairum.com/:splat  301!
+https://fluxairum.com/* https://www.fluxairum.com/:splat  301!
