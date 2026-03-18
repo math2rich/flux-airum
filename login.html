@@ -1,79 +1,402 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion | Fluxairum</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #030303; --surface: #0a0a0a; --accent: #25D366; --accent-glow: rgba(37, 211, 102, 0.15);
-            --border: #1a1a1a; --text: #fff; --font-display: 'Syncopate', sans-serif; --font-body: 'Outfit', sans-serif;
-        }
-        body { background: var(--bg); color: var(--text); font-family: var(--font-body); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; overflow: hidden; }
-        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(37, 211, 102, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 211, 102, 0.03) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black, transparent); pointer-events: none; }
-        .login-card { background: var(--surface); padding: 40px; border: 1px solid var(--border); border-radius: 24px; width: 400px; position: relative; z-index: 1; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5); }
-        .card-logo { font-family: var(--font-display); font-size: 0.9rem; color: var(--accent); text-align: center; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        h2 { font-family: var(--font-display); font-size: 0.7rem; text-align: center; margin-bottom: 30px; color: #888; text-transform: uppercase; }
-        .input-group { margin-bottom: 15px; }
-        label { display: block; font-size: 0.6rem; color: #444; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
-        input { width: 100%; padding: 14px; background: #000; border: 1px solid var(--border); border-radius: 12px; color: #fff; outline: none; transition: 0.3s; }
-        input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
-        .btn-login { width: 100%; padding: 16px; background: var(--accent); border: none; border-radius: 12px; font-weight: 800; cursor: pointer; color: #000; text-transform: uppercase; margin-top: 10px; }
-        .divider { margin: 25px 0; border-bottom: 1px solid var(--border); position: relative; text-align: center; }
-        .divider span { background: var(--surface); padding: 0 15px; color: #444; font-size: 10px; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); }
-        .btn-signup { width: 100%; padding: 14px; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.65rem; font-family: var(--font-display); }
-        .error-msg { color: #ff6b6b; font-size: 0.8rem; text-align: center; margin-bottom: 15px; display: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion | Fluxairum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+/* ── TOKENS ─────────────────────────────── */
+:root {
+  --bg:          #030303;
+  --surface:     #0a0a0a;
+  --surface-2:   #0f0f0f;
+  --border:      #1e1e1e;
+  --border-hi:   #2a2a2a;
+  --accent:      #25D366;
+  --accent-glow: rgba(37,211,102,.15);
+  --accent-dim:  rgba(37,211,102,.08);
+  --text:        #ffffff;
+  --muted:       #555;
+  --sub:         #333;
+
+  --font-display: 'Syncopate', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+  --r: 4px;
+}
+
+/* ── RESET ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── BACKGROUND GRID ────────────────────── */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: .45;
+}
+
+/* Radial fade au centre pour focus sur la card */
+.bg-grid::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 0%, var(--bg) 100%);
+}
+
+/* Glow vert en haut à gauche comme la landing */
+.bg-glow {
+  position: fixed; top: -20vh; left: -10vw;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(37,211,102,.1) 0%, transparent 65%);
+  z-index: 0; filter: blur(60px); pointer-events: none;
+}
+
+/* ── ANIMATIONS ─────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(300%); }
+}
+@keyframes blink { 0%,100%{opacity:1;}50%{opacity:0;} }
+
+/* ── CARD ───────────────────────────────── */
+.card {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 380px;
+  padding: 0 20px;
+  animation: fadeUp .5s ease both;
+}
+
+/* ── LOGO ───────────────────────────────── */
+.logo-wrap {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeUp .5s .05s ease both;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.logo span { color: var(--accent); }
+
+.logo-sub {
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.logo-sub::before, .logo-sub::after {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--sub);
+}
+
+/* ── FORM BOX ───────────────────────────── */
+.form-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  animation: fadeUp .5s .1s ease both;
+}
+
+/* Top accent line */
+.form-box::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.form-inner { padding: 28px 24px 24px; }
+
+/* ── FIELD ──────────────────────────────── */
+.field { margin-bottom: 14px; }
+
+.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 16px; /* prevent iOS zoom */
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.field-input::placeholder { color: var(--sub); }
+
+/* ── ERROR ──────────────────────────────── */
+.error-msg {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  color: #ff4d4d;
+  background: rgba(255,77,77,.06);
+  border: 1px solid rgba(255,77,77,.2);
+  border-radius: var(--r);
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  display: none;
+  letter-spacing: .3px;
+}
+
+/* ── BUTTONS ────────────────────────────── */
+.btn-login {
+  width: 100%;
+  padding: 11px;
+  background: var(--accent);
+  color: #000;
+  border: 1px solid var(--accent);
+  border-radius: var(--r);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.btn-login::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: #fff;
+  transform: translateX(-100%);
+  transition: transform .2s;
+  z-index: 0;
+}
+.btn-login:hover::before { transform: translateX(0); }
+.btn-login:hover { box-shadow: 0 4px 20px var(--accent-glow); }
+.btn-login span { position: relative; z-index: 1; }
+.btn-login:disabled { opacity: .5; cursor: not-allowed; }
+.btn-login:disabled::before { display: none; }
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 16px;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1;
+  height: 1px; background: var(--border);
+}
+.divider span {
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  color: var(--sub);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn-wa {
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-wa:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.btn-wa img { filter: saturate(0) brightness(0.6); transition: filter .2s; }
+.btn-wa:hover img { filter: none; }
+
+/* ── FOOTER ─────────────────────────────── */
+.card-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: .56rem;
+  color: var(--sub);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  animation: fadeUp .5s .2s ease both;
+}
+.card-footer span {
+  color: var(--muted);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.card-footer span::before { content: '▌'; color: var(--accent); animation: blink 1s infinite; }
+  </style>
 </head>
 <body>
-    <div class="bg-grid"></div>
-    <div class="login-card">
-        <div class="card-logo">FLUXAIRUM</div>
-        <h2>Accès Console</h2>
-        <div id="errorMsg" class="error-msg"></div>
-        <div class="input-group"><label>Email</label><input type="email" id="email" placeholder="nom@entreprise.fr"></div>
-        <div class="input-group"><label>Mot de passe</label><input type="password" id="password" placeholder="••••••••"></div>
-        <button onclick="login()" id="loginBtn" class="btn-login">Se connecter</button>
-        <div class="divider"><span>OU</span></div>
-        <div style="text-align: center;">
-            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Vous n'avez pas d'identifiants ?</p>
-            <button class="btn-signup" onclick="launchWhatsAppSignup()">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="16"> CONNECTER VOTRE ENTREPRISE
-            </button>
-        </div>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<div class="card">
+
+  <div class="logo-wrap">
+    <div class="logo">FLUX<span>AIRUM</span></div>
+    <div class="logo-sub">Console de pilotage</div>
+  </div>
+
+  <div class="form-box">
+    <div class="form-inner">
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <div class="field">
+        <label class="field-label">Email</label>
+        <input type="email" id="email" class="field-input" placeholder="nom@entreprise.fr" onkeydown="if(event.key==='Enter')login()">
+      </div>
+
+      <div class="field">
+        <label class="field-label">Mot de passe</label>
+        <input type="password" id="password" class="field-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()">
+      </div>
+
+      <button onclick="login()" id="loginBtn" class="btn-login">
+        <span id="loginBtnText">Se connecter</span>
+      </button>
+
+      <div class="divider"><span>ou</span></div>
+
+      <button class="btn-wa" onclick="launchWhatsAppSignup()">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="14">
+        Connecter votre entreprise
+      </button>
+
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/fr_FR/sdk.js"></script>
-    <script>
-        const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
-        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
-        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+  <div class="card-footer">
+    <span>Accès sécurisé · Fluxairum</span>
+  </div>
 
-        window.fbAsyncInit = function() { FB.init({ appId: '2154730798689809', cookie: true, xfbml: true, version: 'v18.0' }); };
+</div>
 
-        async function login() {
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const btn = document.getElementById('loginBtn');
-            if (!email || !password) return;
-            btn.disabled = true; btn.textContent = 'Vérification...';
-            const { error } = await _supabase.auth.signInWithPassword({ email, password });
-            if (error) { document.getElementById('errorMsg').textContent = "Erreur : " + error.message; document.getElementById('errorMsg').style.display = 'block'; btn.disabled = false; btn.textContent = 'Se connecter'; }
-            else { window.location.href = '/dashboard.html'; }
-        }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/fr_FR/sdk.js"></script>
+<script>
+const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
+const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
 
-        function launchWhatsAppSignup() {
-            const email = document.getElementById('email').value.trim();
-            if(!email) { alert("Saisissez votre email d'abord."); return; }
-            FB.login(function(response) {
-                if (response.authResponse) {
-                    fetch('/.netlify/functions/webhook', { method: 'POST', body: JSON.stringify({ type: 'NEW_CLIENT', token: response.authResponse.accessToken, email: email }) })
-                    .then(() => alert("Inscription envoyée ! Attendez le lien par email."));
-                }
-            }, { scope: 'whatsapp_business_management,whatsapp_business_messaging', extras: { feature: 'whatsapp_embedded_signup' } });
-        }
-    </script>
+window.fbAsyncInit = function() {
+  FB.init({ appId: '2154730798689809', cookie: true, xfbml: true, version: 'v18.0' });
+};
+
+async function login() {
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const btn      = document.getElementById('loginBtn');
+  const btnText  = document.getElementById('loginBtnText');
+  const errEl    = document.getElementById('errorMsg');
+
+  if (!email || !password) return;
+
+  btn.disabled = true;
+  btnText.textContent = 'Vérification…';
+  errEl.style.display = 'none';
+
+  const { error } = await _supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    errEl.textContent = '→ ' + (error.message === 'Invalid login credentials'
+      ? 'Email ou mot de passe incorrect'
+      : error.message);
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btnText.textContent = 'Se connecter';
+  } else {
+    btnText.textContent = 'Redirection…';
+    window.location.href = '/dashboard.html';
+  }
+}
+
+function launchWhatsAppSignup() {
+  const email = document.getElementById('email').value.trim();
+  if (!email) {
+    const errEl = document.getElementById('errorMsg');
+    errEl.textContent = '→ Saisissez votre email d\'abord';
+    errEl.style.display = 'block';
+    return;
+  }
+  FB.login(function(response) {
+    if (response.authResponse) {
+      fetch('/.netlify/functions/webhook', {
+        method: 'POST',
+        body: JSON.stringify({ type: 'NEW_CLIENT', token: response.authResponse.accessToken, email })
+      }).then(() => {
+        const errEl = document.getElementById('errorMsg');
+        errEl.style.color = '#25D366';
+        errEl.style.background = 'rgba(37,211,102,.06)';
+        errEl.style.borderColor = 'rgba(37,211,102,.2)';
+        errEl.textContent = '✓ Inscription envoyée — vérifiez votre email';
+        errEl.style.display = 'block';
+      });
+    }
+  }, {
+    scope: 'whatsapp_business_management,whatsapp_business_messaging',
+    extras: { feature: 'whatsapp_embedded_signup' }
+  });
+}
+</script>
 </body>
 </html>
