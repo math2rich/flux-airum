@@ -83,6 +83,8 @@ exports.handler = async (event) => {
 
   // --- RÉCEPTION MESSAGES (POST) ---
   if (event.httpMethod === 'POST') {
+      const data = JSON.parse(event.body);
+    console.log('PAYLOAD COMPLET:', JSON.stringify(data, null, 2));
     try {
       const data = JSON.parse(event.body);
       if (data.object !== 'whatsapp_business_account') {
