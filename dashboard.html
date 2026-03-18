@@ -1135,9 +1135,19 @@ async function selectContact(phone) {
   document.getElementById('emptyState').style.display = 'none';
   document.getElementById('messagesContainer').style.display = 'flex';
 
-  await _sb.from('messages').update({ is_read: true })
-    .eq('customer_phone', phone).eq('direction', 'inbound');
-  allMessages.forEach(m => { if (m.customer_phone === phone) m.is_read = true; });
+  // Mettre à jour en base avec client_id pour que RLS laisse passer
+  const { error: readErr } = await _sb.from('messages').update({ is_read: true })
+    .eq('client_id', currentClient.id)
+    .eq('customer_phone', phone)
+    .eq('direction', 'inbound')
+    .eq('is_read', false);  // uniquement ceux pas encore lus = moins de requêtes
+
+  if (readErr) console.error('Mark as read error:', readErr.message);
+
+  // Mettre à jour localement aussi
+  allMessages.forEach(m => {
+    if (m.customer_phone === phone && m.direction === 'inbound') m.is_read = true;
+  });
 
   renderContacts();
   renderMessages();
