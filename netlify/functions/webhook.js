@@ -12,10 +12,8 @@ const headers = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 };
 
-// ── Télécharge un média Meta et l'uploade dans Supabase Storage ──────────────
 async function downloadAndStore(mediaId, customerPhone, mimeType) {
   try {
-    // 1. Obtenir l'URL de téléchargement depuis Meta
     const metaRes = await axios.get(
       `https://graph.facebook.com/v21.0/${mediaId}`,
       { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` } }
@@ -23,13 +21,11 @@ async function downloadAndStore(mediaId, customerPhone, mimeType) {
     const downloadUrl = metaRes.data?.url;
     const mime = mimeType || metaRes.data?.mime_type || 'image/jpeg';
 
-    // 2. Télécharger le binaire
     const mediaRes = await axios.get(downloadUrl, {
       responseType: 'arraybuffer',
       headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` }
     });
 
-    // 3. Déterminer l'extension
     const extMap = {
       'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif',
       'image/webp': 'webp', 'video/mp4': 'mp4', 'audio/ogg': 'ogg',
@@ -38,7 +34,6 @@ async function downloadAndStore(mediaId, customerPhone, mimeType) {
     const ext = extMap[mime] || 'bin';
     const path = `chat-media/${customerPhone}/${Date.now()}_${mediaId}.${ext}`;
 
-    // 4. Upload dans Supabase Storage
     const { error: upErr } = await supabase.storage
       .from('chat-media')
       .upload(path, Buffer.from(mediaRes.data), {
@@ -51,11 +46,11 @@ async function downloadAndStore(mediaId, customerPhone, mimeType) {
       return { url: downloadUrl, stored: false };
     }
 
-    // 5. Retourner l'URL publique permanente
     const { data: { publicUrl } } = supabase.storage
       .from('chat-media')
       .getPublicUrl(path);
 
+    console.log('Media stored OK:', publicUrl);
     return { url: publicUrl, stored: true };
 
   } catch (err) {
@@ -69,7 +64,6 @@ exports.handler = async (event) => {
     return { statusCode: 200, headers, body: '' };
   }
 
-  // --- VALIDATION WEBHOOK (GET) ---
   if (event.httpMethod === 'GET') {
     const mode      = event.queryStringParameters?.['hub.mode'];
     const token     = event.queryStringParameters?.['hub.verify_token'];
@@ -81,12 +75,12 @@ exports.handler = async (event) => {
     return { statusCode: 403, headers, body: 'Forbidden' };
   }
 
-  // --- RÉCEPTION MESSAGES (POST) ---
   if (event.httpMethod === 'POST') {
-      const data = JSON.parse(event.body);
-    console.log('PAYLOAD COMPLET:', JSON.stringify(data, null, 2));
     try {
+      // ← UN SEUL parse, dans le try
       const data = JSON.parse(event.body);
+      console.log('MSG TYPE:', data?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.type);
+
       if (data.object !== 'whatsapp_business_account') {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
@@ -111,10 +105,12 @@ exports.handler = async (event) => {
 
       } else if (msgType === 'image') {
         mediaId = message.image.id;
-        messageContent = message.image.caption || null; // plus de "Photo reçue"
+        messageContent = message.image.caption || null;
         mediaType = 'image';
+        console.log('Image reçue, mediaId:', mediaId);
         const r = await downloadAndStore(mediaId, customerPhone, 'image/jpeg');
         mediaUrl = r.url;
+        console.log('Image URL finale:', mediaUrl);
 
       } else if (msgType === 'document') {
         mediaId = message.document.id;
@@ -125,27 +121,23 @@ exports.handler = async (event) => {
 
       } else if (msgType === 'video') {
         mediaId = message.video.id;
-        messageContent = null;
         mediaType = 'video';
         const r = await downloadAndStore(mediaId, customerPhone, 'video/mp4');
         mediaUrl = r.url;
 
       } else if (msgType === 'audio') {
         mediaId = message.audio.id;
-        messageContent = null;
         mediaType = 'audio';
         const r = await downloadAndStore(mediaId, customerPhone, 'audio/ogg');
         mediaUrl = r.url;
 
       } else if (msgType === 'sticker') {
         mediaId = message.sticker.id;
-        messageContent = null;
         mediaType = 'image';
         const r = await downloadAndStore(mediaId, customerPhone, 'image/webp');
         mediaUrl = r.url;
       }
 
-      // ── Trouver le client ─────────────────────────────────────────────────
       const { data: client } = await supabase
         .from('clients')
         .select('id')
@@ -166,6 +158,7 @@ exports.handler = async (event) => {
         }], { onConflict: 'wa_message_id' });
 
         if (insertErr) console.error('Insert error:', insertErr.message);
+        else console.log('Message inséré OK, type:', msgType);
       } else {
         console.warn('Client not found for phone_number_id:', phoneId);
       }
