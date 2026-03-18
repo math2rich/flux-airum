@@ -89,6 +89,21 @@ exports.handler = async (event) => {
       }
 
       const value = data.entry?.[0]?.changes?.[0]?.value;
+
+      // ── Statuts de livraison/lecture (sent → delivered → read) ────────────
+      if (value?.statuses) {
+        for (const status of value.statuses) {
+          const { id: waMessageId, status: waStatus } = status;
+          // sent | delivered | read | failed
+          if (['delivered', 'read', 'failed'].includes(waStatus)) {
+            await supabase.from('messages')
+              .update({ wa_status: waStatus })
+              .eq('wa_message_id', waMessageId);
+          }
+        }
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
       if (!value?.messages) {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
