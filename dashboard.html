@@ -669,6 +669,35 @@ body {
   max-width: 280px;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
+
+/* ═══ CONFIRM MODAL ═══ */
+.confirm-modal {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.confirm-box {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r);
+  padding: 24px 20px;
+  width: 100%; max-width: 320px;
+  display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+}
+.confirm-title {
+  font-family: var(--font-mono); font-size: .7rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--text);
+}
+.confirm-filename {
+  font-family: var(--font-mono); font-size: .75rem;
+  color: var(--accent); word-break: break-all;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 8px 10px;
+}
+.confirm-actions { display: flex; gap: 8px; }
+.confirm-actions button { flex: 1; }
 </style>
 </head>
 <body>
@@ -791,6 +820,18 @@ body {
 </main>
 
 <div class="toast" id="toast"></div>
+
+<!-- CONFIRM SEND FILE -->
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-box">
+    <div class="confirm-title">Envoyer ce fichier ?</div>
+    <div class="confirm-filename" id="confirmFileName"></div>
+    <div class="confirm-actions">
+      <button onclick="closeConfirmModal()" class="btn-ghost">Annuler</button>
+      <button onclick="confirmSendFile()" class="btn-primary"><span>Envoyer</span></button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 <script>
@@ -1129,6 +1170,12 @@ async function handleSendMessage() {
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content })
     });
     if (!res.ok) throw new Error();
+    // Remplacer le tempId par le vrai wa_message_id pour éviter les doublons realtime
+    const json = await res.json();
+    if (json.messageId) {
+      const msg = allMessages.find(m => m.wa_message_id === tempId);
+      if (msg) msg.wa_message_id = json.messageId;
+    }
   } catch {
     showToast(t('error'), '⚠️');
     allMessages = allMessages.filter(m => m.wa_message_id !== tempId);
@@ -1137,11 +1184,28 @@ async function handleSendMessage() {
 }
 
 /* ══════════════════ FILE UPLOAD ══════════════════ */
-async function handleFileUpload(inputEl) {
+// Confirmation avant envoi
+function handleFileUpload(inputEl) {
   const file = inputEl.files[0];
   if (!file || !selectedPhone) return;
-  showToast(t('uploading'), '⏳');
 
+  const isImage = file.type.startsWith('image/');
+  const label = isImage ? '🖼 ' + file.name : '📄 ' + file.name;
+
+  // Afficher modale de confirmation
+  document.getElementById('confirmFileName').textContent = label;
+  document.getElementById('confirmModal').style.display = 'flex';
+
+  // Stocker le fichier en attente
+  window._pendingFile = { file, inputEl };
+}
+
+async function confirmSendFile() {
+  closeConfirmModal();
+  const { file, inputEl } = window._pendingFile || {};
+  if (!file) return;
+
+  showToast(t('uploading'), '⏳');
   const ext = file.name.split('.').pop().toLowerCase();
   const path = `chat-media/${selectedPhone}/${Date.now()}.${ext}`;
 
@@ -1157,14 +1221,29 @@ async function handleFileUpload(inputEl) {
     allMessages.push({ wa_message_id: tempId, customer_phone: selectedPhone, content: '', media_url: publicUrl, media_type: mediaType, direction: 'outbound', created_at: new Date().toISOString() });
     renderMessages(); renderContacts();
 
-    await fetch('/api/send-message', {
+    const res = await fetch('/api/send-message', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl, mediaType })
     });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.messageId) {
+        const msg = allMessages.find(m => m.wa_message_id === tempId);
+        if (msg) msg.wa_message_id = json.messageId;
+      }
+    }
     showToast(t('uploaded'), '✅');
   } catch (err) {
     console.error(err); showToast(t('error'), '❌');
-  } finally { inputEl.value = ''; }
+  } finally { inputEl.value = ''; window._pendingFile = null; }
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').style.display = 'none';
+  if (window._pendingFile) {
+    window._pendingFile.inputEl.value = '';
+    window._pendingFile = null;
+  }
 }
 
 /* ══════════════════ FILTER ══════════════════ */
