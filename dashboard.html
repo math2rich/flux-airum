@@ -375,23 +375,24 @@
             flex-direction: column;
             animation: fadeUp .18s ease-out both;
         }
+        .msg-wrap.out { align-items: flex-end; }
+        .msg-wrap.in  { align-items: flex-start; }
 
         .msg-bubble {
-            max-width: 72%;
-            padding: 8px 12px;
+            display: inline-block;
+            max-width: 75%;
+            padding: 7px 11px;
             font-size: .84rem;
             line-height: 1.45;
             border-radius: 14px;
             white-space: pre-wrap;
             word-break: break-word;
-            position: relative;
         }
 
         .msg-bubble.out {
             background: var(--msg-out);
             border: 1px solid rgba(34,197,94,.15);
             border-bottom-right-radius: 4px;
-            align-self: flex-end;
             color: #d4f7e1;
         }
 
@@ -399,15 +400,21 @@
             background: var(--msg-in);
             border: 1px solid var(--border);
             border-bottom-left-radius: 4px;
-            align-self: flex-start;
             color: var(--text);
         }
 
+        /* Bulle image : pas de padding autour */
+        .msg-bubble.img-only {
+            padding: 3px;
+            background: transparent;
+            border: none;
+        }
+
         .msg-time {
-            font-size: .62rem;
+            font-size: .6rem;
             color: var(--muted);
-            margin-top: 3px;
-            padding: 0 4px;
+            margin-top: 2px;
+            padding: 0 3px;
         }
 
         .msg-media { border-radius: var(--r-sm); overflow: hidden; line-height: 0; }
@@ -1135,16 +1142,19 @@ function renderMessages() {
         const time = new Date(m.created_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
         const hasContent = m.content && m.content.trim();
 
-        // If no media and no content — skip rendering this message
+        // Skip completely if nothing to show
         if (!media && !hasContent) return '';
 
+        const dir = out ? 'out' : 'in';
+        const imgOnly = media && !hasContent;
+
         return `
-            <div class="msg-wrap" style="align-items:${out ? 'flex-end' : 'flex-start'}">
-                <div class="msg-bubble ${out ? 'out' : 'in'}" ${media && !hasContent ? 'style="padding:4px;"' : ''}>
+            <div class="msg-wrap ${dir}">
+                <div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}">
                     ${media}
                     ${hasContent ? `<span>${escapeHTML(m.content)}</span>` : ''}
                 </div>
-                <div class="msg-time" style="align-self:${out ? 'flex-end' : 'flex-start'}">${time}</div>
+                <div class="msg-time">${time}</div>
             </div>`;
     }).join('');
 
