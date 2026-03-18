@@ -757,6 +757,123 @@ body {
 }
 .confirm-actions { display: flex; gap: 8px; }
 .confirm-actions button { flex: 1; }
+
+/* ═══ SEARCH GLOBAL ═══ */
+.search-modal {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 60px 20px 20px;
+}
+.search-box {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r);
+  width: 100%; max-width: 560px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0,0,0,.9);
+  overflow: hidden;
+}
+.search-input-wrap {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.search-input-wrap input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text); font-family: var(--font-mono); font-size: .9rem;
+}
+.search-input-wrap input::placeholder { color: var(--text-sub); }
+.search-results { max-height: 400px; overflow-y: auto; }
+.search-result-item {
+  padding: 11px 16px; cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+}
+.search-result-item:hover { background: var(--surface-2); }
+.search-result-name { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+.search-result-msg  { font-size: .78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-result-msg mark { background: transparent; color: var(--text); font-weight: 600; }
+.search-empty { padding: 24px; text-align: center; font-family: var(--font-mono); font-size: .7rem; color: var(--text-sub); letter-spacing: 1px; }
+
+/* ═══ STATS PANEL ═══ */
+.stats-modal {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.stats-box {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r);
+  width: 100%; max-width: 520px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.9);
+  overflow: hidden;
+}
+.stats-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.stats-header h3 { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+.stat-cell {
+  background: var(--surface); padding: 20px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-value { font-family: var(--font-display); font-size: 1.8rem; color: var(--accent); line-height: 1; }
+.stat-label { font-family: var(--font-mono); font-size: .58rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+.stat-sub   { font-size: .7rem; color: var(--text-sub); margin-top: 2px; }
+
+/* ═══ REMINDER MODAL ═══ */
+.reminder-modal {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.reminder-box {
+  background: var(--surface); border: 1px solid var(--border-hi);
+  border-radius: var(--r); width: 100%; max-width: 340px;
+  padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+}
+.reminder-box h3 { font-family: var(--font-mono); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.reminder-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.preset-btn {
+  padding: 5px 10px; border-radius: var(--r);
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text-muted); font-family: var(--font-mono); font-size: .62rem; font-weight: 700;
+  cursor: pointer; transition: .15s;
+}
+.preset-btn:hover, .preset-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* ═══ ASSIGN MODAL ═══ */
+.assign-modal {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.assign-box {
+  background: var(--surface); border: 1px solid var(--border-hi);
+  border-radius: var(--r); width: 100%; max-width: 320px;
+  padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+}
+.assign-box h3 { font-family: var(--font-mono); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ═══ REMINDER BADGE in contact list ═══ */
+.reminder-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #f59e0b; flex-shrink: 0;
+}
+
+/* ═══ ARCHIVED indicator ═══ */
+.archived-label {
+  font-family: var(--font-mono); font-size: .55rem; color: var(--text-sub);
+  letter-spacing: .5px; text-transform: uppercase; padding: 1px 5px;
+  border: 1px solid var(--border); border-radius: 3px;
+}
 </style>
 </head>
 <body>
@@ -812,6 +929,14 @@ body {
     </div>
   </div>
 
+  <div>
+    <label class="panel-label" style="padding:0 16px;">Actions</label>
+    <div style="padding:0 16px 12px;display:flex;gap:6px;flex-wrap:wrap;">
+      <button onclick="toggleArchive()" id="btnArchive" class="action-link link-map" style="font-size:.6rem;">📦 Archiver</button>
+      <button onclick="openReminderModal()" class="action-link link-map" style="font-size:.6rem;">⏰ Rappel</button>
+      <button onclick="openAssignModal()" class="action-link link-map" style="font-size:.6rem;">👤 Assigner</button>
+    </div>
+  </div>
   <div style="padding:12px 16px;border-top:1px solid var(--border);">
     <button id="t-saveBtn" onclick="saveFullContactInfo()" class="btn-primary"><span>Sauvegarder</span></button>
   </div>
@@ -857,7 +982,11 @@ body {
       </button>
       <div class="chat-title" id="chatTitle">—</div>
     </div>
-    <button id="btnContactInfo" onclick="openPanel()" class="btn-info" style="display:none;">i</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button onclick="openStatsModal()" class="btn-info" title="Stats">📊</button>
+      <button onclick="openSearchModal()" class="btn-info" title="Recherche globale (Ctrl+K)">🔍</button>
+      <button id="btnContactInfo" onclick="openPanel()" class="btn-info" style="display:none;">i</button>
+    </div>
   </header>
 
   <!-- Empty state -->
@@ -901,6 +1030,109 @@ body {
     <div style="display:flex;gap:8px;">
       <button onclick="closeCampaignModal()" class="btn-ghost" style="flex:1;">Annuler</button>
       <button id="campaignSubmitBtn" onclick="submitCampaign()" class="btn-primary" style="flex:2;"><span>Envoyer la demande</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH GLOBAL -->
+<div class="search-modal" id="searchModal" onclick="if(event.target===this)closeSearchModal()">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span style="color:var(--text-muted);font-size:.9rem;">🔍</span>
+      <input type="text" id="globalSearchInput" placeholder="Rechercher dans tous les messages..." oninput="doGlobalSearch(this.value)" autofocus>
+      <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-sub);">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">Tapez pour rechercher</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-modal" id="statsModal" onclick="if(event.target===this)closeStatsModal()">
+  <div class="stats-box">
+    <div class="stats-header">
+      <h3>📊 Statistiques — 7 derniers jours</h3>
+      <button onclick="closeStatsModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">×</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-sent">—</div>
+        <div class="stat-label">Messages envoyés</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-recv">—</div>
+        <div class="stat-label">Messages reçus</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-contacts">—</div>
+        <div class="stat-label">Contacts actifs</div>
+        <div class="stat-sub" id="stat-contacts-sub"></div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-rate">—</div>
+        <div class="stat-label">Taux de réponse</div>
+        <div class="stat-sub">contacts ayant répondu</div>
+      </div>
+    </div>
+    <div style="padding:16px 20px;border-top:1px solid var(--border);">
+      <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-sub);letter-spacing:.5px;">TOP CONTACTS CE MOIS</div>
+      <div id="stat-top" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REMINDER -->
+<div class="reminder-modal" id="reminderModal" onclick="if(event.target===this)closeReminderModal()">
+  <div class="reminder-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>⏰ Poser un rappel</h3>
+      <button onclick="closeReminderModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">×</button>
+    </div>
+    <div id="reminderContactName" style="font-family:var(--font-mono);font-size:.75rem;color:var(--accent);"></div>
+    <div>
+      <div class="panel-label" style="margin-bottom:8px;">Délai rapide</div>
+      <div class="reminder-presets">
+        <button class="preset-btn" onclick="setReminderPreset(1)">Demain</button>
+        <button class="preset-btn" onclick="setReminderPreset(3)">3 jours</button>
+        <button class="preset-btn" onclick="setReminderPreset(7)">1 semaine</button>
+        <button class="preset-btn" onclick="setReminderPreset(14)">2 semaines</button>
+        <button class="preset-btn" onclick="setReminderPreset(30)">1 mois</button>
+      </div>
+    </div>
+    <div>
+      <div class="panel-label">Ou choisir une date</div>
+      <input type="datetime-local" id="reminderDate" class="panel-input">
+    </div>
+    <div>
+      <div class="panel-label">Note (optionnel)</div>
+      <input type="text" id="reminderNote" class="panel-input" placeholder="Ex: Relancer pour devis...">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="closeReminderModal()" class="btn-ghost" style="flex:1;">Annuler</button>
+      <button onclick="saveReminder()" class="btn-primary" style="flex:2;"><span>Enregistrer</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIGN -->
+<div class="assign-modal" id="assignModal" onclick="if(event.target===this)closeAssignModal()">
+  <div class="assign-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>👤 Assigner à</h3>
+      <button onclick="closeAssignModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">×</button>
+    </div>
+    <div>
+      <div class="panel-label">Email du collaborateur</div>
+      <input type="email" id="assignEmail" class="panel-input" placeholder="collaborateur@email.com">
+    </div>
+    <div>
+      <div class="panel-label">Note</div>
+      <input type="text" id="assignNote" class="panel-input" placeholder="Ex: À rappeler ce soir...">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="closeAssignModal()" class="btn-ghost" style="flex:1;">Annuler</button>
+      <button onclick="saveAssign()" class="btn-primary" style="flex:2;"><span>Assigner</span></button>
     </div>
   </div>
 </div>
@@ -1138,9 +1370,11 @@ function renderContacts() {
 
   const list = Object.values(map).sort((a, b) => new Date(b.time) - new Date(a.time));
 
-  // Appliquer filtre tag
-  const filtered = activeTagFilter === 'all' ? list : list.filter(c => {
+  // Appliquer filtre tag + masquer archivés
+  const filtered = list.filter(c => {
     const info = contactNotes[c.phone];
+    if (info?.archived) return false; // masquer archivés
+    if (activeTagFilter === 'all') return true;
     return info?.tag === activeTagFilter;
   });
 
@@ -1150,14 +1384,19 @@ function renderContacts() {
     const info = contactNotes[c.phone];
     const name = info?.contact_name || fmtPhone(c.phone);
     const tagBadge = info?.tag && info.tag !== 'new' ? `<span style="font-size:.65rem;opacity:.7;">${tagEmoji[info.tag] || ''}</span>` : '';
+    const hasReminder = reminders[c.phone] && !reminders[c.phone].fired;
+    const assignedTo  = info?.assigned_to ? `<span style="font-size:.55rem;color:var(--text-sub);">👤</span>` : '';
     return `
       <div class="contact-item ${selectedPhone === c.phone ? 'active' : ''}" onclick="selectContact('${c.phone}')">
         <div class="avatar">${name.charAt(0).toUpperCase()}</div>
         <div class="contact-info">
-          <div class="contact-name" style="display:flex;align-items:center;gap:4px;">${escapeHTML(name)}${tagBadge}</div>
+          <div class="contact-name" style="display:flex;align-items:center;gap:4px;">${escapeHTML(name)}${tagBadge}${assignedTo}</div>
           <div class="contact-preview">${escapeHTML(c.last)}</div>
         </div>
-        ${c.unread > 0 ? `<div class="badge">${c.unread}</div>` : ''}
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          ${c.unread > 0 ? `<div class="badge">${c.unread}</div>` : ''}
+          ${hasReminder ? '<div class="reminder-dot" title="Rappel actif"></div>' : ''}
+        </div>
       </div>`;
   }).join('');
 }
@@ -1267,6 +1506,9 @@ function openPanel() {
     mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
   } else { mapsBtn.style.display = 'none'; }
   selectTag(info?.tag || 'new');
+  // Mettre à jour bouton archive
+  const archiveBtn = document.getElementById('btnArchive');
+  if (archiveBtn) archiveBtn.textContent = info?.archived ? '📂 Désarchiver' : '📦 Archiver';
   document.getElementById('contactPanel').classList.add('open');
   document.getElementById('overlay').classList.add('show');
 }
@@ -1459,10 +1701,232 @@ function filterContacts() {
   });
 }
 
+/* ══════════════════ SEARCH GLOBAL ══════════════════ */
+function openSearchModal() {
+  document.getElementById('searchModal').style.display = 'flex';
+  setTimeout(() => document.getElementById('globalSearchInput').focus(), 50);
+}
+function closeSearchModal() {
+  document.getElementById('searchModal').style.display = 'none';
+  document.getElementById('globalSearchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '<div class="search-empty">Tapez pour rechercher</div>';
+}
+
+function doGlobalSearch(term) {
+  const q = term.trim().toLowerCase();
+  const el = document.getElementById('searchResults');
+  if (q.length < 2) {
+    el.innerHTML = '<div class="search-empty">Tapez au moins 2 caractères</div>';
+    return;
+  }
+  const results = allMessages.filter(m =>
+    m.content && m.content.toLowerCase().includes(q)
+  ).slice(-50).reverse(); // 50 résultats max, plus récents en premier
+
+  if (!results.length) {
+    el.innerHTML = '<div class="search-empty">Aucun résultat</div>';
+    return;
+  }
+
+  const locale = currentLang === 'fr' ? 'fr-FR' : 'en-US';
+  el.innerHTML = results.map(m => {
+    const info = contactNotes[m.customer_phone];
+    const name = info?.contact_name || fmtPhone(m.customer_phone);
+    const highlighted = escapeHTML(m.content).replace(
+      new RegExp(escapeHTML(q), 'gi'),
+      s => `<mark>${s}</mark>`
+    );
+    const date = new Date(m.created_at).toLocaleDateString(locale, { day:'numeric', month:'short' });
+    return `
+      <div class="search-result-item" onclick="closeSearchModal();selectContact('${m.customer_phone}')">
+        <div class="search-result-name">${escapeHTML(name)} · <span style="color:var(--text-sub);font-weight:400;">${date}</span></div>
+        <div class="search-result-msg">${highlighted}</div>
+      </div>`;
+  }).join('');
+}
+
+// Ctrl+K / Cmd+K pour ouvrir
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearchModal(); }
+  if (e.key === 'Escape') { closeSearchModal(); closeStatsModal(); closeReminderModal(); closeAssignModal(); }
+});
+
+/* ══════════════════ STATS ══════════════════ */
+function openStatsModal() {
+  computeStats();
+  document.getElementById('statsModal').style.display = 'flex';
+}
+function closeStatsModal() {
+  document.getElementById('statsModal').style.display = 'none';
+}
+
+function computeStats() {
+  const now = Date.now();
+  const cutoff = now - 7 * 24 * 60 * 60 * 1000; // 7 jours
+
+  const recent = allMessages.filter(m => new Date(m.created_at).getTime() > cutoff);
+  const sent = recent.filter(m => m.direction === 'outbound').length;
+  const recv = recent.filter(m => m.direction === 'inbound').length;
+
+  // Contacts actifs = ont envoyé ou reçu un message ce mois
+  const activePhones = new Set(recent.map(m => m.customer_phone));
+
+  // Taux de réponse = contacts qui ont répondu (inbound) / contacts contactés (outbound)
+  const contacted = new Set(recent.filter(m => m.direction === 'outbound').map(m => m.customer_phone));
+  const replied   = new Set(recent.filter(m => m.direction === 'inbound').map(m => m.customer_phone));
+  const rate = contacted.size > 0 ? Math.round((replied.size / contacted.size) * 100) : 0;
+
+  document.getElementById('stat-sent').textContent     = sent;
+  document.getElementById('stat-recv').textContent     = recv;
+  document.getElementById('stat-contacts').textContent = activePhones.size;
+  document.getElementById('stat-contacts-sub').textContent = `dont ${replied.size} ont répondu`;
+  document.getElementById('stat-rate').textContent     = rate + '%';
+
+  // Top 5 contacts par volume de messages
+  const volMap = {};
+  recent.forEach(m => { volMap[m.customer_phone] = (volMap[m.customer_phone] || 0) + 1; });
+  const top5 = Object.entries(volMap).sort((a,b) => b[1]-a[1]).slice(0,5);
+  document.getElementById('stat-top').innerHTML = top5.map(([phone, count]) => {
+    const name = contactNotes[phone]?.contact_name || fmtPhone(phone);
+    const pct = Math.round((count / (sent + recv)) * 100);
+    return `
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="font-family:var(--font-mono);font-size:.7rem;color:var(--text);min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(name)}</div>
+        <div style="flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;">
+          <div style="width:${pct}%;height:100%;background:var(--accent);"></div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);">${count}</div>
+      </div>`;
+  }).join('');
+}
+
+/* ══════════════════ ARCHIVE ══════════════════ */
+async function toggleArchive() {
+  if (!selectedPhone) return;
+  const info = contactNotes[selectedPhone];
+  const isArchived = info?.archived || false;
+  const { error } = await _sb.from('contact_notes').upsert({
+    client_id: currentClient.id,
+    customer_phone: selectedPhone,
+    archived: !isArchived,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'client_id,customer_phone' });
+
+  if (!error) {
+    await loadContactNotes();
+    renderContacts();
+    document.getElementById('btnArchive').textContent = isArchived ? '📦 Archiver' : '📂 Désarchiver';
+    showToast(isArchived ? 'Conversation restaurée' : 'Conversation archivée', '📦');
+  }
+}
+
+/* ══════════════════ RAPPELS ══════════════════ */
+let reminders = JSON.parse(localStorage.getItem('fx-reminders') || '{}');
+
+function openReminderModal() {
+  if (!selectedPhone) return;
+  const info = contactNotes[selectedPhone];
+  document.getElementById('reminderContactName').textContent =
+    info?.contact_name || fmtPhone(selectedPhone);
+  // Pré-remplir si rappel existant
+  const existing = reminders[selectedPhone];
+  if (existing) {
+    document.getElementById('reminderDate').value = existing.date || '';
+    document.getElementById('reminderNote').value = existing.note || '';
+  } else {
+    document.getElementById('reminderDate').value = '';
+    document.getElementById('reminderNote').value = '';
+  }
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('reminderModal').style.display = 'flex';
+}
+function closeReminderModal() {
+  document.getElementById('reminderModal').style.display = 'none';
+}
+
+function setReminderPreset(days) {
+  const d = new Date(Date.now() + days * 86400000);
+  d.setHours(9, 0, 0, 0);
+  // Format datetime-local : YYYY-MM-DDTHH:MM
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('reminderDate').value =
+    `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T09:00`;
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function saveReminder() {
+  const date = document.getElementById('reminderDate').value;
+  const note = document.getElementById('reminderNote').value.trim();
+  if (!date) { showToast('Choisissez une date', '⚠️'); return; }
+
+  reminders[selectedPhone] = { date, note, phone: selectedPhone };
+  localStorage.setItem('fx-reminders', JSON.stringify(reminders));
+  scheduleReminderCheck();
+  closeReminderModal();
+  renderContacts();
+  showToast('Rappel enregistré', '⏰');
+}
+
+function scheduleReminderCheck() {
+  clearInterval(window._reminderInterval);
+  window._reminderInterval = setInterval(checkReminders, 60000);
+  checkReminders();
+}
+
+function checkReminders() {
+  const now = Date.now();
+  Object.entries(reminders).forEach(([phone, r]) => {
+    if (!r.date) return;
+    const due = new Date(r.date).getTime();
+    if (due <= now && !r.fired) {
+      reminders[phone].fired = true;
+      localStorage.setItem('fx-reminders', JSON.stringify(reminders));
+      const name = contactNotes[phone]?.contact_name || fmtPhone(phone);
+      showToast(`Rappel : ${name}${r.note ? ' — ' + r.note : ''}`, '⏰');
+      sendPushNotification(`Rappel : ${name}`, r.note || 'Il est temps de relancer ce contact');
+    }
+  });
+}
+
+/* ══════════════════ ASSIGN ══════════════════ */
+function openAssignModal() {
+  if (!selectedPhone) return;
+  const info = contactNotes[selectedPhone];
+  document.getElementById('assignEmail').value = info?.assigned_to || '';
+  document.getElementById('assignNote').value  = info?.assign_note || '';
+  document.getElementById('assignModal').style.display = 'flex';
+}
+function closeAssignModal() {
+  document.getElementById('assignModal').style.display = 'none';
+}
+
+async function saveAssign() {
+  const email = document.getElementById('assignEmail').value.trim();
+  const note  = document.getElementById('assignNote').value.trim();
+  if (!email) { showToast('Entrez un email', '⚠️'); return; }
+
+  const { error } = await _sb.from('contact_notes').upsert({
+    client_id: currentClient.id,
+    customer_phone: selectedPhone,
+    assigned_to: email,
+    assign_note: note,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'client_id,customer_phone' });
+
+  if (!error) {
+    await loadContactNotes();
+    closeAssignModal();
+    showToast(`Assigné à ${email}`, '👤');
+    renderContacts();
+  } else { showToast('Erreur', '❌'); }
+}
+
 /* ══════════════════ BOOT ══════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   loadClientData();
   requestNotificationPermission();
+  scheduleReminderCheck();
 });
 </script>
 </body>
