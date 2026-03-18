@@ -1,3 +1,6 @@
+# 0. Protection admin — redirige vers login si pas connecté (protection URL)
+/admin.html  /login.html  401
+
 # 1. Priorité absolue : Laisser passer les fonctions et l'API sans redirection
 /.netlify/functions/* /.netlify/functions/:splat  200
 /api/* /.netlify/functions/:splat  200
