@@ -670,6 +670,40 @@ body {
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+/* ═══ CAMPAIGN MODAL ═══ */
+.campaign-modal {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.campaign-box {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r);
+  padding: 24px 20px;
+  width: 100%; max-width: 380px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8);
+}
+.campaign-box h3 {
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--text);
+}
+.campaign-box p {
+  font-size: .78rem; color: var(--text-muted); text-align: left; margin: 0;
+}
+.campaign-textarea {
+  width: 100%; min-height: 100px; resize: vertical;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r); color: var(--text);
+  font-family: var(--font-body); font-size: .82rem;
+  padding: 10px 12px; outline: none;
+  transition: border-color .15s;
+}
+.campaign-textarea:focus { border-color: var(--accent); }
+.campaign-textarea::placeholder { color: var(--text-sub); }
+
 /* ═══ CONFIRM MODAL ═══ */
 .confirm-modal {
   position: fixed; inset: 0; z-index: 9000;
@@ -821,6 +855,24 @@ body {
 
 <div class="toast" id="toast"></div>
 
+<!-- CAMPAIGN MODAL -->
+<div class="campaign-modal" id="campaignModal">
+  <div class="campaign-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>📢 Demande de campagne</h3>
+      <button onclick="closeCampaignModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;line-height:1;">×</button>
+    </div>
+    <p>Décrivez votre campagne (cible, objectif, message souhaité) et nous vous recontactons sous 24h.</p>
+    <form id="campaignForm" onsubmit="return false;">
+      <textarea class="campaign-textarea" id="campaignDesc" placeholder="Ex: Réactiver les clients de la clinique qui n'ont pas eu de rendez-vous depuis 6 mois…"></textarea>
+    </form>
+    <div style="display:flex;gap:8px;">
+      <button onclick="closeCampaignModal()" class="btn-ghost" style="flex:1;">Annuler</button>
+      <button id="campaignSubmitBtn" onclick="submitCampaign()" class="btn-primary" style="flex:2;"><span>Envoyer la demande</span></button>
+    </div>
+  </div>
+</div>
+
 <!-- CONFIRM SEND FILE -->
 <div class="confirm-modal" id="confirmModal">
   <div class="confirm-box">
@@ -834,6 +886,8 @@ body {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('EKhc1K4Wusr3mE9uu');</script>
 <script>
 /* ══════════════════ THEME ══════════════════ */
 function toggleTheme() {
@@ -957,7 +1011,46 @@ function startSessionTimer() {
 }
 
 async function handleLogout() { await _sb.auth.signOut(); localStorage.clear(); window.location.href = '/login.html'; }
-function requestCampaign() { showToast('Bientôt disponible', '🚀'); }
+function requestCampaign() {
+  document.getElementById('campaignModal').style.display = 'flex';
+}
+function closeCampaignModal() {
+  document.getElementById('campaignModal').style.display = 'none';
+  document.getElementById('campaignForm').reset();
+}
+async function submitCampaign() {
+  const desc = document.getElementById('campaignDesc').value.trim();
+  if (!desc) { showToast('Décrivez votre campagne', '⚠️'); return; }
+
+  const btn = document.getElementById('campaignSubmitBtn');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Envoi…';
+
+  const clientName = currentClient?.business_name || user?.email || 'Client';
+  const clientEmail = user?.email || '';
+
+  try {
+    await emailjs.send(
+      'service_ruq8hl9',   // ← remplacez par votre Service ID EmailJS
+      'template_j403bgr',   // ← remplacez par votre Template ID EmailJS
+      {
+        from_name:    clientName,
+        from_email:   clientEmail,
+        campaign_desc: desc,
+        to_email:     'contact@fluxairum.com',
+        date: new Date().toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' })
+      }
+    );
+    showToast('Demande envoyée ✓', '📢');
+    closeCampaignModal();
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    showToast('Erreur envoi', '❌');
+  } finally {
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'Envoyer la demande';
+  }
+}
 function showSidebar() { document.getElementById('sidebar').classList.remove('hidden'); }
 
 /* ══════════════════ DATA ══════════════════ */
@@ -994,10 +1087,20 @@ async function loadContactNotes() {
 function renderContacts() {
   const map = {};
   allMessages.forEach(m => {
-    if (!map[m.customer_phone]) map[m.customer_phone] = { phone: m.customer_phone, unread: 0, last: '', time: null };
+    if (!map[m.customer_phone]) map[m.customer_phone] = { phone: m.customer_phone, unread: 0, last: '', time: null, lastOutbound: null };
     map[m.customer_phone].last = m.content || (m.media_url ? '📎 Média' : '');
     map[m.customer_phone].time = m.created_at;
-    if (m.direction === 'inbound' && !m.is_read) map[m.customer_phone].unread++;
+    // Garder trace du dernier message outbound envoyé
+    if (m.direction === 'outbound') map[m.customer_phone].lastOutbound = m.created_at;
+  });
+
+  // 2ème passe : compter uniquement les inbound non lus APRÈS le dernier outbound
+  allMessages.forEach(m => {
+    if (m.direction !== 'inbound' || m.is_read) return;
+    const c = map[m.customer_phone];
+    // Si on a répondu après ce message → pas unread
+    if (c.lastOutbound && c.lastOutbound >= m.created_at) return;
+    c.unread++;
   });
 
   const list = Object.values(map).sort((a, b) => new Date(b.time) - new Date(a.time));
