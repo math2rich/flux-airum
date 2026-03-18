@@ -1654,14 +1654,36 @@ function setupRealtime() {
     // Nouveaux messages
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
       if (payload.new.client_id !== currentClient.id) return;
+
+      // 1. Dédup par wa_message_id exact
       if (allMessages.some(m => m.wa_message_id === payload.new.wa_message_id)) return;
+
+      // 2. Pour les outbound : chercher un tempId qui correspond
+      //    (même contenu + même phone + direction outbound + moins de 30s d'écart)
+      if (payload.new.direction === 'outbound') {
+        const newTime = new Date(payload.new.created_at).getTime();
+        const tempIdx = allMessages.findIndex(m =>
+          m.wa_message_id?.startsWith('temp-') &&
+          m.customer_phone === payload.new.customer_phone &&
+          m.direction === 'outbound' &&
+          m.content === payload.new.content &&
+          Math.abs(new Date(m.created_at).getTime() - newTime) < 30000
+        );
+        if (tempIdx !== -1) {
+          // Remplacer le temp par le vrai message
+          allMessages[tempIdx] = { ...allMessages[tempIdx], ...payload.new };
+          if (payload.new.customer_phone === selectedPhone) renderMessages();
+          renderContacts();
+          return;
+        }
+      }
+
       allMessages.push(payload.new);
       const msgTime = new Date(payload.new.created_at).getTime();
       if (msgTime > sessionStart && payload.new.direction === 'inbound') {
         sfx.play().catch(() => {});
         const name = contactNotes[payload.new.customer_phone]?.contact_name || fmtPhone(payload.new.customer_phone);
         showToast(`${t('msgFrom')} ${name}`, '💬');
-        // Notification push navigateur
         sendPushNotification(name, payload.new.content || '📎 Média');
       }
       if (payload.new.customer_phone === selectedPhone) renderMessages();
