@@ -20,61 +20,17 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
   <link rel="canonical" href="https://www.fluxairum.com/">
-
-  <!-- ═══════════════════════════════════
-       JSON-LD : SoftwareApplication + Organization + FAQ
-  ═══════════════════════════════════ -->
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@graph":[
-      {
-        "@type":"SoftwareApplication",
-        "name":"Fluxairum",
-        "applicationCategory":"BusinessApplication",
-        "operatingSystem":"Web",
-        "description":"Plateforme d'automatisation WhatsApp pour la réactivation de clients dormants des PME françaises. Infrastructure de rétention client conforme RGPD sur API Meta officielle.",
-        "url":"https://www.fluxairum.com",
-        "offers":{
-          "@type":"AggregateOffer",
-          "lowPrice":"147",
-          "highPrice":"1190",
-          "priceCurrency":"EUR"
-        },
-        "aggregateRating":{
-          "@type":"AggregateRating",
-          "ratingValue":"5",
-          "reviewCount":"3"
-        },
-        "featureList":["WhatsApp Business API officielle","Séquences automatisées J+1 à M+24","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure par secteur","Rapport mensuel de performance"]
-      },
-      {
-        "@type":"Organization",
-        "name":"Fluxairum",
-        "url":"https://www.fluxairum.com",
-        "telephone":"+33649454532",
-        "email":"contact@fluxairum.com",
-        "founder":{"@type":"Person","name":"Mathys Dumillier"},
-        "areaServed":["FR","AU","BE","CH"],
-        "priceRange":"€€",
-        "knowsAbout":["WhatsApp Business API","Customer Retention Automation","CRM Integration","RGPD Compliance","PME Marketing"],
-        "sameAs":["https://www.instagram.com/fluxairum","https://www.linkedin.com/company/fluxairum"]
-      },
-      {
-        "@type":"FAQPage",
-        "mainEntity":[
-          {"@type":"Question","name":"Mes clients ont-ils donné leur accord pour recevoir des messages WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement conforme RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages."}},
-          {"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois."}},
-          {"@type":"Question","name":"Y a-t-il des frais de mise en place ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans le premier mois."}},
-          {"@type":"Question","name":"Comment fonctionne la garantie résultat ?","acceptedAnswer":{"@type":"Answer","text":"Si aucun client ne répond positivement dans les 60 premiers jours, le 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides."}}
-        ]
-      }
+      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'automatisation WhatsApp pour la réactivation de clients dormants des PME françaises.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"147","highPrice":"1190","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"3"},"featureList":["WhatsApp Business API officielle","Séquences automatisées J+1 à M+24","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure par secteur","Rapport mensuel de performance"]},
+      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH"],"priceRange":"€€"},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mes clients ont-ils donné leur accord pour recevoir des messages WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement conforme RGPD."}},{"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h."}}]}
     ]
   }
   </script>
-
   <style>
-/* ─── VARIABLES ─────────────────────────────── */
 :root {
   --bg:#030303;--surface:#0a0a0a;--surface-2:#0f0f0f;
   --text:#ffffff;--text-muted:#999;--accent:#25D366;
@@ -86,7 +42,6 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-/* ─── HERO ANIMATIONS ─── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
 @keyframes redPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,77,.2);}60%{box-shadow:0 0 20px 4px rgba(255,77,77,.15);}}
 .hero-red{color:#ff4d4d;-webkit-text-fill-color:#ff4d4d;text-shadow:0 0 32px rgba(255,77,77,.25);}
@@ -94,345 +49,161 @@ html{scroll-behavior:smooth;}
 .hero p{animation:fadeUp .65s .12s ease both;}
 .hero>div>div:has(.btn){animation:fadeUp .65s .22s ease both;}
 .cost-counter-wrap{animation:fadeUp .65s .35s ease both,redPulse 3.5s 1s ease-in-out infinite;}
-/* ─── NAV TRANSPARENT → OPAQUE ─── */
 .navbar{background:rgba(3,3,3,0)!important;border-bottom-color:transparent!important;}
 .navbar.scrolled{background:rgba(3,3,3,.97)!important;border-bottom-color:var(--border)!important;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.reveal{transition:none!important;}.hero h1,.hero p,.hero>div>div:has(.btn),.cost-counter-wrap{animation:none!important;}}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
-
-/* ─── BACKGROUNDS ─── */
-.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;
-  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:80px 80px;opacity:.35;pointer-events:none;}
-.bg-glow{position:fixed;top:-20vh;left:-10vw;width:55vw;height:55vw;
-  background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);
-  z-index:-1;filter:blur(80px);pointer-events:none;}
-
-/* ─── LAYOUT ─── */
+.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.35;pointer-events:none;}
+.bg-glow{position:fixed;top:-20vh;left:-10vw;width:55vw;height:55vw;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);z-index:-1;filter:blur(80px);pointer-events:none;}
 .container{max-width:1280px;margin:0 auto;padding:0 56px;}
 .section{padding:112px 0;border-bottom:1px solid var(--border);}
 .text-center{text-align:center;display:flex;flex-direction:column;align-items:center;}
-
-/* ─── TYPOGRAPHY ─── */
-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.8rem);
-   line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:28px;text-align:center;letter-spacing:-1px;}
-h2{font-family:var(--font-display);font-size:clamp(1.2rem,3.5vw,2.2rem);margin-bottom:18px;
-   text-transform:uppercase;text-align:center;letter-spacing:-0.5px;}
-.section-subtitle{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);margin-bottom:12px;
-   text-transform:uppercase;letter-spacing:1px;text-align:center;width:100%;display:block;font-weight:700;}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.8rem);line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:28px;text-align:center;letter-spacing:-1px;}
+h2{font-family:var(--font-display);font-size:clamp(1.2rem,3.5vw,2.2rem);margin-bottom:18px;text-transform:uppercase;text-align:center;letter-spacing:-0.5px;}
+.section-subtitle{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;text-align:center;width:100%;display:block;font-weight:700;}
 p{color:var(--text-muted);font-size:1.05rem;max-width:680px;margin:0 auto 24px;text-align:center;}
-
-/* ─── BUTTONS ─── */
-.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:14px 28px;
-  text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;
-  border-radius:4px;border:1px solid var(--accent);transition:all .25s ease;letter-spacing:1px;
-  position:relative;overflow:hidden;z-index:1;white-space:nowrap;}
-.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:#fff;transition:all .25s ease;z-index:-1;}
+.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:14px 28px;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;border-radius:4px;border:1px solid var(--accent);transition:all .25s ease;letter-spacing:1px;position:relative;overflow:hidden;z-index:1;white-space:nowrap;}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:#fff;transition:all .25s ease;z-index:-1;}
 .btn:hover::before{left:0;}
 .btn:hover{color:#000;border-color:#fff;box-shadow:0 6px 20px var(--accent-glow);}
 .btn-ghost{background:transparent;border-color:#444;color:#fff;}
 .btn-ghost::before{background:#fff;}
 .btn-ghost:hover{color:#000;border-color:#fff;}
 .btn-full{width:100%;text-align:center;display:block;}
-
-/* ─── NAV ─── */
-.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;
-  border-bottom:1px solid var(--border);background:rgba(3,3,3,.95);
-  transition:background .3s,box-shadow .3s;height:var(--nav-h);}
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);background:rgba(3,3,3,.95);transition:background .3s,box-shadow .3s;height:var(--nav-h);}
 .navbar.scrolled{background:rgba(3,3,3,.99);box-shadow:0 4px 24px rgba(0,0,0,.8);}
-.nav-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;
-  height:100%;align-items:center;padding:0 56px;}
-.logo{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;
-  text-decoration:none;letter-spacing:-1px;white-space:nowrap;}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;height:100%;align-items:center;padding:0 56px;}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;text-decoration:none;letter-spacing:-1px;white-space:nowrap;}
 .logo span{color:var(--accent);}
 .nav-links{display:flex;align-items:center;gap:12px;}
-.nav-link-item{font-family:var(--font-mono);font-size:.72rem;color:#888;text-decoration:none;
-  padding:6px 11px;border:1px solid var(--border);border-radius:4px;transition:.2s;white-space:nowrap;}
+.nav-link-item{font-family:var(--font-mono);font-size:.72rem;color:#888;text-decoration:none;padding:6px 11px;border:1px solid var(--border);border-radius:4px;transition:.2s;white-space:nowrap;}
 .nav-link-item:hover{color:var(--accent);border-color:var(--accent);}
-.lang-switch{background:none;border:1px solid var(--border);color:#fff;padding:6px 10px;
-  font-family:var(--font-mono);font-size:.72rem;cursor:pointer;border-radius:4px;transition:.3s;white-space:nowrap;}
+.lang-switch{background:none;border:1px solid var(--border);color:#fff;padding:6px 10px;font-family:var(--font-mono);font-size:.72rem;cursor:pointer;border-radius:4px;transition:.3s;white-space:nowrap;}
 .lang-switch:hover{border-color:var(--accent);color:var(--accent);}
 .nav-cta{padding:9px 18px!important;font-size:.75rem!important;}
-
-/* ─── HERO ─── */
-.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;
-  padding-top:var(--nav-h);position:relative;}
-.tag{font-size:.68rem;color:var(--accent);letter-spacing:3px;font-weight:700;text-transform:uppercase;
-  margin-bottom:22px;display:inline-block;padding:7px 14px;border-radius:50px;border:1px solid var(--accent);}
-
-/* ─── COST COUNTER ─── */
-.cost-counter-wrap{background:rgba(255,77,77,.05);border:1px solid rgba(255,77,77,.25);
-  border-radius:8px;padding:16px 24px;margin:28px auto 0;max-width:580px;text-align:center;}
-.cost-counter-label{font-family:var(--font-mono);font-size:.72rem;color:#ff4d4d;
-  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;display:block;}
-.cost-counter-value{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);
-  color:#ff4d4d;line-height:1;}
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav-h);position:relative;}
+.tag{font-size:.68rem;color:var(--accent);letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:22px;display:inline-block;padding:7px 14px;border-radius:50px;border:1px solid var(--accent);}
+.cost-counter-wrap{background:rgba(255,77,77,.05);border:1px solid rgba(255,77,77,.25);border-radius:8px;padding:16px 24px;margin:28px auto 0;max-width:580px;text-align:center;}
+.cost-counter-label{font-family:var(--font-mono);font-size:.72rem;color:#ff4d4d;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;display:block;}
+.cost-counter-value{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);color:#ff4d4d;line-height:1;}
 .cost-counter-sub{font-size:.75rem;color:#666;margin-top:4px;display:block;}
-
-/* ─── SCROLL ARROW ─── */
-.scroll-arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  cursor:pointer;text-decoration:none;opacity:.5;transition:opacity .3s;}
+.scroll-arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-decoration:none;opacity:.5;transition:opacity .3s;}
 .scroll-arrow:hover{opacity:1;}
-.scroll-arrow span{display:block;width:9px;height:9px;border-right:2px solid var(--accent);
-  border-bottom:2px solid var(--accent);transform:rotate(45deg);animation:bounce 1.4s ease-in-out infinite;}
+.scroll-arrow span{display:block;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);animation:bounce 1.4s ease-in-out infinite;}
 .scroll-arrow span:nth-child(2){animation-delay:.2s;margin-top:-5px;}
 .scroll-arrow span:nth-child(3){animation-delay:.4s;margin-top:-5px;}
-@keyframes bounce{
-  0%,100%{opacity:.2;transform:rotate(45deg) translate(-3px,-3px);}
-  50%{opacity:1;transform:rotate(45deg) translate(3px,3px);}
-}
-
-/* ─── GUARANTEE BANNER ─── */
-.guarantee-banner{background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,rgba(37,211,102,.02) 100%);
-  border:1.5px solid rgba(37,211,102,.35);border-radius:10px;padding:22px 28px;
-  display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:0;}
-
-/* ─── CARDS ─── */
+@keyframes bounce{0%,100%{opacity:.2;transform:rotate(45deg) translate(-3px,-3px);}50%{opacity:1;transform:rotate(45deg) translate(3px,3px);}}
+.guarantee-banner{background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,rgba(37,211,102,.02) 100%);border:1.5px solid rgba(37,211,102,.35);border-radius:10px;padding:22px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:0;}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-top:40px;}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem;margin-top:40px;}
-.card-dark{background:var(--surface);padding:2.8rem 2.2rem;border:1px solid var(--border);
-  text-align:left;border-radius:8px;transition:all .4s cubic-bezier(.2,.8,.2,1);}
-.card-dark:hover{border-color:rgba(37,211,102,.4);transform:translateY(-4px);
-  box-shadow:0 10px 24px rgba(0,0,0,.4);}
+.card-dark{background:var(--surface);padding:2.8rem 2.2rem;border:1px solid var(--border);text-align:left;border-radius:8px;transition:all .4s cubic-bezier(.2,.8,.2,1);}
+.card-dark:hover{border-color:rgba(37,211,102,.4);transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.4);}
 .card-title{font-family:var(--font-mono);font-weight:700;color:#fff;margin-bottom:12px;font-size:1.1rem;}
 .card-dark p{text-align:left;margin-bottom:0;font-size:.95rem;}
-.tech-icon{display:inline-flex;justify-content:center;align-items:center;width:50px;height:50px;
-  background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;
-  color:var(--accent);margin-bottom:22px;}
-
-/* ─── PRICING ─── */
+.tech-icon{display:inline-flex;justify-content:center;align-items:center;width:50px;height:50px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;color:var(--accent);margin-bottom:22px;}
 .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start;margin-top:8px;}
-.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  padding:28px 22px;position:relative;transition:all .35s ease;display:flex;flex-direction:column;}
+.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:28px 22px;position:relative;transition:all .35s ease;display:flex;flex-direction:column;}
 .plan-card:hover{border-color:#444;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4);}
-.plan-card.featured{border-color:var(--accent);
-  background:linear-gradient(180deg,rgba(37,211,102,.06) 0%,var(--surface) 100%);
-  box-shadow:0 20px 48px rgba(0,0,0,.6);}
-.plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
-  background:var(--accent);color:#000;font-size:.65rem;font-weight:800;
-  padding:4px 14px;border-radius:20px;white-space:nowrap;letter-spacing:.5px;}
-.plan-tier{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);
-  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block;}
-.plan-name{font-family:var(--font-display);font-size:1.25rem;color:#fff;
-  margin-bottom:4px;text-transform:uppercase;line-height:1;}
+.plan-card.featured{border-color:var(--accent);background:linear-gradient(180deg,rgba(37,211,102,.06) 0%,var(--surface) 100%);box-shadow:0 20px 48px rgba(0,0,0,.6);}
+.plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-size:.65rem;font-weight:800;padding:4px 14px;border-radius:20px;white-space:nowrap;letter-spacing:.5px;}
+.plan-tier{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block;}
+.plan-name{font-family:var(--font-display);font-size:1.25rem;color:#fff;margin-bottom:4px;text-transform:uppercase;line-height:1;}
 .plan-price{font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1;font-family:var(--font-display);}
 .plan-price span{font-size:.9rem;color:var(--text-muted);font-weight:400;font-family:var(--font-body);}
-.plan-commit-savings{font-family:var(--font-mono);font-size:.72rem;color:#25D366;
-  background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);
-  border-radius:4px;padding:4px 10px;display:inline-block;margin:10px 0 14px;}
+.plan-commit-savings{font-family:var(--font-mono);font-size:.72rem;color:#25D366;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);border-radius:4px;padding:4px 10px;display:inline-block;margin:10px 0 14px;}
 .plan-sub{font-family:var(--font-mono);font-size:.7rem;color:#555;margin-bottom:18px;display:block;line-height:1.5;}
 .plan-features{list-style:none;margin-bottom:20px;flex:1;}
-.plan-features li{border-top:1px solid var(--border);padding:10px 0;font-size:.87rem;
-  color:#ccc;display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
+.plan-features li{border-top:1px solid var(--border);padding:10px 0;font-size:.87rem;color:#ccc;display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
 .plan-features li::before{content:'→';color:var(--accent);font-family:var(--font-mono);flex-shrink:0;}
-.omnichannel-pack{background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);
-  border-radius:6px;padding:12px 14px;margin:14px 0;}
-.omni-label{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);
-  text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block;}
-.omni-row{display:flex;justify-content:space-between;align-items:center;
-  padding:5px 0;border-top:1px solid rgba(255,255,255,.05);}
+.omnichannel-pack{background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);border-radius:6px;padding:12px 14px;margin:14px 0;}
+.omni-label{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block;}
+.omni-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid rgba(255,255,255,.05);}
 .omni-row:first-of-type{border-top:none;}
 .omni-channel{font-size:.8rem;color:#bbb;}
 .omni-price{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);}
-.omni-total{display:flex;justify-content:space-between;align-items:center;
-  margin-top:8px;padding-top:8px;border-top:1px solid rgba(37,211,102,.2);}
+.omni-total{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid rgba(37,211,102,.2);}
 .omni-total-label{font-family:var(--font-mono);font-size:.7rem;color:#fff;font-weight:700;}
 .omni-total-price{font-family:var(--font-mono);font-size:.82rem;color:var(--accent);font-weight:700;}
-.enterprise-row{grid-column:1/-1;background:linear-gradient(135deg,rgba(37,211,102,.03) 0%,rgba(255,255,255,.01) 100%);
-  border:1px solid rgba(37,211,102,.22);border-radius:10px;padding:28px 32px;}
+.enterprise-row{grid-column:1/-1;background:linear-gradient(135deg,rgba(37,211,102,.03) 0%,rgba(255,255,255,.01) 100%);border:1px solid rgba(37,211,102,.22);border-radius:10px;padding:28px 32px;}
 .enterprise-inner{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:36px;align-items:center;}
-.commit-banner{display:flex;align-items:center;justify-content:center;gap:10px;
-  background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.25);
-  border-radius:6px;padding:11px 20px;margin:12px auto 24px;max-width:700px;}
+.commit-banner{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.25);border-radius:6px;padding:11px 20px;margin:12px auto 24px;max-width:700px;}
 .commit-banner span{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);}
 .currency-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:0 auto 16px;}
-.cur-btn{font-family:var(--font-mono);font-size:.72rem;padding:7px 16px;background:none;
-  color:#888;border:none;cursor:pointer;transition:.25s;}
+.cur-btn{font-family:var(--font-mono);font-size:.72rem;padding:7px 16px;background:none;color:#888;border:none;cursor:pointer;transition:.25s;}
 .cur-btn.active{background:var(--accent);color:#000;font-weight:700;}
-
-/* ─── ROI CALCULATOR ─── */
-.roi-calculator{background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  padding:48px 40px;margin-top:48px;position:relative;overflow:hidden;}
-.roi-calculator::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),transparent);}
+.roi-calculator{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:48px 40px;margin-top:48px;position:relative;overflow:hidden;}
+.roi-calculator::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent);}
 .roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
 .roi-inputs h3{font-family:var(--font-mono);font-size:.95rem;color:var(--accent);margin-bottom:28px;letter-spacing:1px;}
 .roi-slider-group{margin-bottom:28px;}
-.roi-slider-group label{display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:10px;font-size:.82rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.roi-slider-group label{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.82rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
 .roi-slider-group label span{font-family:var(--font-mono);color:var(--accent);font-size:.95rem;}
-.roi-slider{-webkit-appearance:none;width:100%;height:3px;background:var(--border);
-  border-radius:2px;outline:none;cursor:pointer;}
-.roi-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
-  background:var(--accent);border-radius:50%;cursor:pointer;transition:.2s;
-  box-shadow:0 0 10px var(--accent-glow);}
+.roi-slider{-webkit-appearance:none;width:100%;height:3px;background:var(--border);border-radius:2px;outline:none;cursor:pointer;}
+.roi-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accent);border-radius:50%;cursor:pointer;transition:.2s;box-shadow:0 0 10px var(--accent-glow);}
 .roi-slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
 .roi-results{background:#000;border:1px solid #1a1a1a;border-radius:8px;padding:32px;}
-.roi-results h3{font-family:var(--font-mono);font-size:.8rem;color:#666;margin-bottom:22px;
-  letter-spacing:2px;text-transform:uppercase;}
+.roi-results h3{font-family:var(--font-mono);font-size:.8rem;color:#666;margin-bottom:22px;letter-spacing:2px;text-transform:uppercase;}
 .roi-metric{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid #111;}
 .roi-metric:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
 .roi-metric-label{font-size:.75rem;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
 .roi-metric-value{font-family:var(--font-display);font-size:1.9rem;color:var(--accent);line-height:1;}
 .roi-metric-value.red{color:#ff4d4d;}
 .roi-metric-sub{font-size:.75rem;color:#555;margin-top:4px;}
-
-/* ─── RGPD ─── */
-.rgpd-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.04);
-  border:1px solid rgba(37,211,102,.25);border-radius:6px;padding:8px 14px;
-  font-size:.75rem;color:var(--accent);font-family:var(--font-mono);letter-spacing:.5px;margin:4px;transition:.3s;}
+.rgpd-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.25);border-radius:6px;padding:8px 14px;font-size:.75rem;color:var(--accent);font-family:var(--font-mono);letter-spacing:.5px;margin:4px;transition:.3s;}
 .rgpd-badge:hover{background:rgba(37,211,102,.1);border-color:var(--accent);}
 .rgpd-badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:28px;}
-
-/* ─── FAQ ─── */
 .faq-list{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;}
 .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color .3s;}
 .faq-item.open{border-color:rgba(37,211,102,.3);}
-.faq-question{width:100%;background:none;border:none;color:#fff;padding:16px 20px;text-align:left;
-  font-family:var(--font-body);font-size:.92rem;font-weight:600;cursor:pointer;
-  display:flex;justify-content:space-between;align-items:center;gap:16px;transition:.2s;}
+.faq-question{width:100%;background:none;border:none;color:#fff;padding:16px 20px;text-align:left;font-family:var(--font-body);font-size:.92rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:.2s;}
 .faq-question:hover{color:var(--accent);}
 .faq-icon{color:var(--accent);font-size:1.1rem;flex-shrink:0;transition:transform .2s;font-family:var(--font-mono);}
 .faq-item.open .faq-icon{transform:rotate(45deg);}
 .faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease;}
-.faq-answer-inner{padding:0 20px 14px;color:var(--text-muted);font-size:.87rem;line-height:1.65;
-  border-top:1px solid var(--border);padding-top:12px;margin:0;text-align:left;max-width:none;}
-
-/* ─── CONTACT ─── */
+.faq-answer-inner{padding:0 20px 14px;color:var(--text-muted);font-size:.87rem;line-height:1.65;border-top:1px solid var(--border);padding-top:12px;margin:0;text-align:left;max-width:none;}
 .contact-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
 .contact-text h2,.contact-text p{text-align:left;margin-left:0;}
 .clean-form{background:#050505;border:1px solid var(--border);padding:36px;border-radius:8px;text-align:left;}
 .input-group{margin-bottom:18px;}
-.input-group label{display:block;margin-bottom:7px;color:#ccc;font-size:.75rem;font-weight:600;
-  text-transform:uppercase;letter-spacing:1px;}
-.input-group input,.input-group select{width:100%;padding:13px;
-  background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);
-  font-size:.95rem;border-radius:4px;transition:.3s;}
+.input-group label{display:block;margin-bottom:7px;color:#ccc;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.input-group input,.input-group select{width:100%;padding:13px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.95rem;border-radius:4px;transition:.3s;}
 .input-group input:focus,.input-group select:focus{border-color:var(--accent);outline:none;}
 .input-group select{appearance:none;cursor:pointer;}
 .highlight-select{border-color:var(--accent)!important;box-shadow:0 0 15px var(--accent-glow);}
-
-/* ─── TESTIMONIALS ─── */
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:40px;}
-
-/* ─── FOOTER ─── */
 footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
-.footer-top{max-width:1280px;margin:0 auto 52px;padding:0 56px;
-  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:36px;text-align:left;}
+.footer-top{max-width:1280px;margin:0 auto 52px;padding:0 56px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:36px;text-align:left;}
 .footer-brand p{color:#555;font-size:.85rem;margin-top:12px;max-width:260px;text-align:left;}
 .footer-title{color:#fff;font-family:var(--font-mono);font-size:.8rem;margin-bottom:18px;display:block;font-weight:700;}
 .footer-links{list-style:none;padding:0;margin:0;}
 .footer-links li{margin-bottom:10px;}
 .footer-links a{color:#666;text-decoration:none;font-size:.85rem;transition:.3s;}
 .footer-links a:hover{color:var(--accent);}
-.footer-bottom{border-top:1px solid #111;padding-top:28px;max-width:1280px;
-  margin:0 auto;padding-left:56px;padding-right:56px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom{border-top:1px solid #111;padding-top:28px;max-width:1280px;margin:0 auto;padding-left:56px;padding-right:56px;display:flex;justify-content:space-between;align-items:center;}
 .footer-bottom p{margin:0;color:#444;font-size:.75rem;text-align:left;}
 .world-clocks{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
 .clock-item{display:flex;flex-direction:column;gap:2px;}
 .clock-country{font-family:var(--font-mono);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}
 .clock-time{font-family:var(--font-mono);font-size:.9rem;color:#666;font-weight:700;transition:color .3s;}
 .clock-time.active-hours{color:var(--accent);}
-
-/* ─── MODALS ─── */
-.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);
-  backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;
-  opacity:0;visibility:hidden;transition:all .3s ease;}
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:all .3s ease;}
 .modal-overlay.active{opacity:1;visibility:visible;}
-.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;
-  max-width:580px;max-height:80vh;overflow-y:auto;padding:36px;position:relative;
-  transform:translateY(20px);transition:all .3s ease;}
+.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;max-width:580px;max-height:80vh;overflow-y:auto;padding:36px;position:relative;transform:translateY(20px);transition:all .3s ease;}
 .modal-overlay.active .modal-content{transform:translateY(0);}
-.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;
-  font-size:1.4rem;cursor:pointer;transition:.3s;}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;transition:.3s;}
 .modal-close:hover{color:var(--accent);}
 .modal-body h3{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);margin-bottom:18px;}
 .modal-body h4{font-family:var(--font-body);font-size:.95rem;color:#fff;margin:18px 0 8px;}
 .modal-body p{color:#aaa;font-size:.88rem;text-align:left;margin-bottom:12px;}
-
-/* ─── SCROLL REVEAL ─── */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 .grid-3 .card-dark:nth-child(1){transition-delay:.05s;}
 .grid-3 .card-dark:nth-child(2){transition-delay:.12s;}
 .grid-3 .card-dark:nth-child(3){transition-delay:.19s;}
-
-/* ════════════════════════════════════
-   RESPONSIVE — TABLET (≤ 1024px)
-════════════════════════════════════ */
-
-@media(max-width:1024px){
-  .testi-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .roi-grid{grid-template-columns:1fr;gap:24px;}
-  .plans-grid{grid-template-columns:repeat(2,1fr);}
-  .enterprise-inner{grid-template-columns:1fr 1fr;gap:24px;}
-  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 36px!important;}
-  .footer-bottom{padding-left:36px!important;padding-right:36px!important;}
-  .container{padding:0 36px;}
-  .nav-inner{padding:0 36px;}
-}
-@media(max-width:768px){
-  .section{padding:64px 0;}
-  .container{padding:0 20px!important;}
-  .nav-inner{padding:0 18px!important;}
-  .nav-links{gap:5px;}
-  .nav-link-item{display:none;}
-  .lang-switch{padding:5px 8px;font-size:.66rem;}
-  .nav-cta{padding:7px 12px!important;font-size:.67rem!important;}
-  .logo{font-size:.92rem;}
-  h1{font-size:clamp(1.05rem,5.5vw,1.7rem)!important;letter-spacing:-.5px;}
-  h2{font-size:clamp(1rem,4.5vw,1.45rem)!important;}
-  .hero{padding:calc(var(--nav-h) + 40px) 0 56px!important;min-height:auto!important;}
-  .hero .btn-wrapper{flex-direction:column;align-items:stretch;}
-  .hero .btn-wrapper .btn{width:100%;text-align:center;}
-  .cost-counter-wrap{margin:16px 0 0;padding:14px;}
-  .cost-counter{font-size:clamp(1.4rem,7vw,2.2rem)!important;}
-  .guarantee-banner{flex-direction:column;align-items:flex-start;padding:16px 14px;gap:10px;}
-  .guarantee-banner .btn{width:100%;text-align:center;}
-  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:12px;}
-  .testi-grid{grid-template-columns:1fr!important;gap:12px;}
-  .card-dark{padding:1.8rem 1.4rem;}
-  .plans-grid{grid-template-columns:1fr!important;}
-  .plan-card{padding:22px 16px;}
-  .enterprise-row{padding:20px 16px;}
-  .enterprise-inner{grid-template-columns:1fr!important;gap:16px;}
-  .roi-grid{grid-template-columns:1fr!important;gap:20px;}
-  .roi-calculator{padding:22px 16px;}
-  .roi-results{padding:20px 16px;}
-  .faq-list{grid-template-columns:1fr!important;}
-  .contact-split{grid-template-columns:1fr!important;gap:24px;}
-  .clean-form{padding:20px 14px;}
-  .commit-banner{flex-direction:column;gap:6px;text-align:center;}
-  .accomp-block-inner{grid-template-columns:1fr!important;}
-  .scroll-arrow{display:none;}
-  .currency-toggle{width:100%;max-width:200px;}
-  .rgpd-badges{flex-wrap:wrap;gap:6px;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:24px!important;padding:0 20px!important;margin-bottom:32px!important;}
-  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:20px!important;padding-right:20px!important;}
-}
-@media(max-width:480px){
-  .container{padding:0 14px!important;}
-  .nav-inner{padding:0 12px!important;}
-  .logo{font-size:.82rem;}
-  h1{font-size:clamp(.95rem,6vw,1.3rem)!important;letter-spacing:-.5px!important;}
-  h2{font-size:clamp(.9rem,5.5vw,1.15rem)!important;}
-  .section{padding:48px 0;}
-  .hero{padding:calc(var(--nav-h) + 28px) 0 44px!important;}
-  .cost-counter{font-size:clamp(1.1rem,7.5vw,1.8rem)!important;}
-  .plan-price{font-size:1.7rem;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
-  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
-  .footer-brand p{max-width:none;}
-  .modal-content{padding:24px 16px;}
-  .rgpd-badge{font-size:.64rem;padding:5px 8px;}
-  .faq-question{padding:13px 14px;font-size:.86rem;}
-  .faq-answer-inner{padding:0 14px 12px;padding-top:10px;}
-  .hero .btn-wrapper .btn{padding:14px 20px;font-size:.82rem;}
-}
-
-</style>
+@media(max-width:1024px){.testi-grid{grid-template-columns:repeat(2,1fr)!important;}.roi-grid{grid-template-columns:1fr;gap:24px;}.plans-grid{grid-template-columns:repeat(2,1fr);}.enterprise-inner{grid-template-columns:1fr 1fr;gap:24px;}.footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 36px!important;}.footer-bottom{padding-left:36px!important;padding-right:36px!important;}.container{padding:0 36px;}.nav-inner{padding:0 36px;}}
+@media(max-width:768px){.section{padding:64px 0;}.container{padding:0 20px!important;}.nav-inner{padding:0 18px!important;}.nav-links{gap:5px;}.nav-link-item{display:none;}.lang-switch{padding:5px 8px;font-size:.66rem;}.nav-cta{padding:7px 12px!important;font-size:.67rem!important;}.logo{font-size:.92rem;}h1{font-size:clamp(1.05rem,5.5vw,1.7rem)!important;letter-spacing:-.5px;}h2{font-size:clamp(1rem,4.5vw,1.45rem)!important;}.hero{padding:calc(var(--nav-h) + 40px) 0 56px!important;min-height:auto!important;}.hero .btn-wrapper{flex-direction:column;align-items:stretch;}.hero .btn-wrapper .btn{width:100%;text-align:center;}.cost-counter-wrap{margin:16px 0 0;padding:14px;}.cost-counter{font-size:clamp(1.4rem,7vw,2.2rem)!important;}.guarantee-banner{flex-direction:column;align-items:flex-start;padding:16px 14px;gap:10px;}.guarantee-banner .btn{width:100%;text-align:center;}.grid-3,.grid-2{grid-template-columns:1fr!important;gap:12px;}.testi-grid{grid-template-columns:1fr!important;gap:12px;}.card-dark{padding:1.8rem 1.4rem;}.plans-grid{grid-template-columns:1fr!important;}.plan-card{padding:22px 16px;}.enterprise-row{padding:20px 16px;}.enterprise-inner{grid-template-columns:1fr!important;gap:16px;}.roi-grid{grid-template-columns:1fr!important;gap:20px;}.roi-calculator{padding:22px 16px;}.roi-results{padding:20px 16px;}.faq-list{grid-template-columns:1fr!important;}.contact-split{grid-template-columns:1fr!important;gap:24px;}.clean-form{padding:20px 14px;}.commit-banner{flex-direction:column;gap:6px;text-align:center;}.accomp-block-inner{grid-template-columns:1fr!important;}.scroll-arrow{display:none;}.currency-toggle{width:100%;max-width:200px;}.rgpd-badges{flex-wrap:wrap;gap:6px;}.footer-top{grid-template-columns:1fr 1fr!important;gap:24px!important;padding:0 20px!important;margin-bottom:32px!important;}.footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:20px!important;padding-right:20px!important;}}
+@media(max-width:480px){.container{padding:0 14px!important;}.nav-inner{padding:0 12px!important;}.logo{font-size:.82rem;}h1{font-size:clamp(.95rem,6vw,1.3rem)!important;letter-spacing:-.5px!important;}h2{font-size:clamp(.9rem,5.5vw,1.15rem)!important;}.section{padding:48px 0;}.hero{padding:calc(var(--nav-h) + 28px) 0 44px!important;}.cost-counter{font-size:clamp(1.1rem,7.5vw,1.8rem)!important;}.plan-price{font-size:1.7rem;}.footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}.footer-bottom{padding-left:11px!important;padding-right:11px!important;}.footer-brand p{max-width:none;}.modal-content{padding:24px 16px;}.rgpd-badge{font-size:.64rem;padding:5px 8px;}.faq-question{padding:13px 14px;font-size:.86rem;}.faq-answer-inner{padding:0 14px 12px;padding-top:10px;}.hero .btn-wrapper .btn{padding:14px 20px;font-size:.82rem;}}
+  </style>
 </head>
 <body data-lang="fr">
 <div id="nav-sentinel" style="position:absolute;top:50px;left:0;width:1px;height:1px;visibility:hidden;pointer-events:none;"></div>
@@ -453,23 +224,19 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 </nav>
 
 <main>
-<!-- ① HERO — Nouveau H1 + CTA unique vers simulateur -->
-<header class="hero container " style="position:relative;">
+<header class="hero container" style="position:relative;">
   <div class="text-center">
     <span class="tag" data-fr="AUTOMATISATION WHATSAPP" data-en="WHATSAPP AUTOMATION">AUTOMATISATION WHATSAPP</span>
     <h1 data-fr="Vos anciens clients vous doivent de l'argent.<br><span class='hero-red'>On va le récupérer.</span>" data-en="Your past clients owe you money.<br><span class='hero-red'>We're going to collect it.</span>">Vos anciens clients vous doivent de l'argent.<br><span class="hero-red">On va le récupérer.</span></h1>
     <p style="font-family:var(--font-display);font-size:clamp(.95rem,2.2vw,1.3rem);color:#fff;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:14px;max-width:min(780px,100%);" data-fr="70% DE VOS CLIENTS VOUS ONT OUBLIÉ. PAS VOUS." data-en="70% OF YOUR CLIENTS FORGOT YOU. NOT YOU.">70% DE VOS CLIENTS VOUS ONT OUBLIÉ. PAS VOUS.</p>
-
-    <!-- CTA UNIQUE above the fold → simulateur -->
     <div style="margin-top:32px;">
       <a href="#roi" class="btn" style="font-size:1rem;padding:16px 36px;" data-fr="Calculer mes revenus perdus →" data-en="Calculate my lost revenue →">Calculer mes revenus perdus →</a>
     </div>
-
     <!-- COMPTEUR COÛT EN TEMPS RÉEL -->
     <div class="cost-counter-wrap">
       <span class="cost-counter-label" data-fr="DEPUIS QUE VOUS LISEZ CETTE PAGE, VOTRE INACTION VOUS A COÛTÉ" data-en="SINCE YOU STARTED READING, YOUR INACTION HAS COST YOU">DEPUIS QUE VOUS LISEZ CETTE PAGE, VOTRE INACTION VOUS A COÛTÉ</span>
       <div class="cost-counter-value" id="cost-counter">0,00€</div>
-      <span class="cost-counter-sub" data-fr="Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants" data-en="Based on 500 clients · €150 basket · 1 visit/year · 70% dormant">Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants</span>
+      <span class="cost-counter-sub" id="counter-sub" data-fr="Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants" data-en="Based on 500 clients · A$237 basket · 1 visit/year · 70% dormant">Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants</span>
     </div>
   </div>
   <a href="#frustration" class="scroll-arrow" aria-label="Défiler vers le bas"><span></span><span></span><span></span></a>
@@ -486,15 +253,14 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   <a href="#contact" class="btn" style="flex-shrink:0;" data-fr="EN PROFITER →" data-en="CLAIM IT →">EN PROFITER →</a>
 </div>
 
-<!-- ② PROBLÈME — L'HÉMORRAGIE SILENCIEUSE -->
+<!-- PROBLÈME -->
 <section id="frustration" class="section container">
   <div class="text-center reveal">
     <span class="section-subtitle" style="color:#ff4d4d;" data-fr="// L'HÉMORRAGIE SILENCIEUSE" data-en="// THE SILENT LEAK">// L'HÉMORRAGIE SILENCIEUSE</span>
     <h2 data-fr="70% DE VOS CLIENTS NE REVIENNENT JAMAIS." data-en="70% OF YOUR CLIENTS NEVER RETURN.">70% DE VOS CLIENTS NE REVIENNENT JAMAIS.</h2>
-    <p data-fr="Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème." data-en="Not because they're unhappy, but because they forgot you. Every dormant client represents hundreds of euros in missed revenue.">Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème.</p>
-    <!-- Copy Loss Aversion renforcé -->
+    <p data-fr="Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème." data-en="Not because they're unhappy, but because they forgot you. Every dormant client represents hundreds of euros in missed revenue. Newsletters nobody reads don't fix the problem.">Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème.</p>
     <blockquote style="background:rgba(255,77,77,.05);border-left:3px solid #ff4d4d;padding:18px 24px;border-radius:0 6px 6px 0;max-width:min(640px,100%);margin:0 auto 24px;text-align:left;">
-      <p style="color:#ff4d4d;font-style:italic;font-size:.97rem;margin:0;text-align:left;" data-fr="Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non." data-en="While you read this sentence, 3 of your past clients just booked with your competitor. Not because they prefer them. Because they sent a message. You didn't.">"Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non."</p>
+      <p style="color:#ff4d4d;font-style:italic;font-size:.97rem;margin:0;text-align:left;" data-fr="&ldquo;Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non.&rdquo;" data-en="&ldquo;While you read this sentence, 3 of your past clients just booked with your competitor. Not because they prefer them. Because they sent a message. You didn't.&rdquo;">"Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non."</p>
     </blockquote>
   </div>
 </section>
@@ -506,7 +272,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   <div class="grid-3">
     <article class="card-dark reveal" style="border-top:3px solid var(--accent);">
       <h3 class="card-title" data-fr="SANTÉ & BIEN-ÊTRE" data-en="HEALTH & WELLNESS">SANTÉ & BIEN-ÊTRE</h3>
-      <p data-fr="Dentistes, ostéopathes, sages-femmes, opticiens... Automatisez vos rappels de suivi et réactivez vos patients perdus de vue. Libérez votre secrétariat des relances manuelles." data-en="Dentists, osteopaths, midwives, opticians... Automate your follow-up reminders and reactivate patients you've lost touch with.">Dentistes, ostéopathes, sages-femmes, opticiens... Automatisez vos rappels de suivi et réactivez vos patients perdus de vue. Libérez votre secrétariat des relances manuelles.</p>
+      <p data-fr="Dentistes, ostéopathes, sages-femmes, opticiens... Automatisez vos rappels de suivi et réactivez vos patients perdus de vue. Libérez votre secrétariat des relances manuelles." data-en="Dentists, osteopaths, midwives, opticians... Automate your follow-up reminders and reactivate patients you've lost touch with. Free your reception from manual chasing.">Dentistes, ostéopathes, sages-femmes, opticiens... Automatisez vos rappels de suivi et réactivez vos patients perdus de vue. Libérez votre secrétariat des relances manuelles.</p>
     </article>
     <article class="card-dark reveal" style="border-top:3px solid var(--accent);">
       <h3 class="card-title" data-fr="COMMERCE & SERVICES" data-en="RETAIL & SERVICES">COMMERCE & SERVICES</h3>
@@ -525,7 +291,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- ③ ROI CALCULATOR -->
+<!-- ROI CALCULATOR -->
 <section id="roi" class="section container">
   <span class="section-subtitle reveal" data-fr="// SIMULATEUR DE RENTABILITÉ" data-en="// PROFITABILITY SIMULATOR">// SIMULATEUR DE RENTABILITÉ</span>
   <h2 class="reveal" data-fr="COMBIEN VOUS COÛTE L'INACTION ?" data-en="HOW MUCH IS INACTION COSTING YOU?">COMBIEN VOUS COÛTE L'INACTION ?</h2>
@@ -539,7 +305,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
           <input type="range" class="roi-slider" id="slider-clients" min="0" max="10000" step="50" value="500">
         </div>
         <div class="roi-slider-group">
-          <label for="slider-value"><span data-fr="Valeur moyenne d'une visite (€)" data-en="Average visit value (€)">Valeur moyenne d'une visite (€)</span><span id="val-value">150€</span></label>
+          <label for="slider-value"><span data-fr="Valeur moyenne d'une visite" data-en="Average visit value">Valeur moyenne d'une visite</span><span id="val-value">150€</span></label>
           <input type="range" class="roi-slider" id="slider-value" min="10" max="5000" step="10" value="150">
         </div>
         <div class="roi-slider-group">
@@ -575,13 +341,18 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
           <div class="roi-metric-sub" id="roi-plan-sub">après déduction de l'abonnement 490€/mois</div>
         </div>
         <div style="margin-top:28px;"><a href="#contact" id="roi-cta-btn" class="btn btn-full" data-fr="RÉCUPÉRER CES REVENUS" data-en="RECOVER THIS REVENUE">RÉCUPÉRER CES REVENUS</a></div>
-        <!-- LEAD MAGNET LÉGER -->
+        <!-- LEAD MAGNET -->
         <div style="margin-top:20px;padding:16px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);border-radius:6px;">
           <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--accent);margin:0 0 8px;text-align:center;text-transform:uppercase;letter-spacing:1px;max-width:none;" data-fr="📩 RECEVEZ CE CALCUL PAR EMAIL" data-en="📩 GET THIS CALCULATION BY EMAIL">📩 RECEVEZ CE CALCUL PAR EMAIL</p>
           <form name="fluxairum-lead-magnet" method="POST" data-netlify="true" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;">
             <input type="hidden" name="bot-field" style="display:none">
             <input type="hidden" name="source" value="roi-calculator">
-            <input type="email" name="email" placeholder="votre@email.com" required style="flex:1;min-width:180px;padding:10px 12px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.85rem;border-radius:4px;">
+            <!-- FIX 1: placeholder traduit via data-placeholder-fr / data-placeholder-en -->
+            <input type="email" name="email"
+              data-placeholder-fr="votre@email.com"
+              data-placeholder-en="your@email.com"
+              placeholder="votre@email.com" required
+              style="flex:1;min-width:180px;padding:10px 12px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.85rem;border-radius:4px;">
             <button type="submit" style="font-family:var(--font-mono);font-size:.7rem;background:var(--accent);color:#000;border:none;padding:11px 16px;border-radius:4px;cursor:pointer;font-weight:700;white-space:nowrap;" data-fr="ENVOYER →" data-en="SEND →">ENVOYER →</button>
           </form>
           <p style="font-size:.6rem;color:#444;margin:6px 0 0;text-align:center;max-width:none;" data-fr="Pas de spam. Un seul email avec votre analyse personnalisée." data-en="No spam. One email with your personalised analysis.">Pas de spam. Un seul email avec votre analyse personnalisée.</p>
@@ -591,7 +362,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- ④ SOLUTION -->
+<!-- SOLUTION -->
 <section id="solution" class="section container">
   <span class="section-subtitle reveal" data-fr="// LA SOLUTION" data-en="// THE SOLUTION">// LA SOLUTION</span>
   <h2 class="reveal" data-fr="RÉACTIVATION PAR WHATSAPP" data-en="WHATSAPP REACTIVATION">RÉACTIVATION PAR WHATSAPP</h2>
@@ -631,13 +402,12 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- MOCKUP WHATSAPP — CONCRÈTEMENT, ÇA DONNE QUOI ? -->
+<!-- MOCKUP WHATSAPP -->
 <section class="section container">
   <span class="section-subtitle reveal" data-fr="// CONCRÈTEMENT" data-en="// IN PRACTICE">// CONCRÈTEMENT</span>
   <h2 class="reveal" data-fr="VOILÀ CE QUE VOS CLIENTS REÇOIVENT." data-en="HERE'S WHAT YOUR CLIENTS RECEIVE.">VOILÀ CE QUE VOS CLIENTS REÇOIVENT.</h2>
   <p class="reveal" data-fr="Pas de spam. Pas de robot. Un message personnel, au bon moment, qui donne envie de revenir." data-en="No spam. No robot. A personal message, at the right time, that makes them want to come back.">Pas de spam. Pas de robot. Un message personnel, au bon moment, qui donne envie de revenir.</p>
   <div class="reveal" style="display:flex;justify-content:center;gap:32px;margin-top:40px;flex-wrap:wrap;">
-    <!-- Phone mockup 1: Reactivation M+6 -->
     <div style="width:280px;background:#0b141a;border-radius:24px;padding:16px 12px;border:1px solid #1a2530;box-shadow:0 20px 60px rgba(0,0,0,.6);">
       <div style="display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #1a2530;">
         <div style="width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;font-family:var(--font-display);">DC</div>
@@ -661,7 +431,6 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;" data-fr="SÉQUENCE M+6 · RÉACTIVATION" data-en="M+6 SEQUENCE · REACTIVATION">SÉQUENCE M+6 · RÉACTIVATION</span>
       </div>
     </div>
-    <!-- Phone mockup 2: Avis Google J+1 -->
     <div style="width:280px;background:#0b141a;border-radius:24px;padding:16px 12px;border:1px solid #1a2530;box-shadow:0 20px 60px rgba(0,0,0,.6);">
       <div style="display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #1a2530;">
         <div style="width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;font-family:var(--font-display);">JV</div>
@@ -684,7 +453,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- VISION POSITIVE — CE QUI CHANGE QUAND VOS CLIENTS REVIENNENT -->
+<!-- VISION POSITIVE -->
 <section class="section container" style="background:linear-gradient(180deg,rgba(37,211,102,.03) 0%,transparent 100%);">
   <span class="section-subtitle reveal" data-fr="// LE RÉSULTAT" data-en="// THE RESULT">// LE RÉSULTAT</span>
   <h2 class="reveal" data-fr="CE QUI CHANGE QUAND VOS CLIENTS REVIENNENT." data-en="WHAT CHANGES WHEN YOUR CLIENTS COME BACK.">CE QUI CHANGE QUAND VOS CLIENTS REVIENNENT.</h2>
@@ -707,33 +476,39 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- TÉMOIGNAGES -->
+<!-- TÉMOIGNAGES — FIX 2: data-fr / data-en ajoutés sur les 3 témoignages -->
 <section class="section container">
   <span class="section-subtitle reveal" data-fr="// ILS ONT RÉACTIVÉ LEUR BASE" data-en="// THEY REACTIVATED THEIR DATABASE">// ILS ONT RÉACTIVÉ LEUR BASE</span>
   <h2 class="reveal" data-fr="CE QUE DISENT NOS CLIENTS." data-en="WHAT OUR CLIENTS SAY.">CE QUE DISENT NOS CLIENTS.</h2>
   <div class="testi-grid">
     <div class="card-dark reveal" style="border-left:3px solid var(--accent);">
       <div style="color:var(--accent);letter-spacing:3px;font-size:.9rem;margin-bottom:12px;">★★★★★</div>
-      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;">"En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de notre base dormante. La mise en place a été transparente — on a juste fourni l'export Excel."</p>
+      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;"
+         data-fr="&ldquo;En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de notre base dormante. La mise en place a été transparente — on a juste fourni l'export Excel.&rdquo;"
+         data-en="&ldquo;In 6 weeks, 38 extra appointments generated solely from our dormant database. Setup was seamless — we just provided the Excel export.&rdquo;">"En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de notre base dormante. La mise en place a été transparente — on a juste fourni l'export Excel."</p>
       <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;">
         <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.8rem;color:#000;font-weight:700;flex-shrink:0;">SC</div>
-        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Sophie C.</div><div style="font-size:.72rem;color:#555;">Ostéopathe, Lyon</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+38 RDV · Plan RETENTION</div></div>
+        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Sophie C.</div><div style="font-size:.72rem;color:#555;" data-fr="Ostéopathe, Lyon" data-en="Osteopath, Lyon">Ostéopathe, Lyon</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+38 RDV · Plan RETENTION</div></div>
       </div>
     </div>
     <div class="card-dark reveal" style="border-left:3px solid var(--accent);transition-delay:.1s;">
       <div style="color:var(--accent);letter-spacing:3px;font-size:.9rem;margin-bottom:12px;">★★★★★</div>
-      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;">"On avait 1 200 clients dans notre logiciel dont on n'avait plus de nouvelles depuis plus d'un an. Fluxairum en a ramené 147 en 2 mois. Retour sur investissement immédiat."</p>
+      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;"
+         data-fr="&ldquo;On avait 1 200 clients dans notre logiciel dont on n'avait plus de nouvelles depuis plus d'un an. Fluxairum en a ramené 147 en 2 mois. Retour sur investissement immédiat.&rdquo;"
+         data-en="&ldquo;We had 1,200 clients in our system we hadn't heard from in over a year. Fluxairum brought back 147 of them in 2 months. Immediate return on investment.&rdquo;">"On avait 1 200 clients dans notre logiciel dont on n'avait plus de nouvelles depuis plus d'un an. Fluxairum en a ramené 147 en 2 mois. Retour sur investissement immédiat."</p>
       <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;">
         <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.8rem;color:#000;font-weight:700;flex-shrink:0;">TM</div>
-        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Thomas M.</div><div style="font-size:.72rem;color:#555;">Directeur, Garage Auto 69</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+147 clients · Plan AUTHORITY</div></div>
+        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Thomas M.</div><div style="font-size:.72rem;color:#555;" data-fr="Directeur, Garage Auto 69" data-en="Director, Garage Auto 69">Directeur, Garage Auto 69</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+147 clients · Plan AUTHORITY</div></div>
       </div>
     </div>
     <div class="card-dark reveal" style="border-left:3px solid var(--accent);transition-delay:.2s;">
       <div style="color:var(--accent);letter-spacing:3px;font-size:.9rem;margin-bottom:12px;">★★★★★</div>
-      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;">"Nos avis Google sont passés de 24 à 91 en 3 mois grâce au suivi J+1. Et nos clientes régulières reviennent plus souvent. Double effet immédiat."</p>
+      <p style="font-style:italic;color:#ccc;margin-bottom:18px;text-align:left;"
+         data-fr="&ldquo;Nos avis Google sont passés de 24 à 91 en 3 mois grâce au suivi J+1. Et nos clientes régulières reviennent plus souvent. Double effet immédiat.&rdquo;"
+         data-en="&ldquo;Our Google reviews jumped from 24 to 91 in 3 months thanks to D+1 follow-up. And our regular clients come back more often. Immediate double effect.&rdquo;">"Nos avis Google sont passés de 24 à 91 en 3 mois grâce au suivi J+1. Et nos clientes régulières reviennent plus souvent. Double effet immédiat."</p>
       <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;">
         <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.8rem;color:#000;font-weight:700;flex-shrink:0;">AL</div>
-        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Amélie L.</div><div style="font-size:.72rem;color:#555;">Institut de beauté, Paris 11e</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+67 avis Google · Plan RETENTION</div></div>
+        <div><div style="font-family:var(--font-mono);font-size:.78rem;color:#fff;font-weight:700;">Amélie L.</div><div style="font-size:.72rem;color:#555;" data-fr="Institut de beauté, Paris 11e" data-en="Beauty salon, Paris 11th">Institut de beauté, Paris 11e</div><div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);margin-top:2px;">+67 avis Google · Plan RETENTION</div></div>
       </div>
     </div>
   </div>
@@ -756,7 +531,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- ⑤ PRICING -->
+<!-- PRICING — FIX 3: omni-price avec data-base pour conversion devise -->
 <section id="pricing" class="section container">
   <span class="section-subtitle reveal" data-fr="// INVESTISSEMENT" data-en="// INVESTMENT">// INVESTISSEMENT</span>
   <h2 class="reveal" data-fr="SÉLECTIONNEZ VOTRE INFRASTRUCTURE" data-en="SELECT YOUR INFRASTRUCTURE">SÉLECTIONNEZ VOTRE INFRASTRUCTURE</h2>
@@ -804,11 +579,12 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <li data-fr="Réactivation (M+6) + Fidélité (M+12)" data-en="Reactivation (M+6) + Loyalty (M+12)">Réactivation (M+6) + Fidélité (M+12)</li>
         <li data-fr="Rapport mensuel de performance" data-en="Monthly performance report">Rapport mensuel de performance</li>
       </ul>
+      <!-- FIX 3: data-base sur chaque .omni-price et .omni-total-price -->
       <div class="omnichannel-pack">
         <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
-        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price">+120€/mois</span></div>
-        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price">+90€/mois</span></div>
-        <div class="omni-total"><span class="omni-total-label">Pack complet</span><span class="omni-total-price">+180€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price" data-base="120">+120€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price" data-base="90">+90€/mois</span></div>
+        <div class="omni-total"><span class="omni-total-label" data-fr="Pack complet" data-en="Full pack">Pack complet</span><span class="omni-total-price" data-base="180">+180€/mois</span></div>
       </div>
       <a href="#contact" class="btn plan-select-btn btn-full" data-plan="RETENTION" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
       <p style="font-size:.68rem;color:#444;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
@@ -829,15 +605,15 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       </ul>
       <div class="omnichannel-pack">
         <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
-        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price">+120€/mois</span></div>
-        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price">+90€/mois</span></div>
-        <div class="omni-row"><span class="omni-channel">📊 Intégration CRM</span><span class="omni-price">+199€/mois</span></div>
-        <div class="omni-total"><span class="omni-total-label">Pack complet</span><span class="omni-total-price">+379€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price" data-base="120">+120€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price" data-base="90">+90€/mois</span></div>
+        <div class="omni-row"><span class="omni-channel">📊 <span data-fr="Intégration CRM" data-en="CRM Integration">Intégration CRM</span></span><span class="omni-price" data-base="199">+199€/mois</span></div>
+        <div class="omni-total"><span class="omni-total-label" data-fr="Pack complet" data-en="Full pack">Pack complet</span><span class="omni-total-price" data-base="379">+379€/mois</span></div>
       </div>
       <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="AUTHORITY" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
       <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
     </div>
-    <!-- ENTERPRISE full-width -->
+    <!-- ENTERPRISE -->
     <div class="enterprise-row">
       <div class="enterprise-inner">
         <div>
@@ -895,16 +671,16 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <form name="fluxairum-whatsapp-funnel" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
         <input type="hidden" name="bot-field" style="display:none">
         <div class="input-group"><label for="company" data-fr="NOM DE L'ENTREPRISE" data-en="COMPANY NAME">NOM DE L'ENTREPRISE</label><input type="text" id="company" name="company" placeholder="Ex : Cabinet Dupont, Garage Martin..." required></div>
-        <div class="input-group"><label for="email" data-fr="EMAIL PROFESSIONNEL" data-en="WORK EMAIL">EMAIL PROFESSIONNEL</label><input type="email" id="email" name="email" required></div>
+        <div class="input-group"><label for="email2" data-fr="EMAIL PROFESSIONNEL" data-en="WORK EMAIL">EMAIL PROFESSIONNEL</label><input type="email" id="email2" name="email" required></div>
         <div class="input-group"><label for="phone" data-fr="TÉLÉPHONE (OPTIONNEL)" data-en="PHONE (OPTIONAL)">TÉLÉPHONE (OPTIONNEL)</label><input type="tel" id="phone" name="phone" placeholder="..."></div>
         <div class="input-group">
           <label for="plan_selected" data-fr="FORFAIT QUI CORRESPOND À MA BASE" data-en="PLAN MATCHING MY DATABASE">FORFAIT QUI CORRESPOND À MA BASE</label>
           <select id="plan_selected" name="plan_selected">
             <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
             <option value="STARTER">STARTER — jusqu'à 150 contacts (147€/mois)</option>
-              <option value="RETENTION">RETENTION — 150 à 750 contacts (490€/mois)</option>
-              <option value="AUTHORITY">AUTHORITY — plus de 750 contacts (1 190€/mois)</option>
-              <option value="ENTERPRISE">ENTERPRISE — franchises &amp; réseaux (sur devis)</option>
+            <option value="RETENTION">RETENTION — 150 à 750 contacts (490€/mois)</option>
+            <option value="AUTHORITY">AUTHORITY — plus de 750 contacts (1 190€/mois)</option>
+            <option value="ENTERPRISE">ENTERPRISE — franchises &amp; réseaux (sur devis)</option>
           </select>
         </div>
         <button type="submit" class="btn btn-full" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</button>
@@ -932,7 +708,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <div class="reveal">
       <span class="footer-title" data-fr="CONTACT" data-en="CONTACT">CONTACT</span>
       <ul class="footer-links">
-        <li><a href="/cdn-cgi/l/email-protection#96f5f9f8e2f7f5e2d6f0fae3eef7ffe4e3fbb8f5f9fb"><span class="__cf_email__" data-cfemail="71121e1f0510120531171d0409101803041c5f121e1c">[email&#160;protected]</span></a></li>
+        <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
         <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener" data-fr="Avis Google" data-en="Google Reviews">Avis Google</a></li>
@@ -966,7 +742,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
-        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="563539382237352216303a232e373f24233b7835393b">[email&#160;protected]</a>. Téléphone : 06 49 45 45 32</p>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : contact@fluxairum.com. Téléphone : 06 49 45 45 32</p>
         <h4>2. Hébergement</h4>
         <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
         <h4>3. Propriété intellectuelle</h4>
@@ -983,41 +759,43 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <h4>2. Conservation et Sécurité</h4>
         <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
         <h4>3. Vos droits</h4>
-        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="24474b4a50454750644248515c454d5651490a474b49">[email&#160;protected]</a></p>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : contact@fluxairum.com</p>
       </div>
     </div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // ─── CURRENCY & PRICES ───────────────────────────────────────────────────────
 const PRICES = {
   EUR:{starter:147,retention:490,authority:1190},
   AUD:{starter:232,retention:775,authority:1890}
 };
+// AUD conversion rate for omnichannel (approximate)
+const AUD_RATE = 1.58;
+
 let currentCurrency = 'EUR';
 let currentLang = 'fr';
 
 function formatMoney(n){ return Math.round(n).toLocaleString('fr-FR')+(currentCurrency==='AUD'?' A$':'€'); }
 function formatNum(n){ return Math.round(n).toLocaleString('fr-FR'); }
 
-// ─── COST COUNTER (real-time cost since page load) ────────────────────────────
-// Default: 500 clients × 150€ × 1x/year × 70% dormant = 52 500€/year
-let counterClients = 500, counterValue = 150, counterFreq = 1;
-const perSecond = () => {
-  const c = parseInt(document.getElementById('slider-clients')?.value)||counterClients;
-  const v = parseInt(document.getElementById('slider-value')?.value)||counterValue;
-  const f = parseInt(document.getElementById('slider-freq')?.value)||counterFreq;
-  return (c * 0.70 * v * f) / 365 / 24 / 3600;
-};
+// ─── FIX 4: COST COUNTER — convert to AUD when selected ──────────────────────
 let pageLoadTime = Date.now();
+const perSecond = () => {
+  const c = parseInt(document.getElementById('slider-clients')?.value)||500;
+  const v = parseInt(document.getElementById('slider-value')?.value)||150;
+  const f = parseInt(document.getElementById('slider-freq')?.value)||1;
+  const currRate = currentCurrency === 'AUD' ? AUD_RATE : 1;
+  return (c * 0.70 * v * f * currRate) / 365 / 24 / 3600;
+};
 setInterval(()=>{
   const elapsed = (Date.now() - pageLoadTime) / 1000;
   const cost = perSecond() * elapsed;
-  const sym = currentCurrency==='AUD'?'A$':'';
-  const suf = currentCurrency==='EUR'?'€':'';
+  const sym = currentCurrency==='AUD' ? 'A$' : '';
+  const suf = currentCurrency==='EUR' ? '€' : '';
   const el = document.getElementById('cost-counter');
-  if(el) el.textContent = sym+cost.toFixed(2)+suf;
+  if(el) el.textContent = sym + cost.toFixed(2) + suf;
 }, 100);
 
 // ─── PRICING DISPLAY ─────────────────────────────────────────────────────────
@@ -1026,130 +804,199 @@ function updatePricing(){
   const sym = currentCurrency==='AUD'?'A$':'';
   const suf = currentCurrency==='EUR'?'€':'';
   const mo = currentLang==='fr'?' / mois':' / month';
-  const fmt = v=>(currentCurrency==='AUD'?sym+v.toLocaleString('fr-FR'):v.toLocaleString('fr-FR')+suf);
-  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=fmt(val)+'<span>'+mo+'</span>';};
+  const fmt = v => currentCurrency==='AUD' ? sym+v.toLocaleString('fr-FR') : v.toLocaleString('fr-FR')+suf;
+  const set = (id,val) => { const el=document.getElementById(id); if(el) el.innerHTML=fmt(val)+'<span>'+mo+'</span>'; };
   set('price-starter',p.starter);
-  set('price-retention',p.retention);set('price-authority',p.authority);
-  const savFmt=(v,pct)=>{const s=Math.round(v*pct*3);return(currentLang==='fr'?'Engagement 3 mois : économisez ':'3-month commitment: save ')+(currentCurrency==='AUD'?'A$'+s:s+'€');};
-  const elSt=document.getElementById('savings-starter');if(elSt)elSt.textContent=savFmt(p.starter,0.15);
-  const elRt=document.getElementById('savings-retention');if(elRt)elRt.textContent=savFmt(p.retention,0.20);
-  const elAu=document.getElementById('savings-authority');if(elAu)elAu.textContent=savFmt(p.authority,0.20);
-  const maxSav=Math.round(p.authority*0.20*3);
-  const banner=document.getElementById('commit-banner-text');
-  if(banner)banner.innerHTML=(currentLang==='fr'?'Engagement 3 mois : économisez <strong style="color:#fff;">jusqu\'à '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> sur votre abonnement.':'3-month commitment: save <strong style="color:#fff;">up to '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> on your plan.');
+  set('price-retention',p.retention);
+  set('price-authority',p.authority);
+
+  const savFmt = (v,pct) => {
+    const s = Math.round(v*pct*3);
+    return (currentLang==='fr'?'Engagement 3 mois : économisez ':'3-month commitment: save ')
+      +(currentCurrency==='AUD'?'A$'+s:s+'€');
+  };
+  const elSt=document.getElementById('savings-starter'); if(elSt) elSt.textContent=savFmt(p.starter,0.15);
+  const elRt=document.getElementById('savings-retention'); if(elRt) elRt.textContent=savFmt(p.retention,0.20);
+  const elAu=document.getElementById('savings-authority'); if(elAu) elAu.textContent=savFmt(p.authority,0.20);
+
+  const maxSav = Math.round(p.authority*0.20*3);
+  const banner = document.getElementById('commit-banner-text');
+  if(banner) banner.innerHTML=(currentLang==='fr'
+    ?'Engagement 3 mois : économisez <strong style="color:#fff;">jusqu\'à '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> sur votre abonnement.'
+    :'3-month commitment: save <strong style="color:#fff;">up to '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> on your plan.');
+
   document.getElementById('btn-eur').className='cur-btn'+(currentCurrency==='EUR'?' active':'');
   document.getElementById('btn-aud').className='cur-btn'+(currentCurrency==='AUD'?' active':'');
+
   // Enterprise price
   const entEl = document.getElementById('price-enterprise');
   if(entEl){
     if(currentCurrency==='AUD'){
-      entEl.innerHTML = (currentLang==='fr' ? 'À partir de <strong style="color:var(--accent)">4 700 A$/mois</strong> · Contrat annuel' : 'From <strong style="color:var(--accent)">A$4,700/month</strong> · Annual contract');
+      entEl.innerHTML = currentLang==='fr'
+        ? 'À partir de <strong style="color:var(--accent)">4 700 A$/mois</strong> · Contrat annuel'
+        : 'From <strong style="color:var(--accent)">A$4,700/month</strong> · Annual contract';
     } else {
-      entEl.innerHTML = (currentLang==='fr' ? 'À partir de 3 000€/mois · Contrat annuel' : 'From 3,000€/month · Annual contract');
+      entEl.innerHTML = currentLang==='fr'
+        ? 'À partir de 3 000€/mois · Contrat annuel'
+        : 'From 3,000€/month · Annual contract';
     }
   }
+
+  // FIX 3: Omnichannel pack prices — convert based on currency
+  const omniSym = currentCurrency==='AUD'?'A$':'';
+  const omniSuf = currentCurrency==='EUR'?'€':'';
+  const omniMo  = currentLang==='fr'?'/mois':'/month';
+  document.querySelectorAll('.omni-price[data-base]').forEach(el => {
+    const base = parseInt(el.getAttribute('data-base'));
+    const converted = currentCurrency==='AUD' ? Math.round(base * AUD_RATE) : base;
+    el.textContent = '+' + omniSym + converted + omniSuf + omniMo;
+  });
+  document.querySelectorAll('.omni-total-price[data-base]').forEach(el => {
+    const base = parseInt(el.getAttribute('data-base'));
+    const converted = currentCurrency==='AUD' ? Math.round(base * AUD_RATE) : base;
+    el.textContent = '+' + omniSym + converted + omniSuf + omniMo;
+  });
 }
-function setCurrency(cur){currentCurrency=cur;updatePricing();updateROI();}
+
+function setCurrency(cur){ currentCurrency=cur; updatePricing(); updateROI(); }
 
 // ─── ROI CALCULATOR ──────────────────────────────────────────────────────────
 function updateROI(){
-  const sc=document.getElementById('slider-clients');if(!sc)return;
+  const sc=document.getElementById('slider-clients'); if(!sc) return;
   const clients=Math.max(1,parseInt(sc.value)||0);
-  const value=Math.max(1,parseInt(document.getElementById('slider-value').value)||0);
+  const valueEUR=Math.max(1,parseInt(document.getElementById('slider-value').value)||0);
   const freq=Math.max(1,parseInt(document.getElementById('slider-freq').value)||1);
   const rate=Math.max(0,parseInt(document.getElementById('slider-rate').value)||0);
-  const sym=currentCurrency==='AUD'?'A$':'';const suf=currentCurrency==='EUR'?'€':'';
+
+  // Convert visit value to current currency for display
+  const valueCurr = currentCurrency==='AUD' ? Math.round(valueEUR * AUD_RATE) : valueEUR;
+  const sym=currentCurrency==='AUD'?'A$':'';
+  const suf=currentCurrency==='EUR'?'€':'';
+
   document.getElementById('val-clients').textContent=formatNum(clients);
-  document.getElementById('val-value').textContent=sym+value+suf;
+  document.getElementById('val-value').textContent=sym+valueCurr+suf;
   document.getElementById('val-freq').textContent=freq+'x/an';
   document.getElementById('val-rate').textContent=rate+'%';
+
   const p=PRICES[currentCurrency];
   const dormant=Math.round(clients*0.70);
-  const lostMonth=Math.round(dormant*value*freq/12);
-  const recoveredMonth=Math.round(dormant*(rate/100)*value*freq/12);
-  let planName,planCost;
+  // Use EUR value for calc then convert
+  const lostMonthEUR=Math.round(dormant*valueEUR*freq/12);
+  const recoveredMonthEUR=Math.round(dormant*(rate/100)*valueEUR*freq/12);
+  const lostMonth = currentCurrency==='AUD' ? Math.round(lostMonthEUR*AUD_RATE) : lostMonthEUR;
+  const recoveredMonth = currentCurrency==='AUD' ? Math.round(recoveredMonthEUR*AUD_RATE) : recoveredMonthEUR;
+
+  let planName, planCost;
   if(clients<=150){planName='STARTER';planCost=p.starter;}
   else if(clients<=750){planName='RETENTION';planCost=p.retention;}
   else{planName='AUTHORITY';planCost=p.authority;}
-  const netROI=recoveredMonth>0?(recoveredMonth/planCost).toFixed(1):'0';
+
+  const netROI = recoveredMonth>0 ? (recoveredMonth/planCost).toFixed(1) : '0';
+
   document.getElementById('res-dormant').textContent=formatNum(dormant);
   document.getElementById('res-lost').textContent=formatMoney(lostMonth);
   document.getElementById('res-recover').textContent=formatMoney(recoveredMonth);
   document.getElementById('res-roi').textContent='x'+netROI;
+
   const lbl=document.getElementById('roi-plan-label');
-  if(lbl)lbl.textContent=(currentLang==='fr'?'ROI net / mois (plan ':'Net ROI / month (')+planName+(currentLang==='fr'?')':' plan)');
+  if(lbl) lbl.textContent=(currentLang==='fr'?'ROI net / mois (plan ':'Net ROI / month (')+planName+(currentLang==='fr'?')':' plan)');
+
   const sub=document.getElementById('roi-plan-sub');
-  if(sub)sub.textContent=(currentLang==='fr'?"après déduction de l'abonnement "+planCost+(currentCurrency==='AUD'?' A$/mois':'€/mois')+" — recommandé pour "+formatNum(clients)+" contacts":"after deducting the "+planCost+(currentCurrency==='AUD'?' A$/month':'€/month')+" subscription — for "+formatNum(clients)+" contacts");
+  if(sub) sub.textContent=(currentLang==='fr'
+    ?"après déduction de l'abonnement "+planCost+(currentCurrency==='AUD'?' A$/mois':'€/mois')+" — recommandé pour "+formatNum(clients)+" contacts"
+    :"after deducting the "+planCost+(currentCurrency==='AUD'?' A$/month':'€/month')+" subscription — for "+formatNum(clients)+" contacts");
+
   const rateSub=document.getElementById('roi-rate-sub');
-  if(rateSub)rateSub.textContent=(currentLang==='fr'?'avec un taux de réactivation de '+rate+'%':'with a '+rate+'% reactivation rate');
+  if(rateSub) rateSub.textContent=(currentLang==='fr'
+    ?'avec un taux de réactivation de '+rate+'%'
+    :'with a '+rate+'% reactivation rate');
+
   const ctaBtn=document.getElementById('roi-cta-btn');
-  if(ctaBtn&&recoveredMonth>0)ctaBtn.textContent=(currentLang==='fr'?'RÉCUPÉRER MES ':'RECOVER MY ')+formatMoney(recoveredMonth)+'/MOIS';
+  if(ctaBtn&&recoveredMonth>0) ctaBtn.textContent=(currentLang==='fr'?'RÉCUPÉRER MES ':'RECOVER MY ')+formatMoney(recoveredMonth)+'/MOIS';
 }
-['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',updateROI);});
-updateROI();updatePricing();
+
+['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('input',updateROI);
+});
+updateROI(); updatePricing();
 
 // ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
 const SKIP_IDS=new Set(['val-clients','val-value','val-freq','val-rate','res-dormant','res-lost','res-recover','res-roi','roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn','commit-banner-text','savings-starter','savings-retention','savings-authority','price-starter','price-retention','price-authority','cost-counter']);
 const langBtn=document.getElementById('lang-btn');
-if(langBtn){langBtn.addEventListener('click',()=>{
-  currentLang=currentLang==='fr'?'en':'fr';
-  document.body.setAttribute('data-lang',currentLang);
-  langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-  document.querySelectorAll('[data-fr]').forEach(el=>{
-    if(SKIP_IDS.has(el.id))return;
-    if(el.tagName==='INPUT'&&el.type==='range')return;
-    const val=el.getAttribute('data-'+currentLang);
-    if(val)el.innerHTML=val;
+if(langBtn){
+  langBtn.addEventListener('click',()=>{
+    currentLang = currentLang==='fr' ? 'en' : 'fr';
+    document.body.setAttribute('data-lang',currentLang);
+    langBtn.textContent = currentLang==='fr' ? 'FR / EN' : 'EN / FR';
+
+    // Translate all data-fr/data-en elements
+    document.querySelectorAll('[data-fr]').forEach(el=>{
+      if(SKIP_IDS.has(el.id)) return;
+      if(el.tagName==='INPUT' && el.type==='range') return;
+      const val=el.getAttribute('data-'+currentLang);
+      if(val) el.innerHTML=val;
+    });
+
+    // FIX 1: Translate placeholders with data-placeholder-fr / data-placeholder-en
+    document.querySelectorAll('[data-placeholder-fr]').forEach(el=>{
+      const val=el.getAttribute('data-placeholder-'+currentLang);
+      if(val) el.placeholder=val;
+    });
+
+    updateROI(); updatePricing();
   });
-  updateROI();updatePricing();
-});}
+}
 
 // ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
-const revObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){requestAnimationFrame(()=>e.target.classList.add('visible'));revObs.unobserve(e.target);}});},{threshold:.12});
+const revObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ requestAnimationFrame(()=>e.target.classList.add('visible')); revObs.unobserve(e.target); }
+  });
+},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 
 // ─── NAVBAR SCROLL ────────────────────────────────────────────────────────────
 const nav=document.getElementById('navbar');
 const sentinel=document.getElementById('nav-sentinel');
-if(sentinel)new IntersectionObserver(entries=>nav.classList.toggle('scrolled',!entries[0].isIntersecting)).observe(sentinel);
+if(sentinel) new IntersectionObserver(entries=>nav.classList.toggle('scrolled',!entries[0].isIntersecting)).observe(sentinel);
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
 function toggleFaq(btn){
-  const item=btn.parentElement,ans=item.querySelector('.faq-answer'),isOpen=item.classList.contains('open');
+  const item=btn.parentElement, ans=item.querySelector('.faq-answer'), isOpen=item.classList.contains('open');
   document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight='0';});
-  if(!isOpen){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+60+'px';}
+  if(!isOpen){ item.classList.add('open'); ans.style.maxHeight=ans.scrollHeight+60+'px'; }
 }
 
 // ─── PLAN SELECT → CONTACT FORM ──────────────────────────────────────────────
 document.querySelectorAll('.plan-select-btn').forEach(btn=>{
   btn.addEventListener('click',e=>{
     const sel=document.getElementById('plan_selected');
-    if(sel){sel.value=e.currentTarget.getAttribute('data-plan');sel.classList.add('highlight-select');setTimeout(()=>sel.classList.remove('highlight-select'),1500);}
+    if(sel){ sel.value=e.currentTarget.getAttribute('data-plan'); sel.classList.add('highlight-select'); setTimeout(()=>sel.classList.remove('highlight-select'),1500); }
   });
 });
 
 // ─── WORLD CLOCKS ─────────────────────────────────────────────────────────────
 function updateClocks(){
-  const now = new Date();
+  const now=new Date();
   try {
-    const frTime = new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));
-    const auTime = new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));
-    const fmt = d => d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
-    const isActive = d => { const h = d.getHours(); return h >= 9 && h < 19; };
-    const elFr = document.getElementById('clock-fr');
-    const elAu = document.getElementById('clock-au');
-    if(elFr){ elFr.textContent = fmt(frTime); elFr.classList.toggle('active-hours', isActive(frTime)); }
-    if(elAu){ elAu.textContent = fmt(auTime); elAu.classList.toggle('active-hours', isActive(auTime)); }
-  } catch(e){ console.warn('Clock error:', e); }
+    const frTime=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+    const auTime=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));
+    const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+    const isActive=d=>{const h=d.getHours();return h>=9&&h<19;};
+    const elFr=document.getElementById('clock-fr');
+    const elAu=document.getElementById('clock-au');
+    if(elFr){elFr.textContent=fmt(frTime);elFr.classList.toggle('active-hours',isActive(frTime));}
+    if(elAu){elAu.textContent=fmt(auTime);elAu.classList.toggle('active-hours',isActive(auTime));}
+  } catch(e){console.warn('Clock error:',e);}
 }
 updateClocks();
-setInterval(updateClocks, 30000);
+setInterval(updateClocks,30000);
 
 // ─── MODALS ───────────────────────────────────────────────────────────────────
 function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
 function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
 function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
-
 </script>
 </body>
 </html>
