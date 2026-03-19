@@ -1011,16 +1011,14 @@ const perSecond = () => {
   const c = parseInt(document.getElementById('slider-clients')?.value)||counterClients;
   const v = parseInt(document.getElementById('slider-value')?.value)||counterValue;
   const f = parseInt(document.getElementById('slider-freq')?.value)||counterFreq;
-  return (c * 0.70 * v * f) / 365 / 24 / 3600;
+  const rate = currentCurrency === 'AUD' ? 1.58 : 1;  // ← AJOUT
+  return (c * 0.70 * v * f * rate) / 365 / 24 / 3600; // ← AJOUT rate
 };
 let pageLoadTime = Date.now();
-setInterval(()=>{
-  const elapsed = (Date.now() - pageLoadTime) / 1000;
-  const cost = perSecond() * elapsed;
-  const sym = currentCurrency==='AUD'?'A$':'';
-  const suf = currentCurrency==='EUR'?'€':'';
-  const el = document.getElementById('cost-counter');
-  if(el) el.textContent = sym+cost.toFixed(2)+suf;
+const sym = currentCurrency==='AUD'?'A$':'';
+const suf = currentCurrency==='EUR'?'€':'';
+const el = document.getElementById('cost-counter');
+if(el) el.textContent = sym+cost.toFixed(2)+suf;
 }, 100);
 
 // ─── PRICING DISPLAY ─────────────────────────────────────────────────────────
