@@ -373,12 +373,6 @@ body {
 .msg-wrap.out { align-items: flex-end; }
 .msg-wrap.in  { align-items: flex-start; }
 
-/* ──────────────────────────────────────────
-   THE KEY FIX:
-   - display: inline-block → bulle = taille du contenu
-   - max-width: 72% → ne dépasse pas
-   - width: auto → ne s'étire pas
-────────────────────────────────────────── */
 .msg-bubble {
   display: inline-block;
   width: auto;
@@ -524,7 +518,7 @@ body {
   width: 100%;
   background: transparent; border: none; outline: none;
   color: var(--text);
-  font-family: var(--font-body); font-size: 16px; /* 16px prevent iOS zoom */
+  font-family: var(--font-body); font-size: 16px;
   line-height: 1.4; resize: none;
   max-height: 110px; overflow-y: auto;
   transition: color .25s;
@@ -1078,7 +1072,7 @@ body {
 
   <div class="messages-container" id="messagesContainer" style="display:none;"></div>
 
-  <!-- Quote bar (apparaît au-dessus de l'input quand on cite) -->
+  <!-- Quote bar -->
   <div class="quote-bar" id="quoteBar">
     <span style="font-family:var(--font-mono);font-size:.58rem;color:var(--accent);font-weight:700;white-space:nowrap;">↩ Répondre</span>
     <span class="quote-text" id="quoteText"></span>
@@ -1096,7 +1090,6 @@ body {
         oninput="autoResize(this)"
         onkeydown="handleInputKeyDown(event)"></textarea>
     </div>
-    <!-- Bouton vocal (micro) -->
     <button id="vocalBtn" class="btn-vocal" onclick="toggleRecording()" disabled title="Message vocal">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
     </button>
@@ -1254,7 +1247,6 @@ function toggleTheme() {
   localStorage.setItem('fx-theme', html.dataset.theme);
 }
 
-// Restore saved theme
 const savedTheme = localStorage.getItem('fx-theme');
 if (savedTheme) {
   document.documentElement.dataset.theme = savedTheme;
@@ -1324,7 +1316,7 @@ const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 let user = null, currentClient = null, selectedPhone = null, currentTag = 'new';
 let allMessages = [], contactNotes = {};
 let sessionStart = Date.now();
-let activeTagFilter = 'all'; // filtre tag actif
+let activeTagFilter = 'all';
 const sfx = new Audio('https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3');
 
 /* ══════════════════ UTILS ══════════════════ */
@@ -1368,6 +1360,7 @@ function startSessionTimer() {
 }
 
 async function handleLogout() { await _sb.auth.signOut(); localStorage.clear(); window.location.href = '/login.html'; }
+
 function requestCampaign() {
   document.getElementById('campaignModal').style.display = 'flex';
 }
@@ -1388,8 +1381,8 @@ async function submitCampaign() {
 
   try {
     await emailjs.send(
-      'service_ruq8hl9',   // ← remplacez par votre Service ID EmailJS
-      'template_j403bgr',   // ← remplacez par votre Template ID EmailJS
+      'service_ruq8hl9',
+      'template_j403bgr',
       {
         from_name:    clientName,
         from_email:   clientEmail,
@@ -1408,6 +1401,7 @@ async function submitCampaign() {
     btn.querySelector('span').textContent = 'Envoyer la demande';
   }
 }
+
 function showSidebar() { document.getElementById('sidebar').classList.remove('hidden'); }
 
 /* ══════════════════ DATA ══════════════════ */
@@ -1447,25 +1441,21 @@ function renderContacts() {
     if (!map[m.customer_phone]) map[m.customer_phone] = { phone: m.customer_phone, unread: 0, last: '', time: null, lastOutbound: null };
     map[m.customer_phone].last = m.content || (m.media_url ? '📎 Média' : '');
     map[m.customer_phone].time = m.created_at;
-    // Garder trace du dernier message outbound envoyé
     if (m.direction === 'outbound') map[m.customer_phone].lastOutbound = m.created_at;
   });
 
-  // 2ème passe : compter uniquement les inbound non lus APRÈS le dernier outbound
   allMessages.forEach(m => {
     if (m.direction !== 'inbound' || m.is_read) return;
     const c = map[m.customer_phone];
-    // Si on a répondu après ce message → pas unread
     if (c.lastOutbound && c.lastOutbound >= m.created_at) return;
     c.unread++;
   });
 
   const list = Object.values(map).sort((a, b) => new Date(b.time) - new Date(a.time));
 
-  // Appliquer filtre tag + masquer archivés
   const filtered = list.filter(c => {
     const info = contactNotes[c.phone];
-    if (info?.archived) return false; // masquer archivés
+    if (info?.archived) return false;
     if (activeTagFilter === 'all') return true;
     return info?.tag === activeTagFilter;
   });
@@ -1478,18 +1468,7 @@ function renderContacts() {
     const tagBadge = info?.tag && info.tag !== 'new' ? `<span style="font-size:.65rem;opacity:.7;">${tagEmoji[info.tag] || ''}</span>` : '';
     const hasReminder = reminders[c.phone] && !reminders[c.phone].fired;
     const assignedTo  = info?.assigned_to ? `<span style="font-size:.55rem;color:var(--text-sub);">👤</span>` : '';
-    return `
-      <div class="contact-item ${selectedPhone === c.phone ? 'active' : ''}" onclick="selectContact('${c.phone}')">
-        <div class="avatar">${name.charAt(0).toUpperCase()}</div>
-        <div class="contact-info">
-          <div class="contact-name" style="display:flex;align-items:center;gap:4px;">${escapeHTML(name)}${tagBadge}${assignedTo}</div>
-          <div class="contact-preview">${escapeHTML(c.last)}</div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-          ${c.unread > 0 ? `<div class="badge">${c.unread}</div>` : ''}
-          ${hasReminder ? '<div class="reminder-dot" title="Rappel actif"></div>' : ''}
-        </div>
-      </div>`;
+    return `<div class="contact-item ${selectedPhone === c.phone ? 'active' : ''}" onclick="selectContact('${c.phone}')"><div class="avatar">${name.charAt(0).toUpperCase()}</div><div class="contact-info"><div class="contact-name" style="display:flex;align-items:center;gap:4px;">${escapeHTML(name)}${tagBadge}${assignedTo}</div><div class="contact-preview">${escapeHTML(c.last)}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${c.unread > 0 ? `<div class="badge">${c.unread}</div>` : ''}${hasReminder ? '<div class="reminder-dot" title="Rappel actif"></div>' : ''}</div></div>`;
   }).join('');
 }
 
@@ -1509,16 +1488,14 @@ async function selectContact(phone) {
   document.getElementById('emptyState').style.display = 'none';
   document.getElementById('messagesContainer').style.display = 'flex';
 
-  // Mettre à jour en base avec client_id pour que RLS laisse passer
   const { error: readErr } = await _sb.from('messages').update({ is_read: true })
     .eq('client_id', currentClient.id)
     .eq('customer_phone', phone)
     .eq('direction', 'inbound')
-    .eq('is_read', false);  // uniquement ceux pas encore lus = moins de requêtes
+    .eq('is_read', false);
 
   if (readErr) console.error('Mark as read error:', readErr.message);
 
-  // Mettre à jour localement aussi
   allMessages.forEach(m => {
     if (m.customer_phone === phone && m.direction === 'inbound') m.is_read = true;
   });
@@ -1535,16 +1512,14 @@ function renderMessages() {
   let html = '';
 
   msgs.forEach(m => {
-    // Day separator
     const day = new Date(m.created_at).toLocaleDateString(locale, { day:'numeric', month:'long' });
     if (day !== lastDay) {
       html += `<div class="day-sep"><span>${day}</span></div>`;
       lastDay = day;
     }
 
-    // Media
     let media = '';
-    if (m.media_url) {
+    if (m.media_url && m.media_type !== 'audio') {
       const mtype = (m.media_type || '').toLowerCase();
       const isImg = mtype === 'image' || mtype.startsWith('image/') ||
                     /\.(jpg|jpeg|gif|png|webp)(\?|$)/i.test(m.media_url);
@@ -1554,14 +1529,13 @@ function renderMessages() {
     }
 
     const hasContent = m.content && m.content.trim();
-    if (!media && !hasContent) return;
+    if (!media && !hasContent && m.media_type !== 'audio') return;
 
     const out = m.direction === 'outbound';
     const dir = out ? 'out' : 'in';
-    const imgOnly = media && !hasContent;
+    const imgOnly = media && !hasContent && m.media_type !== 'audio';
     const time = new Date(m.created_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
 
-    // Double coche statut pour messages outbound
     let statusHtml = '';
     if (out) {
       const st = m.wa_status || 'sent';
@@ -1573,24 +1547,19 @@ function renderMessages() {
     let audioHtml = '';
     if (m.media_type === 'audio' && m.media_url) {
       audioHtml = `<div class="msg-audio"><audio controls src="${m.media_url}" preload="none"></audio></div>`;
-      media = ''; // pas de lien fichier pour l'audio
     }
 
-    // Citation (quote)
+    // Citation (quote) — on échappe proprement et on supprime les sauts de ligne
     const quoteHtml = m.quoted_text
       ? `<div class="msg-quote">${escapeHTML(m.quoted_text)}</div>`
       : '';
 
-    // Clic sur bulle inbound → citation
     const clickAttr = !out ? `onclick="quoteMessage('${m.wa_message_id}', this)"` : '';
 
-    html += `
-      <div class="msg-wrap ${dir}">
-        <div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}" ${clickAttr}>
-          ${quoteHtml}${audioHtml}${media}${hasContent ? escapeHTML(m.content) : ''}
-        </div>
-        <div class="msg-time">${time}${statusHtml}</div>
-      </div>`;
+    // FIX ALINÉA : tout sur une seule ligne dans le template literal
+    // pour éviter que white-space:pre-wrap ne capture les indentations du JS
+    const bubbleInner = quoteHtml + audioHtml + media + (hasContent ? escapeHTML(m.content) : '');
+    html += `<div class="msg-wrap ${dir}"><div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}" ${clickAttr}>${bubbleInner}</div><div class="msg-time">${time}${statusHtml}</div></div>`;
   });
 
   document.getElementById('messagesContainer').innerHTML = html;
@@ -1614,7 +1583,6 @@ function openPanel() {
     mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
   } else { mapsBtn.style.display = 'none'; }
   selectTag(info?.tag || 'new');
-  // Mettre à jour bouton archive
   const archiveBtn = document.getElementById('btnArchive');
   if (archiveBtn) archiveBtn.textContent = info?.archived ? '📂 Désarchiver' : '📦 Archiver';
   document.getElementById('contactPanel').classList.add('open');
@@ -1651,16 +1619,17 @@ async function saveFullContactInfo() {
 /* ══════════════════ REALTIME ══════════════════ */
 function setupRealtime() {
   _sb.channel('public:messages')
-    // Nouveaux messages
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
       if (payload.new.client_id !== currentClient.id) return;
 
-      // 1. Dédup par wa_message_id exact
+      // Dédup strict par wa_message_id
       if (allMessages.some(m => m.wa_message_id === payload.new.wa_message_id)) return;
 
-      // 2. Pour les outbound : chercher un tempId qui correspond
-      //    (même contenu + même phone + direction outbound + moins de 30s d'écart)
       if (payload.new.direction === 'outbound') {
+        // Chercher un message temp déjà confirmé avec ce wa_message_id
+        if (allMessages.some(m => m.wa_message_id === payload.new.wa_message_id && m._confirmed)) return;
+
+        // Chercher un temp à fusionner (même contenu, même phone, <30s)
         const newTime = new Date(payload.new.created_at).getTime();
         const tempIdx = allMessages.findIndex(m =>
           m.wa_message_id?.startsWith('temp-') &&
@@ -1670,8 +1639,7 @@ function setupRealtime() {
           Math.abs(new Date(m.created_at).getTime() - newTime) < 30000
         );
         if (tempIdx !== -1) {
-          // Remplacer le temp par le vrai message
-          allMessages[tempIdx] = { ...allMessages[tempIdx], ...payload.new };
+          allMessages[tempIdx] = { ...allMessages[tempIdx], ...payload.new, _confirmed: true };
           if (payload.new.customer_phone === selectedPhone) renderMessages();
           renderContacts();
           return;
@@ -1689,7 +1657,6 @@ function setupRealtime() {
       if (payload.new.customer_phone === selectedPhone) renderMessages();
       renderContacts();
     })
-    // Mise à jour statut (wa_status: sent → delivered → read)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages' }, payload => {
       if (payload.new.client_id !== currentClient.id) return;
       const idx = allMessages.findIndex(m => m.wa_message_id === payload.new.wa_message_id);
@@ -1714,7 +1681,7 @@ function sendPushNotification(name, body) {
       body: body.length > 80 ? body.slice(0, 80) + '…' : body,
       icon: '/apple-touch-icon.png',
       badge: '/apple-touch-icon.png',
-      tag: 'fluxairum-msg',  // regroupe les notifs du même contact
+      tag: 'fluxairum-msg',
       renotify: true
     });
     n.onclick = () => { window.focus(); n.close(); };
@@ -1732,7 +1699,14 @@ async function handleSendMessage() {
   clearQuote();
 
   const tempId = 'temp-' + Date.now();
-  allMessages.push({ wa_message_id: tempId, customer_phone: selectedPhone, content, quoted_text: quotedText, direction: 'outbound', created_at: new Date().toISOString() });
+  allMessages.push({
+    wa_message_id: tempId,
+    customer_phone: selectedPhone,
+    content,
+    quoted_text: quotedText,
+    direction: 'outbound',
+    created_at: new Date().toISOString()
+  });
   renderMessages();
 
   try {
@@ -1741,11 +1715,14 @@ async function handleSendMessage() {
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content, quotedText })
     });
     if (!res.ok) throw new Error();
-    // Remplacer le tempId par le vrai wa_message_id pour éviter les doublons realtime
     const json = await res.json();
     if (json.messageId) {
+      // Mettre à jour le tempId immédiatement — avant que le realtime arrive
       const msg = allMessages.find(m => m.wa_message_id === tempId);
-      if (msg) msg.wa_message_id = json.messageId;
+      if (msg) {
+        msg.wa_message_id = json.messageId;
+        msg._confirmed = true;
+      }
     }
   } catch {
     showToast(t('error'), '⚠️');
@@ -1755,7 +1732,6 @@ async function handleSendMessage() {
 }
 
 /* ══════════════════ FILE UPLOAD ══════════════════ */
-// Confirmation avant envoi
 function handleFileUpload(inputEl) {
   const file = inputEl.files[0];
   if (!file || !selectedPhone) return;
@@ -1763,16 +1739,13 @@ function handleFileUpload(inputEl) {
   const isImage = file.type.startsWith('image/');
   const label = isImage ? '🖼 ' + file.name : '📄 ' + file.name;
 
-  // Afficher modale de confirmation
   document.getElementById('confirmFileName').textContent = label;
   document.getElementById('confirmModal').style.display = 'flex';
 
-  // Stocker le fichier en attente
   window._pendingFile = { file, inputEl };
 }
 
 async function confirmSendFile() {
-  // Récupérer le fichier AVANT de fermer la modale (closeConfirmModal efface _pendingFile)
   const pending = window._pendingFile;
   window._pendingFile = null;
   closeConfirmModal();
@@ -1803,7 +1776,7 @@ async function confirmSendFile() {
       const json = await res.json();
       if (json.messageId) {
         const msg = allMessages.find(m => m.wa_message_id === tempId);
-        if (msg) msg.wa_message_id = json.messageId;
+        if (msg) { msg.wa_message_id = json.messageId; msg._confirmed = true; }
       }
     }
     showToast(t('uploaded'), '✅');
@@ -1814,8 +1787,6 @@ async function confirmSendFile() {
 
 function closeConfirmModal() {
   document.getElementById('confirmModal').style.display = 'none';
-  // Ne pas effacer _pendingFile ici — confirmSendFile le fait lui-même
-  // Si l'utilisateur annule, on remet à zéro
 }
 
 function cancelSendFile() {
@@ -1863,7 +1834,7 @@ function doGlobalSearch(term) {
   }
   const results = allMessages.filter(m =>
     m.content && m.content.toLowerCase().includes(q)
-  ).slice(-50).reverse(); // 50 résultats max, plus récents en premier
+  ).slice(-50).reverse();
 
   if (!results.length) {
     el.innerHTML = '<div class="search-empty">Aucun résultat</div>';
@@ -1879,15 +1850,10 @@ function doGlobalSearch(term) {
       s => `<mark>${s}</mark>`
     );
     const date = new Date(m.created_at).toLocaleDateString(locale, { day:'numeric', month:'short' });
-    return `
-      <div class="search-result-item" onclick="closeSearchModal();selectContact('${m.customer_phone}')">
-        <div class="search-result-name">${escapeHTML(name)} · <span style="color:var(--text-sub);font-weight:400;">${date}</span></div>
-        <div class="search-result-msg">${highlighted}</div>
-      </div>`;
+    return `<div class="search-result-item" onclick="closeSearchModal();selectContact('${m.customer_phone}')"><div class="search-result-name">${escapeHTML(name)} · <span style="color:var(--text-sub);font-weight:400;">${date}</span></div><div class="search-result-msg">${highlighted}</div></div>`;
   }).join('');
 }
 
-// Ctrl+K / Cmd+K pour ouvrir
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearchModal(); }
   if (e.key === 'Escape') { closeSearchModal(); closeStatsModal(); closeReminderModal(); closeAssignModal(); }
@@ -1904,16 +1870,13 @@ function closeStatsModal() {
 
 function computeStats() {
   const now = Date.now();
-  const cutoff = now - 7 * 24 * 60 * 60 * 1000; // 7 jours
+  const cutoff = now - 7 * 24 * 60 * 60 * 1000;
 
   const recent = allMessages.filter(m => new Date(m.created_at).getTime() > cutoff);
   const sent = recent.filter(m => m.direction === 'outbound').length;
   const recv = recent.filter(m => m.direction === 'inbound').length;
 
-  // Contacts actifs = ont envoyé ou reçu un message ce mois
   const activePhones = new Set(recent.map(m => m.customer_phone));
-
-  // Taux de réponse = contacts qui ont répondu (inbound) / contacts contactés (outbound)
   const contacted = new Set(recent.filter(m => m.direction === 'outbound').map(m => m.customer_phone));
   const replied   = new Set(recent.filter(m => m.direction === 'inbound').map(m => m.customer_phone));
   const rate = contacted.size > 0 ? Math.round((replied.size / contacted.size) * 100) : 0;
@@ -1924,21 +1887,13 @@ function computeStats() {
   document.getElementById('stat-contacts-sub').textContent = `dont ${replied.size} ont répondu`;
   document.getElementById('stat-rate').textContent     = rate + '%';
 
-  // Top 5 contacts par volume de messages
   const volMap = {};
   recent.forEach(m => { volMap[m.customer_phone] = (volMap[m.customer_phone] || 0) + 1; });
   const top5 = Object.entries(volMap).sort((a,b) => b[1]-a[1]).slice(0,5);
   document.getElementById('stat-top').innerHTML = top5.map(([phone, count]) => {
     const name = contactNotes[phone]?.contact_name || fmtPhone(phone);
     const pct = Math.round((count / (sent + recv)) * 100);
-    return `
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-family:var(--font-mono);font-size:.7rem;color:var(--text);min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(name)}</div>
-        <div style="flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;">
-          <div style="width:${pct}%;height:100%;background:var(--accent);"></div>
-        </div>
-        <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);">${count}</div>
-      </div>`;
+    return `<div style="display:flex;align-items:center;gap:8px;"><div style="font-family:var(--font-mono);font-size:.7rem;color:var(--text);min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(name)}</div><div style="flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:var(--accent);"></div></div><div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);">${count}</div></div>`;
   }).join('');
 }
 
@@ -1970,7 +1925,6 @@ function openReminderModal() {
   const info = contactNotes[selectedPhone];
   document.getElementById('reminderContactName').textContent =
     info?.contact_name || fmtPhone(selectedPhone);
-  // Pré-remplir si rappel existant
   const existing = reminders[selectedPhone];
   if (existing) {
     document.getElementById('reminderDate').value = existing.date || '';
@@ -1989,7 +1943,6 @@ function closeReminderModal() {
 function setReminderPreset(days) {
   const d = new Date(Date.now() + days * 86400000);
   d.setHours(9, 0, 0, 0);
-  // Format datetime-local : YYYY-MM-DDTHH:MM
   const pad = n => String(n).padStart(2,'0');
   document.getElementById('reminderDate').value =
     `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T09:00`;
@@ -2070,7 +2023,7 @@ let currentQuote = null;
 function quoteMessage(waId, bubbleEl) {
   const text = bubbleEl.innerText.trim();
   if (!text) return;
-  currentQuote = text.slice(0, 120); // max 120 chars
+  currentQuote = text.slice(0, 120);
   document.getElementById('quoteText').textContent = currentQuote;
   document.getElementById('quoteBar').classList.add('show');
   document.getElementById('replyInput').focus();
@@ -2089,7 +2042,6 @@ let isRecording   = false;
 
 async function toggleRecording() {
   if (isRecording) {
-    // Arrêter
     mediaRecorder.stop();
     return;
   }
@@ -2146,7 +2098,7 @@ async function sendVocalMessage(file) {
       const json = await res.json();
       if (json.messageId) {
         const msg = allMessages.find(m => m.wa_message_id === tempId);
-        if (msg) msg.wa_message_id = json.messageId;
+        if (msg) { msg.wa_message_id = json.messageId; msg._confirmed = true; }
       }
     }
     showToast('Vocal envoyé', '✅');
