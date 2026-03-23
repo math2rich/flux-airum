@@ -17,8 +17,10 @@
   <meta name="geo.region" content="FR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  </noscript>
   <link rel="canonical" href="https://www.fluxairum.com/">
   <script type="application/ld+json">
   {
@@ -39,6 +41,26 @@
   --font-mono:'JetBrains Mono',monospace;
   --font-body:'Inter',sans-serif;
   --nav-h:72px;
+}
+
+/* 1. Optimisation de l'affichage du texte */
+body {
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Éviter le calcul des sections invisibles au chargement */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* 3. Désactiver les animations trop lourdes sur mobile si le réseau est lent */
+@media (max-width: 768px) {
+  .hero h1, .hero p, .cost-counter-wrap {
+    animation-duration: 0.3s !important; /* Accélère l'apparition */
+    animation-delay: 0s !important;
+  }
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -796,7 +818,7 @@ setInterval(()=>{
   const suf = currentCurrency==='EUR' ? '€' : '';
   const el = document.getElementById('cost-counter');
   if(el) el.textContent = sym + cost.toFixed(2) + suf;
-}, 100);
+}, 500);
 
 // ─── PRICING DISPLAY ─────────────────────────────────────────────────────────
 function updatePricing(){
