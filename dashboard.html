@@ -1527,8 +1527,10 @@ function renderMessages() {
         ? `<div class="msg-media"><img src="${m.media_url}" alt="" loading="lazy" onclick="window.open('${m.media_url}','_blank')"></div>`
         : `<a href="${m.media_url}" target="_blank" class="msg-file">${t('docLink')}</a>`;
     }
-
-    const hasContent = m.content && m.content.trim();
+    
+    const rawContent = m.content?.trim() || '';
+    const buttonText = m.button_text || m.interactive_title || '';
+    const hasContent = rawContent || buttonText;
     if (!media && !hasContent && m.media_type !== 'audio') return;
 
     const out = m.direction === 'outbound';
@@ -1558,7 +1560,10 @@ function renderMessages() {
 
     // FIX ALINÉA : tout sur une seule ligne dans le template literal
     // pour éviter que white-space:pre-wrap ne capture les indentations du JS
-    const bubbleInner = quoteHtml + audioHtml + media + (hasContent ? escapeHTML(m.content) : '');
+const buttonBadge = buttonText && !rawContent
+  ? `<span style="display:inline-block;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:3px;padding:2px 8px;font-size:.72rem;font-family:var(--font-mono);color:var(--accent);">⚡ ${escapeHTML(buttonText)}</span>`
+  : '';
+const bubbleInner = quoteHtml + audioHtml + media + (rawContent ? escapeHTML(rawContent) : '') + buttonBadge;
     html += `<div class="msg-wrap ${dir}"><div class="msg-bubble ${dir}${imgOnly ? ' img-only' : ''}" ${clickAttr}>${bubbleInner}</div><div class="msg-time">${time}${statusHtml}</div></div>`;
   });
 
