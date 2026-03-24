@@ -12,10 +12,8 @@ const headers = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 };
 
-// Le token vient de la table clients (comme dans send-message.js)
 async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
   try {
-    // 1. Obtenir l'URL de téléchargement
     const metaRes = await axios.get(
       `https://graph.facebook.com/v21.0/${mediaId}`,
       { headers: { Authorization: `Bearer ${accessToken}` } }
@@ -23,13 +21,11 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
     const downloadUrl = metaRes.data?.url;
     const mime = mimeType || metaRes.data?.mime_type || 'image/jpeg';
 
-    // 2. Télécharger le binaire
     const mediaRes = await axios.get(downloadUrl, {
       responseType: 'arraybuffer',
       headers: { Authorization: `Bearer ${accessToken}` }
     });
 
-    // 3. Extension
     const extMap = {
       'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif',
       'image/webp': 'webp', 'video/mp4': 'mp4', 'audio/ogg': 'ogg',
@@ -38,7 +34,6 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
     const ext = extMap[mime] || 'bin';
     const path = `chat-media/${customerPhone}/${Date.now()}_${mediaId}.${ext}`;
 
-    // 4. Upload Supabase Storage
     const { error: upErr } = await supabase.storage
       .from('chat-media')
       .upload(path, Buffer.from(mediaRes.data), {
@@ -90,11 +85,10 @@ exports.handler = async (event) => {
 
       const value = data.entry?.[0]?.changes?.[0]?.value;
 
-      // ── Statuts de livraison/lecture (sent → delivered → read) ────────────
+      // ── Statuts de livraison/lecture ──────────────────────────────────────
       if (value?.statuses) {
         for (const status of value.statuses) {
           const { id: waMessageId, status: waStatus } = status;
-          // sent | delivered | read | failed
           if (['delivered', 'read', 'failed'].includes(waStatus)) {
             await supabase.from('messages')
               .update({ wa_status: waStatus })
@@ -115,10 +109,10 @@ exports.handler = async (event) => {
 
       console.log('MSG TYPE:', msgType, '| FROM:', customerPhone);
 
-      // ── Récupérer le client ET son access_token ──────────────────────────
+      // ── Récupérer le client ET son access_token ───────────────────────────
       const { data: client } = await supabase
         .from('clients')
-        .select('id, access_token')   // ← on récupère access_token comme send-message.js
+        .select('id, access_token')
         .eq('phone_number_id', phoneId)
         .single();
 
@@ -127,7 +121,7 @@ exports.handler = async (event) => {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
 
-      const accessToken = client.access_token; // ← le vrai token
+      const accessToken = client.access_token;
 
       let messageContent = null;
       let mediaId        = null;
@@ -136,6 +130,25 @@ exports.handler = async (event) => {
 
       if (msgType === 'text') {
         messageContent = message.text.body;
+
+      } else if (msgType === 'button') {
+        // ✅ FIX : Quick Reply — le client a cliqué sur un bouton de réponse rapide
+        // WhatsApp envoie message.button.text avec le libellé du bouton cliqué
+        messageContent = message.button.text;
+        console.log('Quick Reply cliqué:', messageContent);
+
+      } else if (msgType === 'interactive') {
+        // ✅ FIX : Bouton interactif ou sélection de liste
+        const interactive = message.interactive;
+        if (interactive.type === 'button_reply') {
+          // Bouton cliqué dans un message interactif
+          messageContent = interactive.button_reply.title;
+          console.log('Interactive button_reply:', messageContent);
+        } else if (interactive.type === 'list_reply') {
+          // Élément sélectionné dans une liste
+          messageContent = interactive.list_reply.title;
+          console.log('Interactive list_reply:', messageContent);
+        }
 
       } else if (msgType === 'image') {
         mediaId = message.image.id;
@@ -169,6 +182,16 @@ exports.handler = async (event) => {
         mediaType = 'image';
         const r = await downloadAndStore(mediaId, customerPhone, 'image/webp', accessToken);
         mediaUrl = r.url;
+
+      } else {
+        // Type non géré — on log pour debug mais on ne plante pas
+        console.warn('Type de message non géré:', msgType, JSON.stringify(message));
+      }
+
+      // Ne pas insérer si on n'a rien à stocker
+      if (messageContent === null && mediaUrl === null) {
+        console.warn('Message ignoré (contenu vide) — type:', msgType);
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
 
       const { error: insertErr } = await supabase.from('messages').upsert([{
@@ -184,7 +207,7 @@ exports.handler = async (event) => {
       }], { onConflict: 'wa_message_id' });
 
       if (insertErr) console.error('Insert error:', insertErr.message);
-      else console.log('Inséré OK — type:', msgType, '| media_url:', mediaUrl);
+      else console.log('Inséré OK — type:', msgType, '| content:', messageContent, '| media_url:', mediaUrl);
 
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
 
