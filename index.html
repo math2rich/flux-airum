@@ -27,7 +27,7 @@
     "@context":"https://schema.org",
     "@graph":[
       {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'automatisation WhatsApp pour la réactivation de clients dormants des PME françaises.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"147","highPrice":"1190","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"3"},"featureList":["WhatsApp Business API officielle","Séquences automatisées J+1 à M+24","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure par secteur","Rapport mensuel de performance"]},
-      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH"],"priceRange":"€€"},
+      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH","AE"],"priceRange":"€€"},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mes clients ont-ils donné leur accord pour recevoir des messages WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement conforme RGPD."}},{"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h."}}]}
     ]
   }
@@ -42,23 +42,17 @@
   --font-body:'Inter',sans-serif;
   --nav-h:72px;
 }
-
-/* 1. Optimisation de l'affichage du texte */
 body {
   text-rendering: optimizeSpeed;
   -webkit-font-smoothing: antialiased;
 }
-
-/* 2. Éviter le calcul des sections invisibles au chargement */
 section {
   content-visibility: auto;
   contain-intrinsic-size: 0 500px;
 }
-
-/* 3. Désactiver les animations trop lourdes sur mobile si le réseau est lent */
 @media (max-width: 768px) {
   .hero h1, .hero p, .cost-counter-wrap {
-    animation-duration: 0.3s !important; /* Accélère l'apparition */
+    animation-duration: 0.3s !important;
     animation-delay: 0s !important;
   }
 }
@@ -150,16 +144,20 @@ p{color:var(--text-muted);font-size:1.05rem;max-width:680px;margin:0 auto 24px;t
 .enterprise-inner{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:36px;align-items:center;}
 .commit-banner{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.25);border-radius:6px;padding:11px 20px;margin:12px auto 24px;max-width:700px;}
 .commit-banner span{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);}
+
+/* ── CURRENCY TOGGLE — 4 boutons ── */
 .currency-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:0 auto 16px;}
-.cur-btn{font-family:var(--font-mono);font-size:.72rem;padding:7px 16px;background:none;color:#888;border:none;cursor:pointer;transition:.25s;}
+.cur-btn{font-family:var(--font-mono);font-size:.72rem;padding:7px 14px;background:none;color:#888;border:none;cursor:pointer;transition:.25s;}
 .cur-btn.active{background:var(--accent);color:#000;font-weight:700;}
+
 .roi-calculator{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:48px 40px;margin-top:48px;position:relative;overflow:hidden;}
 .roi-calculator::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent);}
 .roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
 .roi-inputs h3{font-family:var(--font-mono);font-size:.95rem;color:var(--accent);margin-bottom:28px;letter-spacing:1px;}
 .roi-slider-group{margin-bottom:28px;}
-.roi-slider-group label{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.82rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
-.roi-slider-group label span{font-family:var(--font-mono);color:var(--accent);font-size:.95rem;}
+.roi-slider-group label{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.82rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:.5px;flex-wrap:wrap;gap:4px;}
+.roi-slider-group label span:first-child{flex:1;min-width:0;}
+.roi-slider-group label span:last-child{font-family:var(--font-mono);color:var(--accent);font-size:.95rem;flex-shrink:0;white-space:nowrap;}
 .roi-slider{-webkit-appearance:none;width:100%;height:3px;background:var(--border);border-radius:2px;outline:none;cursor:pointer;}
 .roi-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accent);border-radius:50%;cursor:pointer;transition:.2s;box-shadow:0 0 10px var(--accent-glow);}
 .roi-slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
@@ -222,9 +220,97 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 .grid-3 .card-dark:nth-child(1){transition-delay:.05s;}
 .grid-3 .card-dark:nth-child(2){transition-delay:.12s;}
 .grid-3 .card-dark:nth-child(3){transition-delay:.19s;}
-@media(max-width:1024px){.testi-grid{grid-template-columns:repeat(2,1fr)!important;}.roi-grid{grid-template-columns:1fr;gap:24px;}.plans-grid{grid-template-columns:repeat(2,1fr);}.enterprise-inner{grid-template-columns:1fr 1fr;gap:24px;}.footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 36px!important;}.footer-bottom{padding-left:36px!important;padding-right:36px!important;}.container{padding:0 36px;}.nav-inner{padding:0 36px;}}
-@media(max-width:768px){.section{padding:64px 0;}.container{padding:0 20px!important;}.nav-inner{padding:0 18px!important;}.nav-links{gap:5px;}.nav-link-item{display:none;}.lang-switch{padding:5px 8px;font-size:.66rem;}.nav-cta{padding:7px 12px!important;font-size:.67rem!important;}.logo{font-size:.92rem;}h1{font-size:clamp(1.05rem,5.5vw,1.7rem)!important;letter-spacing:-.5px;}h2{font-size:clamp(1rem,4.5vw,1.45rem)!important;}.hero{padding:calc(var(--nav-h) + 40px) 0 56px!important;min-height:auto!important;}.hero .btn-wrapper{flex-direction:column;align-items:stretch;}.hero .btn-wrapper .btn{width:100%;text-align:center;}.cost-counter-wrap{margin:16px 0 0;padding:14px;}.cost-counter{font-size:clamp(1.4rem,7vw,2.2rem)!important;}.guarantee-banner{flex-direction:column;align-items:flex-start;padding:16px 14px;gap:10px;}.guarantee-banner .btn{width:100%;text-align:center;}.grid-3,.grid-2{grid-template-columns:1fr!important;gap:12px;}.testi-grid{grid-template-columns:1fr!important;gap:12px;}.card-dark{padding:1.8rem 1.4rem;}.plans-grid{grid-template-columns:1fr!important;}.plan-card{padding:22px 16px;}.enterprise-row{padding:20px 16px;}.enterprise-inner{grid-template-columns:1fr!important;gap:16px;}.roi-grid{grid-template-columns:1fr!important;gap:20px;}.roi-calculator{padding:22px 16px;}.roi-results{padding:20px 16px;}.faq-list{grid-template-columns:1fr!important;}.contact-split{grid-template-columns:1fr!important;gap:24px;}.clean-form{padding:20px 14px;}.commit-banner{flex-direction:column;gap:6px;text-align:center;}.accomp-block-inner{grid-template-columns:1fr!important;}.scroll-arrow{display:none;}.currency-toggle{width:100%;max-width:200px;}.rgpd-badges{flex-wrap:wrap;gap:6px;}.footer-top{grid-template-columns:1fr 1fr!important;gap:24px!important;padding:0 20px!important;margin-bottom:32px!important;}.footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:20px!important;padding-right:20px!important;}}
-@media(max-width:480px){.container{padding:0 14px!important;}.nav-inner{padding:0 12px!important;}.logo{font-size:.82rem;}h1{font-size:clamp(.95rem,6vw,1.3rem)!important;letter-spacing:-.5px!important;}h2{font-size:clamp(.9rem,5.5vw,1.15rem)!important;}.section{padding:48px 0;}.hero{padding:calc(var(--nav-h) + 28px) 0 44px!important;}.cost-counter{font-size:clamp(1.1rem,7.5vw,1.8rem)!important;}.plan-price{font-size:1.7rem;}.footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}.footer-bottom{padding-left:11px!important;padding-right:11px!important;}.footer-brand p{max-width:none;}.modal-content{padding:24px 16px;}.rgpd-badge{font-size:.64rem;padding:5px 8px;}.faq-question{padding:13px 14px;font-size:.86rem;}.faq-answer-inner{padding:0 14px 12px;padding-top:10px;}.hero .btn-wrapper .btn{padding:14px 20px;font-size:.82rem;}}
+/* ── TABLET ────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .testi-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .roi-grid{grid-template-columns:1fr;gap:32px;}
+  .plans-grid{grid-template-columns:repeat(2,1fr);}
+  .enterprise-inner{grid-template-columns:1fr 1fr;gap:24px;}
+  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 36px!important;}
+  .footer-bottom{padding-left:36px!important;padding-right:36px!important;}
+  .container{padding:0 36px;}
+  .nav-inner{padding:0 36px;}
+}
+/* ── MOBILE ────────────────────────────────────────────── */
+@media(max-width:768px){
+  .section{padding:72px 0;}
+  .container{padding:0 18px!important;}
+  .nav-inner{padding:0 16px!important;}
+  .nav-links{gap:6px;}
+  .nav-link-item{display:none;}
+  .lang-switch{padding:6px 9px;font-size:.65rem;}
+  .nav-cta{padding:8px 13px!important;font-size:.68rem!important;}
+  .logo{font-size:.9rem;}
+  h1{font-size:clamp(1.1rem,6vw,1.8rem)!important;letter-spacing:-.5px;line-height:1.2!important;}
+  h2{font-size:clamp(1rem,5vw,1.5rem)!important;line-height:1.25!important;}
+  p{font-size:.95rem;}
+  .hero{padding:calc(var(--nav-h) + 48px) 0 64px!important;min-height:auto!important;}
+  .hero .btn-wrapper{flex-direction:column;align-items:stretch;}
+  .hero .btn-wrapper .btn{width:100%;text-align:center;}
+  .cost-counter-wrap{margin:20px 0 0;padding:16px 14px;}
+  .cost-counter-value{font-size:clamp(1.5rem,7vw,2.2rem)!important;}
+  .cost-counter-sub{font-size:.72rem;}
+  .guarantee-banner{flex-direction:column;align-items:flex-start;padding:18px 16px;gap:12px;}
+  .guarantee-banner .btn{width:100%;text-align:center;}
+  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:14px;}
+  .testi-grid{grid-template-columns:1fr!important;gap:14px;}
+  .card-dark{padding:1.6rem 1.2rem;}
+  .plans-grid{grid-template-columns:1fr!important;}
+  .plan-card{padding:24px 18px;}
+  .enterprise-row{padding:22px 18px;}
+  .enterprise-inner{grid-template-columns:1fr!important;gap:18px;}
+  /* ROI Calculator — FIX sliders */
+  .roi-calculator{padding:24px 16px;}
+  .roi-grid{grid-template-columns:1fr!important;gap:24px;}
+  .roi-results{padding:22px 16px;}
+  .roi-slider-group{margin-bottom:36px;}
+  .roi-slider-group label{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:8px;}
+  .roi-slider-group label span:last-child{font-size:1.15rem;align-self:flex-end;margin-top:-2px;}
+  .roi-slider{width:100%;margin-top:4px;}
+  .roi-inputs h3{margin-bottom:24px;font-size:.85rem;}
+  .roi-metric-value{font-size:2.1rem!important;}
+  .roi-metric{padding-bottom:20px;margin-bottom:20px;}
+  /* Currency toggle 2x2 */
+  .currency-toggle{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:320px;border-radius:8px;}
+  .cur-btn{padding:11px 8px;font-size:.68rem;border-radius:0;}
+  .faq-list{grid-template-columns:1fr!important;}
+  .faq-question{padding:16px 14px;font-size:.88rem;}
+  .contact-split{grid-template-columns:1fr!important;gap:28px;}
+  .clean-form{padding:22px 16px;}
+  .input-group input,.input-group select{padding:15px 13px;font-size:1rem;min-height:52px;}
+  .accomp-block-inner{grid-template-columns:1fr!important;}
+  .scroll-arrow{display:none;}
+  .rgpd-badges-row{gap:6px;}
+  .commit-banner{flex-direction:column;gap:8px;text-align:center;padding:14px 16px;}
+  .footer-top{grid-template-columns:1fr 1fr!important;gap:28px!important;padding:0 18px!important;margin-bottom:36px!important;}
+  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:18px!important;padding-right:18px!important;}
+  .world-clocks{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 20px;}
+}
+/* ── PETIT MOBILE ──────────────────────────────────────── */
+@media(max-width:480px){
+  .section{padding:56px 0;}
+  .container{padding:0 14px!important;}
+  .nav-inner{padding:0 12px!important;}
+  .logo{font-size:.82rem;}
+  h1{font-size:clamp(1rem,6.5vw,1.35rem)!important;letter-spacing:-.5px!important;}
+  h2{font-size:clamp(.95rem,5.8vw,1.2rem)!important;}
+  p{font-size:.9rem;}
+  .hero{padding:calc(var(--nav-h) + 36px) 0 52px!important;}
+  .cost-counter-value{font-size:clamp(1.3rem,8vw,1.9rem)!important;}
+  .plan-price{font-size:1.8rem;}
+  .plan-card{padding:20px 14px;}
+  .plan-commit-savings{font-size:.63rem;}
+  .roi-calculator{padding:16px 12px;}
+  .roi-metric-value{font-size:1.9rem!important;}
+  .input-group input,.input-group select{min-height:54px;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 12px!important;}
+  .footer-bottom{padding-left:12px!important;padding-right:12px!important;}
+  .footer-brand p{max-width:none;}
+  .modal-content{padding:22px 14px;}
+  .rgpd-badge{font-size:.63rem;padding:6px 9px;}
+  .faq-question{padding:14px 12px;font-size:.84rem;}
+  .faq-answer-inner{padding:10px 12px 12px;}
+}
   </style>
 </head>
 <body data-lang="fr">
@@ -254,11 +340,10 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <div style="margin-top:32px;">
       <a href="#roi" class="btn" style="font-size:1rem;padding:16px 36px;" data-fr="Calculer mes revenus perdus →" data-en="Calculate my lost revenue →">Calculer mes revenus perdus →</a>
     </div>
-    <!-- COMPTEUR COÛT EN TEMPS RÉEL -->
     <div class="cost-counter-wrap">
       <span class="cost-counter-label" data-fr="DEPUIS QUE VOUS LISEZ CETTE PAGE, VOTRE INACTION VOUS A COÛTÉ" data-en="SINCE YOU STARTED READING, YOUR INACTION HAS COST YOU">DEPUIS QUE VOUS LISEZ CETTE PAGE, VOTRE INACTION VOUS A COÛTÉ</span>
       <div class="cost-counter-value" id="cost-counter">0,00€</div>
-      <span class="cost-counter-sub" id="counter-sub" data-fr="Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants" data-en="Based on 500 clients · A$237 basket · 1 visit/year · 70% dormant">Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants</span>
+      <span class="cost-counter-sub" id="counter-sub" data-fr="Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants" data-en="Based on 500 clients · basket value · 1 visit/year · 70% dormant">Basé sur 500 clients · 150€ panier · 1 visite/an · 70% dormants</span>
     </div>
   </div>
   <a href="#frustration" class="scroll-arrow" aria-label="Défiler vers le bas"><span></span><span></span><span></span></a>
@@ -280,7 +365,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   <div class="text-center reveal">
     <span class="section-subtitle" style="color:#ff4d4d;" data-fr="// L'HÉMORRAGIE SILENCIEUSE" data-en="// THE SILENT LEAK">// L'HÉMORRAGIE SILENCIEUSE</span>
     <h2 data-fr="70% DE VOS CLIENTS NE REVIENNENT JAMAIS." data-en="70% OF YOUR CLIENTS NEVER RETURN.">70% DE VOS CLIENTS NE REVIENNENT JAMAIS.</h2>
-    <p data-fr="Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème." data-en="Not because they're unhappy, but because they forgot you. Every dormant client represents hundreds of euros in missed revenue. Newsletters nobody reads don't fix the problem.">Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème.</p>
+    <p data-fr="Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème." data-en="Not because they're unhappy, but because they forgot you. Every dormant client represents hundreds in missed revenue. Newsletters nobody reads don't fix the problem.">Non pas parce qu'ils sont mécontents, mais parce qu'ils vous ont oublié. Chaque client dormant représente des centaines d'euros de manque à gagner. Les newsletters que personne ne lit ne règlent pas le problème.</p>
     <blockquote style="background:rgba(255,77,77,.05);border-left:3px solid #ff4d4d;padding:18px 24px;border-radius:0 6px 6px 0;max-width:min(640px,100%);margin:0 auto 24px;text-align:left;">
       <p style="color:#ff4d4d;font-style:italic;font-size:.97rem;margin:0;text-align:left;" data-fr="&ldquo;Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non.&rdquo;" data-en="&ldquo;While you read this sentence, 3 of your past clients just booked with your competitor. Not because they prefer them. Because they sent a message. You didn't.&rdquo;">"Pendant que vous lisez cette phrase, 3 de vos anciens clients ont pris rendez-vous chez votre concurrent. Non pas parce qu'ils le préfèrent. Parce qu'il a envoyé un message. Vous non."</p>
     </blockquote>
@@ -363,13 +448,11 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
           <div class="roi-metric-sub" id="roi-plan-sub">après déduction de l'abonnement 490€/mois</div>
         </div>
         <div style="margin-top:28px;"><a href="#contact" id="roi-cta-btn" class="btn btn-full" data-fr="RÉCUPÉRER CES REVENUS" data-en="RECOVER THIS REVENUE">RÉCUPÉRER CES REVENUS</a></div>
-        <!-- LEAD MAGNET -->
         <div style="margin-top:20px;padding:16px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);border-radius:6px;">
           <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--accent);margin:0 0 8px;text-align:center;text-transform:uppercase;letter-spacing:1px;max-width:none;" data-fr="📩 RECEVEZ CE CALCUL PAR EMAIL" data-en="📩 GET THIS CALCULATION BY EMAIL">📩 RECEVEZ CE CALCUL PAR EMAIL</p>
           <form name="fluxairum-lead-magnet" method="POST" data-netlify="true" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;">
             <input type="hidden" name="bot-field" style="display:none">
             <input type="hidden" name="source" value="roi-calculator">
-            <!-- FIX 1: placeholder traduit via data-placeholder-fr / data-placeholder-en -->
             <input type="email" name="email"
               data-placeholder-fr="votre@email.com"
               data-placeholder-en="your@email.com"
@@ -498,7 +581,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- TÉMOIGNAGES — FIX 2: data-fr / data-en ajoutés sur les 3 témoignages -->
+<!-- TÉMOIGNAGES -->
 <section class="section container">
   <span class="section-subtitle reveal" data-fr="// ILS ONT RÉACTIVÉ LEUR BASE" data-en="// THEY REACTIVATED THEIR DATABASE">// ILS ONT RÉACTIVÉ LEUR BASE</span>
   <h2 class="reveal" data-fr="CE QUE DISENT NOS CLIENTS." data-en="WHAT OUR CLIENTS SAY.">CE QUE DISENT NOS CLIENTS.</h2>
@@ -553,21 +636,29 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- PRICING — FIX 3: omni-price avec data-base pour conversion devise -->
+<!-- ═══════════════════════════════════════════════════════
+     PRICING — 4 devises : EUR · AUD · CHF · AED
+     ═══════════════════════════════════════════════════════ -->
 <section id="pricing" class="section container">
   <span class="section-subtitle reveal" data-fr="// INVESTISSEMENT" data-en="// INVESTMENT">// INVESTISSEMENT</span>
   <h2 class="reveal" data-fr="SÉLECTIONNEZ VOTRE INFRASTRUCTURE" data-en="SELECT YOUR INFRASTRUCTURE">SÉLECTIONNEZ VOTRE INFRASTRUCTURE</h2>
-  <p class="reveal" data-fr="Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé." data-en="Included for all: <strong>$0 setup fees.</strong> The subscription pays for itself on the first reactivated client.">Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé.</p>
+  <p class="reveal" data-fr="Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé." data-en="Included for all: <strong>Zero setup fees.</strong> The subscription pays for itself on the first reactivated client.">Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé.</p>
+
+  <!-- ── TOGGLE 4 DEVISES ── -->
   <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px;">
     <div class="currency-toggle">
       <button id="btn-eur" class="cur-btn active" onclick="setCurrency('EUR')">€ EUR</button>
-      <button id="btn-aud" class="cur-btn" onclick="setCurrency('AUD')">$ AUD</button>
+      <button id="btn-aud" class="cur-btn" onclick="setCurrency('AUD')">A$ AUD</button>
+      <button id="btn-chf" class="cur-btn" onclick="setCurrency('CHF')">Fr CHF</button>
+      <button id="btn-aed" class="cur-btn" onclick="setCurrency('AED')">د.إ AED</button>
     </div>
   </div>
+
   <div class="commit-banner reveal">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
     <span id="commit-banner-text">Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à 714€</strong> sur votre abonnement.</span>
   </div>
+
   <div class="plans-grid reveal">
     <!-- STARTER -->
     <div class="plan-card">
@@ -586,6 +677,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="STARTER" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
       <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
     </div>
+
     <!-- RETENTION (featured) -->
     <div class="plan-card featured">
       <div class="plan-badge" data-fr="LE PLUS POPULAIRE" data-en="MOST POPULAR">LE PLUS POPULAIRE</div>
@@ -601,7 +693,6 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <li data-fr="Réactivation (M+6) + Fidélité (M+12)" data-en="Reactivation (M+6) + Loyalty (M+12)">Réactivation (M+6) + Fidélité (M+12)</li>
         <li data-fr="Rapport mensuel de performance" data-en="Monthly performance report">Rapport mensuel de performance</li>
       </ul>
-      <!-- FIX 3: data-base sur chaque .omni-price et .omni-total-price -->
       <div class="omnichannel-pack">
         <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
         <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price" data-base="120">+120€/mois</span></div>
@@ -611,6 +702,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <a href="#contact" class="btn plan-select-btn btn-full" data-plan="RETENTION" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
       <p style="font-size:.68rem;color:#444;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
     </div>
+
     <!-- AUTHORITY -->
     <div class="plan-card">
       <span class="plan-tier">Domination</span>
@@ -635,6 +727,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="AUTHORITY" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
       <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
     </div>
+
     <!-- ENTERPRISE -->
     <div class="enterprise-row">
       <div class="enterprise-inner">
@@ -676,13 +769,18 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT — numéro international -->
 <section id="contact" class="section container">
   <div class="contact-split">
     <div class="contact-text reveal">
       <span class="section-subtitle" style="text-align:left;" data-fr="// DÉMARRAGE" data-en="// GET STARTED">// DÉMARRAGE</span>
       <h2 style="text-align:left;" data-fr="LANCEZ VOTRE AUDIT." data-en="LAUNCH YOUR AUDIT.">LANCEZ VOTRE AUDIT.</h2>
-      <p style="text-align:left;" data-fr="Remplissez ce formulaire ou contactez-nous directement sur WhatsApp au <strong><a href='https://wa.me/33649454532' style='color:var(--accent);text-decoration:none;'>06 49 45 45 32</a></strong>. Nous ferons une analyse de rentabilité lors d'un appel de 15 minutes." data-en="Fill out this form or contact us directly on WhatsApp at <strong><a href='https://wa.me/33649454532' style='color:var(--accent);text-decoration:none;'>+33 6 49 45 45 32</a></strong>. We'll do a profitability analysis in a 15-minute call.">Remplissez ce formulaire ou contactez-nous directement sur WhatsApp au <strong><a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">06 49 45 45 32</a></strong>. Nous ferons une analyse de rentabilité lors d'un appel de 15 minutes.</p>
+      <!-- ── CORRECTION : numéro au format international dans les deux langues ── -->
+      <p style="text-align:left;"
+         data-fr="Remplissez ce formulaire ou contactez-nous directement sur WhatsApp au <strong><a href='https://wa.me/33649454532' style='color:var(--accent);text-decoration:none;'>+33 6 49 45 45 32</a></strong>. Nous ferons une analyse de rentabilité lors d'un appel de 15 minutes."
+         data-en="Fill out this form or contact us directly on WhatsApp at <strong><a href='https://wa.me/33649454532' style='color:var(--accent);text-decoration:none;'>+33 6 49 45 45 32</a></strong>. We'll do a profitability analysis in a 15-minute call.">
+        Remplissez ce formulaire ou contactez-nous directement sur WhatsApp au <strong><a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">+33 6 49 45 45 32</a></strong>. Nous ferons une analyse de rentabilité lors d'un appel de 15 minutes.
+      </p>
       <div style="display:flex;align-items:center;gap:14px;margin-top:28px;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);">
         <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;color:#000;font-weight:700;flex-shrink:0;">MD</div>
         <div><div style="font-family:var(--font-mono);font-size:.87rem;color:#fff;font-weight:700;">Mathys Dumillier</div><div style="font-size:.78rem;color:var(--accent);margin-top:1px;" data-fr="Expert Fluxairum — Répond sous 2h" data-en="Fluxairum Expert — Replies within 2h">Expert Fluxairum — Répond sous 2h</div></div>
@@ -730,7 +828,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <div class="reveal">
       <span class="footer-title" data-fr="CONTACT" data-en="CONTACT">CONTACT</span>
       <ul class="footer-links">
-        <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
+        <li><a href="/cdn-cgi/l/email-protection#660509081207051226000a131e070f14130b4805090b"><span class="__cf_email__" data-cfemail="53303c3d2732302713353f262b323a21263e7d303c3e">[email&#160;protected]</span></a></li>
         <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener" data-fr="Avis Google" data-en="Google Reviews">Avis Google</a></li>
@@ -750,6 +848,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
         <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
       </div>
       <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;" data-fr="Heures de bureau : 9h–19h (heure locale)" data-en="Business hours: 9am–7pm (local time)">Heures de bureau : 9h–19h (heure locale)</p>
     </div>
@@ -764,7 +864,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
-        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : contact@fluxairum.com. Téléphone : 06 49 45 45 32</p>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3a5955544e5b594e7a5c564f425b53484f5714595557">[email&#160;protected]</a>. Téléphone : +33 6 49 45 45 32</p>
         <h4>2. Hébergement</h4>
         <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
         <h4>3. Propriété intellectuelle</h4>
@@ -781,241 +881,273 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <h4>2. Conservation et Sécurité</h4>
         <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
         <h4>3. Vos droits</h4>
-        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : contact@fluxairum.com</p>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="096a66677d686a7d496f657c7168607b7c64276a6664">[email&#160;protected]</a></p>
       </div>
     </div>
   </div>
 </footer>
 
-<script>
-// ─── CURRENCY & PRICES ───────────────────────────────────────────────────────
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ═══════════════════════════════════════════════════════
+// CURRENCY CONFIG — EUR · AUD · CHF · AED
+// ═══════════════════════════════════════════════════════
+// Prix ajustés au niveau de vie de chaque marché (pas une simple conversion FX)
 const PRICES = {
-  EUR:{starter:147,retention:490,authority:1190},
-  AUD:{starter:232,retention:775,authority:1890}
+  EUR: { starter: 147,   retention: 490,   authority: 1190  },
+  AUD: { starter: 229,   retention: 749,   authority: 1850  },
+  CHF: { starter: 189,   retention: 620,   authority: 1490  },
+  AED: { starter: 649,   retention: 2150,  authority: 5200  }
 };
-// AUD conversion rate for omnichannel (approximate)
-const AUD_RATE = 1.58;
+
+// Taux de conversion pour les add-ons omnicanal (ajustés au marché)
+const FX = { EUR: 1, AUD: 1.56, CHF: 1.28, AED: 4.45 };
+
+// Symboles et formatage
+const SYM = {
+  EUR: { pre: '',    suf: '€',   mo_fr: '/mois', mo_en: '/month' },
+  AUD: { pre: 'A$', suf: '',    mo_fr: '/mois', mo_en: '/month' },
+  CHF: { pre: '',   suf: ' Fr', mo_fr: '/mois', mo_en: '/month' },
+  AED: { pre: '',   suf: ' د.إ', mo_fr: '/mois', mo_en: '/month' }
+};
+
+// Prix Enterprise par devise
+const ENTERPRISE_PRICE = {
+  EUR: { fr: 'À partir de 3 000€/mois · Contrat annuel',           en: 'From 3,000€/month · Annual contract'     },
+  AUD: { fr: 'À partir de 4 700 A$/mois · Contrat annuel',         en: 'From A$4,700/month · Annual contract'    },
+  CHF: { fr: 'À partir de 3 800 Fr/mois · Contrat annuel',         en: 'From CHF 3,800/month · Annual contract'  },
+  AED: { fr: 'À partir de 13 500 د.إ/mois · Contrat annuel',      en: 'From AED 13,500/month · Annual contract'  }
+};
 
 let currentCurrency = 'EUR';
 let currentLang = 'fr';
 
-function formatMoney(n){ return Math.round(n).toLocaleString('fr-FR')+(currentCurrency==='AUD'?' A$':'€'); }
-function formatNum(n){ return Math.round(n).toLocaleString('fr-FR'); }
+function fmtPrice(val) {
+  const s = SYM[currentCurrency];
+  return s.pre + Math.round(val).toLocaleString('fr-FR') + s.suf;
+}
+function fmtMoney(val) { return fmtPrice(val); }
+function fmtNum(n) { return Math.round(n).toLocaleString('fr-FR'); }
+function moSuffix() { return currentLang === 'fr' ? SYM[currentCurrency].mo_fr : SYM[currentCurrency].mo_en; }
 
-// ─── FIX 4: COST COUNTER — convert to AUD when selected ──────────────────────
+// ── COST COUNTER ──────────────────────────────────────
 let pageLoadTime = Date.now();
 const perSecond = () => {
-  const c = parseInt(document.getElementById('slider-clients')?.value)||500;
-  const v = parseInt(document.getElementById('slider-value')?.value)||150;
-  const f = parseInt(document.getElementById('slider-freq')?.value)||1;
-  const currRate = currentCurrency === 'AUD' ? AUD_RATE : 1;
-  return (c * 0.70 * v * f * currRate) / 365 / 24 / 3600;
+  const c = parseInt(document.getElementById('slider-clients')?.value) || 500;
+  const v = parseInt(document.getElementById('slider-value')?.value)   || 150;
+  const f = parseInt(document.getElementById('slider-freq')?.value)    || 1;
+  return (c * 0.70 * v * f * FX[currentCurrency]) / 365 / 24 / 3600;
 };
-setInterval(()=>{
+setInterval(() => {
   const elapsed = (Date.now() - pageLoadTime) / 1000;
   const cost = perSecond() * elapsed;
-  const sym = currentCurrency==='AUD' ? 'A$' : '';
-  const suf = currentCurrency==='EUR' ? '€' : '';
   const el = document.getElementById('cost-counter');
-  if(el) el.textContent = sym + cost.toFixed(2) + suf;
+  if (el) el.textContent = fmtPrice(cost.toFixed(2));
 }, 500);
 
-// ─── PRICING DISPLAY ─────────────────────────────────────────────────────────
-function updatePricing(){
+// ── PRICING DISPLAY ───────────────────────────────────
+function updatePricing() {
   const p = PRICES[currentCurrency];
-  const sym = currentCurrency==='AUD'?'A$':'';
-  const suf = currentCurrency==='EUR'?'€':'';
-  const mo = currentLang==='fr'?' / mois':' / month';
-  const fmt = v => currentCurrency==='AUD' ? sym+v.toLocaleString('fr-FR') : v.toLocaleString('fr-FR')+suf;
-  const set = (id,val) => { const el=document.getElementById(id); if(el) el.innerHTML=fmt(val)+'<span>'+mo+'</span>'; };
-  set('price-starter',p.starter);
-  set('price-retention',p.retention);
-  set('price-authority',p.authority);
-
-  const savFmt = (v,pct) => {
-    const s = Math.round(v*pct*3);
-    return (currentLang==='fr'?'Engagement 3 mois : économisez ':'3-month commitment: save ')
-      +(currentCurrency==='AUD'?'A$'+s:s+'€');
+  const mo = moSuffix();
+  const setPrice = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = fmtPrice(val) + '<span> ' + mo + '</span>';
   };
-  const elSt=document.getElementById('savings-starter'); if(elSt) elSt.textContent=savFmt(p.starter,0.15);
-  const elRt=document.getElementById('savings-retention'); if(elRt) elRt.textContent=savFmt(p.retention,0.20);
-  const elAu=document.getElementById('savings-authority'); if(elAu) elAu.textContent=savFmt(p.authority,0.20);
+  setPrice('price-starter',    p.starter);
+  setPrice('price-retention',  p.retention);
+  setPrice('price-authority',  p.authority);
 
-  const maxSav = Math.round(p.authority*0.20*3);
+  // Économies engagement 3 mois
+  const savFmt = (base, pct) => {
+    const saved = Math.round(base * pct * 3);
+    return (currentLang === 'fr' ? 'Engagement 3 mois : économisez ' : '3-month commitment: save ') + fmtPrice(saved);
+  };
+  const elSt = document.getElementById('savings-starter');   if (elSt) elSt.textContent = savFmt(p.starter, 0.15);
+  const elRt = document.getElementById('savings-retention'); if (elRt) elRt.textContent = savFmt(p.retention, 0.20);
+  const elAu = document.getElementById('savings-authority'); if (elAu) elAu.textContent = savFmt(p.authority, 0.20);
+
+  // Bannière engagement
+  const maxSav = Math.round(p.authority * 0.20 * 3);
   const banner = document.getElementById('commit-banner-text');
-  if(banner) banner.innerHTML=(currentLang==='fr'
-    ?'Engagement 3 mois : économisez <strong style="color:#fff;">jusqu\'à '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> sur votre abonnement.'
-    :'3-month commitment: save <strong style="color:#fff;">up to '+(currentCurrency==='AUD'?'A$'+maxSav:maxSav+'€')+'</strong> on your plan.');
-
-  document.getElementById('btn-eur').className='cur-btn'+(currentCurrency==='EUR'?' active':'');
-  document.getElementById('btn-aud').className='cur-btn'+(currentCurrency==='AUD'?' active':'');
-
-  // Enterprise price
-  const entEl = document.getElementById('price-enterprise');
-  if(entEl){
-    if(currentCurrency==='AUD'){
-      entEl.innerHTML = currentLang==='fr'
-        ? 'À partir de <strong style="color:var(--accent)">4 700 A$/mois</strong> · Contrat annuel'
-        : 'From <strong style="color:var(--accent)">A$4,700/month</strong> · Annual contract';
-    } else {
-      entEl.innerHTML = currentLang==='fr'
-        ? 'À partir de 3 000€/mois · Contrat annuel'
-        : 'From 3,000€/month · Annual contract';
-    }
+  if (banner) {
+    const txt = currentLang === 'fr'
+      ? `Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à ${fmtPrice(maxSav)}</strong> sur votre abonnement.`
+      : `3-month commitment: save <strong style="color:#fff;">up to ${fmtPrice(maxSav)}</strong> on your plan.`;
+    banner.innerHTML = txt;
   }
 
-  // FIX 3: Omnichannel pack prices — convert based on currency
-  const omniSym = currentCurrency==='AUD'?'A$':'';
-  const omniSuf = currentCurrency==='EUR'?'€':'';
-  const omniMo  = currentLang==='fr'?'/mois':'/month';
+  // Boutons devises actifs
+  ['eur','aud','chf','aed'].forEach(c => {
+    const btn = document.getElementById('btn-' + c);
+    if (btn) btn.className = 'cur-btn' + (currentCurrency === c.toUpperCase() ? ' active' : '');
+  });
+
+  // Enterprise
+  const entEl = document.getElementById('price-enterprise');
+  if (entEl) {
+    const ep = ENTERPRISE_PRICE[currentCurrency];
+    entEl.textContent = ep ? ep[currentLang] || ep['fr'] : '';
+  }
+
+  // Add-ons omnicanal
+  const rate = FX[currentCurrency];
+  const omniMo = ' ' + moSuffix();
   document.querySelectorAll('.omni-price[data-base]').forEach(el => {
     const base = parseInt(el.getAttribute('data-base'));
-    const converted = currentCurrency==='AUD' ? Math.round(base * AUD_RATE) : base;
-    el.textContent = '+' + omniSym + converted + omniSuf + omniMo;
+    el.textContent = '+' + fmtPrice(Math.round(base * rate)) + omniMo;
   });
   document.querySelectorAll('.omni-total-price[data-base]').forEach(el => {
     const base = parseInt(el.getAttribute('data-base'));
-    const converted = currentCurrency==='AUD' ? Math.round(base * AUD_RATE) : base;
-    el.textContent = '+' + omniSym + converted + omniSuf + omniMo;
+    el.textContent = '+' + fmtPrice(Math.round(base * rate)) + omniMo;
   });
 }
 
-function setCurrency(cur){ currentCurrency=cur; updatePricing(); updateROI(); }
+function setCurrency(cur) {
+  currentCurrency = cur;
+  updatePricing();
+  updateROI();
+}
 
-// ─── ROI CALCULATOR ──────────────────────────────────────────────────────────
-function updateROI(){
-  const sc=document.getElementById('slider-clients'); if(!sc) return;
-  const clients=Math.max(1,parseInt(sc.value)||0);
-  const valueEUR=Math.max(1,parseInt(document.getElementById('slider-value').value)||0);
-  const freq=Math.max(1,parseInt(document.getElementById('slider-freq').value)||1);
-  const rate=Math.max(0,parseInt(document.getElementById('slider-rate').value)||0);
+// ── ROI CALCULATOR ────────────────────────────────────
+function updateROI() {
+  const sc = document.getElementById('slider-clients'); if (!sc) return;
+  const clients  = Math.max(1, parseInt(sc.value) || 0);
+  const valueEUR = Math.max(1, parseInt(document.getElementById('slider-value').value) || 0);
+  const freq     = Math.max(1, parseInt(document.getElementById('slider-freq').value)  || 1);
+  const rate     = Math.max(0, parseInt(document.getElementById('slider-rate').value)  || 0);
 
-  // Convert visit value to current currency for display
-  const valueCurr = currentCurrency==='AUD' ? Math.round(valueEUR * AUD_RATE) : valueEUR;
-  const sym=currentCurrency==='AUD'?'A$':'';
-  const suf=currentCurrency==='EUR'?'€':'';
+  const valueCurr = Math.round(valueEUR * FX[currentCurrency]);
 
-  document.getElementById('val-clients').textContent=formatNum(clients);
-  document.getElementById('val-value').textContent=sym+valueCurr+suf;
-  document.getElementById('val-freq').textContent=freq+'x/an';
-  document.getElementById('val-rate').textContent=rate+'%';
+  document.getElementById('val-clients').textContent = fmtNum(clients);
+  document.getElementById('val-value').textContent   = fmtPrice(valueCurr);
+  document.getElementById('val-freq').textContent    = freq + (currentLang === 'fr' ? 'x/an' : 'x/yr');
+  document.getElementById('val-rate').textContent    = rate + '%';
 
-  const p=PRICES[currentCurrency];
-  const dormant=Math.round(clients*0.70);
-  // Use EUR value for calc then convert
-  const lostMonthEUR=Math.round(dormant*valueEUR*freq/12);
-  const recoveredMonthEUR=Math.round(dormant*(rate/100)*valueEUR*freq/12);
-  const lostMonth = currentCurrency==='AUD' ? Math.round(lostMonthEUR*AUD_RATE) : lostMonthEUR;
-  const recoveredMonth = currentCurrency==='AUD' ? Math.round(recoveredMonthEUR*AUD_RATE) : recoveredMonthEUR;
+  const p = PRICES[currentCurrency];
+  const dormant = Math.round(clients * 0.70);
+  const lostMonthEUR      = Math.round(dormant * valueEUR * freq / 12);
+  const recoveredMonthEUR = Math.round(dormant * (rate / 100) * valueEUR * freq / 12);
+  const lostMonth      = Math.round(lostMonthEUR      * FX[currentCurrency]);
+  const recoveredMonth = Math.round(recoveredMonthEUR * FX[currentCurrency]);
 
   let planName, planCost;
-  if(clients<=150){planName='STARTER';planCost=p.starter;}
-  else if(clients<=750){planName='RETENTION';planCost=p.retention;}
-  else{planName='AUTHORITY';planCost=p.authority;}
+  if      (clients <= 150)  { planName = 'STARTER';   planCost = p.starter; }
+  else if (clients <= 750)  { planName = 'RETENTION'; planCost = p.retention; }
+  else                       { planName = 'AUTHORITY'; planCost = p.authority; }
 
-  const netROI = recoveredMonth>0 ? (recoveredMonth/planCost).toFixed(1) : '0';
+  const netROI = recoveredMonth > 0 ? (recoveredMonth / planCost).toFixed(1) : '0';
 
-  document.getElementById('res-dormant').textContent=formatNum(dormant);
-  document.getElementById('res-lost').textContent=formatMoney(lostMonth);
-  document.getElementById('res-recover').textContent=formatMoney(recoveredMonth);
-  document.getElementById('res-roi').textContent='x'+netROI;
+  document.getElementById('res-dormant').textContent = fmtNum(dormant);
+  document.getElementById('res-lost').textContent    = fmtMoney(lostMonth);
+  document.getElementById('res-recover').textContent = fmtMoney(recoveredMonth);
+  document.getElementById('res-roi').textContent     = 'x' + netROI;
 
-  const lbl=document.getElementById('roi-plan-label');
-  if(lbl) lbl.textContent=(currentLang==='fr'?'ROI net / mois (plan ':'Net ROI / month (')+planName+(currentLang==='fr'?')':' plan)');
+  const lbl = document.getElementById('roi-plan-label');
+  if (lbl) lbl.textContent = (currentLang === 'fr' ? 'ROI net / mois (plan ' : 'Net ROI / month (') + planName + (currentLang === 'fr' ? ')' : ' plan)');
 
-  const sub=document.getElementById('roi-plan-sub');
-  if(sub) sub.textContent=(currentLang==='fr'
-    ?"après déduction de l'abonnement "+planCost+(currentCurrency==='AUD'?' A$/mois':'€/mois')+" — recommandé pour "+formatNum(clients)+" contacts"
-    :"after deducting the "+planCost+(currentCurrency==='AUD'?' A$/month':'€/month')+" subscription — for "+formatNum(clients)+" contacts");
+  const sub = document.getElementById('roi-plan-sub');
+  if (sub) sub.textContent = currentLang === 'fr'
+    ? `après déduction de l'abonnement ${fmtPrice(planCost)}/${SYM[currentCurrency].mo_fr} — recommandé pour ${fmtNum(clients)} contacts`
+    : `after deducting the ${fmtPrice(planCost)}/${SYM[currentCurrency].mo_en} subscription — for ${fmtNum(clients)} contacts`;
 
-  const rateSub=document.getElementById('roi-rate-sub');
-  if(rateSub) rateSub.textContent=(currentLang==='fr'
-    ?'avec un taux de réactivation de '+rate+'%'
-    :'with a '+rate+'% reactivation rate');
+  const rateSub = document.getElementById('roi-rate-sub');
+  if (rateSub) rateSub.textContent = currentLang === 'fr'
+    ? `avec un taux de réactivation de ${rate}%`
+    : `with a ${rate}% reactivation rate`;
 
-  const ctaBtn=document.getElementById('roi-cta-btn');
-  if(ctaBtn&&recoveredMonth>0) ctaBtn.textContent=(currentLang==='fr'?'RÉCUPÉRER MES ':'RECOVER MY ')+formatMoney(recoveredMonth)+'/MOIS';
+  const ctaBtn = document.getElementById('roi-cta-btn');
+  if (ctaBtn && recoveredMonth > 0)
+    ctaBtn.textContent = (currentLang === 'fr' ? 'RÉCUPÉRER MES ' : 'RECOVER MY ') + fmtMoney(recoveredMonth) + (currentLang === 'fr' ? '/MOIS' : '/MONTH');
 }
 
-['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el) el.addEventListener('input',updateROI);
+['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateROI);
 });
-updateROI(); updatePricing();
+updateROI();
+updatePricing();
 
-// ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
-const SKIP_IDS=new Set(['val-clients','val-value','val-freq','val-rate','res-dormant','res-lost','res-recover','res-roi','roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn','commit-banner-text','savings-starter','savings-retention','savings-authority','price-starter','price-retention','price-authority','cost-counter']);
-const langBtn=document.getElementById('lang-btn');
-if(langBtn){
-  langBtn.addEventListener('click',()=>{
-    currentLang = currentLang==='fr' ? 'en' : 'fr';
-    document.body.setAttribute('data-lang',currentLang);
-    langBtn.textContent = currentLang==='fr' ? 'FR / EN' : 'EN / FR';
+// ── LANGUAGE SWITCHER ─────────────────────────────────
+const SKIP_IDS = new Set(['val-clients','val-value','val-freq','val-rate','res-dormant','res-lost',
+  'res-recover','res-roi','roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn',
+  'commit-banner-text','savings-starter','savings-retention','savings-authority',
+  'price-starter','price-retention','price-authority','cost-counter','price-enterprise']);
 
-    // Translate all data-fr/data-en elements
-    document.querySelectorAll('[data-fr]').forEach(el=>{
-      if(SKIP_IDS.has(el.id)) return;
-      if(el.tagName==='INPUT' && el.type==='range') return;
-      const val=el.getAttribute('data-'+currentLang);
-      if(val) el.innerHTML=val;
+const langBtn = document.getElementById('lang-btn');
+if (langBtn) {
+  langBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'fr' ? 'en' : 'fr';
+    document.body.setAttribute('data-lang', currentLang);
+    langBtn.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
+
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      if (SKIP_IDS.has(el.id)) return;
+      if (el.tagName === 'INPUT' && el.type === 'range') return;
+      const val = el.getAttribute('data-' + currentLang);
+      if (val) el.innerHTML = val;
     });
 
-    // FIX 1: Translate placeholders with data-placeholder-fr / data-placeholder-en
-    document.querySelectorAll('[data-placeholder-fr]').forEach(el=>{
-      const val=el.getAttribute('data-placeholder-'+currentLang);
-      if(val) el.placeholder=val;
+    document.querySelectorAll('[data-placeholder-fr]').forEach(el => {
+      const val = el.getAttribute('data-placeholder-' + currentLang);
+      if (val) el.placeholder = val;
     });
 
-    updateROI(); updatePricing();
+    updateROI();
+    updatePricing();
   });
 }
 
-// ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
-const revObs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){ requestAnimationFrame(()=>e.target.classList.add('visible')); revObs.unobserve(e.target); }
+// ── SCROLL REVEAL ─────────────────────────────────────
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { requestAnimationFrame(() => e.target.classList.add('visible')); revObs.unobserve(e.target); }
   });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
-// ─── NAVBAR SCROLL ────────────────────────────────────────────────────────────
-const nav=document.getElementById('navbar');
-const sentinel=document.getElementById('nav-sentinel');
-if(sentinel) new IntersectionObserver(entries=>nav.classList.toggle('scrolled',!entries[0].isIntersecting)).observe(sentinel);
+// ── NAVBAR SCROLL ─────────────────────────────────────
+const nav = document.getElementById('navbar');
+const sentinel = document.getElementById('nav-sentinel');
+if (sentinel) new IntersectionObserver(entries => nav.classList.toggle('scrolled', !entries[0].isIntersecting)).observe(sentinel);
 
-// ─── FAQ ──────────────────────────────────────────────────────────────────────
-function toggleFaq(btn){
-  const item=btn.parentElement, ans=item.querySelector('.faq-answer'), isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight='0';});
-  if(!isOpen){ item.classList.add('open'); ans.style.maxHeight=ans.scrollHeight+60+'px'; }
+// ── FAQ ───────────────────────────────────────────────
+function toggleFaq(btn) {
+  const item = btn.parentElement, ans = item.querySelector('.faq-answer'), isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-answer').style.maxHeight = '0'; });
+  if (!isOpen) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 60 + 'px'; }
 }
 
-// ─── PLAN SELECT → CONTACT FORM ──────────────────────────────────────────────
-document.querySelectorAll('.plan-select-btn').forEach(btn=>{
-  btn.addEventListener('click',e=>{
-    const sel=document.getElementById('plan_selected');
-    if(sel){ sel.value=e.currentTarget.getAttribute('data-plan'); sel.classList.add('highlight-select'); setTimeout(()=>sel.classList.remove('highlight-select'),1500); }
+// ── PLAN SELECT → CONTACT FORM ────────────────────────
+document.querySelectorAll('.plan-select-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const sel = document.getElementById('plan_selected');
+    if (sel) { sel.value = e.currentTarget.getAttribute('data-plan'); sel.classList.add('highlight-select'); setTimeout(() => sel.classList.remove('highlight-select'), 1500); }
   });
 });
 
-// ─── WORLD CLOCKS ─────────────────────────────────────────────────────────────
-function updateClocks(){
-  const now=new Date();
-  try {
-    const frTime=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));
-    const auTime=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));
-    const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
-    const isActive=d=>{const h=d.getHours();return h>=9&&h<19;};
-    const elFr=document.getElementById('clock-fr');
-    const elAu=document.getElementById('clock-au');
-    if(elFr){elFr.textContent=fmt(frTime);elFr.classList.toggle('active-hours',isActive(frTime));}
-    if(elAu){elAu.textContent=fmt(auTime);elAu.classList.toggle('active-hours',isActive(auTime));}
-  } catch(e){console.warn('Clock error:',e);}
+// ── WORLD CLOCKS — 4 fuseaux ──────────────────────────
+function updateClocks() {
+  const now = new Date();
+  const zones = [
+    { id: 'clock-fr', tz: 'Europe/Paris'        },
+    { id: 'clock-au', tz: 'Australia/Sydney'     },
+    { id: 'clock-ch', tz: 'Europe/Zurich'        },
+    { id: 'clock-ae', tz: 'Asia/Dubai'           }
+  ];
+  zones.forEach(({ id, tz }) => {
+    try {
+      const d = new Date(now.toLocaleString('en-US', { timeZone: tz }));
+      const el = document.getElementById(id);
+      if (!el) return;
+      const h = d.getHours(), m = d.getMinutes();
+      el.textContent = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+      el.classList.toggle('active-hours', h >= 9 && h < 19);
+    } catch(e) {}
+  });
 }
 updateClocks();
-setInterval(updateClocks,30000);
+setInterval(updateClocks, 30000);
 
-// ─── MODALS ───────────────────────────────────────────────────────────────────
+// ── MODALS ─────────────────────────────────�
 function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
 function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
 function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
