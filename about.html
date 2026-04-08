@@ -31,6 +31,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
     <style>
 :root {
+    --nav-h: 72px;
     --bg: #030303; --surface: #0a0a0a; --text: #ffffff; --text-muted: #999;
     --accent: #25D366; --accent-glow: rgba(37,211,102,0.15); --border: #222;
     --font-display: 'Syncopate', sans-serif;
@@ -199,7 +200,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .nav-right .btn{padding:6px 10px;font-size:.64rem;}
   h1,.about-hero h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
   h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .about-hero{padding:calc(72px + 24px) 0 36px!important;}
+  .about-hero{padding:calc(var(--nav-h) + 24px) 0 36px!important;}
   .stats-row{grid-template-columns:1fr 1fr!important;gap:.75rem;padding:24px 0;}
   .stat-num{font-size:1.5rem;}
   .story-block h2{font-size:1rem;}
@@ -451,7 +452,9 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <span class="footer-title" data-fr="DISPONIBILITÉ" data-en="AVAILABILITY">DISPONIBILITÉ</span>
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
       </div>
       <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;" data-fr="Heures de bureau : 9h–19h (heure locale)" data-en="Business hours: 9am–7pm (local time)">Heures de bureau : 9h–19h (heure locale)</p>
     </div>
@@ -466,7 +469,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
-        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : 06 49 45 45 32</p>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : +33 6 49 45 45 32</p>
         <h4>2. Hébergement</h4>
         <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
         <h4>3. Propriété intellectuelle</h4>
@@ -498,15 +501,15 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 // ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
 let currentLang='fr';
 const langBtn=document.getElementById('lang-btn');
+const langBtnMobile=document.getElementById('lang-btn-about-mobile');
 function applyLangAbout(){
   document.documentElement.lang=currentLang==='fr'?'fr':'en';
   document.querySelectorAll('[data-fr]').forEach(el=>{const val=el.getAttribute('data-'+currentLang);if(val)el.innerHTML=val;});
-  if(langBtn)langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-  const ml=document.getElementById('lang-btn-about-mobile');if(ml)ml.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+  if(langBtn) langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+  if(langBtnMobile) langBtnMobile.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
 }
-if(langBtn){langBtn.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});}
-const mlAbout=document.getElementById('lang-btn-about-mobile');
-if(mlAbout)mlAbout.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
+if(langBtn) langBtn.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
+if(langBtnMobile) langBtnMobile.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
 
 // ─── HAMBURGER ABOUT ─────────────────────────────────────────────────────────
 const hambAbout=document.getElementById('hamburger-about');
@@ -519,7 +522,24 @@ if(hambAbout&&mnavAbout){
 }
 
 // ─── WORLD CLOCKS ────────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
+function updateClocks(){
+  const now=new Date();
+  const zones=[
+    {id:'clock-fr',tz:'Europe/Paris'},
+    {id:'clock-au',tz:'Australia/Sydney'},
+    {id:'clock-ch',tz:'Europe/Zurich'},
+    {id:'clock-ae',tz:'Asia/Dubai'}
+  ];
+  zones.forEach(({id,tz})=>{
+    try{
+      const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));
+      const el=document.getElementById(id);if(!el)return;
+      const h=d.getHours(),m=d.getMinutes();
+      el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+      el.classList.toggle('active-hours',h>=9&&h<19);
+    }catch(e){}
+  });
+}
 updateClocks();setInterval(updateClocks,30000);
 
 // ─── MODALS ──────────────────────────────────────────────────────────────────
