@@ -427,6 +427,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
         <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australia</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Switzerland</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubai</span><span class="clock-time" id="clock-ae">--:--</span></div>
       </div>
     </div>
   </div>
@@ -439,7 +441,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 <script>
 const revObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
+function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
 updateClocks();setInterval(updateClocks,30000);
 function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
 function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}

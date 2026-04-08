@@ -475,13 +475,15 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
         <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
       </div>
     </div>
   </div>
   <div class="footer-bottom reveal">
     <p>FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
   </div>
-  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button><div class="modal-body"><h3>MENTIONS LÉGALES</h3><h4>Éditeur</h4><p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f7c70716b7e7c6b5f79736a677e766d6a72317c7072">[email&#160;protected]</a> · 06 49 45 45 32</p><h4>Hébergement</h4><p>Netlify, Inc., San Francisco, CA, États-Unis.</p></div></div></div>
+  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button><div class="modal-body"><h3>MENTIONS LÉGALES</h3><h4>Éditeur</h4><p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f7c70716b7e7c6b5f79736a677e766d6a72317c7072">[email&#160;protected]</a> · +33 6 49 45 45 32</p><h4>Hébergement</h4><p>Netlify, Inc., San Francisco, CA, États-Unis.</p></div></div></div>
   <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button><div class="modal-body"><h3>POLITIQUE DE CONFIDENTIALITÉ</h3><h4>Collecte</h4><p>Les données du formulaire sont utilisées uniquement pour la gestion commerciale. Jamais revendues.</p><h4>Vos droits</h4><p>Accès, rectification, suppression : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="89eae6e7fde8eafdc9efe5fcf1e8e0fbfce4a7eae6e4">[email&#160;protected]</a></p></div></div></div>
 </footer>
 
@@ -492,7 +494,7 @@ const revObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isInt
 document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 
 // ─── WORLD CLOCKS ────────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
+function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
 updateClocks();setInterval(updateClocks,30000);
 
 // ─── MODALS ──────────────────────────────────────────────────────────────────
