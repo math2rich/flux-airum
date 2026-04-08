@@ -194,12 +194,12 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
 }
 @media(max-width:480px){
-  .container{padding:0 11px!important;}
-  .nav-inner{padding:0 10px!important;}
+  .container{padding:0 16px!important;}
+  .nav-inner{padding:0 14px!important;}
   .nav-right .btn{padding:6px 10px;font-size:.64rem;}
   h1,.about-hero h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
   h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .about-hero{padding:calc(var(--nav-h) + 24px) 0 36px!important;}
+  .about-hero{padding:calc(72px + 24px) 0 36px!important;}
   .stats-row{grid-template-columns:1fr 1fr!important;gap:.75rem;padding:24px 0;}
   .stat-num{font-size:1.5rem;}
   .story-block h2{font-size:1rem;}
@@ -207,8 +207,25 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .social-links{gap:6px;}
   .social-link{font-size:.62rem;padding:5px 8px;}
   .about-cta .btn{width:100%;text-align:center;padding:14px 20px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
-  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
+  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
+}
+/* HAMBURGER */
+.hamburger-about{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:1px solid #222;border-radius:4px;padding:7px;flex-shrink:0;transition:border-color .2s;}
+.hamburger-about:hover{border-color:#25D366;}
+.hamburger-about span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:all .25s ease;}
+.hamburger-about.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger-about.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger-about.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav-about{position:fixed;top:72px;left:0;width:100%;background:rgba(3,3,3,.98);border-bottom:1px solid #222;z-index:998;padding:0 20px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(12px);overflow:hidden;max-height:0;opacity:0;transition:max-height .32s ease,opacity .2s ease,padding .32s ease;pointer-events:none;}
+.mobile-nav-about.open{max-height:320px;opacity:1;pointer-events:all;padding:16px 20px;}
+.mobile-nav-about a{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#888;text-decoration:none;padding:13px 16px;border:1px solid #222;border-radius:4px;transition:.2s;text-transform:uppercase;letter-spacing:1px;display:block;text-align:center;}
+.mobile-nav-about a:hover,.mobile-nav-about button:hover{color:#25D366;border-color:#25D366;}
+.mobile-nav-about .btn{width:100%;text-align:center;font-size:.8rem;padding:13px 16px;color:#000;}
+.mobile-nav-about .m-lang-btn{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#fff;padding:13px 16px;border:1px solid #222;border-radius:4px;background:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:.2s;text-align:center;width:100%;}
+@media(max-width:768px){
+  .hamburger-about{display:flex;}
+  .nav-right{display:none!important;}
 }
 </style>
 </head>
@@ -225,8 +242,17 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
             <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;cursor:pointer;border-radius:4px;transition:0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
             <a href="index.html#contact" class="btn" style="font-size:0.72rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
         </div>
+        <button class="hamburger-about" id="hamburger-about" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
     </div>
 </nav>
+<div class="mobile-nav-about" id="mobile-nav-about" aria-hidden="true">
+    <a href="blog.html" data-fr="BLOG" data-en="BLOG">BLOG</a>
+    <a href="index.html#pricing" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
+    <button class="m-lang-btn" id="lang-btn-about-mobile">FR / EN</button>
+    <a href="index.html#contact" class="btn" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
+</div>
 
 <main>
 <!-- HERO -->
@@ -472,14 +498,25 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 // ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
 let currentLang='fr';
 const langBtn=document.getElementById('lang-btn');
-if(langBtn){langBtn.addEventListener('click',()=>{
-  currentLang=currentLang==='fr'?'en':'fr';
-  langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-  document.querySelectorAll('[data-fr]').forEach(el=>{
-    const val=el.getAttribute('data-'+currentLang);
-    if(val) el.innerHTML=val;
-  });
-});}
+function applyLangAbout(){
+  document.documentElement.lang=currentLang==='fr'?'fr':'en';
+  document.querySelectorAll('[data-fr]').forEach(el=>{const val=el.getAttribute('data-'+currentLang);if(val)el.innerHTML=val;});
+  if(langBtn)langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+  const ml=document.getElementById('lang-btn-about-mobile');if(ml)ml.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+}
+if(langBtn){langBtn.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});}
+const mlAbout=document.getElementById('lang-btn-about-mobile');
+if(mlAbout)mlAbout.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
+
+// ─── HAMBURGER ABOUT ─────────────────────────────────────────────────────────
+const hambAbout=document.getElementById('hamburger-about');
+const mnavAbout=document.getElementById('mobile-nav-about');
+function closeMnavAbout(){if(hambAbout)hambAbout.classList.remove('open');if(mnavAbout)mnavAbout.classList.remove('open');}
+if(hambAbout&&mnavAbout){
+  hambAbout.addEventListener('click',()=>{const o=mnavAbout.classList.toggle('open');hambAbout.classList.toggle('open',o);});
+  mnavAbout.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMnavAbout));
+  document.addEventListener('click',e=>{if(!hambAbout.contains(e.target)&&!mnavAbout.contains(e.target))closeMnavAbout();});
+}
 
 // ─── WORLD CLOCKS ────────────────────────────────────────────────────────────
 function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}

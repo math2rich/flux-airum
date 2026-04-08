@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   </noscript>
   <link rel="canonical" href="https://www.fluxairum.com/">
+  <link rel="alternate" hreflang="fr-FR" href="https://www.fluxairum.com/">
+  <link rel="alternate" hreflang="x-default" href="https://www.fluxairum.com/">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -233,8 +235,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 }
 /* ── MOBILE ────────────────────────────────────────────── */
 @media(max-width:768px){
-  .section{padding:72px 0;}
-  .container{padding:0 18px!important;}
+  .section{padding:64px 0;}
+  .container{padding:0 20px!important;}
   .nav-inner{padding:0 16px!important;}
   .nav-links{gap:6px;}
   .nav-link-item{display:none;}
@@ -252,9 +254,9 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .cost-counter-sub{font-size:.72rem;}
   .guarantee-banner{flex-direction:column;align-items:flex-start;padding:18px 16px;gap:12px;}
   .guarantee-banner .btn{width:100%;text-align:center;}
-  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:14px;}
-  .testi-grid{grid-template-columns:1fr!important;gap:14px;}
-  .card-dark{padding:1.6rem 1.2rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:16px;}
+  .testi-grid{grid-template-columns:1fr!important;gap:16px;}
+  .card-dark{padding:1.6rem 1.4rem;}
   .plans-grid{grid-template-columns:1fr!important;}
   .plan-card{padding:24px 18px;}
   .enterprise-row{padding:22px 18px;}
@@ -290,9 +292,9 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 }
 /* ── PETIT MOBILE ──────────────────────────────────────── */
 @media(max-width:480px){
-  .section{padding:56px 0;}
-  .container{padding:0 14px!important;}
-  .nav-inner{padding:0 12px!important;}
+  .section{padding:52px 0;}
+  .container{padding:0 16px!important;}
+  .nav-inner{padding:0 14px!important;}
   .logo{font-size:.82rem;}
   h1{font-size:clamp(1rem,6.5vw,1.35rem)!important;letter-spacing:-.5px!important;}
   h2{font-size:clamp(.95rem,5.8vw,1.2rem)!important;}
@@ -315,6 +317,23 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .faq-question{padding:14px 12px;font-size:.84rem;}
   .faq-answer-inner{padding:10px 12px 12px;}
 }
+/* ── HAMBURGER MENU ────────────────────────────────────── */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:1px solid var(--border);border-radius:4px;padding:7px;flex-shrink:0;transition:border-color .2s;}
+.hamburger:hover{border-color:var(--accent);}
+.hamburger span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:all .25s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav{position:fixed;top:var(--nav-h);left:0;width:100%;background:rgba(3,3,3,.98);border-bottom:1px solid var(--border);z-index:998;padding:0 20px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(12px);overflow:hidden;max-height:0;opacity:0;transition:max-height .32s ease,opacity .2s ease,padding .32s ease;pointer-events:none;}
+.mobile-nav.open{max-height:380px;opacity:1;pointer-events:all;padding:16px 20px;}
+.mobile-nav-link{font-family:var(--font-mono);font-size:.78rem;color:#888;text-decoration:none;padding:13px 16px;border:1px solid var(--border);border-radius:4px;transition:.2s;text-transform:uppercase;letter-spacing:1px;display:block;text-align:center;}
+.mobile-nav-link:hover{color:var(--accent);border-color:var(--accent);}
+.mobile-nav .btn{width:100%;text-align:center;font-size:.8rem;padding:13px 16px;}
+.mobile-lang-btn{font-family:var(--font-mono);font-size:.78rem;color:#fff;padding:13px 16px;border:1px solid var(--border);border-radius:4px;background:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:.2s;text-align:center;}
+.mobile-lang-btn:hover{color:var(--accent);border-color:var(--accent);}
+@media(max-width:768px){
+  .hamburger{display:flex;}
+}
   </style>
 </head>
 <body data-lang="fr">
@@ -332,8 +351,18 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <button id="lang-btn" class="lang-switch">FR / EN</button>
       <a href="#roi" class="btn nav-cta" data-fr="CALCULER MA PERTE" data-en="CALCULATE MY LOSS">CALCULER MA PERTE</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <a href="about.html" class="mobile-nav-link" data-fr="À PROPOS" data-en="ABOUT">À PROPOS</a>
+  <a href="blog.html" class="mobile-nav-link">BLOG</a>
+  <a href="benchmarks.html" class="mobile-nav-link" data-fr="BENCHMARKS" data-en="BENCHMARKS">BENCHMARKS</a>
+  <button class="mobile-lang-btn" id="lang-btn-mobile">FR / EN</button>
+  <a href="#roi" class="btn" data-fr="CALCULER MA PERTE" data-en="CALCULATE MY LOSS" onclick="closeMobileNav()">CALCULER MA PERTE</a>
+</div>
 
 <main>
 <header class="hero container" style="position:relative;">
@@ -1081,7 +1110,10 @@ if (langBtn) {
   langBtn.addEventListener('click', () => {
     currentLang = currentLang === 'fr' ? 'en' : 'fr';
     document.body.setAttribute('data-lang', currentLang);
+    document.documentElement.lang = currentLang === 'fr' ? 'fr' : 'en';
     langBtn.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
+    const langBtnMobile = document.getElementById('lang-btn-mobile');
+    if (langBtnMobile) langBtnMobile.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
 
     document.querySelectorAll('[data-fr]').forEach(el => {
       if (SKIP_IDS.has(el.id)) return;
@@ -1098,6 +1130,33 @@ if (langBtn) {
     updateROI();
     updatePricing();
   });
+}
+
+// ── HAMBURGER / MOBILE NAV ────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+function closeMobileNav() {
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+}
+if (hamburger && mobileNav) {
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    mobileNav.setAttribute('aria-hidden', !isOpen);
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+  document.addEventListener('click', e => {
+    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMobileNav();
+  });
+}
+// Mobile lang button mirrors desktop toggle
+const langBtnMobileEl = document.getElementById('lang-btn-mobile');
+if (langBtnMobileEl && langBtn) {
+  langBtnMobileEl.addEventListener('click', () => { langBtn.click(); });
 }
 
 // ── SCROLL REVEAL ─────────────────────────────────────

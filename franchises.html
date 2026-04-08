@@ -60,10 +60,21 @@ footer p{font-size:.78rem;color:#444;margin:0;}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 @media(max-width:768px){
-  .container{padding:0 18px!important;}.nav-inner{padding:0 16px!important;}.grid-3,.grid-2{grid-template-columns:1fr!important;}
+  .container{padding:0 20px!important;}.nav-inner{padding:0 18px!important;}.grid-3,.grid-2{grid-template-columns:1fr!important;}
   .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
   .contact-split{grid-template-columns:1fr!important;}
   h1{font-size:clamp(1rem,5.5vw,1.6rem)!important;}
+}
+@media(max-width:480px){
+  .container{padding:0 16px!important;}
+  .nav-inner{padding:0 14px!important;}
+  .navbar{height:58px;}
+  h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
+  h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
+  .hero{padding:calc(var(--nav-h) + 24px) 0 40px!important;}
+  .clean-form{padding:18px 16px;}
+  .card{padding:1.6rem 1.4rem;}
+  footer{padding:32px 0;}
 }
 </style>
 </head>
