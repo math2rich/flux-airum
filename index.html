@@ -1186,11 +1186,11 @@ function updateROI() {
   // Correspondance clients → tranche configurateur (3 séquences par défaut, index 2)
   let planName, planCost;
   let cfgEurCost;
-  if      (clients <= 250)  { planName = 'SOLO / STARTER'; cfgEurCost = CFG_EUR[0][2]; }
-  else if (clients <= 500)  { planName = 'RÉTENTION';      cfgEurCost = CFG_EUR[1][2]; }
-  else if (clients <= 1000) { planName = 'RÉTENTION';      cfgEurCost = CFG_EUR[2][2]; }
-  else if (clients <= 1500) { planName = 'AUTHORITY';      cfgEurCost = CFG_EUR[4][2]; }
-  else if (clients <= 2000) { planName = 'AUTHORITY+';     cfgEurCost = CFG_EUR[5][2]; }
+  if      (clients <= 250)  { planName = 'SOLO / STARTER'; cfgEurCost = CFG_EUR[0][0]; }
+  else if (clients <= 500)  { planName = 'RÉTENTION';      cfgEurCost = CFG_EUR[1][0]; }
+  else if (clients <= 1000) { planName = 'RÉTENTION';      cfgEurCost = CFG_EUR[2][0]; }
+  else if (clients <= 1500) { planName = 'AUTHORITY';      cfgEurCost = CFG_EUR[4][0]; }
+  else if (clients <= 2000) { planName = 'AUTHORITY+';     cfgEurCost = CFG_EUR[5][0]; }
   else                       { planName = 'ENTERPRISE';     cfgEurCost = 3000; }
   planCost = Math.round(cfgEurCost * CFG_MUL[currentCurrency] / 5) * 5;
 
