@@ -510,7 +510,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <div class="roi-metric">
           <div class="roi-metric-label" id="roi-plan-label">ROI net (plan RETENTION)</div>
           <div class="roi-metric-value" id="res-roi">x13.4</div>
-          <div class="roi-metric-sub" id="roi-plan-sub">après déduction de l'abonnement 490€/mois</div>
+          <div class="roi-metric-sub" id="roi-plan-sub">après déduction de l'abonnement 847€/mois</div>
         </div>
         <div style="margin-top:28px;"><a href="#contact" id="roi-cta-btn" class="btn btn-full" data-fr="RÉCUPÉRER CES REVENUS" data-en="RECOVER THIS REVENUE">RÉCUPÉRER CES REVENUS</a></div>
         <div style="margin-top:20px;padding:16px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);border-radius:6px;">
@@ -721,7 +721,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 
   <div class="commit-banner reveal">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="commit-banner-text">Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à 714€</strong> sur votre abonnement.</span>
+    <span id="commit-banner-text">Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à 928€</strong> sur votre abonnement.</span>
   </div>
 
   <!-- CONFIGURATEUR DYNAMIQUE -->
@@ -856,9 +856,9 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
           <label for="plan_selected" data-fr="FORFAIT QUI CORRESPOND À MA BASE" data-en="PLAN MATCHING MY DATABASE">FORFAIT QUI CORRESPOND À MA BASE</label>
           <select id="plan_selected" name="plan_selected">
             <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
-            <option value="STARTER">STARTER — jusqu'à 150 contacts (147€/mois)</option>
-            <option value="RETENTION">RETENTION — 150 à 750 contacts (490€/mois)</option>
-            <option value="AUTHORITY">AUTHORITY — plus de 750 contacts (1 190€/mois)</option>
+            <option value="STARTER">STARTER — jusqu'à 250 contacts · 1 séquence (dès 147€/mois)</option>
+            <option value="RETENTION">RÉTENTION — jusqu'à 1 000 contacts · 3 séquences (dès 747€/mois)</option>
+            <option value="AUTHORITY">AUTHORITY — jusqu'à 2 000 contacts · 5 séquences (dès 1 247€/mois)</option>
             <option value="ENTERPRISE">ENTERPRISE — franchises &amp; réseaux (sur devis)</option>
           </select>
         </div>
@@ -1185,8 +1185,8 @@ function updateROI() {
   const recoveredMonth = Math.round(recoveredMonthEUR * FX[currentCurrency]);
 
   let planName, planCost;
-  if      (clients <= 150)  { planName = 'STARTER';   planCost = p.starter; }
-  else if (clients <= 750)  { planName = 'RETENTION'; planCost = p.retention; }
+  if      (clients <= 250)  { planName = 'STARTER';   planCost = p.starter; }
+  else if (clients <= 1000) { planName = 'RETENTION'; planCost = p.retention; }
   else                       { planName = 'AUTHORITY'; planCost = p.authority; }
 
   const netROI = recoveredMonth > 0 ? (recoveredMonth / planCost).toFixed(1) : '0';
