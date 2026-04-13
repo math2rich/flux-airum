@@ -317,6 +317,38 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .faq-question{padding:14px 12px;font-size:.84rem;}
   .faq-answer-inner{padding:10px 12px 12px;}
 }
+/* ── PRICING CONFIGURATOR ──────────────────────────────── */
+.pricing-configurator{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0;}
+.cfg-sliders{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.cfg-slider-block{padding:24px 28px;}
+.cfg-slider-block:first-child{border-right:1px solid var(--border);}
+.cfg-slider-label{font-family:var(--font-mono);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block;}
+.cfg-slider-val{font-family:var(--font-display);font-size:1.1rem;color:#fff;font-weight:700;display:block;margin-bottom:14px;}
+.cfg-track{position:relative;height:5px;background:var(--border);border-radius:3px;margin-bottom:10px;}
+.cfg-fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px;box-shadow:0 0 10px rgba(37,211,102,0.35);}
+.cfg-track input[type=range]{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;top:0;left:0;}
+.cfg-thumb{position:absolute;width:18px;height:18px;background:var(--accent);border-radius:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 4px rgba(37,211,102,0.12),0 0 14px rgba(37,211,102,0.25);}
+.cfg-ticks{display:flex;justify-content:space-between;}
+.cfg-tick{font-family:var(--font-mono);font-size:.58rem;color:var(--text-muted);transition:color .15s;flex:1;text-align:center;}
+.cfg-tick.active{color:var(--accent);}
+.cfg-result{padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--border);}
+.cfg-pack-tier{font-family:var(--font-mono);font-size:.65rem;letter-spacing:2px;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:4px;}
+.cfg-pack-name{font-family:var(--font-display);font-size:1.3rem;color:#fff;font-weight:700;text-transform:uppercase;display:block;}
+.cfg-price-main{font-family:var(--font-display);font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1;transition:all .15s;}
+.cfg-price-sub{font-family:var(--font-mono);font-size:.62rem;color:#555;margin-top:5px;}
+.cfg-features-row{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding:16px 28px 20px;border-bottom:1px solid var(--border);}
+.cfg-feat{display:flex;align-items:flex-start;gap:9px;font-size:.84rem;color:#ccc;line-height:1.4;}
+.cfg-feat::before{content:'→';color:var(--accent);font-family:var(--font-mono);flex-shrink:0;font-size:.8rem;}
+.cfg-cta-row{padding:16px 28px;display:flex;gap:10px;}
+.cfg-cta-row .btn{flex:1;}
+.cfg-enterprise{padding:32px 28px;text-align:center;border-top:1px solid var(--border);display:none;}
+@media(max-width:768px){
+  .cfg-sliders{grid-template-columns:1fr;}
+  .cfg-slider-block:first-child{border-right:none;border-bottom:1px solid var(--border);}
+  .cfg-features-row{grid-template-columns:1fr;}
+  .cfg-result{flex-direction:column;align-items:flex-start;gap:10px;}
+  .cfg-price-main{font-size:2rem;}
+}
 /* ── HAMBURGER MENU ────────────────────────────────────── */
 .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:1px solid var(--border);border-radius:4px;padding:7px;flex-shrink:0;transition:border-color .2s;}
 .hamburger:hover{border-color:var(--accent);}
@@ -692,77 +724,72 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <span id="commit-banner-text">Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à 714€</strong> sur votre abonnement.</span>
   </div>
 
-  <div class="plans-grid reveal">
-    <!-- STARTER -->
-    <div class="plan-card">
-      <span class="plan-tier">Démarrage</span>
-      <div class="plan-name">STARTER</div>
-      <div class="plan-price" id="price-starter">147€<span> / mois</span></div>
-      <div class="plan-commit-savings" id="savings-starter">Engagement 3 mois : économisez 66€</div>
-      <span class="plan-sub" data-fr="Sans engagement · Résiliable à tout moment" data-en="No commitment · Cancel anytime">Sans engagement · Résiliable à tout moment</span>
-      <ul class="plan-features">
-        <li data-fr="Jusqu'à 150 contacts ciblés" data-en="Up to 150 targeted contacts">Jusqu'à 150 contacts ciblés</li>
-        <li data-fr="<strong>1 Séquence Stratégique sur-mesure</strong>" data-en="<strong>1 Custom Strategic Sequence</strong>"><strong>1 Séquence Stratégique sur-mesure</strong></li>
-        <li data-fr="Copywriting des messages inclus" data-en="Message copywriting included">Copywriting des messages inclus</li>
-        <li data-fr="Réactivation immédiate (J+9)" data-en="Immediate reactivation (D+9)">Réactivation immédiate (J+9)</li>
-        <li data-fr="Rapport de performance mensuel" data-en="Monthly performance report">Rapport de performance mensuel</li>
-      </ul>
-      <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="STARTER" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
-      <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
-    </div>
-
-    <!-- RETENTION (featured) -->
-    <div class="plan-card featured">
-      <div class="plan-badge" data-fr="LE PLUS POPULAIRE" data-en="MOST POPULAR">LE PLUS POPULAIRE</div>
-      <span class="plan-tier">Rétention</span>
-      <div class="plan-name">RETENTION</div>
-      <div class="plan-price" id="price-retention">490€<span> / mois</span></div>
-      <div class="plan-commit-savings" id="savings-retention">Engagement 3 mois : économisez 221€</div>
-      <span class="plan-sub" data-fr="Sans engagement · -20% avec engagement 3 mois" data-en="No commitment · -20% with 3-month commitment">Sans engagement · <strong style="color:var(--accent)">-20% avec engagement 3 mois</strong></span>
-      <ul class="plan-features">
-        <li data-fr="Jusqu'à 750 contacts gérés" data-en="Up to 750 contacts managed">Jusqu'à 750 contacts gérés</li>
-        <li data-fr="<strong>3 Séquences Stratégiques sur-mesure</strong>" data-en="<strong>3 Custom Strategic Sequences</strong>"><strong>3 Séquences Stratégiques sur-mesure</strong></li>
-        <li data-fr="Avis Google automatique (J+1)" data-en="Automatic Google Review (D+1)">Avis Google automatique (J+1)</li>
-        <li data-fr="Réactivation (M+6) + Fidélité (M+12)" data-en="Reactivation (M+6) + Loyalty (M+12)">Réactivation (M+6) + Fidélité (M+12)</li>
-        <li data-fr="Rapport mensuel de performance" data-en="Monthly performance report">Rapport mensuel de performance</li>
-      </ul>
-      <div class="omnichannel-pack">
-        <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
-        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price" data-base="120">+120€/mois</span></div>
-        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price" data-base="90">+90€/mois</span></div>
-        <div class="omni-total"><span class="omni-total-label" data-fr="Pack complet" data-en="Full pack">Pack complet</span><span class="omni-total-price" data-base="180">+180€/mois</span></div>
+  <!-- CONFIGURATEUR DYNAMIQUE -->
+  <div class="pricing-configurator reveal">
+    <div class="cfg-sliders">
+      <div class="cfg-slider-block">
+        <span class="cfg-slider-label">Contacts actifs / mois</span>
+        <span class="cfg-slider-val" id="cfg-contacts-val">500 contacts</span>
+        <div class="cfg-track">
+          <div class="cfg-fill" id="cfg-contacts-fill"></div>
+          <input type="range" id="cfg-contacts" min="0" max="6" value="1" step="1" oninput="cfgUpdate()">
+          <div class="cfg-thumb" id="cfg-contacts-thumb"></div>
+        </div>
+        <div class="cfg-ticks" id="cfg-contacts-ticks">
+          <span class="cfg-tick" data-i="0">250</span>
+          <span class="cfg-tick active" data-i="1">500</span>
+          <span class="cfg-tick" data-i="2">750</span>
+          <span class="cfg-tick" data-i="3">1K</span>
+          <span class="cfg-tick" data-i="4">1,5K</span>
+          <span class="cfg-tick" data-i="5">2K</span>
+          <span class="cfg-tick" data-i="6">3K+</span>
+        </div>
       </div>
-      <a href="#contact" class="btn plan-select-btn btn-full" data-plan="RETENTION" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
-      <p style="font-size:.68rem;color:#444;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
-    </div>
-
-    <!-- AUTHORITY -->
-    <div class="plan-card">
-      <span class="plan-tier">Domination</span>
-      <div class="plan-name">AUTHORITY</div>
-      <div class="plan-price" id="price-authority">1 190€<span> / mois</span></div>
-      <div class="plan-commit-savings" id="savings-authority">Engagement 3 mois : économisez 714€</div>
-      <span class="plan-sub" data-fr="Sans engagement · -20% avec engagement 3 mois" data-en="No commitment · -20% with 3-month commitment">Sans engagement · <strong style="color:var(--accent)">-20% avec engagement 3 mois</strong></span>
-      <ul class="plan-features">
-        <li data-fr="Jusqu'à 2 000 contacts gérés" data-en="Up to 2,000 contacts managed">Jusqu'à 2 000 contacts gérés</li>
-        <li data-fr="<strong>5 Séquences Stratégiques sur-mesure</strong>" data-en="<strong>5 Custom Strategic Sequences</strong>"><strong>5 Séquences Stratégiques sur-mesure</strong></li>
-        <li data-fr="Couverture totale (J+1 à M+24)" data-en="Total coverage (D+1 to M+24)">Couverture totale (J+1 à M+24)</li>
-        <li data-fr="Segmentation VIP + reporting avancé" data-en="VIP Segmentation + advanced reporting">Segmentation VIP + reporting avancé</li>
-        <li data-fr="Point stratégique mensuel (30 min)" data-en="Monthly strategy call (30 min)">Point stratégique mensuel (30 min)</li>
-      </ul>
-      <div class="omnichannel-pack">
-        <span class="omni-label" data-fr="+ Pack Omnicanal (optionnel)" data-en="+ Omnichannel Pack (optional)">+ Pack Omnicanal (optionnel)</span>
-        <div class="omni-row"><span class="omni-channel">📧 Email Marketing</span><span class="omni-price" data-base="120">+120€/mois</span></div>
-        <div class="omni-row"><span class="omni-channel">💬 SMS Campaigns</span><span class="omni-price" data-base="90">+90€/mois</span></div>
-        <div class="omni-row"><span class="omni-channel">📊 <span data-fr="Intégration CRM" data-en="CRM Integration">Intégration CRM</span></span><span class="omni-price" data-base="199">+199€/mois</span></div>
-        <div class="omni-total"><span class="omni-total-label" data-fr="Pack complet" data-en="Full pack">Pack complet</span><span class="omni-total-price" data-base="379">+379€/mois</span></div>
+      <div class="cfg-slider-block">
+        <span class="cfg-slider-label">Séquences WhatsApp</span>
+        <span class="cfg-slider-val" id="cfg-seq-val">3 séquences</span>
+        <div class="cfg-track">
+          <div class="cfg-fill" id="cfg-seq-fill"></div>
+          <input type="range" id="cfg-seq" min="1" max="7" value="3" step="1" oninput="cfgUpdate()">
+          <div class="cfg-thumb" id="cfg-seq-thumb"></div>
+        </div>
+        <div class="cfg-ticks" id="cfg-seq-ticks">
+          <span class="cfg-tick" data-i="1">1</span>
+          <span class="cfg-tick" data-i="2">2</span>
+          <span class="cfg-tick active" data-i="3">3</span>
+          <span class="cfg-tick" data-i="4">4</span>
+          <span class="cfg-tick" data-i="5">5</span>
+          <span class="cfg-tick" data-i="6">6</span>
+          <span class="cfg-tick" data-i="7">7+</span>
+        </div>
       </div>
-      <a href="#contact" class="btn plan-select-btn btn-ghost btn-full" data-plan="AUTHORITY" data-fr="CHOISIR CE PLAN" data-en="CHOOSE THIS PLAN">CHOISIR CE PLAN</a>
-      <p style="font-size:.68rem;color:#333;text-align:center;margin-top:11px;margin-bottom:0;" data-fr="✓ RGPD · API Meta officielle" data-en="✓ GDPR · Official Meta API">✓ RGPD · API Meta officielle</p>
     </div>
+    <div id="cfg-result-panel">
+      <div class="cfg-result">
+        <div>
+          <span class="cfg-pack-tier" id="cfg-tier">Rétention</span>
+          <span class="cfg-pack-name" id="cfg-name">RÉTENTION</span>
+        </div>
+        <div style="text-align:right;">
+          <div class="cfg-price-main" id="cfg-price">747€</div>
+          <div class="cfg-price-sub">/ mois · HT · Sans engagement</div>
+        </div>
+      </div>
+      <div class="cfg-features-row" id="cfg-features"></div>
+      <div class="cfg-cta-row">
+        <a href="#contact" class="btn plan-select-btn btn-full" id="cfg-cta-btn" data-plan="CONFIGURATEUR" data-fr="OBTENIR MON DEVIS →" data-en="GET MY QUOTE →">OBTENIR MON DEVIS →</a>
+      </div>
+    </div>
+    <div class="cfg-enterprise" id="cfg-enterprise-panel">
+      <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">ENTERPRISE</div>
+      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:#fff;margin-bottom:8px;text-transform:uppercase;" data-fr="SUR DEVIS — 3 000+ contacts" data-en="CUSTOM QUOTE — 3,000+ contacts">SUR DEVIS — 3 000+ contacts</h3>
+      <p style="font-size:.88rem;color:#555;margin-bottom:20px;" id="cfg-enterprise-price">À partir de 3 000€/mois · Contrat annuel</p>
+      <a href="mailto:contact@fluxairum.com?subject=Demande%20Enterprise%20Fluxairum" class="btn btn-full" style="max-width:280px;margin:0 auto;display:block;" data-fr="DEMANDER UN DEVIS →" data-en="REQUEST A QUOTE →">DEMANDER UN DEVIS →</a>
+    </div>
+  </div>
 
-    <!-- ENTERPRISE -->
-    <div class="enterprise-row">
+  <!-- ENTERPRISE DETAIL -->
+  <div class="enterprise-row reveal" style="margin-top:16px;">
       <div class="enterprise-inner">
         <div>
           <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">ENTERPRISE</div>
@@ -781,7 +808,6 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         </div>
       </div>
     </div>
-  </div>
 </section>
 
 <!-- FAQ -->
@@ -926,10 +952,10 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 // ═══════════════════════════════════════════════════════
 // Prix ajustés au niveau de vie de chaque marché (pas une simple conversion FX)
 const PRICES = {
-  EUR: { starter: 147,   retention: 490,   authority: 1190  },
-  AUD: { starter: 229,   retention: 749,   authority: 1850  },
-  CHF: { starter: 189,   retention: 620,   authority: 1490  },
-  AED: { starter: 649,   retention: 2150,  authority: 5200  }
+  EUR: { starter: 147,   retention: 847,   authority: 1547  },
+  AUD: { starter: 350,   retention: 2025,  authority: 3700  },
+  CHF: { starter: 235,   retention: 1355,  authority: 2475  },
+  AED: { starter: 1050,  retention: 6060,  authority: 11070 }
 };
 
 // Taux de conversion pour les add-ons omnicanal (ajustés au marché)
@@ -976,6 +1002,101 @@ setInterval(() => {
   const el = document.getElementById('cost-counter');
   if (el) el.textContent = fmtPrice(cost.toFixed(2));
 }, 500);
+
+// ── PRICING CONFIGURATOR ──────────────────────────────
+// Prix EUR pré-calculés [ci=contact index 0-5][si-1=sequence index 0-5]
+const CFG_EUR = [
+  [147, 397, 647, 897, 1147, 1397],  // 250 contacts
+  [247, 497, 747, 997, 1247, 1497],  // 500 contacts
+  [347, 597, 847, 1097, 1347, 1597], // 750 contacts
+  [347, 597, 847, 1097, 1347, 1597], // 1 000 contacts
+  [447, 697, 947, 1197, 1447, 1697], // 1 500 contacts
+  [547, 797, 1047, 1297, 1547, 1797] // 2 000 contacts
+];
+const CFG_MUL = { EUR: 1, CHF: 1.6005, AED: 7.1565, AUD: 2.3925 };
+const CFG_LABELS = ['250', '500', '750', '1 000', '1 500', '2 000', '3 000+'];
+
+function cfgFmt(eur) {
+  const s = SYM[currentCurrency];
+  const v = Math.round(eur * CFG_MUL[currentCurrency] / 5) * 5;
+  return s.pre + v.toLocaleString('fr-FR') + s.suf;
+}
+
+function cfgPackInfo(ci, si) {
+  if (ci === 0 && si <= 2) return ['Démarrage', 'SOLO'];
+  if (ci <= 1 && si <= 3)  return ['Démarrage', 'STARTER'];
+  if (ci <= 3 && si <= 4)  return ['Rétention', 'RÉTENTION'];
+  if (ci <= 4 && si <= 5)  return ['Authority',  'AUTHORITY'];
+  return ['Domination', 'AUTHORITY+'];
+}
+
+function cfgFeats(ci, si) {
+  const f = ['Copywriting des messages inclus', 'Configuration technique complète', 'Rapport mensuel de performance', 'RGPD & API Meta officielle'];
+  if (si >= 2) f.push('Avis Google automatique (J+1)');
+  if (si >= 3) f.push('Réactivation M+6 & fidélité M+12');
+  if (si >= 5) f.push('Intégration CRM incluse');
+  if (si >= 6) f.push('Segmentation VIP + reporting avancé');
+  if (ci >= 4) f.push('Point stratégique mensuel (30 min)');
+  return f.slice(0, 6);
+}
+
+function cfgMoveSlider(inputId, fillId, thumbId, ticksId, min, max) {
+  const s = document.getElementById(inputId);
+  if (!s) return;
+  const pct = ((parseFloat(s.value) - min) / (max - min)) * 100;
+  const fill = document.getElementById(fillId);
+  const thumb = document.getElementById(thumbId);
+  if (fill) fill.style.width = pct + '%';
+  if (thumb) thumb.style.left = pct + '%';
+  const tCont = document.getElementById(ticksId);
+  if (tCont) tCont.querySelectorAll('.cfg-tick').forEach(t => {
+    t.classList.toggle('active', parseInt(t.dataset.i) === parseInt(s.value));
+  });
+}
+
+function cfgUpdate() {
+  const ci = parseInt(document.getElementById('cfg-contacts')?.value ?? 1);
+  const si = parseInt(document.getElementById('cfg-seq')?.value ?? 3);
+  cfgMoveSlider('cfg-contacts', 'cfg-contacts-fill', 'cfg-contacts-thumb', 'cfg-contacts-ticks', 0, 6);
+  cfgMoveSlider('cfg-seq', 'cfg-seq-fill', 'cfg-seq-thumb', 'cfg-seq-ticks', 1, 7);
+
+  const contactsEl = document.getElementById('cfg-contacts-val');
+  const seqEl = document.getElementById('cfg-seq-val');
+  if (contactsEl) contactsEl.textContent = CFG_LABELS[ci] + ' contacts';
+  if (seqEl) seqEl.textContent = si + ' séquence' + (si > 1 ? 's' : '');
+
+  const isEnterprise = ci === 6 || si === 7;
+  const resultPanel = document.getElementById('cfg-result-panel');
+  const enterprisePanel = document.getElementById('cfg-enterprise-panel');
+  if (resultPanel) resultPanel.style.display = isEnterprise ? 'none' : 'block';
+  if (enterprisePanel) enterprisePanel.style.display = isEnterprise ? 'block' : 'none';
+
+  if (!isEnterprise) {
+    const eur = CFG_EUR[ci][si - 1];
+    const [tier, name] = cfgPackInfo(ci, si);
+    const tierEl = document.getElementById('cfg-tier');
+    const nameEl = document.getElementById('cfg-name');
+    const priceEl = document.getElementById('cfg-price');
+    const featsEl = document.getElementById('cfg-features');
+    if (tierEl) tierEl.textContent = tier;
+    if (nameEl) nameEl.textContent = name;
+    if (priceEl) priceEl.textContent = cfgFmt(eur);
+    if (featsEl) featsEl.innerHTML = cfgFeats(ci, si).map(f => `<div class="cfg-feat">${f}</div>`).join('');
+    const ctaBtn = document.getElementById('cfg-cta-btn');
+    if (ctaBtn) {
+      const sub = encodeURIComponent('Devis Fluxairum — ' + CFG_LABELS[ci] + ' contacts · ' + si + ' séquences');
+      ctaBtn.href = '#contact';
+      ctaBtn.setAttribute('data-plan', name + ' · ' + CFG_LABELS[ci] + 'c · ' + si + 'seq');
+    }
+  }
+
+  // Enterprise panel price par devise
+  const epEl = document.getElementById('cfg-enterprise-price');
+  if (epEl) {
+    const ep = ENTERPRISE_PRICE[currentCurrency];
+    epEl.textContent = ep ? ep[currentLang] || ep['fr'] : '';
+  }
+}
 
 // ── PRICING DISPLAY ───────────────────────────────────
 function updatePricing() {
@@ -1032,6 +1153,7 @@ function updatePricing() {
     const base = parseInt(el.getAttribute('data-base'));
     el.textContent = '+' + fmtPrice(Math.round(base * rate)) + omniMo;
   });
+  cfgUpdate();
 }
 
 function setCurrency(cur) {
