@@ -510,7 +510,6 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <div class="roi-metric">
           <div class="roi-metric-label" id="roi-plan-label">ROI net (plan RETENTION)</div>
           <div class="roi-metric-value" id="res-roi">x13.4</div>
-          <div class="roi-metric-sub" id="roi-plan-sub">après déduction de l'abonnement 847€/mois</div>
         </div>
         <div style="margin-top:28px;"><a href="#contact" id="roi-cta-btn" class="btn btn-full" data-fr="RÉCUPÉRER CES REVENUS" data-en="RECOVER THIS REVENUE">RÉCUPÉRER CES REVENUS</a></div>
         <div style="margin-top:20px;padding:16px;background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.15);border-radius:6px;">
@@ -1205,12 +1204,7 @@ function updateROI() {
   const lbl = document.getElementById('roi-plan-label');
   if (lbl) lbl.textContent = (currentLang === 'fr' ? 'ROI net / mois (plan ' : 'Net ROI / month (') + planName + (currentLang === 'fr' ? ')' : ' plan)');
 
-  const sub = document.getElementById('roi-plan-sub');
-  if (sub) sub.textContent = currentLang === 'fr'
-    ? `après déduction de l'abonnement ${fmtPrice(planCost)}/${SYM[currentCurrency].mo_fr} — recommandé pour ${fmtNum(clients)} contacts`
-    : `after deducting the ${fmtPrice(planCost)}/${SYM[currentCurrency].mo_en} subscription — for ${fmtNum(clients)} contacts`;
-
-  const rateSub = document.getElementById('roi-rate-sub');
+const rateSub = document.getElementById('roi-rate-sub');
   if (rateSub) rateSub.textContent = currentLang === 'fr'
     ? `avec un taux de réactivation de ${rate}%`
     : `with a ${rate}% reactivation rate`;
@@ -1229,7 +1223,7 @@ updatePricing();
 
 // ── LANGUAGE SWITCHER ─────────────────────────────────
 const SKIP_IDS = new Set(['val-clients','val-value','val-freq','val-rate','res-dormant','res-lost',
-  'res-recover','res-roi','roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn',
+  'res-recover','res-roi','roi-plan-label','roi-rate-sub','roi-cta-btn',
   'commit-banner-text','savings-starter','savings-retention','savings-authority',
   'price-starter','price-retention','price-authority','cost-counter','price-enterprise']);
 
