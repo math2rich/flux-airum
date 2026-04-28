@@ -22,7 +22,6 @@
   --text:        #ffffff;
   --muted:       #555;
   --sub:         #333;
-
   --font-display: 'Syncopate', sans-serif;
   --font-mono:    'JetBrains Mono', monospace;
   --font-body:    'Inter', sans-serif;
@@ -44,7 +43,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── BACKGROUND GRID ────────────────────── */
+/* ── BACKGROUND ─────────────────────────── */
 .bg-grid {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
@@ -53,15 +52,11 @@ body {
   background-size: 60px 60px;
   opacity: .45;
 }
-
-/* Radial fade au centre pour focus sur la card */
 .bg-grid::after {
   content: '';
   position: absolute; inset: 0;
   background: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 0%, var(--bg) 100%);
 }
-
-/* Glow vert en haut à gauche comme la landing */
 .bg-glow {
   position: fixed; top: -20vh; left: -10vw;
   width: 50vw; height: 50vw;
@@ -74,11 +69,8 @@ body {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes shimmer {
-  from { transform: translateX(-100%); }
-  to   { transform: translateX(300%); }
-}
 @keyframes blink { 0%,100%{opacity:1;}50%{opacity:0;} }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ── CARD ───────────────────────────────── */
 .card {
@@ -103,7 +95,6 @@ body {
   color: var(--text);
 }
 .logo span { color: var(--accent); }
-
 .logo-sub {
   font-family: var(--font-mono);
   font-size: .58rem;
@@ -130,20 +121,16 @@ body {
   overflow: hidden;
   animation: fadeUp .5s .1s ease both;
 }
-
-/* Top accent line */
 .form-box::before {
   content: '';
   display: block;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
-
 .form-inner { padding: 28px 24px 24px; }
 
 /* ── FIELD ──────────────────────────────── */
 .field { margin-bottom: 14px; }
-
 .field-label {
   display: block;
   font-family: var(--font-mono);
@@ -154,7 +141,6 @@ body {
   color: var(--muted);
   margin-bottom: 7px;
 }
-
 .field-input {
   width: 100%;
   background: var(--surface-2);
@@ -163,7 +149,7 @@ body {
   color: var(--text);
   padding: 10px 12px;
   font-family: var(--font-body);
-  font-size: 16px; /* prevent iOS zoom */
+  font-size: 16px;
   outline: none;
   transition: border-color .15s, box-shadow .15s;
 }
@@ -173,18 +159,25 @@ body {
 }
 .field-input::placeholder { color: var(--sub); }
 
-/* ── ERROR ──────────────────────────────── */
-.error-msg {
+/* ── MESSAGES ───────────────────────────── */
+.msg {
   font-family: var(--font-mono);
   font-size: .68rem;
-  color: #ff4d4d;
-  background: rgba(255,77,77,.06);
-  border: 1px solid rgba(255,77,77,.2);
   border-radius: var(--r);
   padding: 8px 12px;
   margin-bottom: 14px;
   display: none;
   letter-spacing: .3px;
+}
+.msg.error {
+  color: #ff4d4d;
+  background: rgba(255,77,77,.06);
+  border: 1px solid rgba(255,77,77,.2);
+}
+.msg.success {
+  color: var(--accent);
+  background: rgba(37,211,102,.06);
+  border: 1px solid rgba(37,211,102,.2);
 }
 
 /* ── BUTTONS ────────────────────────────── */
@@ -239,6 +232,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Bouton WhatsApp Embedded Signup */
 .btn-wa {
   width: 100%;
   padding: 10px 14px;
@@ -263,8 +257,21 @@ body {
   color: var(--accent);
   background: var(--accent-dim);
 }
-.btn-wa img { filter: saturate(0) brightness(0.6); transition: filter .2s; }
-.btn-wa:hover img { filter: none; }
+.btn-wa:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.btn-wa svg { flex-shrink: 0; }
+
+/* Spinner */
+.spinner {
+  width: 12px; height: 12px;
+  border: 2px solid rgba(37,211,102,.3);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
 
 /* ── FOOTER ─────────────────────────────── */
 .card-footer {
@@ -299,16 +306,21 @@ body {
   <div class="form-box">
     <div class="form-inner">
 
-      <div id="errorMsg" class="error-msg"></div>
+      <!-- Message unique (erreur ou succès) -->
+      <div id="msgEl" class="msg error"></div>
 
       <div class="field">
         <label class="field-label">Email</label>
-        <input type="email" id="email" class="field-input" placeholder="nom@entreprise.fr" onkeydown="if(event.key==='Enter')login()">
+        <input type="email" id="email" class="field-input"
+               placeholder="nom@entreprise.fr"
+               onkeydown="if(event.key==='Enter')login()">
       </div>
 
       <div class="field">
         <label class="field-label">Mot de passe</label>
-        <input type="password" id="password" class="field-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()">
+        <input type="password" id="password" class="field-input"
+               placeholder="••••••••"
+               onkeydown="if(event.key==='Enter')login()">
       </div>
 
       <button onclick="login()" id="loginBtn" class="btn-login">
@@ -317,9 +329,15 @@ body {
 
       <div class="divider"><span>ou</span></div>
 
-      <button class="btn-wa" onclick="launchWhatsAppSignup()">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="14">
-        Connecter votre entreprise
+      <!-- Bouton Embedded Signup WhatsApp -->
+      <button class="btn-wa" id="waBtn" onclick="launchWhatsAppSignup()">
+        <!-- Logo WhatsApp SVG inline — pas de dépendance externe -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/>
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.309A9.94 9.94 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.046-1.107l-.29-.173-3.005.788.804-2.927-.19-.302A7.94 7.94 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="#25D366"/>
+        </svg>
+        <div class="spinner" id="waSpinner"></div>
+        <span id="waBtnText">Connecter votre entreprise WhatsApp</span>
       </button>
 
     </div>
@@ -331,37 +349,60 @@ body {
 
 </div>
 
+<!-- Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-<script async defer crossorigin="anonymous" src="https://connect.facebook.net/fr_FR/sdk.js"></script>
+
+<!-- SDK Facebook / Meta — chargé en dernier pour ne pas bloquer le rendu -->
 <script>
-const supabaseUrl = 'https://vhmegqcazxdvobutmnit.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
-const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId  : '2154730798689809',
+      cookie : true,
+      xfbml  : true,
+      version: 'v20.0'   // ← version stable 2024/2025
+    });
+  };
+</script>
+<script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/fr_FR/sdk.js"></script>
 
-window.fbAsyncInit = function() {
-  FB.init({ appId: '2154730798689809', cookie: true, xfbml: true, version: 'v18.0' });
-};
+<script>
+/* ── SUPABASE ───────────────────────────── */
+const _supabase = supabase.createClient(
+  'https://vhmegqcazxdvobutmnit.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ'
+);
 
+/* ── HELPERS UI ─────────────────────────── */
+function showMsg(text, type = 'error') {
+  const el = document.getElementById('msgEl');
+  el.textContent = text;
+  el.className = 'msg ' + type;
+  el.style.display = 'block';
+}
+function hideMsg() {
+  document.getElementById('msgEl').style.display = 'none';
+}
+
+/* ── LOGIN SUPABASE ─────────────────────── */
 async function login() {
   const email    = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
   const btn      = document.getElementById('loginBtn');
   const btnText  = document.getElementById('loginBtnText');
-  const errEl    = document.getElementById('errorMsg');
 
   if (!email || !password) return;
 
   btn.disabled = true;
   btnText.textContent = 'Vérification…';
-  errEl.style.display = 'none';
+  hideMsg();
 
   const { error } = await _supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    errEl.textContent = '→ ' + (error.message === 'Invalid login credentials'
+    showMsg('→ ' + (error.message === 'Invalid login credentials'
       ? 'Email ou mot de passe incorrect'
-      : error.message);
-    errEl.style.display = 'block';
+      : error.message), 'error');
     btn.disabled = false;
     btnText.textContent = 'Se connecter';
   } else {
@@ -370,33 +411,79 @@ async function login() {
   }
 }
 
+/* ── EMBEDDED SIGNUP WHATSAPP ───────────── */
+
+// Écoute le message de session renvoyé par Meta pendant le flow
+window.addEventListener('message', function(event) {
+  if (event.origin !== 'https://www.facebook.com') return;
+  try {
+    const data = JSON.parse(event.data);
+    if (data.type === 'WA_EMBEDDED_SIGNUP') {
+      // Données de session disponibles pendant le flow
+      console.log('[Fluxairum] Session WA:', data);
+    }
+  } catch(e) { /* pas du JSON, on ignore */ }
+});
+
 function launchWhatsAppSignup() {
-  const email = document.getElementById('email').value.trim();
+  const email   = document.getElementById('email').value.trim();
+  const waBtn   = document.getElementById('waBtn');
+  const spinner = document.getElementById('waSpinner');
+  const waTxt   = document.getElementById('waBtnText');
+
+  // Email obligatoire pour associer le compte Meta au client Supabase
   if (!email) {
-    const errEl = document.getElementById('errorMsg');
-    errEl.textContent = '→ Saisissez votre email d\'abord';
-    errEl.style.display = 'block';
+    showMsg('→ Saisissez votre email d\'abord', 'error');
     return;
   }
+
+  hideMsg();
+  waBtn.disabled = true;
+  spinner.style.display = 'block';
+  waTxt.textContent = 'Ouverture…';
+
   FB.login(function(response) {
-    if (response.authResponse) {
-      fetch('/.netlify/functions/webhook', {
-        method: 'POST',
-        body: JSON.stringify({ type: 'NEW_CLIENT', token: response.authResponse.accessToken, email })
-      }).then(() => {
-        const errEl = document.getElementById('errorMsg');
-        errEl.style.color = '#25D366';
-        errEl.style.background = 'rgba(37,211,102,.06)';
-        errEl.style.borderColor = 'rgba(37,211,102,.2)';
-        errEl.textContent = '✓ Inscription envoyée — vérifiez votre email';
-        errEl.style.display = 'block';
-      });
+    spinner.style.display = 'none';
+    waBtn.disabled = false;
+    waTxt.textContent = 'Connecter votre entreprise WhatsApp';
+
+    if (!response.authResponse) {
+      // L'utilisateur a fermé la popup ou refusé
+      showMsg('→ Connexion annulée. Réessayez.', 'error');
+      return;
     }
+
+    // On envoie le code au backend Netlify Function
+    // Le backend échange le code contre un token système permanent (server-to-server)
+    fetch('/.netlify/functions/webhook', {
+      method : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify({
+        type : 'NEW_CLIENT',
+        code : response.authResponse.code,   // ← code OAuth, PAS accessToken
+        email: email
+      })
+    })
+    .then(res => res.json())
+    .then(() => {
+      showMsg('✓ Compte WhatsApp connecté — vérifiez votre email', 'success');
+    })
+    .catch(() => {
+      showMsg('→ Erreur serveur. Contactez contact@fluxairum.com', 'error');
+    });
+
   }, {
-    scope: 'whatsapp_business_management,whatsapp_business_messaging',
-    extras: { feature: 'whatsapp_embedded_signup' }
+    config_id                   : 'REMPLACE_PAR_TON_CONFIG_ID', // ← à remplacer
+    response_type               : 'code',      // obligatoire pour token système
+    override_default_response_type: true,
+    extras: {
+      version    : 'v4',
+      featureName: 'whatsapp_embedded_signup',
+      sessionInfoVersion: '3'
+    }
   });
 }
 </script>
+
 </body>
 </html>
