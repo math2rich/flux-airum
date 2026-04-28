@@ -218,7 +218,7 @@ const SUPA_URL='https://vhmegqcazxdvobutmnit.supabase.co';
 const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
 const _sb=supabase.createClient(SUPA_URL,SUPA_KEY);
 const PLANS_PRICE={starter:147,retention:490,authority:1190};
-const ADMIN_EMAILS=['contact@fluxairum.com'];
+const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
 let allClients=[],clientStats={},activeFilter='all',pendingAction=null;
 
 function showToast(msg,icon='✓'){const el=document.getElementById('toast');el.innerHTML=`<span>${icon}</span><span>${msg}</span>`;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200);}
