@@ -12,6 +12,7 @@ const headers = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 };
 
+// ── MEDIA DOWNLOAD & STORAGE ─────────────────────────────────────────────────
 async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
   try {
     const metaRes = await axios.get(
@@ -59,11 +60,125 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
   }
 }
 
+// ── NEW CLIENT — EMBEDDED SIGNUP ─────────────────────────────────────────────
+// Appelé depuis login.html quand un client connecte son WhatsApp Business
+// Flow : code OAuth → échange → token système permanent → stockage Supabase
+async function handleNewClient(code, email) {
+  console.log('[NEW_CLIENT] Code reçu pour:', email);
+
+  // 1. Échanger le code OAuth contre un token d'accès
+  //    Cet appel doit être server-to-server (jamais côté client)
+  let tokenData;
+  try {
+    const tokenRes = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
+      params: {
+        client_id    : process.env.META_APP_ID,
+        client_secret: process.env.META_APP_SECRET,
+        code         : code,
+        redirect_uri : process.env.META_REDIRECT_URI  // doit correspondre à l'URI configurée dans Meta
+      }
+    });
+    tokenData = tokenRes.data;
+    console.log('[NEW_CLIENT] Token obtenu:', tokenData.token_type);
+  } catch (err) {
+    console.error('[NEW_CLIENT] Erreur échange token:', err.response?.data || err.message);
+    throw new Error('Token exchange failed');
+  }
+
+  const accessToken = tokenData.access_token;
+
+  // 2. Récupérer le WABA ID et le Phone Number ID associés au token
+  let wabaId, phoneNumberId, phoneNumber, wabaName;
+  try {
+    const debugRes = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
+      params: {
+        input_token: accessToken,
+        access_token: `${process.env.META_APP_ID}|${process.env.META_APP_SECRET}`
+      }
+    });
+
+    const granularScopes = debugRes.data?.data?.granular_scopes || [];
+    // Extraire le WABA ID depuis les scopes
+    const wabaScope = granularScopes.find(s => s.scope === 'whatsapp_business_management');
+    wabaId = wabaScope?.target_ids?.[0] || null;
+    console.log('[NEW_CLIENT] WABA ID:', wabaId);
+  } catch (err) {
+    console.error('[NEW_CLIENT] Erreur debug_token:', err.response?.data || err.message);
+    // Non bloquant — on continue avec ce qu'on a
+  }
+
+  // 3. Récupérer les infos du WABA et le numéro de téléphone
+  if (wabaId) {
+    try {
+      const wabaRes = await axios.get(`https://graph.facebook.com/v20.0/${wabaId}`, {
+        params: {
+          fields      : 'name,phone_numbers',
+          access_token: accessToken
+        }
+      });
+      wabaName = wabaRes.data?.name;
+      const phones = wabaRes.data?.phone_numbers?.data;
+      if (phones?.length > 0) {
+        phoneNumberId = phones[0].id;
+        phoneNumber   = phones[0].display_phone_number;
+      }
+      console.log('[NEW_CLIENT] WABA Name:', wabaName, '| Phone:', phoneNumber);
+    } catch (err) {
+      console.error('[NEW_CLIENT] Erreur récup WABA:', err.response?.data || err.message);
+    }
+  }
+
+  // 4. Upsert dans Supabase — table "clients"
+  //    Si le client existe déjà (même email), on met à jour le token
+  const { data: clientData, error: upsertErr } = await supabase
+    .from('clients')
+    .upsert([{
+      email           : email,
+      access_token    : accessToken,
+      waba_id         : wabaId         || null,
+      phone_number_id : phoneNumberId  || null,
+      phone_number    : phoneNumber     || null,
+      business_name   : wabaName        || null,
+      connected_at    : new Date().toISOString(),
+      status          : 'active'
+    }], { onConflict: 'email' })
+    .select()
+    .single();
+
+  if (upsertErr) {
+    console.error('[NEW_CLIENT] Erreur Supabase upsert:', upsertErr.message);
+    throw new Error('Database error');
+  }
+
+  console.log('[NEW_CLIENT] Client enregistré OK — id:', clientData.id);
+
+  // 5. (Optionnel) Abonner le numéro à l'app pour recevoir les webhooks
+  if (phoneNumberId) {
+    try {
+      await axios.post(
+        `https://graph.facebook.com/v20.0/${phoneNumberId}/subscribed_apps`,
+        {},
+        { headers: { Authorization: `Bearer ${accessToken}` } }
+      );
+      console.log('[NEW_CLIENT] Webhook subscribed OK');
+    } catch (err) {
+      // Non bloquant
+      console.warn('[NEW_CLIENT] Webhook subscribe warning:', err.response?.data || err.message);
+    }
+  }
+
+  return { success: true, clientId: clientData.id, wabaId, phoneNumberId };
+}
+
+// ── HANDLER PRINCIPAL ─────────────────────────────────────────────────────────
 exports.handler = async (event) => {
+
+  // Preflight CORS
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers, body: '' };
   }
 
+  // ── GET — Vérification webhook Meta ────────────────────────────────────────
   if (event.httpMethod === 'GET') {
     const mode      = event.queryStringParameters?.['hub.mode'];
     const token     = event.queryStringParameters?.['hub.verify_token'];
@@ -75,17 +190,39 @@ exports.handler = async (event) => {
     return { statusCode: 403, headers, body: 'Forbidden' };
   }
 
+  // ── POST ───────────────────────────────────────────────────────────────────
   if (event.httpMethod === 'POST') {
     try {
       const data = JSON.parse(event.body);
 
+      // ── CAS 1 : Nouveau client Embedded Signup ────────────────────────────
+      if (data.type === 'NEW_CLIENT') {
+        const { code, email } = data;
+
+        if (!code || !email) {
+          return {
+            statusCode: 400,
+            headers,
+            body: JSON.stringify({ error: 'Missing code or email' })
+          };
+        }
+
+        const result = await handleNewClient(code, email);
+        return {
+          statusCode: 200,
+          headers,
+          body: JSON.stringify(result)
+        };
+      }
+
+      // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
       if (data.object !== 'whatsapp_business_account') {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
 
       const value = data.entry?.[0]?.changes?.[0]?.value;
 
-      // ── Statuts de livraison/lecture ──────────────────────────────────────
+      // Statuts de livraison/lecture
       if (value?.statuses) {
         for (const status of value.statuses) {
           const { id: waMessageId, status: waStatus } = status;
@@ -109,7 +246,7 @@ exports.handler = async (event) => {
 
       console.log('MSG TYPE:', msgType, '| FROM:', customerPhone);
 
-      // ── Récupérer le client ET son access_token ───────────────────────────
+      // Récupérer le client ET son access_token
       const { data: client } = await supabase
         .from('clients')
         .select('id, access_token')
@@ -132,29 +269,21 @@ exports.handler = async (event) => {
         messageContent = message.text.body;
 
       } else if (msgType === 'button') {
-        // ✅ FIX : Quick Reply — le client a cliqué sur un bouton de réponse rapide
-        // WhatsApp envoie message.button.text avec le libellé du bouton cliqué
         messageContent = message.button.text;
         console.log('Quick Reply cliqué:', messageContent);
 
       } else if (msgType === 'interactive') {
-        // ✅ FIX : Bouton interactif ou sélection de liste
         const interactive = message.interactive;
         if (interactive.type === 'button_reply') {
-          // Bouton cliqué dans un message interactif
           messageContent = interactive.button_reply.title;
-          console.log('Interactive button_reply:', messageContent);
         } else if (interactive.type === 'list_reply') {
-          // Élément sélectionné dans une liste
           messageContent = interactive.list_reply.title;
-          console.log('Interactive list_reply:', messageContent);
         }
 
       } else if (msgType === 'image') {
         mediaId = message.image.id;
         messageContent = message.image.caption || null;
         mediaType = 'image';
-        console.log('Image mediaId:', mediaId);
         const r = await downloadAndStore(mediaId, customerPhone, 'image/jpeg', accessToken);
         mediaUrl = r.url;
 
@@ -184,11 +313,9 @@ exports.handler = async (event) => {
         mediaUrl = r.url;
 
       } else {
-        // Type non géré — on log pour debug mais on ne plante pas
         console.warn('Type de message non géré:', msgType, JSON.stringify(message));
       }
 
-      // Ne pas insérer si on n'a rien à stocker
       if (messageContent === null && mediaUrl === null) {
         console.warn('Message ignoré (contenu vide) — type:', msgType);
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
@@ -207,12 +334,13 @@ exports.handler = async (event) => {
       }], { onConflict: 'wa_message_id' });
 
       if (insertErr) console.error('Insert error:', insertErr.message);
-      else console.log('Inséré OK — type:', msgType, '| content:', messageContent, '| media_url:', mediaUrl);
+      else console.log('Inséré OK — type:', msgType);
 
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
 
     } catch (err) {
       console.error('Webhook error:', err.message);
+      // On retourne toujours 200 à Meta pour éviter les retries
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
     }
   }
