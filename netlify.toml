@@ -1,31 +1,44 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Force HTTPS
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    
-    # Empêche l'intégration en iframe
     X-Frame-Options = "DENY"
-    
-    # Protection XSS basique
     X-Content-Type-Options = "nosniff"
-    
-    # Politique de sécurité du contenu
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.anthropic.com https://fluxairum.com"
-    
-    # Contrôle du referrer
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://graph.facebook.com https://fluxairum.com"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    
-    # Permissions
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    X-XSS-Protection = "1; mode=block"
 
-# Protection spécifique pour /dashboard et /login
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/login"
+  status = 302
+  force = false
+  conditions = {Cookie = ["!nf_jwt"]}
+
 [[redirects]]
   from = "/dashboard/*"
   to = "/login"
-  status = 401
+  status = 302
   force = false
-  conditions = {Role = ["!authenticated"]}
+  conditions = {Cookie = ["!nf_jwt"]}
+
+[[redirects]]
+  from = "/admin"
+  to = "/login"
+  status = 302
+  force = false
+  conditions = {Cookie = ["!nf_jwt"]}
 
 [[redirects]]
   from = "/api/*"

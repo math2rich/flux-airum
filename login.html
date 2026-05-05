@@ -419,8 +419,7 @@ window.addEventListener('message', function(event) {
   try {
     const data = JSON.parse(event.data);
     if (data.type === 'WA_EMBEDDED_SIGNUP') {
-      // Données de session disponibles pendant le flow
-      console.log('[Fluxairum] Session WA:', data);
+      // Session WA reçue — traitement côté serveur uniquement
     }
   } catch(e) { /* pas du JSON, on ignore */ }
 });
