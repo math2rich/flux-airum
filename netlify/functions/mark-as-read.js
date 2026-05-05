@@ -1,10 +1,10 @@
 const axios = require('axios');
 
 exports.handler = async (event) => {
-  // 1. Gestion du CORS (pour que votre Dashboard puisse appeler la fonction)
+  const ALLOWED_ORIGIN = process.env.SITE_URL || 'https://fluxairum.com';
   const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Methods': 'POST, OPTIONS'
   };
 
@@ -16,6 +16,7 @@ exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, headers, body: "Method Not Allowed" };
   }
+
 
   try {
     const { message_id, phone_number_id } = JSON.parse(event.body);

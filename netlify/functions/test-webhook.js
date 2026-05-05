@@ -6,6 +6,17 @@ const supabase = createClient(
 );
 
 exports.handler = async (event) => {
+  // Endpoint de debug — accès restreint à l'admin uniquement
+  const authHeader = event.headers.authorization || '';
+  const token = authHeader.replace('Bearer ', '').trim();
+  if (!token) {
+    return { statusCode: 401, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'Non autorisé' }) };
+  }
+  const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
+  if (authErr || !user || user.email !== process.env.ADMIN_EMAIL) {
+    return { statusCode: 403, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'Accès refusé' }) };
+  }
+
   // Paramètres depuis l'URL : ?phone_id=XXX&from=33612345678&message=Salut
   const phoneId = event.queryStringParameters?.phone_id || '';
   const from = event.queryStringParameters?.from || '33612345678';

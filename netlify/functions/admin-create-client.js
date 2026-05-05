@@ -6,9 +6,10 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
+const ALLOWED_ORIGIN = process.env.SITE_URL || 'https://fluxairum.com';
 const headers = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
 
@@ -19,13 +20,15 @@ exports.handler = async (event) => {
   try {
     // ── Vérifier que l'appelant est bien l'admin ──────────────────────────────
     const authHeader = event.headers.authorization || '';
-    const token = authHeader.replace('Bearer ', '');
+    const token = authHeader.replace('Bearer ', '').trim();
 
-    if (token) {
-      const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
-      if (authErr || !user || user.email !== process.env.ADMIN_EMAIL) {
-        return { statusCode: 403, headers, body: JSON.stringify({ error: 'Accès refusé' }) };
-      }
+    if (!token) {
+      return { statusCode: 401, headers, body: JSON.stringify({ error: 'Non autorisé' }) };
+    }
+
+    const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
+    if (authErr || !user || user.email !== process.env.ADMIN_EMAIL) {
+      return { statusCode: 403, headers, body: JSON.stringify({ error: 'Accès refusé' }) };
     }
 
     const { name, email, password, phoneId, token: waToken } = JSON.parse(event.body);
