@@ -1,6 +1,31 @@
-[build]
-  publish = "/"
-  functions = "netlify/functions"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Force HTTPS
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    
+    # Empêche l'intégration en iframe
+    X-Frame-Options = "DENY"
+    
+    # Protection XSS basique
+    X-Content-Type-Options = "nosniff"
+    
+    # Politique de sécurité du contenu
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.anthropic.com https://fluxairum.com"
+    
+    # Contrôle du referrer
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Permissions
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Protection spécifique pour /dashboard et /login
+[[redirects]]
+  from = "/dashboard/*"
+  to = "/login"
+  status = 401
+  force = false
+  conditions = {Role = ["!authenticated"]}
 
 [[redirects]]
   from = "/api/*"
