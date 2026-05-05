@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -17,8 +17,7 @@
   <meta name="geo.region" content="FR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://www.fluxairum.com/">
   <link rel="alternate" hreflang="fr-FR" href="https://www.fluxairum.com/">
   <link rel="alternate" hreflang="x-default" href="https://www.fluxairum.com/">
@@ -229,6 +228,14 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 .mobile-lang-btn{font-family:var(--font-mono);font-size:.78rem;color:#fff;padding:13px 16px;border:1px solid var(--border);border-radius:4px;background:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:.2s;text-align:center;}
 .mobile-lang-btn:hover{color:var(--accent);border-color:var(--accent);}
 
+/* ── SECTOR PILLS ── */
+.sector-pill{font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;}
+.sector-pill:hover{color:var(--accent);border-color:var(--accent);}
+
+/* ── WA CONTACT BTN ── */
+.wa-contact-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:8px;transition:.3s;flex-shrink:0;}
+.wa-contact-btn:hover{background:rgba(37,211,102,.22);}
+
 /* ── RESPONSIVE ── */
 @media(max-width:1024px){
   .testi-grid{grid-template-columns:repeat(2,1fr)!important;}
@@ -342,7 +349,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   <a href="blog.html" class="mobile-nav-link">BLOG</a>
   <a href="benchmarks.html" class="mobile-nav-link">BENCHMARKS</a>
   <button class="mobile-lang-btn" id="lang-btn-mobile">FR / EN</button>
-  <a href="#roi" class="btn" data-fr="CALCULER MA PERTE" data-en="CALCULATE MY LOSS" onclick="closeMobileNav()">CALCULER MA PERTE</a>
+  <a href="#roi" class="btn" data-fr="CALCULER MA PERTE" data-en="CALCULATE MY LOSS">CALCULER MA PERTE</a>
 </div>
 
 <main>
@@ -406,10 +413,10 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     </article>
   </div>
   <div class="reveal" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-    <a href="dentistes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">🦷 Dentistes →</a>
-    <a href="osteopathes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">🙌 Ostéopathes →</a>
-    <a href="paysagistes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">🌿 Paysagistes →</a>
-    <a href="sages-femmes.html" style="font-family:var(--font-mono);font-size:.7rem;color:#888;text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:20px;transition:.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='#888';this.style.borderColor='var(--border)'">👶 Sages-femmes →</a>
+    <a href="dentistes.html" class="sector-pill">🦷 Dentistes →</a>
+    <a href="osteopathes.html" class="sector-pill">🙌 Ostéopathes →</a>
+    <a href="paysagistes.html" class="sector-pill">🌿 Paysagistes →</a>
+    <a href="sages-femmes.html" class="sector-pill">👶 Sages-femmes →</a>
   </div>
 </section>
 
@@ -661,10 +668,10 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 
   <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px;">
     <div class="currency-toggle">
-      <button id="btn-eur" class="cur-btn active" onclick="setCurrency('EUR')">€ EUR</button>
-      <button id="btn-aud" class="cur-btn" onclick="setCurrency('AUD')">A$ AUD</button>
-      <button id="btn-chf" class="cur-btn" onclick="setCurrency('CHF')">Fr CHF</button>
-      <button id="btn-aed" class="cur-btn" onclick="setCurrency('AED')">د.إ AED</button>
+      <button id="btn-eur" class="cur-btn active">€ EUR</button>
+      <button id="btn-aud" class="cur-btn">A$ AUD</button>
+      <button id="btn-chf" class="cur-btn">Fr CHF</button>
+      <button id="btn-aed" class="cur-btn">د.إ AED</button>
     </div>
   </div>
 
@@ -681,7 +688,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <span class="cfg-slider-val" id="cfg-contacts-val">500 contacts</span>
         <div class="cfg-track">
           <div class="cfg-fill" id="cfg-contacts-fill"></div>
-          <input type="range" id="cfg-contacts" min="0" max="6" value="1" step="1" oninput="cfgUpdate()">
+          <input type="range" id="cfg-contacts" min="0" max="6" value="1" step="1">
           <div class="cfg-thumb" id="cfg-contacts-thumb"></div>
         </div>
         <div class="cfg-ticks" id="cfg-contacts-ticks">
@@ -699,7 +706,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
         <span class="cfg-slider-val" id="cfg-seq-val">3 séquences</span>
         <div class="cfg-track">
           <div class="cfg-fill" id="cfg-seq-fill"></div>
-          <input type="range" id="cfg-seq" min="1" max="7" value="3" step="1" oninput="cfgUpdate()">
+          <input type="range" id="cfg-seq" min="1" max="7" value="3" step="1">
           <div class="cfg-thumb" id="cfg-seq-thumb"></div>
         </div>
         <div class="cfg-ticks" id="cfg-seq-ticks">
@@ -764,16 +771,16 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   <span class="section-subtitle reveal" data-fr="// QUESTIONS FRÉQUENTES" data-en="// FREQUENTLY ASKED">// QUESTIONS FRÉQUENTES</span>
   <h2 class="reveal" data-fr="LES VRAIES QUESTIONS QUE VOUS VOUS POSEZ." data-en="THE REAL QUESTIONS YOU'RE ASKING.">LES VRAIES QUESTIONS QUE VOUS VOUS POSEZ.</h2>
   <div class="faq-list reveal">
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Mes clients ont-ils donné leur accord ?" data-en="Did my clients consent?">Mes clients ont-ils donné leur accord ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages. Vous ne prenez aucun risque légal." data-en="Before any send, we audit your database and set up a GDPR re-consent sequence. Only confirmed contacts receive messages. Zero legal risk.">Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages. Vous ne prenez aucun risque légal.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Et si Meta bloque mon numéro ?" data-en="What if Meta blocks my number?">Et si Meta bloque mon numéro ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Nous utilisons exclusivement l'API WhatsApp Business officielle de Meta. Contrairement aux outils grey-market, notre infrastructure est certifiée. Aucun risque de suspension." data-en="We exclusively use Meta's official WhatsApp Business API. Unlike grey-market tools, our infrastructure is certified. No suspension risk.">Nous utilisons exclusivement l'API WhatsApp Business officielle de Meta. Contrairement aux outils grey-market, notre infrastructure est certifiée. Aucun risque de suspension.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Combien de temps avant les premiers résultats ?" data-en="How long before first results?">Combien de temps avant les premiers résultats ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois." data-en="The infrastructure is operational within 5 to 7 business days. First responses typically arrive within 48 hours. Most clients see ROI within the first month.">L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Quelle différence avec l'emailing ?" data-en="What's the difference with email?">Quelle différence avec l'emailing ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action." data-en="Email averages 22% open rates vs 98% for WhatsApp. A WhatsApp message feels personal — not like advertising. Email creates visibility. WhatsApp creates action.">L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Dois-je apprendre un logiciel ?" data-en="Do I need to learn any software?">Dois-je apprendre un logiciel ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser." data-en="No. You provide an export of your database. We handle everything. You receive a monthly report. Zero tools to master.">Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Y a-t-il des frais de mise en place ?" data-en="Are there setup fees?">Y a-t-il des frais de mise en place ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement." data-en="No. Onboarding, database audit, technical setup, and first sequences are included in your first month. Your first reactivated client should fully cover your subscription.">Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Puis-je résilier à tout moment ?" data-en="Can I cancel at any time?">Puis-je résilier à tout moment ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité." data-en="Yes. All plans are no-commitment unless you choose the 3-month option. Cancel with 30 days' notice. No hidden fees.">Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Comment fonctionne la garantie résultat ?" data-en="How does the results guarantee work?">Comment fonctionne la garantie résultat ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté." data-en="If no client responds positively in the first 60 days, your 2nd month is entirely free. Conditions: minimum 100 valid opt-in contacts, sequences approved and sent. Automatically applied.">Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Comment se passe la facturation ?" data-en="How does billing work?">Comment se passe la facturation ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement." data-en="Monthly billing by card or SEPA transfer. Compliant invoice on the 1st of each month. For the 3-month commitment, a single payment with 20% discount applied.">Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement.</p></div></div>
-    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-fr="Est-ce adapté à mon secteur ?" data-en="Is it right for my industry?">Est-ce adapté à mon secteur ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs." data-en="Fluxairum is most effective in recurring-client sectors: health (dentists, osteopaths, midwives, opticians), services (landscapers, tradespeople, beauty), automotive and long-cycle B2B.">Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Mes clients ont-ils donné leur accord ?" data-en="Did my clients consent?">Mes clients ont-ils donné leur accord ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages. Vous ne prenez aucun risque légal." data-en="Before any send, we audit your database and set up a GDPR re-consent sequence. Only confirmed contacts receive messages. Zero legal risk.">Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement RGPD. Seuls les contacts ayant confirmé leur accord reçoivent des messages. Vous ne prenez aucun risque légal.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Et si Meta bloque mon numéro ?" data-en="What if Meta blocks my number?">Et si Meta bloque mon numéro ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Nous utilisons exclusivement l'API WhatsApp Business officielle de Meta. Contrairement aux outils grey-market, notre infrastructure est certifiée. Aucun risque de suspension." data-en="We exclusively use Meta's official WhatsApp Business API. Unlike grey-market tools, our infrastructure is certified. No suspension risk.">Nous utilisons exclusivement l'API WhatsApp Business officielle de Meta. Contrairement aux outils grey-market, notre infrastructure est certifiée. Aucun risque de suspension.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Combien de temps avant les premiers résultats ?" data-en="How long before first results?">Combien de temps avant les premiers résultats ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois." data-en="The infrastructure is operational within 5 to 7 business days. First responses typically arrive within 48 hours. Most clients see ROI within the first month.">L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Quelle différence avec l'emailing ?" data-en="What's the difference with email?">Quelle différence avec l'emailing ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action." data-en="Email averages 22% open rates vs 98% for WhatsApp. A WhatsApp message feels personal — not like advertising. Email creates visibility. WhatsApp creates action.">L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Dois-je apprendre un logiciel ?" data-en="Do I need to learn any software?">Dois-je apprendre un logiciel ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser." data-en="No. You provide an export of your database. We handle everything. You receive a monthly report. Zero tools to master.">Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Y a-t-il des frais de mise en place ?" data-en="Are there setup fees?">Y a-t-il des frais de mise en place ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement." data-en="No. Onboarding, database audit, technical setup, and first sequences are included in your first month. Your first reactivated client should fully cover your subscription.">Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Puis-je résilier à tout moment ?" data-en="Can I cancel at any time?">Puis-je résilier à tout moment ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité." data-en="Yes. All plans are no-commitment unless you choose the 3-month option. Cancel with 30 days' notice. No hidden fees.">Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Comment fonctionne la garantie résultat ?" data-en="How does the results guarantee work?">Comment fonctionne la garantie résultat ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté." data-en="If no client responds positively in the first 60 days, your 2nd month is entirely free. Conditions: minimum 100 valid opt-in contacts, sequences approved and sent. Automatically applied.">Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Comment se passe la facturation ?" data-en="How does billing work?">Comment se passe la facturation ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement." data-en="Monthly billing by card or SEPA transfer. Compliant invoice on the 1st of each month. For the 3-month commitment, a single payment with 20% discount applied.">Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Est-ce adapté à mon secteur ?" data-en="Is it right for my industry?">Est-ce adapté à mon secteur ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs." data-en="Fluxairum is most effective in recurring-client sectors: health (dentists, osteopaths, midwives, opticians), services (landscapers, tradespeople, beauty), automotive and long-cycle B2B.">Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs.</p></div></div>
   </div>
 </section>
 
@@ -787,7 +794,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div style="display:flex;align-items:center;gap:14px;margin-top:28px;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--surface);">
         <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent) 0%,#1aa854 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;color:#000;font-weight:700;flex-shrink:0;">MD</div>
         <div><div style="font-family:var(--font-mono);font-size:.87rem;color:#fff;font-weight:700;">Mathys Dumillier</div><div style="font-size:.78rem;color:var(--accent);margin-top:1px;" data-fr="Expert Fluxairum — Répond sous 2h" data-en="Fluxairum Expert — Replies within 2h">Expert Fluxairum — Répond sous 2h</div></div>
-        <a href="https://wa.me/33649454532" target="_blank" rel="noopener" style="margin-left:auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:8px;transition:.3s;flex-shrink:0;" onmouseover="this.style.background='rgba(37,211,102,.22)'" onmouseout="this.style.background='rgba(37,211,102,.1)'"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+        <a href="https://wa.me/33649454532" target="_blank" rel="noopener" class="wa-contact-btn" style="margin-left:auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
       </div>
     </div>
     <div class="clean-form reveal">
@@ -825,8 +832,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <div class="reveal">
       <span class="footer-title" data-fr="LÉGAL" data-en="LEGAL">LÉGAL</span>
       <ul class="footer-links">
-        <li><a href="#" onclick="openModal('modal-legales');return false;" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
-        <li><a href="#" onclick="openModal('modal-rgpd');return false;" data-fr="Confidentialité" data-en="Privacy Policy">Confidentialité</a></li>
+        <li><a href="#" class="js-modal-link" data-modal="modal-legales" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
+        <li><a href="#" class="js-modal-link" data-modal="modal-rgpd" data-fr="Confidentialité" data-en="Privacy Policy">Confidentialité</a></li>
       </ul>
     </div>
     <div class="reveal">
@@ -863,8 +870,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 
   <!-- MODALS -->
-  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')">
-    <div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button>
+  <div id="modal-legales" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-legales">&times;</button>
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
@@ -876,8 +883,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       </div>
     </div>
   </div>
-  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')">
-    <div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button>
+  <div id="modal-rgpd" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-rgpd">&times;</button>
       <div class="modal-body">
         <h3>POLITIQUE DE CONFIDENTIALITÉ (RGPD)</h3>
         <h4>1. Collecte des données</h4>
@@ -891,408 +898,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   </div>
 </footer>
 
-<script>
-// ═══════════════════════════════════════════════════════
-// PRICING CONFIG
-// Formule : 145€ base + 100€/tranche de 250 contacts + 250€/séquence supplémentaire
-// Multiplicateurs marché (pas FX brut — ajustés au pouvoir d'achat local)
-// ═══════════════════════════════════════════════════════
+<script src="/js/index.js" defer></script>
 
-// CFG_EUR[ci][si-1] — ci = index contacts (0=250, 1=500...5=2000), si = nb séquences (1-6)
-const CFG_EUR = [
-  [145, 395, 645, 895, 1145, 1395],  // 250 contacts
-  [245, 495, 745, 995, 1245, 1495],  // 500 contacts
-  [345, 595, 845, 1095, 1345, 1595], // 750 contacts
-  [445, 695, 945, 1195, 1445, 1695], // 1 000 contacts
-  [545, 795, 1045, 1295, 1545, 1795],// 1 500 contacts
-  [645, 895, 1145, 1395, 1645, 1895] // 2 000 contacts
-];
-
-// Multiplicateurs par marché (ajustés au niveau de vie, pas simple FX)
-const CFG_MUL = { EUR: 1, AUD: 2.41, CHF: 1.15, AED: 4.0 };
-
-// Symboles d'affichage
-const SYM = {
-  EUR: { pre: '',    suf: '€',    mo_fr: '/mois', mo_en: '/month' },
-  AUD: { pre: 'A$', suf: '',     mo_fr: '/mois', mo_en: '/month' },
-  CHF: { pre: '',   suf: ' Fr',  mo_fr: '/mois', mo_en: '/month' },
-  AED: { pre: '',   suf: ' د.إ', mo_fr: '/mois', mo_en: '/month' }
-};
-
-// Enterprise par devise
-const ENTERPRISE_PRICE = {
-  EUR: { fr: 'À partir de 3 000€/mois · Contrat annuel',              en: 'From 3,000€/month · Annual contract'       },
-  AUD: { fr: 'À partir de 4 700 A$/mois · Contrat annuel',            en: 'From A$4,700/month · Annual contract'      },
-  CHF: { fr: 'À partir de 3 450 Fr/mois · Contrat annuel',            en: 'From CHF 3,450/month · Annual contract'    },
-  AED: { fr: 'À partir de 12 000 د.إ/mois · Contrat annuel',         en: 'From AED 12,000/month · Annual contract'   }
-};
-
-// Taux de conversion approximatifs pour le compteur (affichage seulement)
-const FX_DISPLAY = { EUR: 1, AUD: 1.65, CHF: 1.03, AED: 3.67 };
-
-let currentCurrency = 'EUR';
-let currentLang = 'fr';
-
-// ── FORMATAGE ─────────────────────────────────────────
-function fmtEur(eurVal) {
-  const s = SYM[currentCurrency];
-  const v = Math.round(eurVal * CFG_MUL[currentCurrency] / 5) * 5;
-  return s.pre + v.toLocaleString('fr-FR') + s.suf;
-}
-function fmtRaw(val) {
-  const s = SYM[currentCurrency];
-  return s.pre + Math.round(val).toLocaleString('fr-FR') + s.suf;
-}
-function fmtNum(n) { return Math.round(n).toLocaleString('fr-FR'); }
-function moSuffix() { return currentLang === 'fr' ? SYM[currentCurrency].mo_fr : SYM[currentCurrency].mo_en; }
-
-// ── COST COUNTER ──────────────────────────────────────
-let pageLoadTime = Date.now();
-const perSecond = () => {
-  const c = Math.max(1, parseInt(document.getElementById('slider-clients')?.value) || 500);
-  const v = Math.max(1, parseInt(document.getElementById('slider-value')?.value) || 150);
-  const f = Math.max(1, parseInt(document.getElementById('slider-freq')?.value) || 1);
-  // Coût en EUR, converti en devise courante pour l'affichage
-  return (c * 0.70 * v * f * FX_DISPLAY[currentCurrency]) / 365 / 24 / 3600;
-};
-setInterval(() => {
-  const elapsed = (Date.now() - pageLoadTime) / 1000;
-  const cost = perSecond() * elapsed;
-  const el = document.getElementById('cost-counter');
-  if (el) el.textContent = fmtRaw(cost);
-}, 500);
-
-// ── CONFIGURATEUR PRICING ─────────────────────────────
-const CFG_LABELS = ['250', '500', '750', '1 000', '1 500', '2 000', '3 000+'];
-
-function cfgPackName(ci, si) {
-  if (ci === 0 && si === 1) return ['Démarrage', 'SOLO'];
-  if (ci <= 1 && si <= 2)   return ['Démarrage', 'STARTER'];
-  if (ci <= 2 && si <= 3)   return ['Croissance', 'GROWTH'];
-  if (ci <= 3 && si <= 4)   return ['Rétention',  'RÉTENTION'];
-  if (ci <= 4 && si <= 5)   return ['Authority',  'AUTHORITY'];
-  return ['Domination', 'PREMIUM'];
-}
-
-function cfgFeats(ci, si) {
-  const f = [
-    currentLang === 'fr' ? 'Copywriting des messages inclus' : 'Message copywriting included',
-    currentLang === 'fr' ? 'Configuration technique complète' : 'Full technical setup',
-    currentLang === 'fr' ? 'Rapport mensuel de performance' : 'Monthly performance report',
-    currentLang === 'fr' ? 'RGPD & API Meta officielle' : 'GDPR & official Meta API'
-  ];
-  if (si >= 2) f.push(currentLang === 'fr' ? 'Avis Google automatique (J+1)' : 'Automatic Google reviews (D+1)');
-  if (si >= 3) f.push(currentLang === 'fr' ? 'Réactivation M+6 & fidélité M+12' : 'Reactivation M+6 & loyalty M+12');
-  if (si >= 5) f.push(currentLang === 'fr' ? 'Intégration CRM incluse' : 'CRM integration included');
-  if (ci >= 4) f.push(currentLang === 'fr' ? 'Point stratégique mensuel (30 min)' : 'Monthly strategy call (30 min)');
-  return f.slice(0, 6);
-}
-
-function cfgMoveSlider(inputId, fillId, thumbId, ticksId, min, max) {
-  const s = document.getElementById(inputId);
-  if (!s) return;
-  const pct = ((parseFloat(s.value) - min) / (max - min)) * 100;
-  const fill = document.getElementById(fillId);
-  const thumb = document.getElementById(thumbId);
-  if (fill) fill.style.width = pct + '%';
-  if (thumb) thumb.style.left = pct + '%';
-  const tCont = document.getElementById(ticksId);
-  if (tCont) tCont.querySelectorAll('.cfg-tick').forEach(t => {
-    t.classList.toggle('active', parseInt(t.dataset.i) === parseInt(s.value));
-  });
-}
-
-function cfgUpdate() {
-  const ci = parseInt(document.getElementById('cfg-contacts')?.value ?? 1);
-  const si = parseInt(document.getElementById('cfg-seq')?.value ?? 3);
-
-  cfgMoveSlider('cfg-contacts', 'cfg-contacts-fill', 'cfg-contacts-thumb', 'cfg-contacts-ticks', 0, 6);
-  cfgMoveSlider('cfg-seq', 'cfg-seq-fill', 'cfg-seq-thumb', 'cfg-seq-ticks', 1, 7);
-
-  const seqLabel = si > 1
-    ? (currentLang === 'fr' ? `${si} séquences` : `${si} sequences`)
-    : (currentLang === 'fr' ? '1 séquence' : '1 sequence');
-
-  const contactsEl = document.getElementById('cfg-contacts-val');
-  const seqEl = document.getElementById('cfg-seq-val');
-  if (contactsEl) contactsEl.textContent = CFG_LABELS[ci] + (currentLang === 'fr' ? ' contacts' : ' contacts');
-  if (seqEl) seqEl.textContent = seqLabel;
-
-  const isEnterprise = ci === 6 || si === 7;
-  const resultPanel = document.getElementById('cfg-result-panel');
-  const enterprisePanel = document.getElementById('cfg-enterprise-panel');
-  if (resultPanel) resultPanel.style.display = isEnterprise ? 'none' : 'block';
-  if (enterprisePanel) enterprisePanel.style.display = isEnterprise ? 'block' : 'none';
-
-  if (!isEnterprise) {
-    const eurPrice = CFG_EUR[ci][si - 1];
-    const [tier, name] = cfgPackName(ci, si);
-    const s = SYM[currentCurrency];
-    const displayPrice = Math.round(eurPrice * CFG_MUL[currentCurrency] / 5) * 5;
-
-    const tierEl = document.getElementById('cfg-tier');
-    const nameEl = document.getElementById('cfg-name');
-    const priceEl = document.getElementById('cfg-price');
-    const subEl = document.getElementById('cfg-price-sub');
-    const featsEl = document.getElementById('cfg-features');
-    if (tierEl) tierEl.textContent = tier;
-    if (nameEl) nameEl.textContent = name;
-    if (priceEl) priceEl.textContent = s.pre + displayPrice.toLocaleString('fr-FR') + s.suf;
-    if (subEl) subEl.textContent = currentLang === 'fr' ? '/ mois · HT · Sans engagement' : '/ month · excl. VAT · No commitment';
-    if (featsEl) featsEl.innerHTML = cfgFeats(ci, si).map(f => `<div class="cfg-feat">${f}</div>`).join('');
-
-    const ctaBtn = document.getElementById('cfg-cta-btn');
-    if (ctaBtn) {
-      ctaBtn.setAttribute('data-plan', name + ' · ' + CFG_LABELS[ci] + 'c · ' + si + 'seq');
-      ctaBtn.textContent = currentLang === 'fr' ? 'OBTENIR MON DEVIS →' : 'GET MY QUOTE →';
-    }
-  }
-
-  // Enterprise panel
-  const epEl = document.getElementById('cfg-enterprise-price');
-  if (epEl) {
-    const ep = ENTERPRISE_PRICE[currentCurrency];
-    epEl.textContent = ep ? (ep[currentLang] || ep['fr']) : '';
-  }
-}
-
-// ── ROI CALCULATOR ────────────────────────────────────
-function updateROI() {
-  const sc = document.getElementById('slider-clients');
-  if (!sc) return;
-  const clients = Math.max(1, parseInt(sc.value) || 0);
-  const valueEUR = Math.max(1, parseInt(document.getElementById('slider-value').value) || 0);
-  const freq = Math.max(1, parseInt(document.getElementById('slider-freq').value) || 1);
-  const rate = Math.max(0, parseInt(document.getElementById('slider-rate').value) || 0);
-
-  // Affichage valeur en devise courante
-  const valueCurr = Math.round(valueEUR * FX_DISPLAY[currentCurrency]);
-  const s = SYM[currentCurrency];
-
-  document.getElementById('val-clients').textContent = fmtNum(clients);
-  document.getElementById('val-value').textContent = s.pre + valueCurr.toLocaleString('fr-FR') + s.suf;
-  document.getElementById('val-freq').textContent = freq + (currentLang === 'fr' ? 'x/an' : 'x/yr');
-  document.getElementById('val-rate').textContent = rate + '%';
-
-  const dormant = Math.round(clients * 0.70);
-  // Calculs en EUR, conversion FX_DISPLAY pour affichage
-  const lostEUR = Math.round(dormant * valueEUR * freq / 12);
-  const recoverEUR = Math.round(dormant * (rate / 100) * valueEUR * freq / 12);
-  const lostDisplay = Math.round(lostEUR * FX_DISPLAY[currentCurrency]);
-  const recoverDisplay = Math.round(recoverEUR * FX_DISPLAY[currentCurrency]);
-
-  // Trouver l'abonnement recommandé selon nb de contacts (1 séquence base)
-  let planEUR, planName, contactsLabel;
-  if      (clients <= 250)  { planEUR = CFG_EUR[0][0]; planName = 'SOLO';      contactsLabel = '250'; }
-  else if (clients <= 500)  { planEUR = CFG_EUR[1][0]; planName = 'STARTER';   contactsLabel = '500'; }
-  else if (clients <= 750)  { planEUR = CFG_EUR[2][0]; planName = 'GROWTH';    contactsLabel = '750'; }
-  else if (clients <= 1000) { planEUR = CFG_EUR[3][0]; planName = 'RÉTENTION'; contactsLabel = '1 000'; }
-  else if (clients <= 1500) { planEUR = CFG_EUR[4][0]; planName = 'AUTHORITY'; contactsLabel = '1 500'; }
-  else if (clients <= 2000) { planEUR = CFG_EUR[5][0]; planName = 'PREMIUM';   contactsLabel = '2 000'; }
-  else                       { planEUR = 3000;          planName = 'ENTERPRISE'; contactsLabel = '3 000+'; }
-
-  const planDisplay = Math.round(planEUR * CFG_MUL[currentCurrency] / 5) * 5;
-  const planStr = s.pre + planDisplay.toLocaleString('fr-FR') + s.suf;
-  const netROI = recoverDisplay > 0 ? (recoverDisplay / planDisplay).toFixed(1) : '0';
-
-  document.getElementById('res-dormant').textContent = fmtNum(dormant);
-  document.getElementById('res-lost').textContent = s.pre + lostDisplay.toLocaleString('fr-FR') + s.suf;
-  document.getElementById('res-recover').textContent = s.pre + recoverDisplay.toLocaleString('fr-FR') + s.suf;
-  document.getElementById('res-roi').textContent = 'x' + netROI;
-
-  const lbl = document.getElementById('roi-plan-label');
-  if (lbl) lbl.textContent = currentLang === 'fr'
-    ? `ROI net / mois (plan ${planName})`
-    : `Net ROI / month (${planName} plan)`;
-
-  const planSub = document.getElementById('roi-plan-sub');
-  if (planSub) planSub.textContent = currentLang === 'fr'
-    ? `après déduction de l'abonnement ${planStr}/mois — recommandé pour ${contactsLabel} contacts`
-    : `after deducting the ${planStr}/month subscription — for ${contactsLabel} contacts`;
-
-  const rateSub = document.getElementById('roi-rate-sub');
-  if (rateSub) rateSub.textContent = currentLang === 'fr'
-    ? `avec un taux de réactivation de ${rate}%`
-    : `with a ${rate}% reactivation rate`;
-
-  const ctaBtn = document.getElementById('roi-cta-btn');
-  if (ctaBtn && recoverDisplay > 0) {
-    ctaBtn.textContent = currentLang === 'fr'
-      ? `RÉCUPÉRER MES ${s.pre}${recoverDisplay.toLocaleString('fr-FR')}${s.suf}/MOIS`
-      : `RECOVER MY ${s.pre}${recoverDisplay.toLocaleString('fr-FR')}${s.suf}/MONTH`;
-  } else if (ctaBtn) {
-    ctaBtn.textContent = currentLang === 'fr' ? 'RÉCUPÉRER CES REVENUS' : 'RECOVER THIS REVENUE';
-  }
-}
-
-['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener('input', () => { updateROI(); updateCostCounter(); });
-});
-
-function updateCostCounter() {
-  pageLoadTime = Date.now(); // reset counter when sliders change
-}
-
-// ── CURRENCY SWITCH ───────────────────────────────────
-function setCurrency(cur) {
-  currentCurrency = cur;
-  ['eur','aud','chf','aed'].forEach(c => {
-    const btn = document.getElementById('btn-' + c);
-    if (btn) btn.className = 'cur-btn' + (cur === c.toUpperCase() ? ' active' : '');
-  });
-
-  // Mise à jour bannière engagement (20% sur 3 mois du plan max 2000c / 6seq)
-  const maxEUR = CFG_EUR[5][5]; // 1895€
-  const maxSaved = Math.round(maxEUR * CFG_MUL[cur] * 0.20 * 3 / 5) * 5;
-  const s = SYM[cur];
-  const maxSavedStr = s.pre + maxSaved.toLocaleString('fr-FR') + s.suf;
-  const banner = document.getElementById('commit-banner-text');
-  if (banner) banner.innerHTML = currentLang === 'fr'
-    ? `Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à ${maxSavedStr}</strong> sur votre abonnement.`
-    : `3-month commitment: save <strong style="color:#fff;">up to ${maxSavedStr}</strong> on your plan.`;
-
-  // Enterprise text
-  const epEl = document.getElementById('price-enterprise');
-  if (epEl) {
-    const ep = ENTERPRISE_PRICE[cur];
-    epEl.textContent = ep ? (ep[currentLang] || ep['fr']) : '';
-  }
-
-  updateROI();
-  cfgUpdate();
-}
-
-// ── LANGUAGE SWITCHER ─────────────────────────────────
-const SKIP_IDS = new Set([
-  'val-clients','val-value','val-freq','val-rate',
-  'res-dormant','res-lost','res-recover','res-roi',
-  'roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn',
-  'commit-banner-text','cost-counter','price-enterprise',
-  'cfg-contacts-val','cfg-seq-val','cfg-tier','cfg-name',
-  'cfg-price','cfg-price-sub','cfg-features','cfg-enterprise-price'
-]);
-
-const langBtn = document.getElementById('lang-btn');
-if (langBtn) {
-  langBtn.addEventListener('click', () => {
-    currentLang = currentLang === 'fr' ? 'en' : 'fr';
-    document.body.setAttribute('data-lang', currentLang);
-    document.documentElement.lang = currentLang;
-    langBtn.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
-    const mob = document.getElementById('lang-btn-mobile');
-    if (mob) mob.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
-
-    document.querySelectorAll('[data-fr]').forEach(el => {
-      if (SKIP_IDS.has(el.id)) return;
-      if (el.tagName === 'INPUT' && el.type === 'range') return;
-      const val = el.getAttribute('data-' + currentLang);
-      if (val) el.innerHTML = val;
-    });
-    document.querySelectorAll('[data-placeholder-fr]').forEach(el => {
-      const val = el.getAttribute('data-placeholder-' + currentLang);
-      if (val) el.placeholder = val;
-    });
-    // Options select
-    document.querySelectorAll('select option[data-fr]').forEach(opt => {
-      const val = opt.getAttribute('data-' + currentLang);
-      if (val) opt.textContent = val;
-    });
-
-    setCurrency(currentCurrency); // refresh all prices in new lang
-    updateROI();
-    cfgUpdate();
-  });
-}
-
-// ── HAMBURGER / MOBILE NAV ────────────────────────────
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobile-nav');
-function closeMobileNav() {
-  if (!hamburger || !mobileNav) return;
-  hamburger.classList.remove('open');
-  hamburger.setAttribute('aria-expanded', 'false');
-  mobileNav.classList.remove('open');
-  mobileNav.setAttribute('aria-hidden', 'true');
-}
-if (hamburger && mobileNav) {
-  hamburger.addEventListener('click', () => {
-    const isOpen = mobileNav.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen);
-    mobileNav.setAttribute('aria-hidden', !isOpen);
-  });
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
-  document.addEventListener('click', e => {
-    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMobileNav();
-  });
-}
-const langBtnMobileEl = document.getElementById('lang-btn-mobile');
-if (langBtnMobileEl && langBtn) langBtnMobileEl.addEventListener('click', () => langBtn.click());
-
-// ── SCROLL REVEAL ─────────────────────────────────────
-const revObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { requestAnimationFrame(() => e.target.classList.add('visible')); revObs.unobserve(e.target); }
-  });
-}, { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
-
-// ── NAVBAR SCROLL ─────────────────────────────────────
-const nav = document.getElementById('navbar');
-const sentinel = document.getElementById('nav-sentinel');
-if (sentinel) new IntersectionObserver(entries => nav.classList.toggle('scrolled', !entries[0].isIntersecting)).observe(sentinel);
-
-// ── FAQ ───────────────────────────────────────────────
-function toggleFaq(btn) {
-  const item = btn.parentElement, ans = item.querySelector('.faq-answer'), isOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-answer').style.maxHeight = '0'; });
-  if (!isOpen) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 60 + 'px'; }
-}
-
-// ── PLAN SELECT → FORMULAIRE ──────────────────────────
-document.querySelectorAll('.plan-select-btn').forEach(btn => {
-  btn.addEventListener('click', e => {
-    const sel = document.getElementById('plan_selected');
-    if (sel) {
-      sel.value = e.currentTarget.getAttribute('data-plan');
-      sel.classList.add('highlight-select');
-      setTimeout(() => sel.classList.remove('highlight-select'), 1500);
-    }
-  });
-});
-
-// ── WORLD CLOCKS ──────────────────────────────────────
-function updateClocks() {
-  const now = new Date();
-  [
-    { id: 'clock-fr', tz: 'Europe/Paris'    },
-    { id: 'clock-au', tz: 'Australia/Sydney' },
-    { id: 'clock-ch', tz: 'Europe/Zurich'   },
-    { id: 'clock-ae', tz: 'Asia/Dubai'      }
-  ].forEach(({ id, tz }) => {
-    try {
-      const d = new Date(now.toLocaleString('en-US', { timeZone: tz }));
-      const el = document.getElementById(id);
-      if (!el) return;
-      const h = d.getHours(), m = d.getMinutes();
-      el.textContent = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
-      el.classList.toggle('active-hours', h >= 9 && h < 19);
-    } catch(e) {}
-  });
-}
-updateClocks();
-setInterval(updateClocks, 30000);
-
-// ── MODALS ────────────────────────────────────────────
-function openModal(id){ document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
-function closeModal(ev,id){ if(ev.target===ev.currentTarget){ document.getElementById(id).classList.remove('active'); document.body.style.overflow=''; } }
-function closeModalForce(id){ document.getElementById(id).classList.remove('active'); document.body.style.overflow=''; }
-
-// ── INIT ──────────────────────────────────────────────
-updateROI();
-cfgUpdate();
-setCurrency('EUR');
-</script>
 </body>
 </html>
