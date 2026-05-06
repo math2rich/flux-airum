@@ -8,7 +8,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     X-XSS-Protection = "1; mode=block"
-    Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
 
 [[headers]]
@@ -30,11 +29,13 @@
   for = "/admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Cross-Origin-Opener-Policy = "same-origin"
 
 [[headers]]
   for = "/dashboard.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Cross-Origin-Opener-Policy = "same-origin"
 
 [[redirects]]
   from = "/dashboard"

@@ -27,7 +27,7 @@
   {
     "@context":"https://schema.org",
     "@graph":[
-      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'automatisation WhatsApp pour la réactivation de clients dormants des PME françaises.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"250","highPrice":"1700","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"3"},"featureList":["WhatsApp Business API officielle","Séquences automatisées J+1 à M+24","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure par secteur","Rapport mensuel de performance"]},
+      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'automatisation WhatsApp pour la réactivation de clients dormants des PME françaises.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"169","highPrice":"549","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"3"},"featureList":["WhatsApp Business API officielle","Séquences automatisées J+1 à M+24","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure par secteur","Rapport mensuel de performance"]},
       {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH","AE"],"priceRange":"€€"},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mes clients ont-ils donné leur accord pour recevoir des messages WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Avant tout envoi, nous auditons votre base et mettons en place une séquence de re-consentement conforme RGPD."}},{"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h."}}]}
     ]
@@ -298,6 +298,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .scroll-arrow{display:none;}
   .rgpd-badges-row{gap:6px;}
   .commit-banner{flex-direction:column;gap:8px;text-align:center;padding:14px 16px;}
+  .pricing-plans{grid-template-columns:1fr!important;max-width:420px;}
   .footer-top{grid-template-columns:1fr 1fr!important;gap:28px!important;padding:0 18px!important;margin-bottom:36px!important;}
   .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:18px!important;padding-right:18px!important;}
   .world-clocks{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 20px;}
@@ -324,6 +325,25 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .faq-question{padding:14px 12px;font-size:.84rem;}
   .faq-answer-inner{padding:10px 12px 12px;}
 }
+/* ── PRICING PLANS ──────────────────────── */
+.pricing-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
+.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;position:relative;transition:border-color .2s;}
+.plan-card:hover{border-color:rgba(37,211,102,.3);}
+.plan-featured{border-color:var(--accent)!important;box-shadow:0 0 0 1px rgba(37,211,102,.15),0 0 40px rgba(37,211,102,.06);}
+.plan-badge{font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;}
+.plan-tag{display:inline-block;font-family:var(--font-mono);font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;color:#000;background:var(--accent);border-radius:4px;padding:3px 8px;margin-bottom:10px;}
+.plan-name{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:14px;letter-spacing:1px;}
+.plan-setup{font-family:var(--font-mono);font-size:.73rem;color:var(--accent);margin-bottom:4px;}
+.plan-setup span{color:#555;font-weight:400;}
+.plan-price{font-family:var(--font-display);font-size:2rem;font-weight:800;color:#fff;line-height:1;margin-bottom:4px;}
+.plan-price span{font-family:var(--font-mono);font-size:.62rem;color:#555;font-weight:400;}
+.plan-engagement{font-family:var(--font-mono);font-size:.6rem;color:#444;margin-bottom:20px;letter-spacing:.5px;text-transform:uppercase;}
+.plan-divider{height:1px;background:var(--border);margin-bottom:16px;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0 0 24px;padding:0;flex:1;}
+.plan-features li{display:flex;align-items:flex-start;gap:9px;font-size:.84rem;color:#ccc;line-height:1.4;}
+.plan-features li svg{flex-shrink:0;margin-top:2px;}
+.plan-cta{margin-top:auto;}
+@media(max-width:860px){.pricing-plans{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;}}
   </style>
 </head>
 <body data-lang="fr">
@@ -666,105 +686,79 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 <section id="pricing" class="section container">
   <span class="section-subtitle reveal" data-fr="// INVESTISSEMENT" data-en="// INVESTMENT">// INVESTISSEMENT</span>
   <h2 class="reveal" data-fr="SÉLECTIONNEZ VOTRE INFRASTRUCTURE" data-en="SELECT YOUR INFRASTRUCTURE">SÉLECTIONNEZ VOTRE INFRASTRUCTURE</h2>
-  <p class="reveal" data-fr="Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé." data-en="Included for all: <strong>Zero setup fees.</strong> The subscription pays for itself on the first reactivated client.">Inclus pour tous : <strong>0 € de frais de mise en place.</strong> L'abonnement s'autofinance au premier client réactivé.</p>
-
-  <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px;">
-    <div class="currency-toggle">
-      <button id="btn-eur" class="cur-btn active">€ EUR</button>
-      <button id="btn-aud" class="cur-btn">A$ AUD</button>
-      <button id="btn-chf" class="cur-btn">Fr CHF</button>
-      <button id="btn-aed" class="cur-btn">د.إ AED</button>
-    </div>
-  </div>
+  <p class="reveal" data-fr="Setup unique + abonnement mensuel. Zéro frais variable — vous savez exactement ce que vous payez." data-en="One-time setup + monthly subscription. Zero variable fees — you know exactly what you pay.">Setup unique + abonnement mensuel. Zéro frais variable — vous savez exactement ce que vous payez.</p>
 
   <div class="commit-banner reveal">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="commit-banner-text">Engagement 3 mois : économisez <strong style="color:#fff;">jusqu'à 1 020€</strong> sur votre abonnement.</span>
+    <span>Business 12 mois : frais de setup divisés par 2 — <strong style="color:#fff;">395€ HT</strong> au lieu de 790€.</span>
   </div>
 
-  <!-- CONFIGURATEUR -->
-  <div class="pricing-configurator reveal">
-    <div class="cfg-sliders">
-      <div class="cfg-slider-block">
-        <span class="cfg-slider-label" data-fr="Contacts actifs / mois" data-en="Active contacts / month">Contacts actifs / mois</span>
-        <span class="cfg-slider-val" id="cfg-contacts-val">500 contacts</span>
-        <div class="cfg-track">
-          <div class="cfg-fill" id="cfg-contacts-fill"></div>
-          <input type="range" id="cfg-contacts" min="0" max="6" value="1" step="1" aria-label="Nombre de contacts actifs par mois">
-          <div class="cfg-thumb" id="cfg-contacts-thumb"></div>
-        </div>
-        <div class="cfg-ticks" id="cfg-contacts-ticks">
-          <span class="cfg-tick" data-i="0">250</span>
-          <span class="cfg-tick active" data-i="1">500</span>
-          <span class="cfg-tick" data-i="2">750</span>
-          <span class="cfg-tick" data-i="3">1K</span>
-          <span class="cfg-tick" data-i="4">1,5K</span>
-          <span class="cfg-tick" data-i="5">2K</span>
-          <span class="cfg-tick" data-i="6">3K+</span>
-        </div>
-      </div>
-      <div class="cfg-slider-block">
-        <span class="cfg-slider-label" data-fr="Séquences WhatsApp" data-en="WhatsApp sequences">Séquences WhatsApp</span>
-        <span class="cfg-slider-val" id="cfg-seq-val">3 séquences</span>
-        <div class="cfg-track">
-          <div class="cfg-fill" id="cfg-seq-fill"></div>
-          <input type="range" id="cfg-seq" min="1" max="7" value="3" step="1" aria-label="Nombre de séquences WhatsApp">
-          <div class="cfg-thumb" id="cfg-seq-thumb"></div>
-        </div>
-        <div class="cfg-ticks" id="cfg-seq-ticks">
-          <span class="cfg-tick" data-i="1">1</span>
-          <span class="cfg-tick" data-i="2">2</span>
-          <span class="cfg-tick active" data-i="3">3</span>
-          <span class="cfg-tick" data-i="4">4</span>
-          <span class="cfg-tick" data-i="5">5</span>
-          <span class="cfg-tick" data-i="6">6</span>
-          <span class="cfg-tick" data-i="7">7+</span>
-        </div>
-      </div>
-    </div>
-    <div id="cfg-result-panel">
-      <div class="cfg-result">
-        <div>
-          <span class="cfg-pack-tier" id="cfg-tier">Démarrage</span>
-          <span class="cfg-pack-name" id="cfg-name">STARTER</span>
-        </div>
-        <div style="text-align:right;">
-          <div class="cfg-price-main" id="cfg-price">745€</div>
-          <div class="cfg-price-sub" id="cfg-price-sub">/ mois · HT · Sans engagement</div>
-        </div>
-      </div>
-      <div class="cfg-features-row" id="cfg-features"></div>
-      <div class="cfg-cta-row">
-        <a href="#contact" class="btn plan-select-btn btn-full" id="cfg-cta-btn" data-plan="CONFIGURATEUR" data-fr="OBTENIR MON DEVIS →" data-en="GET MY QUOTE →">OBTENIR MON DEVIS →</a>
-      </div>
-    </div>
-    <div class="cfg-enterprise" id="cfg-enterprise-panel">
-      <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">ENTERPRISE</div>
-      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:#fff;margin-bottom:8px;text-transform:uppercase;" data-fr="SUR DEVIS — 3 000+ contacts" data-en="CUSTOM QUOTE — 3,000+ contacts">SUR DEVIS — 3 000+ contacts</h3>
-      <p style="font-size:.88rem;color:#555;margin-bottom:20px;" id="cfg-enterprise-price">À partir de 3 000€/mois · Contrat annuel</p>
-      <a href="mailto:contact@fluxairum.com?subject=Demande%20Enterprise%20Fluxairum" class="btn btn-full" style="max-width:280px;margin:0 auto;display:block;" data-fr="DEMANDER UN DEVIS →" data-en="REQUEST A QUOTE →">DEMANDER UN DEVIS →</a>
-    </div>
-  </div>
+  <!-- 3 PLANS -->
+  <div class="pricing-plans reveal">
 
-  <!-- ENTERPRISE DETAIL -->
-  <div class="enterprise-row reveal" style="margin-top:16px;">
-    <div class="enterprise-inner">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">ENTERPRISE</div>
-        <h3 style="font-family:var(--font-display);font-size:1.7rem;color:#fff;margin-bottom:6px;text-transform:uppercase;" data-fr="SUR DEVIS" data-en="CUSTOM QUOTE">SUR DEVIS</h3>
-        <p style="font-size:.88rem;color:#555;text-align:left;margin:0;" id="price-enterprise">À partir de 3 000€/mois · Contrat annuel</p>
-      </div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin:0;padding:0;">
-        <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Contacts illimités — multi-sites" data-en="Unlimited contacts — multi-site">Contacts illimités — multi-sites</span></li>
-        <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Tous les canaux inclus (WhatsApp, Email, SMS)" data-en="All channels included (WhatsApp, Email, SMS)">Tous les canaux inclus (WhatsApp, Email, SMS)</span></li>
-        <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Account manager dédié + SLA prioritaire" data-en="Dedicated account manager + priority SLA">Account manager dédié + SLA prioritaire</span></li>
-        <li style="display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:#ccc;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Idéal : franchises, réseaux de points de vente, groupes" data-en="Ideal for: franchises, retail networks, groups">Idéal : franchises, réseaux de points de vente, groupes</span></li>
+    <!-- STARTER -->
+    <div class="plan-card">
+      <div class="plan-badge" data-fr="Cible : Solo, TPE" data-en="Target: Solo, SMB">Cible : Solo, TPE</div>
+      <div class="plan-name">STARTER</div>
+      <div class="plan-setup">390€ HT <span>· Setup unique</span></div>
+      <div class="plan-price">169€<span>&nbsp;/ mois HT</span></div>
+      <div class="plan-engagement" data-fr="Engagement 6 mois" data-en="6-month commitment">Engagement 6 mois</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 500 contacts" data-en="up to 500 contacts">jusqu'à 500 contacts</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="1 séquence active" data-en="1 active sequence">1 séquence active</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Copywriting des messages inclus" data-en="Message copywriting included">Copywriting des messages inclus</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Rapport mensuel de performance" data-en="Monthly performance report">Rapport mensuel de performance</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="API Meta officielle · RGPD" data-en="Official Meta API · GDPR">API Meta officielle · RGPD</span></li>
       </ul>
-      <div style="text-align:center;">
-        <a href="#contact" class="btn plan-select-btn btn-full" data-plan="ENTERPRISE" style="margin-bottom:10px;" data-fr="DEMANDER UN DEVIS" data-en="REQUEST A QUOTE">DEMANDER UN DEVIS</a>
-        <p style="font-size:.72rem;color:#444;margin:0;" data-fr="Réponse sous 24h · NDA disponible · <a href='franchises.html' style='color:var(--accent);text-decoration:none;'>En savoir plus →</a>" data-en="Reply within 24h · NDA available · <a href='franchises.html' style='color:var(--accent);text-decoration:none;'>Learn more →</a>">Réponse sous 24h · NDA disponible · <a href="franchises.html" style="color:var(--accent);text-decoration:none;">En savoir plus →</a></p>
+      <div class="plan-cta">
+        <a href="#contact" class="btn plan-select-btn btn-full" data-plan="STARTER" data-fr="DÉMARRER →" data-en="GET STARTED →">DÉMARRER →</a>
       </div>
     </div>
+
+    <!-- BUSINESS -->
+    <div class="plan-card plan-featured">
+      <div class="plan-badge" data-fr="Cible : Cabinets, PME" data-en="Target: Practices, SMEs">Cible : Cabinets, PME</div>
+      <div class="plan-tag" data-fr="LE PLUS POPULAIRE" data-en="MOST POPULAR">LE PLUS POPULAIRE</div>
+      <div class="plan-name">BUSINESS</div>
+      <div class="plan-setup">790€ HT <span>· Setup — <strong style="color:var(--accent)">395€</strong> avec 12 mois</span></div>
+      <div class="plan-price">299€<span>&nbsp;/ mois HT</span></div>
+      <div class="plan-engagement" data-fr="Engagement 12 mois · Setup -50%" data-en="12-month commitment · Setup -50%">Engagement 12 mois · Setup -50%</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 2 000 contacts" data-en="up to 2,000 contacts">jusqu'à 2 000 contacts</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="3 séquences simultanées" data-en="3 simultaneous sequences">3 séquences simultanées</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Avis Google automatique (J+1)" data-en="Automatic Google reviews (D+1)">Avis Google automatique (J+1)</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Réactivation M+6 & fidélité M+12" data-en="Reactivation M+6 & loyalty M+12">Réactivation M+6 & fidélité M+12</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Copywriting + rapport mensuel" data-en="Copywriting + monthly report">Copywriting + rapport mensuel</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="API Meta officielle · RGPD" data-en="Official Meta API · GDPR">API Meta officielle · RGPD</span></li>
+      </ul>
+      <div class="plan-cta">
+        <a href="#contact" class="btn plan-select-btn btn-full" data-plan="BUSINESS" data-fr="DÉMARRER →" data-en="GET STARTED →">DÉMARRER →</a>
+      </div>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div class="plan-card">
+      <div class="plan-badge" data-fr="Cible : Multi-sites, franchises" data-en="Target: Multi-site, franchises">Cible : Multi-sites, franchises</div>
+      <div class="plan-name">ENTERPRISE</div>
+      <div class="plan-setup">Sur devis <span>· à partir de 1 490€</span></div>
+      <div class="plan-price" style="font-size:1.4rem;line-height:1.25;margin-bottom:4px;">À partir de 549€<span>&nbsp;/ mois HT</span></div>
+      <div class="plan-engagement" data-fr="Engagement 12 mois" data-en="12-month commitment">Engagement 12 mois</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 5 000+ contacts" data-en="up to 5,000+ contacts">jusqu'à 5 000+ contacts</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Séquences illimitées" data-en="Unlimited sequences">Séquences illimitées</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Account manager dédié" data-en="Dedicated account manager">Account manager dédié</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Multi-sites & franchises" data-en="Multi-site & franchises">Multi-sites & franchises</span></li>
+        <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="SLA prioritaire · NDA disponible" data-en="Priority SLA · NDA available">SLA prioritaire · NDA disponible</span></li>
+      </ul>
+      <div class="plan-cta">
+        <a href="mailto:contact@fluxairum.com?subject=Demande%20Enterprise%20Fluxairum" class="btn plan-select-btn btn-full" data-plan="ENTERPRISE" data-fr="DEMANDER UN DEVIS →" data-en="REQUEST A QUOTE →">DEMANDER UN DEVIS →</a>
+        <p style="font-size:.66rem;color:#444;text-align:center;margin-top:8px;" data-fr="Réponse sous 24h · NDA disponible · <a href='franchises.html' style='color:var(--accent);text-decoration:none;'>En savoir plus →</a>" data-en="Reply within 24h · NDA available · <a href='franchises.html' style='color:var(--accent);text-decoration:none;'>Learn more →</a>">Réponse sous 24h · NDA disponible · <a href="franchises.html" style="color:var(--accent);text-decoration:none;">En savoir plus →</a></p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -778,10 +772,10 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <div class="faq-item"><button class="faq-question"><span data-fr="Combien de temps avant les premiers résultats ?" data-en="How long before first results?">Combien de temps avant les premiers résultats ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois." data-en="The infrastructure is operational within 5 to 7 business days. First responses typically arrive within 48 hours. Most clients see ROI within the first month.">L'infrastructure est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h. La majorité des clients constatent un ROI dès le premier mois.</p></div></div>
     <div class="faq-item"><button class="faq-question"><span data-fr="Quelle différence avec l'emailing ?" data-en="What's the difference with email?">Quelle différence avec l'emailing ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action." data-en="Email averages 22% open rates vs 98% for WhatsApp. A WhatsApp message feels personal — not like advertising. Email creates visibility. WhatsApp creates action.">L'email atteint en moyenne 22% de taux d'ouverture contre 98% pour WhatsApp. Un message WhatsApp est traité comme un message personnel — pas comme de la publicité. L'emailing crée de la visibilité. WhatsApp crée de l'action.</p></div></div>
     <div class="faq-item"><button class="faq-question"><span data-fr="Dois-je apprendre un logiciel ?" data-en="Do I need to learn any software?">Dois-je apprendre un logiciel ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser." data-en="No. You provide an export of your database. We handle everything. You receive a monthly report. Zero tools to master.">Non. Vous fournissez un export de votre base (Excel, CSV ou logiciel métier). Nous gérons tout : configuration, rédaction, envois, optimisation. Vous recevez un rapport mensuel. Zéro outil à maîtriser.</p></div></div>
-    <div class="faq-item"><button class="faq-question"><span data-fr="Y a-t-il des frais de mise en place ?" data-en="Are there setup fees?">Y a-t-il des frais de mise en place ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement." data-en="No. Onboarding, database audit, technical setup, and first sequences are included in your first month. Your first reactivated client should fully cover your subscription.">Non. L'onboarding, l'audit de base, la configuration technique et la rédaction des premières séquences sont inclus dans votre premier mois. L'objectif est que votre premier client réactivé couvre intégralement votre abonnement.</p></div></div>
-    <div class="faq-item"><button class="faq-question"><span data-fr="Puis-je résilier à tout moment ?" data-en="Can I cancel at any time?">Puis-je résilier à tout moment ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité." data-en="Yes. All plans are no-commitment unless you choose the 3-month option. Cancel with 30 days' notice. No hidden fees.">Oui. Tous les plans sont sans engagement sauf l'option 3 mois avec 20% de remise. Résiliation avec 30 jours de préavis. Aucun frais caché, aucune pénalité.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Y a-t-il des frais de mise en place ?" data-en="Are there setup fees?">Y a-t-il des frais de mise en place ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Oui, un setup unique est facturé à la souscription : 390€ HT (Starter), 790€ HT (Business), ou sur devis à partir de 1 490€ (Enterprise). Ce forfait couvre l'audit de votre base, la configuration technique complète et la rédaction de vos premières séquences. Business 12 mois : setup réduit à 395€ HT." data-en="Yes, a one-time setup fee is charged at subscription: €390 excl. VAT (Starter), €790 excl. VAT (Business), or custom quote from €1,490 (Enterprise). This covers database audit, full technical setup, and first-sequence copywriting. Business 12-month: setup reduced to €395 excl. VAT.">Oui, un setup unique est facturé à la souscription : 390€ HT (Starter), 790€ HT (Business), ou sur devis à partir de 1 490€ (Enterprise). Ce forfait couvre l'audit de votre base, la configuration technique complète et la rédaction de vos premières séquences. Business 12 mois : setup réduit à 395€ HT.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Puis-je résilier à tout moment ?" data-en="Can I cancel at any time?">Puis-je résilier à tout moment ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Les plans Starter et Business nécessitent un engagement respectif de 6 et 12 mois. Enterprise : contrat 12 mois. Résiliation à l'issue de la période d'engagement avec 30 jours de préavis. Aucun frais caché, aucune pénalité hors engagement." data-en="Starter and Business plans require 6 and 12-month commitments respectively. Enterprise: 12-month contract. Cancel at the end of the commitment period with 30 days' notice. No hidden fees, no penalty beyond the commitment.">Les plans Starter et Business nécessitent un engagement respectif de 6 et 12 mois. Enterprise : contrat 12 mois. Résiliation à l'issue de la période d'engagement avec 30 jours de préavis. Aucun frais caché, aucune pénalité hors engagement.</p></div></div>
     <div class="faq-item"><button class="faq-question"><span data-fr="Comment fonctionne la garantie résultat ?" data-en="How does the results guarantee work?">Comment fonctionne la garantie résultat ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté." data-en="If no client responds positively in the first 60 days, your 2nd month is entirely free. Conditions: minimum 100 valid opt-in contacts, sequences approved and sent. Automatically applied.">Si aucun client ne répond positivement dans les 60 premiers jours, votre 2e mois est intégralement offert. Conditions : base avec minimum 100 contacts opt-in valides, séquences approuvées et envoyées. Garantie automatique — sans démarche de votre côté.</p></div></div>
-    <div class="faq-item"><button class="faq-question"><span data-fr="Comment se passe la facturation ?" data-en="How does billing work?">Comment se passe la facturation ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement." data-en="Monthly billing by card or SEPA transfer. Compliant invoice on the 1st of each month. For the 3-month commitment, a single payment with 20% discount applied.">Facturation mensuelle par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour l'engagement 3 mois, un seul règlement avec la remise de 20% appliquée directement.</p></div></div>
+    <div class="faq-item"><button class="faq-question"><span data-fr="Comment se passe la facturation ?" data-en="How does billing work?">Comment se passe la facturation ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Le setup est facturé à la souscription (frais unique). L'abonnement est ensuite prélevé mensuellement par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour le Business 12 mois, le setup est automatiquement divisé par 2 (395€ HT)." data-en="Setup is billed at subscription (one-time). The subscription is then charged monthly by card or SEPA transfer. Compliant invoice on the 1st of each month. For the Business 12-month plan, setup is automatically halved (€395 excl. VAT).">Le setup est facturé à la souscription (frais unique). L'abonnement est ensuite prélevé mensuellement par carte bancaire ou virement SEPA. Facture conforme le 1er de chaque mois. Pour le Business 12 mois, le setup est automatiquement divisé par 2 (395€ HT).</p></div></div>
     <div class="faq-item"><button class="faq-question"><span data-fr="Est-ce adapté à mon secteur ?" data-en="Is it right for my industry?">Est-ce adapté à mon secteur ?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p class="faq-answer-inner" data-fr="Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs." data-en="Fluxairum is most effective in recurring-client sectors: health (dentists, osteopaths, midwives, opticians), services (landscapers, tradespeople, beauty), automotive and long-cycle B2B.">Fluxairum est efficace dans les secteurs à clients récurrents : santé (dentistes, ostéopathes, sages-femmes, opticiens), services (paysagistes, artisans, esthétique), automobile et B2B à cycles longs.</p></div></div>
   </div>
 </section>
@@ -809,11 +803,9 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
           <label for="plan_selected" data-fr="CONFIGURATION SOUHAITÉE" data-en="DESIRED CONFIGURATION">CONFIGURATION SOUHAITÉE</label>
           <select id="plan_selected" name="plan_selected">
             <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
-            <option value="250c-1seq" data-fr="250 contacts · 1 séquence — 250€/mois" data-en="250 contacts · 1 sequence — 250€/mo">250 contacts · 1 séquence — 250€/mois</option>
-            <option value="500c-3seq" data-fr="500 contacts · 3 séquences — 650€/mois" data-en="500 contacts · 3 sequences — 650€/mo">500 contacts · 3 séquences — 650€/mois</option>
-            <option value="1000c-5seq" data-fr="1 000 contacts · 5 séquences — 1 150€/mois" data-en="1,000 contacts · 5 sequences — 1,150€/mo">1 000 contacts · 5 séquences — 1 150€/mois</option>
-            <option value="2000c-6seq" data-fr="2 000 contacts · 6 séquences — 1 700€/mois" data-en="2,000 contacts · 6 sequences — 1,700€/mo">2 000 contacts · 6 séquences — 1 700€/mois</option>
-            <option value="ENTERPRISE" data-fr="ENTERPRISE — 3 000+ contacts (sur devis)" data-en="ENTERPRISE — 3,000+ contacts (custom quote)">ENTERPRISE — 3 000+ contacts (sur devis)</option>
+            <option value="STARTER" data-fr="STARTER — 169€/mois · Setup 390€ · 6 mois" data-en="STARTER — €169/month · Setup €390 · 6 months">STARTER — 169€/mois · Setup 390€ · 6 mois</option>
+            <option value="BUSINESS" data-fr="BUSINESS — 299€/mois · Setup 790€ · 12 mois" data-en="BUSINESS — €299/month · Setup €790 · 12 months">BUSINESS — 299€/mois · Setup 790€ · 12 mois</option>
+            <option value="ENTERPRISE" data-fr="ENTERPRISE — à partir de 549€/mois (sur devis)" data-en="ENTERPRISE — from €549/month (custom quote)">ENTERPRISE — à partir de 549€/mois (sur devis)</option>
           </select>
         </div>
         <button type="submit" class="btn btn-full" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</button>
