@@ -1,17 +1,18 @@
 // ═══════════════════════════════════════════════════════
 // PRICING CONFIG
-// Formule : 145€ base + 100€/tranche de 250 contacts + 250€/séquence supplémentaire
+// Formule : 150€/séquence + 100€/tranche de 250 contacts
 // Multiplicateurs marché (pas FX brut — ajustés au pouvoir d'achat local)
 // ═══════════════════════════════════════════════════════
 
 // CFG_EUR[ci][si-1] — ci = index contacts (0=250, 1=500...5=2000), si = nb séquences (1-6)
+// prix = si*150 + tranches_contacts*100
 const CFG_EUR = [
-  [145, 395, 645, 895, 1145, 1395],  // 250 contacts
-  [245, 495, 745, 995, 1245, 1495],  // 500 contacts
-  [345, 595, 845, 1095, 1345, 1595], // 750 contacts
-  [445, 695, 945, 1195, 1445, 1695], // 1 000 contacts
-  [545, 795, 1045, 1295, 1545, 1795],// 1 500 contacts
-  [645, 895, 1145, 1395, 1645, 1895] // 2 000 contacts
+  [250,  400,  550,  700,  850, 1000], // 250 contacts  (1 tranche × 100)
+  [350,  500,  650,  800,  950, 1100], // 500 contacts  (2 tranches × 100)
+  [450,  600,  750,  900, 1050, 1200], // 750 contacts  (3 tranches × 100)
+  [550,  700,  850, 1000, 1150, 1300], // 1 000 contacts (4 tranches × 100)
+  [750,  900, 1050, 1200, 1350, 1500], // 1 500 contacts (6 tranches × 100)
+  [950, 1100, 1250, 1400, 1550, 1700]  // 2 000 contacts (8 tranches × 100)
 ];
 
 const CFG_MUL = { EUR: 1, AUD: 2.41, CHF: 1.15, AED: 4.0 };
