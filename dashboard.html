@@ -2116,9 +2116,12 @@ async function sendVocalMessage(file) {
 /* ══════════════════ BOOT ══════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   loadClientData();
-  requestNotificationPermission();
   scheduleReminderCheck();
   registerSW();
+  document.addEventListener('click', function handler() {
+    requestNotificationPermission();
+    document.removeEventListener('click', handler);
+  }, { once: true });
 });
 
 /* ══════════════════ PWA SERVICE WORKER ══════════════════ */

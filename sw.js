@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluxairum-v3';
+const CACHE_NAME = 'fluxairum-v4';
 
 const urlsToCache = [
   '/',
@@ -25,22 +25,23 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // Network-first pour les appels API / Supabase / Netlify
-  if (
-    event.request.url.includes('/.netlify/') ||
-    event.request.url.includes('supabase') ||
-    event.request.url.includes('graph.facebook.com') ||
-    event.request.url.includes('emailjs')
-  ) {
+  const url = new URL(event.request.url);
+
+  // Ne pas intercepter les requêtes cross-origin (fonts, CDN, Supabase, API Meta…)
+  // Le navigateur les gère directement avec ses propres règles CORS
+  if (url.origin !== self.location.origin) return;
+
+  // Network-first pour les fonctions Netlify (pas de cache stale)
+  if (url.pathname.startsWith('/.netlify/')) {
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))
     );
     return;
   }
 
-  // Cache-first pour tout le reste
+  // Cache-first pour les assets locaux (HTML, JS, images…)
   event.respondWith(
-    caches.match(event.request).then(response => response || fetch(event.request))
+    caches.match(event.request).then(cached => cached || fetch(event.request))
   );
 });
 
