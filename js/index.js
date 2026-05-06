@@ -309,6 +309,7 @@ function closeMobileNav() {
   hamburger.setAttribute('aria-expanded', 'false');
   mobileNav.classList.remove('open');
   mobileNav.setAttribute('aria-hidden', 'true');
+  mobileNav.setAttribute('inert', '');
 }
 if (hamburger && mobileNav) {
   hamburger.addEventListener('click', () => {
@@ -316,6 +317,8 @@ if (hamburger && mobileNav) {
     hamburger.classList.toggle('open', isOpen);
     hamburger.setAttribute('aria-expanded', isOpen);
     mobileNav.setAttribute('aria-hidden', !isOpen);
+    if (isOpen) mobileNav.removeAttribute('inert');
+    else mobileNav.setAttribute('inert', '');
   });
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
   document.addEventListener('click', e => {
