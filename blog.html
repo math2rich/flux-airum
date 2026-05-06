@@ -44,6 +44,10 @@
   :root{--nav-h:58px;}
   .mobile-nav-blog{top:58px;}
 }
+.nav-about-blog{font-family:var(--font-mono);font-size:0.75rem;color:#888;text-decoration:none;padding:6px 12px;border:1px solid #222;border-radius:4px;transition:0.2s;}
+.nav-about-blog:hover{color:#25D366;border-color:#25D366;}
+.lang-btn-blog{background:none;border:1px solid #222;color:#fff;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;cursor:pointer;border-radius:4px;transition:0.3s;white-space:nowrap;}
+.lang-btn-blog:hover{border-color:#25D366;color:#25D366;}
 </style>
 </head>
 <body>
@@ -54,9 +58,9 @@
     <div class="nav-inner">
         <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
         <div class="nav-right">
-            <a href="about.html" class="nav-about-blog" style="font-family:var(--font-mono);font-size:0.75rem;color:#888;text-decoration:none;padding:6px 12px;border:1px solid #222;border-radius:4px;transition:0.2s;" onmouseover="this.style.color='#25D366';this.style.borderColor='#25D366'" onmouseout="this.style.color='#888';this.style.borderColor='#222'">À PROPOS</a>
+            <a href="about.html" class="nav-about-blog">À PROPOS</a>
             <a href="index.html#pricing" class="btn btn-ghost" style="font-size:0.75rem; padding:8px 14px;" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
-            <button id="lang-btn-blog" style="background:none;border:1px solid #222;color:#fff;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;cursor:pointer;border-radius:4px;transition:0.3s;white-space:nowrap;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
+            <button id="lang-btn-blog" class="lang-btn-blog">FR / EN</button>
             <a href="index.html#contact" class="btn" style="font-size:0.75rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
         </div>
         <button class="hamburger-blog" id="hamburger-blog" aria-label="Menu" aria-expanded="false">
