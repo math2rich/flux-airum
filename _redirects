@@ -1,0 +1,35 @@
+# ============================================================
+# _redirects — Fluxairum
+# Ordre important : Netlify applique la PREMIÈRE règle qui matche
+# ============================================================
+
+# 0. Protection admin
+/admin.html  /login.html  401
+
+# 1. Laisser passer les fonctions Netlify et l'API sans redirection
+/.netlify/functions/*  /.netlify/functions/:splat  200
+/api/*  /.netlify/functions/:splat  200
+
+# 2. Redirections anciennes URLs racine → /blog/ (301 permanent)
+#    Ces pages existaient à la racine, elles vivent maintenant dans /blog/
+#    IMPORTANT : ne pas mettre ces URLs dans le sitemap (seules les /blog/... y figurent)
+/automatisation-whatsapp-paysagiste.html  /blog/automatisation-whatsapp-paysagiste.html  301
+/avis-google-whatsapp-j1.html             /blog/avis-google-whatsapp-j1.html             301
+/psychologie-client-dormant.html          /blog/psychologie-client-dormant.html          301
+/sequence-reactivation-5-messages.html    /blog/sequence-reactivation-5-messages.html    301
+/whatsapp-api-vs-tiers.html               /blog/whatsapp-api-vs-tiers.html               301
+/whatsapp-rgpd-guide.html                 /blog/whatsapp-rgpd-guide.html                 301
+/whatsapp-vs-email.html                   /blog/whatsapp-vs-email.html                   301
+
+# 3. Variantes orthographiques de la marque → page d'accueil (301)
+/fluxarium*   /  301
+/fluxrium*    /  301
+/fluxrum*     /  301
+/flux-airum*  /  301
+/flux_airum*  /  301
+
+# 4. Consolidation de domaine vers www (canonical)
+#    Le ! force la règle même si le fichier existe
+https://fluxairum.fr/*      https://www.fluxairum.com/:splat  301!
+https://www.fluxairum.fr/*  https://www.fluxairum.com/:splat  301!
+https://fluxairum.com/*     https://www.fluxairum.com/:splat  301!

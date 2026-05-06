@@ -273,6 +273,30 @@ body {
   display: none;
 }
 
+/* ── VIEWS ──────────────────────────────── */
+.view-title {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color .15s;
+  padding: 0;
+}
+.btn-text:hover { color: var(--accent); }
+
 /* ── FOOTER ─────────────────────────────── */
 .card-footer {
   text-align: center;
@@ -309,36 +333,74 @@ body {
       <!-- Message unique (erreur ou succès) -->
       <div id="msgEl" class="msg error"></div>
 
-      <div class="field">
-        <label class="field-label">Email</label>
-        <input type="email" id="email" class="field-input"
-               placeholder="nom@entreprise.fr"
-               onkeydown="if(event.key==='Enter')login()">
+      <!-- ── VUE : Connexion (défaut) ── -->
+      <div id="view-login">
+        <div class="field">
+          <label class="field-label">Email</label>
+          <input type="email" id="email" class="field-input"
+                 placeholder="nom@entreprise.fr"
+                 onkeydown="if(event.key==='Enter')login()">
+        </div>
+        <div class="field">
+          <label class="field-label">Mot de passe</label>
+          <input type="password" id="password" class="field-input"
+                 placeholder="••••••••"
+                 onkeydown="if(event.key==='Enter')login()">
+        </div>
+        <button onclick="login()" id="loginBtn" class="btn-login">
+          <span id="loginBtnText">Se connecter</span>
+        </button>
+        <div style="text-align:center;margin-top:12px;">
+          <button onclick="showView('forgot')" class="btn-text">Mot de passe oublié ?</button>
+        </div>
+        <div class="divider"><span>ou</span></div>
+        <!-- Bouton Embedded Signup WhatsApp -->
+        <button class="btn-wa" id="waBtn" onclick="launchWhatsAppSignup()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/>
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.309A9.94 9.94 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.046-1.107l-.29-.173-3.005.788.804-2.927-.19-.302A7.94 7.94 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="#25D366"/>
+          </svg>
+          <div class="spinner" id="waSpinner"></div>
+          <span id="waBtnText">Connecter votre entreprise WhatsApp</span>
+        </button>
       </div>
 
-      <div class="field">
-        <label class="field-label">Mot de passe</label>
-        <input type="password" id="password" class="field-input"
-               placeholder="••••••••"
-               onkeydown="if(event.key==='Enter')login()">
+      <!-- ── VUE : Mot de passe oublié ── -->
+      <div id="view-forgot" style="display:none">
+        <p class="view-title">Réinitialiser le mot de passe</p>
+        <div class="field">
+          <label class="field-label">Email</label>
+          <input type="email" id="forgot-email" class="field-input"
+                 placeholder="nom@entreprise.fr"
+                 onkeydown="if(event.key==='Enter')sendResetEmail()">
+        </div>
+        <button onclick="sendResetEmail()" id="forgotBtn" class="btn-login">
+          <span>Envoyer le lien de réinitialisation</span>
+        </button>
+        <div style="text-align:center;margin-top:12px;">
+          <button onclick="showView('login')" class="btn-text">← Retour à la connexion</button>
+        </div>
       </div>
 
-      <button onclick="login()" id="loginBtn" class="btn-login">
-        <span id="loginBtnText">Se connecter</span>
-      </button>
-
-      <div class="divider"><span>ou</span></div>
-
-      <!-- Bouton Embedded Signup WhatsApp -->
-      <button class="btn-wa" id="waBtn" onclick="launchWhatsAppSignup()">
-        <!-- Logo WhatsApp SVG inline — pas de dépendance externe -->
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/>
-          <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.309A9.94 9.94 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.046-1.107l-.29-.173-3.005.788.804-2.927-.19-.302A7.94 7.94 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="#25D366"/>
-        </svg>
-        <div class="spinner" id="waSpinner"></div>
-        <span id="waBtnText">Connecter votre entreprise WhatsApp</span>
-      </button>
+      <!-- ── VUE : Nouveau mot de passe (depuis email) ── -->
+      <div id="view-reset" style="display:none">
+        <p class="view-title">Choisir un nouveau mot de passe</p>
+        <div class="field">
+          <label class="field-label">Nouveau mot de passe</label>
+          <input type="password" id="new-password" class="field-input"
+                 placeholder="••••••••" minlength="6"
+                 onkeydown="if(event.key==='Enter')updatePassword()">
+        </div>
+        <div class="field">
+          <label class="field-label">Confirmer le mot de passe</label>
+          <input type="password" id="confirm-password" class="field-input"
+                 placeholder="••••••••"
+                 onkeydown="if(event.key==='Enter')updatePassword()">
+        </div>
+        <button onclick="updatePassword()" id="resetBtn" class="btn-login">
+          <span>Mettre à jour le mot de passe</span>
+        </button>
+      </div>
 
     </div>
   </div>
@@ -373,6 +435,10 @@ const _supabase = supabase.createClient(
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ'
 );
 
+/* ── DÉTECTION MODE RECOVERY (avant tout) ─ */
+// Supabase encode le type dans le hash de l'URL lors du clic sur le mail de reset
+let isRecoveryMode = window.location.hash.includes('type=recovery');
+
 /* ── HELPERS UI ─────────────────────────── */
 function showMsg(text, type = 'error') {
   const el = document.getElementById('msgEl');
@@ -382,6 +448,33 @@ function showMsg(text, type = 'error') {
 }
 function hideMsg() {
   document.getElementById('msgEl').style.display = 'none';
+}
+
+/* ── SWITCH DE VUES ─────────────────────── */
+function showView(name) {
+  ['login','forgot','reset'].forEach(v => {
+    document.getElementById('view-' + v).style.display = (v === name) ? 'block' : 'none';
+  });
+  hideMsg();
+}
+
+/* ── ÉCOUTE CHANGEMENT D'ÉTAT AUTH ─────── */
+_supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    isRecoveryMode = true;
+    showView('reset');
+  } else if (event === 'SIGNED_IN' && !isRecoveryMode) {
+    window.location.href = '/dashboard.html';
+  }
+});
+
+/* ── REDIRECT SI DÉJÀ CONNECTÉ ──────────── */
+if (!isRecoveryMode) {
+  _supabase.auth.getSession().then(({ data: { session } }) => {
+    if (session) window.location.href = '/dashboard.html';
+  });
+} else {
+  showView('reset');
 }
 
 /* ── LOGIN SUPABASE ─────────────────────── */
@@ -411,17 +504,66 @@ async function login() {
   }
 }
 
+/* ── MOT DE PASSE OUBLIÉ ────────────────── */
+async function sendResetEmail() {
+  const email = document.getElementById('forgot-email').value.trim();
+  const btn   = document.getElementById('forgotBtn');
+
+  if (!email) { showMsg('→ Saisissez votre adresse email', 'error'); return; }
+
+  btn.disabled = true;
+  hideMsg();
+
+  const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://www.fluxairum.com/login.html'
+  });
+
+  if (error) {
+    showMsg('→ ' + error.message, 'error');
+    btn.disabled = false;
+  } else {
+    showMsg('✓ Email envoyé — vérifiez votre boîte mail (et les spams)', 'success');
+  }
+}
+
+/* ── MISE À JOUR DU MOT DE PASSE ────────── */
+async function updatePassword() {
+  const pw1 = document.getElementById('new-password').value;
+  const pw2 = document.getElementById('confirm-password').value;
+  const btn = document.getElementById('resetBtn');
+
+  if (pw1.length < 6) {
+    showMsg('→ Mot de passe trop court (6 caractères minimum)', 'error');
+    return;
+  }
+  if (pw1 !== pw2) {
+    showMsg('→ Les mots de passe ne correspondent pas', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  hideMsg();
+
+  const { error } = await _supabase.auth.updateUser({ password: pw1 });
+
+  if (error) {
+    showMsg('→ ' + error.message, 'error');
+    btn.disabled = false;
+  } else {
+    isRecoveryMode = false;
+    showMsg('✓ Mot de passe mis à jour — connexion en cours…', 'success');
+    setTimeout(() => { window.location.href = '/dashboard.html'; }, 1500);
+  }
+}
+
 /* ── EMBEDDED SIGNUP WHATSAPP ───────────── */
 
-// Écoute le message de session renvoyé par Meta pendant le flow
 window.addEventListener('message', function(event) {
   if (event.origin !== 'https://www.facebook.com') return;
   try {
     const data = JSON.parse(event.data);
-    if (data.type === 'WA_EMBEDDED_SIGNUP') {
-      // Session WA reçue — traitement côté serveur uniquement
-    }
-  } catch(e) { /* pas du JSON, on ignore */ }
+    if (data.type === 'WA_EMBEDDED_SIGNUP') { /* traitement côté serveur */ }
+  } catch(e) {}
 });
 
 function launchWhatsAppSignup() {
@@ -430,7 +572,6 @@ function launchWhatsAppSignup() {
   const spinner = document.getElementById('waSpinner');
   const waTxt   = document.getElementById('waBtnText');
 
-  // Email obligatoire pour associer le compte Meta au client Supabase
   if (!email) {
     showMsg('→ Saisissez votre email d\'abord', 'error');
     return;
@@ -447,19 +588,16 @@ function launchWhatsAppSignup() {
     waTxt.textContent = 'Connecter votre entreprise WhatsApp';
 
     if (!response.authResponse) {
-      // L'utilisateur a fermé la popup ou refusé
       showMsg('→ Connexion annulée. Réessayez.', 'error');
       return;
     }
 
-    // On envoie le code au backend Netlify Function
-    // Le backend échange le code contre un token système permanent (server-to-server)
     fetch('/.netlify/functions/webhook', {
       method : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body   : JSON.stringify({
         type : 'NEW_CLIENT',
-        code : response.authResponse.code,   // ← code OAuth, PAS accessToken
+        code : response.authResponse.code,
         email: email
       })
     })
@@ -472,8 +610,8 @@ function launchWhatsAppSignup() {
     });
 
   }, {
-    config_id                   : 'REMPLACE_PAR_TON_CONFIG_ID', // ← à remplacer
-    response_type               : 'code',      // obligatoire pour token système
+    config_id                   : '1521059322896750',
+    response_type               : 'code',
     override_default_response_type: true,
     extras: {
       version    : 'v4',
