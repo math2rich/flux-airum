@@ -60,8 +60,15 @@ async function sbUpdate(table, qs, payload) {
 }
 
 // ── AUTO-REPLY ────────────────────────────────────────────────────────────────
-async function autoReply(clientId, phoneId, customerPhone, accessToken, currentMessage) {
+async function autoReply(clientId, phoneId, customerPhone, accessToken, currentMessage, inboundWaId) {
   console.log('[BOT] start — client:', clientId);
+
+  // Anti-doublon : si on a déjà répondu à ce message, on skip
+  const dedupeId = `reply-${inboundWaId}`;
+  const alreadyReplied = await sbGet('messages', `wa_message_id=eq.${encodeURIComponent(dedupeId)}&limit=1`);
+  if (alreadyReplied.length > 0) {
+    console.log('[BOT] déjà traité, skip'); return;
+  }
 
   // 1. Chercher un bot actif
   let bots = await sbGet('bots', `client_id=eq.${clientId}&active=eq.true&limit=1`);
@@ -147,14 +154,14 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
     return;
   }
 
-  // 7. Stocker la réponse du bot — INSERT simple, pas d'upsert
+  // 7. Stocker la réponse avec ID stable (anti-doublon)
   try {
     await axios.post(`${process.env.SUPABASE_URL}/rest/v1/messages`, {
       client_id:      clientId,
       customer_phone: customerPhone,
       direction:      'outbound',
       content:        replyText,
-      wa_message_id:  replyWaId || `bot-${Date.now()}`,
+      wa_message_id:  dedupeId,   // ID stable basé sur le message entrant
       is_read:        false,
     }, {
       headers: {
@@ -164,9 +171,9 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
         Prefer:        'return=minimal',
       },
     });
-    console.log('[BOT] réponse stockée en base ✓');
+    console.log('[BOT] réponse stockée ✓');
   } catch (e) {
-    console.error('[BOT] erreur stockage réponse:', e.response?.data || e.message);
+    console.error('[BOT] erreur stockage:', e.response?.data || e.message);
   }
 }
 
@@ -299,9 +306,9 @@ exports.handler = async (event) => {
       created_at:     new Date().toISOString(),
     }, 'wa_message_id');
 
-    // Auto-reply bot
+    // Auto-reply bot — passer le wa_message_id pour anti-doublon
     if (messageContent) {
-      await autoReply(client.id, phoneId, customerPhone, client.access_token, messageContent);
+      await autoReply(client.id, phoneId, customerPhone, client.access_token, messageContent, message.id);
     }
 
     return { statusCode: 200, headers: CORS, body: 'OK' };
