@@ -107,18 +107,28 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken) {
       return;
     }
 
-    // 4. Système prompt
-    const ctas = [];
-    if (bot.cta_phone)    ctas.push(`Téléphone : ${bot.cta_phone}`);
-    if (bot.cta_url)      ctas.push(`Rendez-vous en ligne : ${bot.cta_url}`);
-    if (bot.cta_whatsapp) ctas.push(`WhatsApp : ${bot.cta_whatsapp}`);
-    if (bot.cta_address)  ctas.push(`Adresse : ${bot.cta_address}`);
-
-    const system = `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector}.
+    // 4. Système prompt — custom ou auto-généré
+    let system;
+    if (bot.system_prompt && bot.system_prompt.trim()) {
+      // Script personnalisé avec substitution de variables
+      system = bot.system_prompt
+        .replace(/\{biz_name\}/g,  bot.biz_name  || '')
+        .replace(/\{sector\}/g,    bot.sector    || '')
+        .replace(/\{tone\}/g,      bot.tone      || '')
+        .replace(/\{biz_info\}/g,  bot.biz_info  || '');
+    } else {
+      // Script auto-généré depuis la config du bot
+      const ctas = [];
+      if (bot.cta_phone)    ctas.push(`Téléphone : ${bot.cta_phone}`);
+      if (bot.cta_url)      ctas.push(`Rendez-vous en ligne : ${bot.cta_url}`);
+      if (bot.cta_whatsapp) ctas.push(`WhatsApp : ${bot.cta_whatsapp}`);
+      if (bot.cta_address)  ctas.push(`Adresse : ${bot.cta_address}`);
+      system = `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector}.
 Ton style : ${bot.tone}. Réponds en français, de manière concise (2-4 phrases max).
 Infos business : ${bot.biz_info || 'aucune'}
 ${ctas.length ? `Contacts :\n${ctas.join('\n')}` : ''}
 Ne te présente jamais comme une IA. Réponds directement à la question posée.`;
+    }
 
     // 5. Appel Anthropic
     const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
