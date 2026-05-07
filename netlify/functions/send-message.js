@@ -19,7 +19,7 @@ exports.handler = async (event) => {
 
   try {
     // ── 1. Parse body ─────────────────────────────────────────────────────────
-    const { clientId, to, text, mediaType } = JSON.parse(event.body);
+    const { clientId, to, text, mediaType, quotedText } = JSON.parse(event.body);
 
     if (!clientId || !to || !text) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Paramètres manquants' }) };
@@ -36,11 +36,19 @@ exports.handler = async (event) => {
       return { statusCode: 404, headers, body: JSON.stringify({ error: 'Client introuvable' }) };
     }
 
-    // ── 3. Determine message type ─────────────────────────────────────────────
+    // ── 3. Credentials check ──────────────────────────────────────────────────
+    if (!client.access_token || !client.phone_number_id) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: 'Compte WhatsApp non connecté. Reconnectez votre numéro depuis la page de connexion.' })
+      };
+    }
+
+    // ── 4. Determine message type ─────────────────────────────────────────────
     //
     //  Priority order:
-    //    a) Explicit `mediaType` sent by the front-end (most reliable — uses
-    //       the actual MIME type of the uploaded file, not a URL regex).
+    //    a) Explicit `mediaType` sent by the front-end (most reliable).
     //    b) Fallback: try to infer from URL extension (legacy path).
     //
     let isMedia = false;
@@ -52,24 +60,30 @@ exports.handler = async (event) => {
     } else if (mediaType === 'document') {
       isMedia = true;
       detectedMediaType = 'document';
+    } else if (mediaType === 'audio') {
+      isMedia = true;
+      detectedMediaType = 'audio';
     } else {
-      // Legacy fallback: guess from URL
+      // Legacy fallback: guess from URL extension
       let isUrl = false;
       try { new URL(text); isUrl = true; } catch { /* not a URL */ }
 
       if (isUrl) {
-        const urlPath = text.split('?')[0];        // strip query params first
+        const urlPath = text.split('?')[0];
         if (/\.(jpg|jpeg|png|gif|webp)$/i.test(urlPath)) {
           isMedia = true;
           detectedMediaType = 'image';
         } else if (/\.(pdf|doc|docx|xls|xlsx|zip|csv|ppt|pptx)$/i.test(urlPath)) {
           isMedia = true;
           detectedMediaType = 'document';
+        } else if (/\.(ogg|oga|mp3|m4a|aac|wav|opus)$/i.test(urlPath)) {
+          isMedia = true;
+          detectedMediaType = 'audio';
         }
       }
     }
 
-    // ── 4. Build WhatsApp payload ─────────────────────────────────────────────
+    // ── 5. Build WhatsApp payload ─────────────────────────────────────────────
     const waPayload = {
       messaging_product: 'whatsapp',
       recipient_type: 'individual',
@@ -84,36 +98,37 @@ exports.handler = async (event) => {
       const filename = decodeURIComponent(urlParts[urlParts.length - 1]) || 'Document';
       waPayload.type     = 'document';
       waPayload.document = { link: text, filename };
+    } else if (detectedMediaType === 'audio') {
+      waPayload.type  = 'audio';
+      waPayload.audio = { link: text };
     } else {
       waPayload.type = 'text';
       waPayload.text = { body: text };
     }
 
-    // ── 5. Send to Meta ───────────────────────────────────────────────────────
+    // ── 6. Send to Meta ───────────────────────────────────────────────────────
     let waMessageId = null;
 
-    if (client.access_token && client.phone_number_id) {
-      try {
-        const waRes = await axios.post(
-          `https://graph.facebook.com/v21.0/${client.phone_number_id}/messages`,
-          waPayload,
-          { headers: { Authorization: `Bearer ${client.access_token}` } }
-        );
-        waMessageId = waRes.data?.messages?.[0]?.id ?? null;
-      } catch (waErr) {
-        console.error('WhatsApp API error:', waErr.response?.data || waErr.message);
-        return {
-          statusCode: 400,
-          headers,
-          body: JSON.stringify({
-            error: "Échec d'envoi WhatsApp",
-            details: waErr.response?.data
-          })
-        };
-      }
+    try {
+      const waRes = await axios.post(
+        `https://graph.facebook.com/v21.0/${client.phone_number_id}/messages`,
+        waPayload,
+        { headers: { Authorization: `Bearer ${client.access_token}` } }
+      );
+      waMessageId = waRes.data?.messages?.[0]?.id ?? null;
+    } catch (waErr) {
+      console.error('WhatsApp API error:', waErr.response?.data || waErr.message);
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({
+          error: "Échec d'envoi WhatsApp",
+          details: waErr.response?.data
+        })
+      };
     }
 
-    // ── 6. Persist in Supabase ────────────────────────────────────────────────
+    // ── 7. Persist in Supabase ────────────────────────────────────────────────
     const { error: insertError } = await supabase.from('messages').insert({
       client_id:      clientId,
       customer_phone: to,
@@ -121,6 +136,7 @@ exports.handler = async (event) => {
       content:        isMedia ? '' : text,
       media_url:      isMedia ? text : null,
       media_type:     detectedMediaType,
+      quoted_text:    quotedText || null,
       wa_message_id:  waMessageId,
       is_read:        false
     });
