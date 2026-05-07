@@ -1854,8 +1854,10 @@ async function handleSendMessage() {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content, quotedText })
     });
-    if (!res.ok) throw new Error();
     const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json.error || t('error'));
+    }
     if (json.messageId) {
       // Mettre à jour le tempId immédiatement — avant que le realtime arrive
       const msg = allMessages.find(m => m.wa_message_id === tempId);
@@ -1864,8 +1866,8 @@ async function handleSendMessage() {
         msg._confirmed = true;
       }
     }
-  } catch {
-    showToast(t('error'), '⚠️');
+  } catch (err) {
+    showToast(err.message || t('error'), '⚠️');
     allMessages = allMessages.filter(m => m.wa_message_id !== tempId);
     renderMessages();
   }
@@ -1912,16 +1914,18 @@ async function confirmSendFile() {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl, mediaType })
     });
-    if (res.ok) {
-      const json = await res.json();
-      if (json.messageId) {
-        const msg = allMessages.find(m => m.wa_message_id === tempId);
-        if (msg) { msg.wa_message_id = json.messageId; msg._confirmed = true; }
-      }
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || t('error'));
+    if (json.messageId) {
+      const msg = allMessages.find(m => m.wa_message_id === tempId);
+      if (msg) { msg.wa_message_id = json.messageId; msg._confirmed = true; }
     }
     showToast(t('uploaded'), '✅');
   } catch (err) {
-    console.error(err); showToast(t('error'), '❌');
+    console.error(err);
+    showToast(err.message || t('error'), '❌');
+    allMessages = allMessages.filter(m => !m.wa_message_id?.startsWith('temp-media-'));
+    renderMessages();
   } finally { inputEl.value = ''; window._pendingFile = null; }
 }
 
@@ -2234,16 +2238,18 @@ async function sendVocalMessage(file) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl, mediaType: 'audio' })
     });
-    if (res.ok) {
-      const json = await res.json();
-      if (json.messageId) {
-        const msg = allMessages.find(m => m.wa_message_id === tempId);
-        if (msg) { msg.wa_message_id = json.messageId; msg._confirmed = true; }
-      }
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || t('error'));
+    if (json.messageId) {
+      const msg = allMessages.find(m => m.wa_message_id === tempId);
+      if (msg) { msg.wa_message_id = json.messageId; msg._confirmed = true; }
     }
     showToast('Vocal envoyé', '✅');
   } catch (err) {
-    console.error(err); showToast(t('error'), '❌');
+    console.error(err);
+    showToast(err.message || t('error'), '❌');
+    allMessages = allMessages.filter(m => m.wa_message_id !== tempId);
+    renderMessages();
   }
 }
 
