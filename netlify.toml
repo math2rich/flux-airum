@@ -1,3 +1,13 @@
+[build]
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."relance"]
+  schedule = "0 7,16 * * *"
+
+# ── SECURITY HEADERS ────────────────────────────────────────────────────────
 [[headers]]
   for = "/*"
   [headers.values]
@@ -8,7 +18,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     X-XSS-Protection = "1; mode=block"
-    Cross-Origin-Resource-Policy = "same-origin"
 
 [[headers]]
   for = "/api/*"
@@ -37,6 +46,7 @@
     X-Robots-Tag = "noindex, nofollow"
     Cross-Origin-Opener-Policy = "same-origin"
 
+# ── AUTH PROTECTION ──────────────────────────────────────────────────────────
 [[redirects]]
   from = "/dashboard"
   to = "/login"
@@ -58,6 +68,7 @@
   force = false
   conditions = {Cookie = ["!nf_jwt"]}
 
+# ── ROUTING ──────────────────────────────────────────────────────────────────
 [[redirects]]
   from = "/bot/*"
   to = "/bot.html"
