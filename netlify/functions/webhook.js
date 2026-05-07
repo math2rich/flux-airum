@@ -40,37 +40,148 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 
     const { error: upErr } = await supabase.storage
       .from('chat-media')
-      .upload(path, Buffer.from(mediaRes.data), {
-        contentType: mime,
-        upsert: false
-      });
+      .upload(path, Buffer.from(mediaRes.data), { contentType: mime, upsert: false });
 
     if (upErr) {
       console.error('Storage upload error:', upErr.message);
       return { url: null, stored: false };
     }
 
-    const { data: { publicUrl } } = supabase.storage
-      .from('chat-media')
-      .getPublicUrl(path);
-
-    console.log('Media stored OK:', publicUrl);
+    const { data: { publicUrl } } = supabase.storage.from('chat-media').getPublicUrl(path);
     return { url: publicUrl, stored: true };
-
   } catch (err) {
     console.error('downloadAndStore error:', err.message);
     return { url: null, stored: false };
   }
 }
 
+// ── AUTO-REPLY BOT ────────────────────────────────────────────────────────────
+async function autoReply(clientId, phoneId, customerPhone, accessToken) {
+  try {
+    // 1. Fetch active bot linked to this client
+    const { data: bot } = await supabase
+      .from('bots')
+      .select('*')
+      .eq('client_id', clientId)
+      .eq('active', true)
+      .single();
+
+    if (!bot) return; // Pas de bot configuré pour ce client
+
+    // 2. Historique de la conversation (20 derniers messages avec ce contact)
+    const { data: history } = await supabase
+      .from('messages')
+      .select('direction, content, created_at')
+      .eq('client_id', clientId)
+      .eq('customer_phone', customerPhone)
+      .not('content', 'is', null)
+      .order('created_at', { ascending: true })
+      .limit(20);
+
+    // 3. Construire les messages pour l'API Anthropic (doit alterner user/assistant)
+    const raw = (history || []).filter(m => m.content?.trim());
+
+    const mapped = raw.map(m => ({
+      role: m.direction === 'inbound' ? 'user' : 'assistant',
+      content: m.content.trim(),
+    }));
+
+    // Fusionner les messages consécutifs du même rôle
+    const apiMessages = [];
+    for (const msg of mapped) {
+      const last = apiMessages[apiMessages.length - 1];
+      if (last && last.role === msg.role) {
+        last.content += '\n' + msg.content;
+      } else {
+        apiMessages.push({ ...msg });
+      }
+    }
+
+    // Anthropic exige que le premier message soit 'user'
+    while (apiMessages.length > 0 && apiMessages[0].role === 'assistant') {
+      apiMessages.shift();
+    }
+
+    if (apiMessages.length === 0) {
+      console.warn('autoReply: historique vide, abandon');
+      return;
+    }
+
+    // 4. Système prompt
+    const ctas = [];
+    if (bot.cta_phone)    ctas.push(`Téléphone : ${bot.cta_phone}`);
+    if (bot.cta_url)      ctas.push(`Rendez-vous en ligne : ${bot.cta_url}`);
+    if (bot.cta_whatsapp) ctas.push(`WhatsApp : ${bot.cta_whatsapp}`);
+    if (bot.cta_address)  ctas.push(`Adresse : ${bot.cta_address}`);
+
+    const system = `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector}.
+Ton style : ${bot.tone}. Réponds en français, de manière concise (2-4 phrases max).
+Infos business : ${bot.biz_info || 'aucune'}
+${ctas.length ? `Contacts :\n${ctas.join('\n')}` : ''}
+Ne te présente jamais comme une IA. Réponds directement à la question posée.`;
+
+    // 5. Appel Anthropic
+    const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': process.env.ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 350,
+        system,
+        messages: apiMessages,
+      }),
+    });
+
+    if (!anthropicRes.ok) {
+      console.error('Anthropic error:', anthropicRes.status, await anthropicRes.text());
+      return;
+    }
+
+    const anthropicData = await anthropicRes.json();
+    const replyText = anthropicData.content?.[0]?.text?.trim();
+    if (!replyText) return;
+
+    // 6. Envoi WhatsApp
+    const waSendRes = await axios.post(
+      `https://graph.facebook.com/v21.0/${phoneId}/messages`,
+      {
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        to: customerPhone,
+        type: 'text',
+        text: { body: replyText },
+      },
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+
+    const replyWaId = waSendRes.data?.messages?.[0]?.id ?? null;
+
+    // 7. Stocker la réponse du bot en base
+    await supabase.from('messages').insert({
+      client_id:      clientId,
+      customer_phone: customerPhone,
+      direction:      'outbound',
+      content:        replyText,
+      wa_message_id:  replyWaId,
+      is_read:        false,
+    });
+
+    console.log('Auto-reply envoyé OK:', replyWaId);
+
+  } catch (err) {
+    // Ne jamais faire planter le webhook à cause du bot
+    console.error('autoReply error:', err.message);
+  }
+}
+
 // ── NEW CLIENT — EMBEDDED SIGNUP ─────────────────────────────────────────────
-// Appelé depuis login.html quand un client connecte son WhatsApp Business
-// Flow : code OAuth → échange → token système permanent → stockage Supabase
 async function handleNewClient(code, email) {
   console.log('[NEW_CLIENT] Code reçu pour:', email);
 
-  // 1. Échanger le code OAuth contre un token d'accès
-  //    Cet appel doit être server-to-server (jamais côté client)
   let tokenData;
   try {
     const tokenRes = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
@@ -78,7 +189,7 @@ async function handleNewClient(code, email) {
         client_id    : process.env.META_APP_ID,
         client_secret: process.env.META_APP_SECRET,
         code         : code,
-        redirect_uri : process.env.META_REDIRECT_URI  // doit correspondre à l'URI configurée dans Meta
+        redirect_uri : process.env.META_REDIRECT_URI
       }
     });
     tokenData = tokenRes.data;
@@ -90,7 +201,6 @@ async function handleNewClient(code, email) {
 
   const accessToken = tokenData.access_token;
 
-  // 2. Récupérer le WABA ID et le Phone Number ID associés au token
   let wabaId, phoneNumberId, phoneNumber, wabaName;
   try {
     const debugRes = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
@@ -99,25 +209,17 @@ async function handleNewClient(code, email) {
         access_token: `${process.env.META_APP_ID}|${process.env.META_APP_SECRET}`
       }
     });
-
     const granularScopes = debugRes.data?.data?.granular_scopes || [];
-    // Extraire le WABA ID depuis les scopes
     const wabaScope = granularScopes.find(s => s.scope === 'whatsapp_business_management');
     wabaId = wabaScope?.target_ids?.[0] || null;
-    console.log('[NEW_CLIENT] WABA ID:', wabaId);
   } catch (err) {
     console.error('[NEW_CLIENT] Erreur debug_token:', err.response?.data || err.message);
-    // Non bloquant — on continue avec ce qu'on a
   }
 
-  // 3. Récupérer les infos du WABA et le numéro de téléphone
   if (wabaId) {
     try {
       const wabaRes = await axios.get(`https://graph.facebook.com/v20.0/${wabaId}`, {
-        params: {
-          fields      : 'name,phone_numbers',
-          access_token: accessToken
-        }
+        params: { fields: 'name,phone_numbers', access_token: accessToken }
       });
       wabaName = wabaRes.data?.name;
       const phones = wabaRes.data?.phone_numbers?.data;
@@ -125,23 +227,20 @@ async function handleNewClient(code, email) {
         phoneNumberId = phones[0].id;
         phoneNumber   = phones[0].display_phone_number;
       }
-      console.log('[NEW_CLIENT] WABA Name:', wabaName, '| Phone:', phoneNumber);
     } catch (err) {
       console.error('[NEW_CLIENT] Erreur récup WABA:', err.response?.data || err.message);
     }
   }
 
-  // 4. Upsert dans Supabase — table "clients"
-  //    Si le client existe déjà (même email), on met à jour le token
   const { data: clientData, error: upsertErr } = await supabase
     .from('clients')
     .upsert([{
-      email           : email,
+      email,
       access_token    : accessToken,
       waba_id         : wabaId         || null,
       phone_number_id : phoneNumberId  || null,
-      phone_number    : phoneNumber     || null,
-      business_name   : wabaName        || null,
+      phone_number    : phoneNumber    || null,
+      business_name   : wabaName       || null,
       connected_at    : new Date().toISOString(),
       status          : 'active'
     }], { onConflict: 'email' })
@@ -153,9 +252,6 @@ async function handleNewClient(code, email) {
     throw new Error('Database error');
   }
 
-  console.log('[NEW_CLIENT] Client enregistré OK — id:', clientData.id);
-
-  // 5. (Optionnel) Abonner le numéro à l'app pour recevoir les webhooks
   if (phoneNumberId) {
     try {
       await axios.post(
@@ -163,9 +259,7 @@ async function handleNewClient(code, email) {
         {},
         { headers: { Authorization: `Bearer ${accessToken}` } }
       );
-      console.log('[NEW_CLIENT] Webhook subscribed OK');
     } catch (err) {
-      // Non bloquant
       console.warn('[NEW_CLIENT] Webhook subscribe warning:', err.response?.data || err.message);
     }
   }
@@ -176,7 +270,6 @@ async function handleNewClient(code, email) {
 // ── HANDLER PRINCIPAL ─────────────────────────────────────────────────────────
 exports.handler = async (event) => {
 
-  // Preflight CORS
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers, body: '' };
   }
@@ -201,24 +294,14 @@ exports.handler = async (event) => {
       // ── CAS 1 : Nouveau client Embedded Signup ────────────────────────────
       if (data.type === 'NEW_CLIENT') {
         const { code, email } = data;
-
         if (!code || !email) {
-          return {
-            statusCode: 400,
-            headers,
-            body: JSON.stringify({ error: 'Missing code or email' })
-          };
+          return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing code or email' }) };
         }
-
         const result = await handleNewClient(code, email);
-        return {
-          statusCode: 200,
-          headers,
-          body: JSON.stringify(result)
-        };
+        return { statusCode: 200, headers, body: JSON.stringify(result) };
       }
 
-      // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
+      // ── CAS 2 : Événement WhatsApp Business ───────────────────────────────
       if (data.object !== 'whatsapp_business_account') {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
@@ -249,7 +332,7 @@ exports.handler = async (event) => {
 
       console.log('MSG TYPE:', msgType, '| FROM:', customerPhone);
 
-      // Récupérer le client ET son access_token
+      // Récupérer le client et son access_token
       const { data: client } = await supabase
         .from('clients')
         .select('id, access_token')
@@ -273,7 +356,6 @@ exports.handler = async (event) => {
 
       } else if (msgType === 'button') {
         messageContent = message.button.text;
-        console.log('Quick Reply cliqué:', messageContent);
 
       } else if (msgType === 'interactive') {
         const interactive = message.interactive;
@@ -316,7 +398,7 @@ exports.handler = async (event) => {
         mediaUrl = r.url;
 
       } else {
-        console.warn('Type de message non géré:', msgType, JSON.stringify(message));
+        console.warn('Type non géré:', msgType);
       }
 
       if (messageContent === null && mediaUrl === null) {
@@ -324,6 +406,7 @@ exports.handler = async (event) => {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
 
+      // ── Stocker le message entrant ─────────────────────────────────────────
       const { error: insertErr } = await supabase.from('messages').upsert([{
         client_id:      client.id,
         customer_phone: customerPhone,
@@ -336,14 +419,20 @@ exports.handler = async (event) => {
         is_read:        false
       }], { onConflict: 'wa_message_id' });
 
-      if (insertErr) console.error('Insert error:', insertErr.message);
-      else console.log('Inséré OK — type:', msgType);
+      if (insertErr) {
+        console.error('Insert error:', insertErr.message);
+      } else {
+        console.log('Inséré OK — type:', msgType);
+        // ── Auto-reply bot (uniquement pour les messages avec du texte) ──────
+        if (messageContent) {
+          await autoReply(client.id, phoneId, customerPhone, accessToken);
+        }
+      }
 
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
 
     } catch (err) {
       console.error('Webhook error:', err.message);
-      // On retourne toujours 200 à Meta pour éviter les retries
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
     }
   }
