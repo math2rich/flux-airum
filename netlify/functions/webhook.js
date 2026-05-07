@@ -38,7 +38,14 @@ async function sbInsert(table, payload) {
     console.error('sbInsert error:', e.response?.data || e.message);
   }
 }
-
+// DEBUG TEMPORAIRE — à supprimer après diagnostic
+await sbInsert('bot_logs', {
+  client_id: clientId,
+  phone: customerPhone,
+  messages: JSON.stringify(apiMessages),
+  system_preview: system.slice(0, 200),
+  created_at: new Date().toISOString(),
+});
 async function sbUpsert(table, payload, conflict) {
   try {
     await axios.post(`${SB()}/${table}?on_conflict=${conflict}`, payload, {
