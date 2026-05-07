@@ -38,14 +38,7 @@ async function sbInsert(table, payload) {
     console.error('sbInsert error:', e.response?.data || e.message);
   }
 }
-// DEBUG TEMPORAIRE — à supprimer après diagnostic
-await sbInsert('bot_logs', {
-  client_id: clientId,
-  phone: customerPhone,
-  messages: JSON.stringify(apiMessages),
-  system_preview: system.slice(0, 200),
-  created_at: new Date().toISOString(),
-});
+
 async function sbUpsert(table, payload, conflict) {
   try {
     await axios.post(`${SB()}/${table}?on_conflict=${conflict}`, payload, {
@@ -86,16 +79,17 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   const bot = bots[0];
   console.log('[BOT] bot:', bot.biz_name);
 
-  // 2. Historique de conversation — on exclut le message inbound courant
-  // car il vient d'être stocké juste avant cet appel et sera ajouté
-  // manuellement en dernier pour garantir l'ordre correct
+  // 2. Historique — fenêtre de 30 min uniquement
+  // Evite de mélanger plusieurs sessions de conversation distinctes
+  const windowStart = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+
   const history = await sbGet(
     'messages',
-    `client_id=eq.${clientId}&customer_phone=eq.${encodeURIComponent(customerPhone)}&order=created_at.asc&limit=30`
+    `client_id=eq.${clientId}&customer_phone=eq.${encodeURIComponent(customerPhone)}&created_at=gte.${windowStart}&order=created_at.asc&limit=30`
   );
-  console.log('[BOT] historique brut:', history.length, 'msgs');
+  console.log('[BOT] historique (30min):', history.length, 'msgs');
 
-  // Exclure le message inbound courant de l'historique
+  // Exclure le message inbound courant — il sera ajouté manuellement en dernier
   const historyWithoutCurrent = history.filter(m => m.wa_message_id !== inboundWaId);
 
   // 3. Construire les messages Anthropic
@@ -106,7 +100,7 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
       content: m.content.trim(),
     }));
 
-  // Fusionner les consécutifs du même rôle (évite les erreurs API Anthropic)
+  // Fusionner les consécutifs du même rôle (requis par l'API Anthropic)
   const apiMessages = [];
   for (const msg of mapped) {
     const last = apiMessages[apiMessages.length - 1];
@@ -117,19 +111,18 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
     }
   }
 
-  // Doit commencer par 'user' — supprimer les assistants en tête
+  // Doit commencer par 'user'
   while (apiMessages.length && apiMessages[0].role === 'assistant') apiMessages.shift();
 
-  // Ajouter le message courant en dernier (toujours role 'user')
-  // S'il est déjà présent en dernier (edge case), on ne double pas
+  // Ajouter le message courant en dernier
   const lastMsg = apiMessages[apiMessages.length - 1];
-  if (!lastMsg || lastMsg.role !== 'user' || lastMsg.content !== currentMessage) {
-    // Si le dernier est user (messages fusionnés), on fusionne aussi
-    if (lastMsg && lastMsg.role === 'user') {
+  if (lastMsg && lastMsg.role === 'user') {
+    // Fusionner si le dernier est déjà user
+    if (lastMsg.content !== currentMessage) {
       lastMsg.content += '\n' + currentMessage;
-    } else {
-      apiMessages.push({ role: 'user', content: currentMessage });
     }
+  } else {
+    apiMessages.push({ role: 'user', content: currentMessage });
   }
 
   console.log('[BOT] apiMessages final:', JSON.stringify(apiMessages, null, 2));
@@ -139,7 +132,7 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   const system = rawScript
     || `Tu es l'assistant de "${bot.biz_name}". Réponds en français de manière concise (2-3 phrases max). Ne te présente jamais comme une IA. Une seule question à la fois.`;
 
-  console.log('[BOT] system prompt (100 chars):', system.slice(0, 100));
+  console.log('[BOT] system (100):', system.slice(0, 100));
 
   // 5. Appel Anthropic
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -164,7 +157,7 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
       }
     );
     replyText = (data.content?.[0]?.text || '')
-      .replace(/\[SHOW_CTA\]/gi, '')  // tag widget web, inutile sur WhatsApp
+      .replace(/\[SHOW_CTA\]/gi, '')
       .trim();
     console.log('[BOT] Anthropic OK:', replyText?.slice(0, 80));
   } catch (e) {
@@ -175,7 +168,7 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   if (!replyText) { console.warn('[BOT] réponse vide'); return; }
 
   // 6. Envoi WhatsApp
-  if (!accessToken) { console.error('[BOT] access_token WhatsApp manquant dans clients'); return; }
+  if (!accessToken) { console.error('[BOT] access_token manquant'); return; }
 
   try {
     const { data: wd } = await axios.post(
@@ -200,9 +193,7 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
     return;
   }
 
-  // 7. Stocker la réponse bot
-  // created_at = now + 1s pour garantir qu'elle apparaît APRÈS le message inbound
-  // dans l'historique trié par created_at, même si les deux arrivent la même seconde
+  // 7. Stocker la réponse bot (+1s pour garantir l'ordre dans Supabase)
   try {
     await axios.post(
       `${process.env.SUPABASE_URL}/rest/v1/messages`,
@@ -211,9 +202,9 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
         customer_phone: customerPhone,
         direction:      'outbound',
         content:        replyText,
-        wa_message_id:  dedupeId,   // ID stable basé sur le message inbound (anti-doublon)
+        wa_message_id:  dedupeId,
         is_read:        false,
-        created_at:     new Date(Date.now() + 1000).toISOString(), // +1s pour ordre correct
+        created_at:     new Date(Date.now() + 1000).toISOString(),
       },
       {
         headers: {
@@ -253,7 +244,6 @@ exports.handler = async (event) => {
       const { code, email } = body;
       if (!code || !email) return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Missing code or email' }) };
 
-      // Échange du code OAuth
       const { data: tokenData } = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
         params: {
           client_id:     process.env.META_APP_ID,
@@ -264,7 +254,6 @@ exports.handler = async (event) => {
       });
       const accessToken = tokenData.access_token;
 
-      // Récupérer WABA et numéro
       let wabaId = null, phoneNumberId = null, phoneNumber = null, wabaName = null;
       try {
         const { data: dbg } = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
@@ -338,7 +327,7 @@ exports.handler = async (event) => {
     const msgType       = message.type;
     console.log('MSG:', msgType, 'FROM:', customerPhone);
 
-    // Trouver le client par phone_number_id
+    // Trouver le client
     const clients = await sbGet('clients', `phone_number_id=eq.${encodeURIComponent(phoneId)}&select=id,access_token&limit=1`);
     if (!clients.length) {
       console.warn('Client not found for phoneId:', phoneId);
@@ -346,7 +335,7 @@ exports.handler = async (event) => {
     }
     const client = clients[0];
 
-    // Parser le contenu du message selon son type
+    // Parser le message
     let messageContent = null, mediaType = null;
 
     if (msgType === 'text') {
@@ -384,7 +373,7 @@ exports.handler = async (event) => {
       created_at:     new Date().toISOString(),
     }, 'wa_message_id');
 
-    // Déclencher l'auto-reply uniquement si le message a du texte
+    // Auto-reply si texte présent
     if (messageContent) {
       await autoReply(client.id, phoneId, customerPhone, client.access_token, messageContent, message.id);
     }
