@@ -950,6 +950,139 @@ body {
   height: 28px;
   accent-color: var(--accent);
 }
+
+/* ═══ BOTS IA MODAL ═══ */
+.bots-modal {
+  position: fixed; inset: 0; z-index: 8500;
+  background: rgba(0,0,0,.85); backdrop-filter: blur(8px);
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 24px 16px 24px;
+  overflow-y: auto;
+}
+.bots-box {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r);
+  width: 100%; max-width: 640px;
+  display: flex; flex-direction: column; gap: 0;
+  box-shadow: 0 24px 80px rgba(0,0,0,.9);
+  overflow: hidden;
+  margin: auto;
+}
+.bots-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.bots-header h3 {
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.bots-section { padding: 20px; border-bottom: 1px solid var(--border); }
+.bots-section-title {
+  font-family: var(--font-mono); font-size: .62rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 14px;
+}
+.bots-form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+@media (max-width: 540px) { .bots-form-grid { grid-template-columns: 1fr; } }
+.bots-form-group { display: flex; flex-direction: column; gap: 5px; }
+.bots-form-group.full { grid-column: 1 / -1; }
+.bots-label {
+  font-family: var(--font-mono); font-size: .6rem; font-weight: 700;
+  color: var(--text-muted); letter-spacing: .5px; text-transform: uppercase;
+}
+.bots-input, .bots-select, .bots-textarea {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r); color: var(--text);
+  font-family: var(--font-body); font-size: .8rem;
+  padding: 8px 11px; outline: none;
+  transition: border-color .15s, background .25s;
+  width: 100%;
+}
+.bots-input:focus, .bots-select:focus, .bots-textarea:focus { border-color: var(--accent); }
+.bots-input::placeholder, .bots-textarea::placeholder { color: var(--text-sub); }
+.bots-select { cursor: pointer; }
+.bots-select option { background: var(--surface-2); }
+.bots-textarea { min-height: 80px; resize: vertical; line-height: 1.45; }
+.bots-slug-row { display: flex; align-items: center; gap: 8px; }
+.bots-slug-prefix {
+  font-family: var(--font-mono); font-size: .7rem;
+  color: var(--text-muted); white-space: nowrap; flex-shrink: 0;
+}
+.bots-url-display {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 8px 11px;
+  margin-top: 4px;
+}
+.bots-url-text {
+  flex: 1; font-family: var(--font-mono); font-size: .7rem;
+  color: var(--accent); word-break: break-all;
+}
+.bots-copy-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: var(--r); color: var(--text-muted);
+  cursor: pointer; padding: 4px 8px;
+  font-family: var(--font-mono); font-size: .58rem; font-weight: 700;
+  letter-spacing: .5px; transition: .15s;
+}
+.bots-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.bots-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* Bot list table */
+.bots-list { padding: 20px; }
+.bots-table { width: 100%; border-collapse: collapse; }
+.bots-table th {
+  text-align: left; padding: 6px 10px;
+  font-family: var(--font-mono); font-size: .58rem; font-weight: 700;
+  color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.bots-table td {
+  padding: 9px 10px;
+  font-size: .78rem; color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.bots-table tr:last-child td { border-bottom: none; }
+.bots-table tr:hover td { background: var(--surface-2); }
+.bots-table .mono { font-family: var(--font-mono); font-size: .7rem; }
+.bots-table .accent { color: var(--accent); }
+.bots-url-link {
+  font-family: var(--font-mono); font-size: .68rem;
+  color: var(--accent); text-decoration: none; cursor: pointer;
+}
+.bots-url-link:hover { text-decoration: underline; }
+.bots-toggle {
+  width: 34px; height: 18px; border-radius: 9px;
+  background: var(--border); border: none; cursor: pointer;
+  position: relative; transition: background .2s; flex-shrink: 0;
+  vertical-align: middle;
+}
+.bots-toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--text-muted); transition: .2s;
+}
+.bots-toggle.on { background: var(--accent-dim); border: 1px solid var(--accent); }
+.bots-toggle.on::after { background: var(--accent); left: 16px; }
+.bots-del-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: var(--r); color: var(--text-muted);
+  cursor: pointer; padding: 4px 8px;
+  font-size: .65rem; font-family: var(--font-mono);
+  transition: .15s; white-space: nowrap;
+}
+.bots-del-btn:hover { border-color: #ff4d4d; color: #ff4d4d; }
+.bots-empty {
+  text-align: center; padding: 24px;
+  font-family: var(--font-mono); font-size: .68rem;
+  color: var(--text-sub); letter-spacing: 1px;
+}
 </style>
 </head>
 <body>
@@ -1044,6 +1177,7 @@ body {
 
   <div class="sidebar-footer">
     <button onclick="requestCampaign()" class="btn-primary"><span id="t-campBtn">📢 Campagne</span></button>
+    <button onclick="openBotsModal()" class="btn-ghost" style="border-color:var(--accent-border);color:var(--accent);">🤖 Bots IA</button>
     <button onclick="handleLogout()" class="btn-ghost" id="t-logoutBtn">Déconnexion</button>
   </div>
 </aside>
@@ -2132,6 +2266,287 @@ function registerSW() {
       .catch(err => console.warn('SW error:', err));
   }
 }
+
+/* ══════════════════ BOTS IA ══════════════════ */
+const BOT_HOST = 'https://fluxairum.com';
+
+function openBotsModal() {
+  document.getElementById('botsModal').style.display = 'flex';
+  resetBotForm();
+  loadBots();
+}
+
+function closeBotsModal() {
+  document.getElementById('botsModal').style.display = 'none';
+}
+
+function resetBotForm() {
+  document.getElementById('botBizName').value  = '';
+  document.getElementById('botSector').selectedIndex = 0;
+  document.getElementById('botTone').selectedIndex   = 0;
+  document.getElementById('botBizInfo').value  = '';
+  document.getElementById('botPhone').value    = '';
+  document.getElementById('botUrl').value      = '';
+  document.getElementById('botAddress').value  = '';
+  document.getElementById('botWhatsapp').value = '';
+  const slugEl = document.getElementById('botSlug');
+  slugEl.value = '';
+  slugEl._manualEdit = false;
+  document.getElementById('botUrlDisplay').style.display = 'none';
+  document.getElementById('botSubmitBtn').disabled = false;
+  document.querySelector('#botSubmitBtn span').textContent = 'Créer le bot';
+}
+
+function generateSlug(name) {
+  return (name || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const bizInput = document.getElementById('botBizName');
+  if (bizInput) {
+    bizInput.addEventListener('input', () => {
+      const slugEl = document.getElementById('botSlug');
+      if (!slugEl._manualEdit) {
+        slugEl.value = generateSlug(bizInput.value);
+      }
+    });
+  }
+  const slugEl = document.getElementById('botSlug');
+  if (slugEl) {
+    slugEl.addEventListener('input', () => { slugEl._manualEdit = !!slugEl.value; });
+  }
+});
+
+async function createBot() {
+  const btn  = document.getElementById('botSubmitBtn');
+  const slug = (document.getElementById('botSlug').value || '').trim();
+  const name = (document.getElementById('botBizName').value || '').trim();
+
+  if (!name) { showToast('Nom du business requis', '⚠️'); return; }
+  if (!slug)  { showToast('Slug requis', '⚠️'); return; }
+
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Création…';
+
+  const payload = {
+    slug,
+    biz_name:     name,
+    sector:       document.getElementById('botSector').value,
+    tone:         document.getElementById('botTone').value,
+    biz_info:     (document.getElementById('botBizInfo').value || '').trim(),
+    cta_phone:    (document.getElementById('botPhone').value || '').trim() || null,
+    cta_url:      (document.getElementById('botUrl').value || '').trim() || null,
+    cta_address:  (document.getElementById('botAddress').value || '').trim() || null,
+    cta_whatsapp: (document.getElementById('botWhatsapp').value || '').trim() || null,
+    active:       true,
+    created_at:   new Date().toISOString(),
+    updated_at:   new Date().toISOString(),
+  };
+
+  const { error } = await _sb.from('bots').insert(payload);
+
+  if (error) {
+    console.error('Bot insert error:', error);
+    const msg = error.code === '23505' ? 'Ce slug est déjà utilisé' : 'Erreur lors de la création';
+    showToast(msg, '❌');
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'Créer le bot';
+    return;
+  }
+
+  showToast('Bot créé !', '🤖');
+
+  const url = `${BOT_HOST}/bot/${slug}`;
+  document.getElementById('botUrlText').textContent = url;
+  document.getElementById('botUrlDisplay').style.display = 'flex';
+  btn.querySelector('span').textContent = '✅ Créé';
+
+  loadBots();
+}
+
+async function loadBots() {
+  const container = document.getElementById('botsList');
+  container.innerHTML = '<div class="bots-empty">Chargement…</div>';
+
+  const { data, error } = await _sb
+    .from('bots')
+    .select('id, slug, biz_name, sector, active')
+    .order('created_at', { ascending: false });
+
+  if (error || !data) {
+    container.innerHTML = '<div class="bots-empty">Erreur de chargement</div>';
+    return;
+  }
+
+  if (!data.length) {
+    container.innerHTML = '<div class="bots-empty">Aucun bot créé</div>';
+    return;
+  }
+
+  const rows = data.map(bot => {
+    const url  = `${BOT_HOST}/bot/${escapeHTML(bot.slug)}`;
+    const onCls = bot.active ? 'on' : '';
+    return `<tr>
+      <td>${escapeHTML(bot.biz_name)}</td>
+      <td class="mono">${escapeHTML(bot.sector)}</td>
+      <td class="mono accent">${escapeHTML(bot.slug)}</td>
+      <td><a class="bots-url-link" href="${url}" target="_blank" rel="noopener">/bot/${escapeHTML(bot.slug)}</a></td>
+      <td style="text-align:center;">
+        <button class="bots-toggle ${onCls}" onclick="toggleBot('${bot.id}',${bot.active})" title="${bot.active ? 'Actif' : 'Inactif'}"></button>
+      </td>
+      <td>
+        <button class="bots-del-btn" onclick="deleteBot('${bot.id}','${escapeHTML(bot.biz_name)}')">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  container.innerHTML = `<table class="bots-table">
+    <thead>
+      <tr>
+        <th>Nom</th><th>Secteur</th><th>Slug</th><th>URL</th><th>Actif</th><th></th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+async function toggleBot(id, currentActive) {
+  const { error } = await _sb
+    .from('bots')
+    .update({ active: !currentActive, updated_at: new Date().toISOString() })
+    .eq('id', id);
+
+  if (error) { showToast('Erreur', '❌'); return; }
+  showToast(currentActive ? 'Bot désactivé' : 'Bot activé', '🤖');
+  loadBots();
+}
+
+async function deleteBot(id, name) {
+  if (!confirm(`Supprimer le bot "${name}" ?`)) return;
+
+  const { error } = await _sb.from('bots').delete().eq('id', id);
+  if (error) { showToast('Erreur suppression', '❌'); return; }
+  showToast('Bot supprimé', '🗑');
+  loadBots();
+}
+
+function copyBotUrl() {
+  const text = document.getElementById('botUrlText').textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => showToast('URL copiée !', '📋'))
+    .catch(() => showToast('Copiez manuellement', '⚠️'));
+}
 </script>
+
+<!-- BOTS IA MODAL -->
+<div class="bots-modal" id="botsModal" onclick="if(event.target===this)closeBotsModal()">
+  <div class="bots-box">
+    <div class="bots-header">
+      <h3>🤖 Bots IA clients</h3>
+      <button onclick="closeBotsModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;line-height:1;">×</button>
+    </div>
+
+    <!-- CREATE FORM -->
+    <div class="bots-section">
+      <div class="bots-section-title">Créer un nouveau bot</div>
+      <div class="bots-form-grid">
+
+        <div class="bots-form-group">
+          <label class="bots-label">Nom du business *</label>
+          <input type="text" id="botBizName" class="bots-input" placeholder="Cabinet Martin">
+        </div>
+
+        <div class="bots-form-group">
+          <label class="bots-label">Secteur</label>
+          <select id="botSector" class="bots-select">
+            <option>Dentiste</option>
+            <option>Médecin / Clinique</option>
+            <option>Restaurant / Café</option>
+            <option>Coiffeur / Barbier</option>
+            <option>Avocat / Notaire</option>
+            <option>Immobilier</option>
+            <option>Pharmacie</option>
+            <option>Coach / Fitness</option>
+            <option>Consultant</option>
+            <option>Spa / Esthétique</option>
+            <option>Vétérinaire</option>
+            <option>École / Formation</option>
+            <option>Autre</option>
+          </select>
+        </div>
+
+        <div class="bots-form-group">
+          <label class="bots-label">Ton</label>
+          <select id="botTone" class="bots-select">
+            <option>Professionnel et rassurant</option>
+            <option>Chaleureux et bienveillant</option>
+            <option>Dynamique et enthousiaste</option>
+            <option>Sérieux et concis</option>
+            <option>Décontracté et convivial</option>
+          </select>
+        </div>
+
+        <div class="bots-form-group">
+          <label class="bots-label">Slug (URL) *</label>
+          <div class="bots-slug-row">
+            <span class="bots-slug-prefix">/bot/</span>
+            <input type="text" id="botSlug" class="bots-input" placeholder="cabinet-martin">
+          </div>
+        </div>
+
+        <div class="bots-form-group full">
+          <label class="bots-label">Infos business</label>
+          <textarea id="botBizInfo" class="bots-textarea" placeholder="Horaires, spécialités, équipe, tarifs…"></textarea>
+        </div>
+
+        <!-- CTA optionnels -->
+        <div class="bots-form-group">
+          <label class="bots-label">📞 Téléphone</label>
+          <input type="tel" id="botPhone" class="bots-input" placeholder="+33 6 00 00 00 00">
+        </div>
+
+        <div class="bots-form-group">
+          <label class="bots-label">📅 URL Rendez-vous</label>
+          <input type="url" id="botUrl" class="bots-input" placeholder="https://calendly.com/…">
+        </div>
+
+        <div class="bots-form-group">
+          <label class="bots-label">💬 WhatsApp</label>
+          <input type="tel" id="botWhatsapp" class="bots-input" placeholder="+33600000000">
+        </div>
+
+        <div class="bots-form-group">
+          <label class="bots-label">📍 Adresse</label>
+          <input type="text" id="botAddress" class="bots-input" placeholder="12 rue de la Paix, Paris">
+        </div>
+
+      </div>
+
+      <!-- URL after creation -->
+      <div class="bots-url-display" id="botUrlDisplay" style="display:none;">
+        <span class="bots-url-text" id="botUrlText"></span>
+        <button class="bots-copy-btn" onclick="copyBotUrl()">Copier</button>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+        <button id="botSubmitBtn" onclick="createBot()" class="btn-primary" style="width:auto;padding:10px 28px;">
+          <span>Créer le bot</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BOT LIST -->
+    <div class="bots-list">
+      <div class="bots-section-title">Bots existants</div>
+      <div id="botsList"><div class="bots-empty">Chargement…</div></div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

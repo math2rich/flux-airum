@@ -1,0 +1,5 @@
+/*
+  Content-Language: fr-FR
+
+/benchmarks-en.html
+  Content-Language: en-AU
