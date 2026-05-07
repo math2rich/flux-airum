@@ -111,9 +111,9 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   console.log('[BOT]', apiMessages.length, 'messages | historique:', JSON.stringify(apiMessages));
 
   // 4. System prompt
-  const system = (bot.system_prompt || bot.biz_info || '').trim()
-    || `Tu es l'assistant de "${bot.biz_name}". Réponds en français de manière concise.`;
-
+const rawScript = (bot.system_prompt || bot.biz_info || '').trim();
+const system = rawScript
+    || `Tu es l'assistant de "${bot.biz_name}". Réponds en français de manière concise (2-3 phrases max). Ne te présente jamais comme une IA. Une seule question à la fois.`;
   // 5. Appel Anthropic
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) { console.error('[BOT] ANTHROPIC_API_KEY manquant'); return; }
