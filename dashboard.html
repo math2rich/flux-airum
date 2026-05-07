@@ -2303,8 +2303,8 @@ async function editBot(id) {
   if (error || !bot) { showToast('Erreur chargement du bot', '❌'); return; }
 
   editingBotId = id;
-  document.getElementById('botBizName').value      = bot.biz_name      || '';
-  document.getElementById('botSystemPrompt').value = bot.system_prompt || '';
+  document.getElementById('botBizName').value      = bot.biz_name                        || '';
+  document.getElementById('botSystemPrompt').value = bot.system_prompt || bot.biz_info || '';
   document.getElementById('botCancelEditBtn').style.display = 'inline-flex';
   document.getElementById('botSubmitBtn').disabled = false;
   document.querySelector('#botSubmitBtn span').textContent = 'Mettre à jour';
@@ -2324,8 +2324,8 @@ function generateSlug(name) {
 }
 
 async function saveBot() {
-  const btn  = document.getElementById('botSubmitBtn');
-  const name = (document.getElementById('botBizName').value || '').trim();
+  const btn    = document.getElementById('botSubmitBtn');
+  const name   = (document.getElementById('botBizName').value || '').trim();
   const script = (document.getElementById('botSystemPrompt').value || '').trim();
 
   if (!name)   { showToast('Nom requis', '⚠️'); return; }
@@ -2335,35 +2335,45 @@ async function saveBot() {
   btn.querySelector('span').textContent = editingBotId ? 'Mise à jour…' : 'Création…';
 
   if (editingBotId) {
-    const { error } = await _sb.from('bots')
-      .update({ biz_name: name, system_prompt: script, updated_at: new Date().toISOString() })
-      .eq('id', editingBotId);
-
+    // biz_info = fallback garanti ; system_prompt = colonne optionnelle
+    const updateBase = { biz_name: name, biz_info: script, updated_at: new Date().toISOString() };
+    let { error } = await _sb.from('bots').update(updateBase).eq('id', editingBotId);
+    if (!error) {
+      await _sb.from('bots').update({ system_prompt: script }).eq('id', editingBotId);
+    }
     if (error) {
-      showToast('Erreur mise à jour', '❌');
+      showToast(error.message || 'Erreur mise à jour', '❌');
       btn.disabled = false;
       btn.querySelector('span').textContent = 'Mettre à jour';
       return;
     }
     showToast('Bot mis à jour !', '✅');
     resetBotForm();
+
   } else {
     const slug = generateSlug(name) + '-' + Date.now().toString(36);
-    const { error } = await _sb.from('bots').insert({
+    // INSERT avec seulement les colonnes garanties
+    const { data: created, error } = await _sb.from('bots').insert({
       slug,
-      biz_name:      name,
-      system_prompt: script,
-      client_id:     currentClient?.id || null,
-      active:        true,
-      created_at:    new Date().toISOString(),
-      updated_at:    new Date().toISOString(),
-    });
+      biz_name:   name,
+      biz_info:   script,
+      active:     true,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    }).select('id').single();
 
     if (error) {
-      showToast('Erreur création', '❌');
+      showToast(error.message || 'Erreur création', '❌');
       btn.disabled = false;
       btn.querySelector('span').textContent = 'Enregistrer';
       return;
+    }
+    // Tenter d'ajouter les colonnes optionnelles (silencieux si elles n'existent pas)
+    if (created?.id) {
+      await _sb.from('bots').update({
+        system_prompt: script,
+        client_id:     currentClient?.id || null,
+      }).eq('id', created.id);
     }
     showToast('Bot créé !', '🤖');
     resetBotForm();
@@ -2377,7 +2387,7 @@ async function loadBots() {
 
   const { data, error } = await _sb
     .from('bots')
-    .select('id, slug, biz_name, sector, active')
+    .select('id, slug, biz_name, biz_info, system_prompt, active')
     .order('created_at', { ascending: false });
 
   if (error || !data) {
@@ -2392,8 +2402,9 @@ async function loadBots() {
 
   const rows = data.map(bot => {
     const onCls = bot.active ? 'on' : '';
-    const preview = bot.system_prompt
-      ? escapeHTML(bot.system_prompt.slice(0, 60)) + (bot.system_prompt.length > 60 ? '…' : '')
+    const scriptText = bot.system_prompt || bot.biz_info || '';
+    const preview = scriptText
+      ? escapeHTML(scriptText.slice(0, 60)) + (scriptText.length > 60 ? '…' : '')
       : '<span style="color:var(--text-sub);font-style:italic;">pas de script</span>';
     return `<tr>
       <td style="font-weight:600;">${escapeHTML(bot.biz_name)}</td>
