@@ -501,7 +501,7 @@ async function callAPI(isWelcome) {
         });
       });
     }
-
+console.log('MESSAGES ENVOYÉS:', JSON.stringify(apiMessages, null, 2));
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
