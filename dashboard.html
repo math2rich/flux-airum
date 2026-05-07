@@ -2388,7 +2388,7 @@ async function loadBots() {
 
   const { data, error } = await _sb
     .from('bots')
-    .select('id, slug, biz_name, biz_info, system_prompt, active')
+    .select('id, slug, biz_name, biz_info, active')
     .order('created_at', { ascending: false });
 
   if (error || !data) {
