@@ -56,7 +56,7 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 }
 
 // ── AUTO-REPLY BOT ────────────────────────────────────────────────────────────
-async function autoReply(clientId, phoneId, customerPhone, accessToken) {
+async function autoReply(clientId, phoneId, customerPhone, accessToken, currentMessage) {
   try {
     // 1. Fetch active bot — par client_id d'abord, sinon le premier actif
     let bot = null;
@@ -106,9 +106,10 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken) {
       apiMessages.shift();
     }
 
+    // Si l'historique est vide (insert raté ou timing), utiliser le message courant
     if (apiMessages.length === 0) {
-      console.warn('autoReply: historique vide, abandon');
-      return;
+      if (!currentMessage) { console.warn('autoReply: pas de message disponible'); return; }
+      apiMessages.push({ role: 'user', content: currentMessage });
     }
 
     // 4. Système prompt — system_prompt en priorité, sinon biz_info, sinon défaut
@@ -402,26 +403,28 @@ exports.handler = async (event) => {
       }
 
       // ── Stocker le message entrant ─────────────────────────────────────────
-      const { error: insertErr } = await supabase.from('messages').upsert([{
+      const insertPayload = {
         client_id:      client.id,
         customer_phone: customerPhone,
         content:        messageContent,
         direction:      'inbound',
         wa_message_id:  message.id,
-        media_id:       mediaId,
         media_url:      mediaUrl,
         media_type:     mediaType,
         is_read:        false
-      }], { onConflict: 'wa_message_id' });
+      };
+      // media_id est optionnel — on l'ajoute seulement s'il est défini
+      if (mediaId) insertPayload.media_id = mediaId;
 
-      if (insertErr) {
-        console.error('Insert error:', insertErr.message);
-      } else {
-        console.log('Inséré OK — type:', msgType);
-        // ── Auto-reply bot (uniquement pour les messages avec du texte) ──────
-        if (messageContent) {
-          await autoReply(client.id, phoneId, customerPhone, accessToken);
-        }
+      const { error: insertErr } = await supabase
+        .from('messages').upsert([insertPayload], { onConflict: 'wa_message_id' });
+
+      if (insertErr) console.error('Insert error:', insertErr.message);
+      else console.log('Inséré OK — type:', msgType);
+
+      // Auto-reply — déclenché dès qu'il y a du texte, même si le stockage a échoué
+      if (messageContent) {
+        await autoReply(client.id, phoneId, customerPhone, accessToken, messageContent);
       }
 
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
