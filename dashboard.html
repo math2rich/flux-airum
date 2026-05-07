@@ -2290,23 +2290,12 @@ function closeBotsModal() {
 
 function resetBotForm() {
   editingBotId = null;
-  document.getElementById('botBizName').value       = '';
-  document.getElementById('botSector').selectedIndex = 0;
-  document.getElementById('botTone').selectedIndex   = 0;
-  document.getElementById('botBizInfo').value       = '';
-  document.getElementById('botPhone').value         = '';
-  document.getElementById('botUrl').value           = '';
-  document.getElementById('botAddress').value       = '';
-  document.getElementById('botWhatsapp').value      = '';
-  document.getElementById('botSystemPrompt').value  = '';
-  const slugEl = document.getElementById('botSlug');
-  slugEl.value = '';
-  slugEl._manualEdit = false;
-  document.getElementById('botUrlDisplay').style.display  = 'none';
+  document.getElementById('botBizName').value      = '';
+  document.getElementById('botSystemPrompt').value = '';
   document.getElementById('botCancelEditBtn').style.display = 'none';
   document.getElementById('botSubmitBtn').disabled = false;
-  document.querySelector('#botSubmitBtn span').textContent = 'Créer le bot';
-  document.getElementById('botSectionTitle').textContent  = 'Créer un nouveau bot';
+  document.querySelector('#botSubmitBtn span').textContent = 'Enregistrer';
+  document.getElementById('botSectionTitle').textContent  = 'Nouveau bot';
 }
 
 async function editBot(id) {
@@ -2314,42 +2303,16 @@ async function editBot(id) {
   if (error || !bot) { showToast('Erreur chargement du bot', '❌'); return; }
 
   editingBotId = id;
-
-  document.getElementById('botBizName').value      = bot.biz_name    || '';
-  document.getElementById('botBizInfo').value      = bot.biz_info    || '';
-  document.getElementById('botPhone').value        = bot.cta_phone   || '';
-  document.getElementById('botUrl').value          = bot.cta_url     || '';
-  document.getElementById('botAddress').value      = bot.cta_address || '';
-  document.getElementById('botWhatsapp').value     = bot.cta_whatsapp || '';
+  document.getElementById('botBizName').value      = bot.biz_name      || '';
   document.getElementById('botSystemPrompt').value = bot.system_prompt || '';
-
-  // Secteur
-  const sectorSel = document.getElementById('botSector');
-  for (let i = 0; i < sectorSel.options.length; i++) {
-    if (sectorSel.options[i].value === bot.sector) { sectorSel.selectedIndex = i; break; }
-  }
-  // Ton
-  const toneSel = document.getElementById('botTone');
-  for (let i = 0; i < toneSel.options.length; i++) {
-    if (toneSel.options[i].value === bot.tone) { toneSel.selectedIndex = i; break; }
-  }
-
-  const slugEl = document.getElementById('botSlug');
-  slugEl.value = bot.slug || '';
-  slugEl._manualEdit = true;
-
-  document.getElementById('botUrlDisplay').style.display    = 'none';
   document.getElementById('botCancelEditBtn').style.display = 'inline-flex';
   document.getElementById('botSubmitBtn').disabled = false;
-  document.querySelector('#botSubmitBtn span').textContent  = 'Mettre à jour';
-  document.getElementById('botSectionTitle').textContent    = `Modifier — ${bot.biz_name}`;
-
+  document.querySelector('#botSubmitBtn span').textContent = 'Mettre à jour';
+  document.getElementById('botSectionTitle').textContent   = `Modifier — ${bot.biz_name}`;
   document.querySelector('.bots-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function cancelEditBot() {
-  resetBotForm();
-}
+function cancelEditBot() { resetBotForm(); }
 
 function generateSlug(name) {
   return (name || '')
@@ -2360,79 +2323,52 @@ function generateSlug(name) {
     .slice(0, 60);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const bizInput = document.getElementById('botBizName');
-  if (bizInput) {
-    bizInput.addEventListener('input', () => {
-      const slugEl = document.getElementById('botSlug');
-      if (!slugEl._manualEdit) {
-        slugEl.value = generateSlug(bizInput.value);
-      }
-    });
-  }
-  const slugEl = document.getElementById('botSlug');
-  if (slugEl) {
-    slugEl.addEventListener('input', () => { slugEl._manualEdit = !!slugEl.value; });
-  }
-});
+async function saveBot() {
+  const btn  = document.getElementById('botSubmitBtn');
+  const name = (document.getElementById('botBizName').value || '').trim();
+  const script = (document.getElementById('botSystemPrompt').value || '').trim();
 
-async function createBot() {
-  const btn    = document.getElementById('botSubmitBtn');
-  const slug   = (document.getElementById('botSlug').value || '').trim();
-  const name   = (document.getElementById('botBizName').value || '').trim();
-  const isEdit = !!editingBotId;
-
-  if (!name) { showToast('Nom du business requis', '⚠️'); return; }
-  if (!slug)  { showToast('Slug requis', '⚠️'); return; }
+  if (!name)   { showToast('Nom requis', '⚠️'); return; }
+  if (!script) { showToast('Script requis', '⚠️'); return; }
 
   btn.disabled = true;
-  btn.querySelector('span').textContent = isEdit ? 'Mise à jour…' : 'Création…';
+  btn.querySelector('span').textContent = editingBotId ? 'Mise à jour…' : 'Création…';
 
-  const fields = {
-    slug,
-    biz_name:      name,
-    sector:        document.getElementById('botSector').value,
-    tone:          document.getElementById('botTone').value,
-    biz_info:      (document.getElementById('botBizInfo').value || '').trim(),
-    cta_phone:     (document.getElementById('botPhone').value || '').trim() || null,
-    cta_url:       (document.getElementById('botUrl').value || '').trim() || null,
-    cta_address:   (document.getElementById('botAddress').value || '').trim() || null,
-    cta_whatsapp:  (document.getElementById('botWhatsapp').value || '').trim() || null,
-    system_prompt: (document.getElementById('botSystemPrompt').value || '').trim() || null,
-    updated_at:    new Date().toISOString(),
-  };
+  if (editingBotId) {
+    const { error } = await _sb.from('bots')
+      .update({ biz_name: name, system_prompt: script, updated_at: new Date().toISOString() })
+      .eq('id', editingBotId);
 
-  if (isEdit) {
-    const { error } = await _sb.from('bots').update(fields).eq('id', editingBotId);
     if (error) {
-      console.error('Bot update error:', error);
-      const msg = error.code === '23505' ? 'Ce slug est déjà utilisé' : 'Erreur mise à jour';
-      showToast(msg, '❌');
+      showToast('Erreur mise à jour', '❌');
       btn.disabled = false;
       btn.querySelector('span').textContent = 'Mettre à jour';
       return;
     }
     showToast('Bot mis à jour !', '✅');
     resetBotForm();
-    loadBots();
   } else {
-    const payload = { ...fields, client_id: currentClient?.id || null, active: true, created_at: new Date().toISOString() };
-    const { error } = await _sb.from('bots').insert(payload);
+    const slug = generateSlug(name) + '-' + Date.now().toString(36);
+    const { error } = await _sb.from('bots').insert({
+      slug,
+      biz_name:      name,
+      system_prompt: script,
+      client_id:     currentClient?.id || null,
+      active:        true,
+      created_at:    new Date().toISOString(),
+      updated_at:    new Date().toISOString(),
+    });
+
     if (error) {
-      console.error('Bot insert error:', error);
-      const msg = error.code === '23505' ? 'Ce slug est déjà utilisé' : 'Erreur lors de la création';
-      showToast(msg, '❌');
+      showToast('Erreur création', '❌');
       btn.disabled = false;
-      btn.querySelector('span').textContent = 'Créer le bot';
+      btn.querySelector('span').textContent = 'Enregistrer';
       return;
     }
     showToast('Bot créé !', '🤖');
-    const url = `${BOT_HOST}/bot/${slug}`;
-    document.getElementById('botUrlText').textContent = url;
-    document.getElementById('botUrlDisplay').style.display = 'flex';
-    btn.querySelector('span').textContent = '✅ Créé';
-    loadBots();
+    resetBotForm();
   }
+  loadBots();
 }
 
 async function loadBots() {
@@ -2455,14 +2391,13 @@ async function loadBots() {
   }
 
   const rows = data.map(bot => {
-    const url  = `${BOT_HOST}/bot/${escapeHTML(bot.slug)}`;
     const onCls = bot.active ? 'on' : '';
-    const hasScript = bot.system_prompt ? '📝 ' : '';
+    const preview = bot.system_prompt
+      ? escapeHTML(bot.system_prompt.slice(0, 60)) + (bot.system_prompt.length > 60 ? '…' : '')
+      : '<span style="color:var(--text-sub);font-style:italic;">pas de script</span>';
     return `<tr>
-      <td>${hasScript}${escapeHTML(bot.biz_name)}</td>
-      <td class="mono">${escapeHTML(bot.sector)}</td>
-      <td class="mono accent">${escapeHTML(bot.slug)}</td>
-      <td><a class="bots-url-link" href="${url}" target="_blank" rel="noopener">/bot/${escapeHTML(bot.slug)}</a></td>
+      <td style="font-weight:600;">${escapeHTML(bot.biz_name)}</td>
+      <td style="font-size:.72rem;color:var(--text-muted);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</td>
       <td style="text-align:center;">
         <button class="bots-toggle ${onCls}" onclick="toggleBot('${bot.id}',${bot.active})" title="${bot.active ? 'Actif' : 'Inactif'}"></button>
       </td>
@@ -2474,11 +2409,7 @@ async function loadBots() {
   }).join('');
 
   container.innerHTML = `<table class="bots-table">
-    <thead>
-      <tr>
-        <th>Nom</th><th>Secteur</th><th>Slug</th><th>URL</th><th>Actif</th><th></th>
-      </tr>
-    </thead>
+    <thead><tr><th>Nom</th><th>Script</th><th>Actif</th><th></th></tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
 }
@@ -2503,12 +2434,6 @@ async function deleteBot(id, name) {
   loadBots();
 }
 
-function copyBotUrl() {
-  const text = document.getElementById('botUrlText').textContent;
-  navigator.clipboard.writeText(text)
-    .then(() => showToast('URL copiée !', '📋'))
-    .catch(() => showToast('Copiez manuellement', '⚠️'));
-}
 </script>
 
 <!-- BOTS IA MODAL -->
@@ -2521,8 +2446,8 @@ function copyBotUrl() {
 
     <!-- CREATE / EDIT FORM -->
     <div class="bots-section">
-      <div class="bots-section-title" id="botSectionTitle">Créer un nouveau bot</div>
-      <div class="bots-form-grid">
+      <div class="bots-section-title" id="botSectionTitle">Nouveau bot</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
 
         <div class="bots-form-group">
           <label class="bots-label">Nom du business *</label>
@@ -2530,92 +2455,17 @@ function copyBotUrl() {
         </div>
 
         <div class="bots-form-group">
-          <label class="bots-label">Secteur</label>
-          <select id="botSector" class="bots-select">
-            <option>Dentiste</option>
-            <option>Médecin / Clinique</option>
-            <option>Restaurant / Café</option>
-            <option>Coiffeur / Barbier</option>
-            <option>Avocat / Notaire</option>
-            <option>Immobilier</option>
-            <option>Pharmacie</option>
-            <option>Coach / Fitness</option>
-            <option>Consultant</option>
-            <option>Spa / Esthétique</option>
-            <option>Vétérinaire</option>
-            <option>École / Formation</option>
-            <option>Autre</option>
-          </select>
+          <label class="bots-label">Script — instructions pour le bot *</label>
+          <textarea id="botSystemPrompt" class="bots-textarea" style="min-height:180px;font-size:.8rem;"
+            placeholder="Tu es l'assistant de Cabinet Martin, un cabinet dentaire.&#10;Réponds aux messages des clients en français, de manière chaleureuse et concise (2-3 phrases max).&#10;Horaires : lundi-vendredi 9h-18h.&#10;Pour prendre rendez-vous, appeler le 01 23 45 67 89.&#10;Ne te présente jamais comme une IA."></textarea>
         </div>
 
-        <div class="bots-form-group">
-          <label class="bots-label">Ton</label>
-          <select id="botTone" class="bots-select">
-            <option>Professionnel et rassurant</option>
-            <option>Chaleureux et bienveillant</option>
-            <option>Dynamique et enthousiaste</option>
-            <option>Sérieux et concis</option>
-            <option>Décontracté et convivial</option>
-          </select>
-        </div>
-
-        <div class="bots-form-group">
-          <label class="bots-label">Slug (URL) *</label>
-          <div class="bots-slug-row">
-            <span class="bots-slug-prefix">/bot/</span>
-            <input type="text" id="botSlug" class="bots-input" placeholder="cabinet-martin">
-          </div>
-        </div>
-
-        <div class="bots-form-group full">
-          <label class="bots-label">Infos business</label>
-          <textarea id="botBizInfo" class="bots-textarea" placeholder="Horaires, spécialités, équipe, tarifs…"></textarea>
-        </div>
-
-        <!-- CTA optionnels -->
-        <div class="bots-form-group">
-          <label class="bots-label">📞 Téléphone</label>
-          <input type="tel" id="botPhone" class="bots-input" placeholder="+33 6 00 00 00 00">
-        </div>
-
-        <div class="bots-form-group">
-          <label class="bots-label">📅 URL Rendez-vous</label>
-          <input type="url" id="botUrl" class="bots-input" placeholder="https://calendly.com/…">
-        </div>
-
-        <div class="bots-form-group">
-          <label class="bots-label">💬 WhatsApp</label>
-          <input type="tel" id="botWhatsapp" class="bots-input" placeholder="+33600000000">
-        </div>
-
-        <div class="bots-form-group">
-          <label class="bots-label">📍 Adresse</label>
-          <input type="text" id="botAddress" class="bots-input" placeholder="12 rue de la Paix, Paris">
-        </div>
-
-      </div>
-
-      <!-- Script / System prompt -->
-      <div class="bots-form-group full" style="margin-top:10px;">
-        <label class="bots-label" style="display:flex;align-items:center;justify-content:space-between;">
-          <span>📝 Script du bot</span>
-          <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-sub);font-size:.6rem;">Variables : {biz_name} {sector} {tone} {biz_info}</span>
-        </label>
-        <textarea id="botSystemPrompt" class="bots-textarea" style="min-height:120px;font-family:var(--font-mono);font-size:.72rem;"
-          placeholder="Tu es l'assistant de {biz_name}, un {sector}.&#10;Ton style : {tone}.&#10;Réponds en français en 2-3 phrases max.&#10;Infos : {biz_info}&#10;Ne te présente jamais comme une IA."></textarea>
-        <div style="font-size:.65rem;color:var(--text-muted);margin-top:4px;">Laisse vide pour utiliser le script généré automatiquement.</div>
-      </div>
-
-      <!-- URL after creation -->
-      <div class="bots-url-display" id="botUrlDisplay" style="display:none;">
-        <span class="bots-url-text" id="botUrlText"></span>
-        <button class="bots-copy-btn" onclick="copyBotUrl()">Copier</button>
       </div>
 
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
         <button id="botCancelEditBtn" onclick="cancelEditBot()" class="btn-ghost" style="display:none;padding:10px 18px;">Annuler</button>
-        <button id="botSubmitBtn" onclick="createBot()" class="btn-primary" style="width:auto;padding:10px 28px;">
-          <span>Créer le bot</span>
+        <button id="botSubmitBtn" onclick="saveBot()" class="btn-primary" style="width:auto;padding:10px 28px;">
+          <span>Enregistrer</span>
         </button>
       </div>
     </div>
