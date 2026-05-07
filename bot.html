@@ -478,35 +478,45 @@ function renderCTA() {
 async function callAPI(isWelcome) {
   const system = buildSystem(botConfig);
 
-  // Build messages for API: include full conversation
-  const apiMessages = conversation
-    .filter(m => m.role === 'user' || m.role === 'assistant')
-    .map(m => ({ role: m.role, content: m.content.replace(/\[SHOW_CTA\]\s*/g, '').trim() }));
-
-  // For welcome, inject a greeting so the bot opens naturally
-  if (isWelcome) {
-    apiMessages.push({ role: 'user', content: 'Bonjour' });
-  }
-
   isThinking = true;
   renderMessages();
 
   try {
+    // Construction de l'historique envoyé à l'API
+    let apiMessages = [];
+
+    if (isWelcome) {
+      // Premier appel : on simule le "Bonjour" déclencheur
+      apiMessages = [{ role: 'user', content: 'Bonjour' }];
+    } else {
+      // On préfixe toujours avec le Bonjour implicite
+      // pour que l'historique soit cohérent dès le début
+      apiMessages = [{ role: 'user', content: 'Bonjour' }];
+
+      // On ajoute tout l'historique réel (sans [SHOW_CTA])
+      conversation.forEach(m => {
+        apiMessages.push({
+          role: m.role,
+          content: m.content.replace(/\[SHOW_CTA\]\s*/g, '').trim()
+        });
+      });
+    }
+
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: apiMessages, system, isWelcome }),
+      body: JSON.stringify({ messages: apiMessages, system }),
     });
 
-    if (!res.ok) throw new Error('api_error');
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'api_error');
+    }
+
     const data = await res.json();
     const text = (data.text || '').trim();
 
     isThinking = false;
-
-    if (!isWelcome) {
-      // The last user message is already in conversation; add assistant reply
-    }
 
     if (text.includes('[SHOW_CTA]') && !ctaShown) {
       ctaShown = true;
@@ -514,8 +524,10 @@ async function callAPI(isWelcome) {
 
     conversation.push({ role: 'assistant', content: text });
     renderMessages();
-  } catch {
+
+  } catch (err) {
     isThinking = false;
+    console.error('callAPI error:', err.message);
     conversation.push({ role: 'assistant', content: 'Désolé, une erreur est survenue. Veuillez réessayer.' });
     renderMessages();
   }
