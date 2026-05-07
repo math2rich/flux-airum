@@ -95,9 +95,10 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   // Doit commencer par 'user'
   while (apiMessages.length && apiMessages[0].role === 'assistant') apiMessages.shift();
 
-  // Fallback si historique vide ou non disponible
+  // Toujours s'assurer que le message courant est présent en dernier
   if (!apiMessages.length) {
-    if (!currentMessage) { console.warn('[BOT] aucun message disponible'); return; }
+    apiMessages.push({ role: 'user', content: currentMessage });
+  } else if (apiMessages.at(-1)?.role !== 'user') {
     apiMessages.push({ role: 'user', content: currentMessage });
   }
   console.log('[BOT]', apiMessages.length, 'messages, dernier rôle:', apiMessages.at(-1)?.role);
@@ -127,6 +128,8 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   if (!replyText) { console.warn('[BOT] réponse vide'); return; }
 
   // 6. Envoi WhatsApp
+  if (!accessToken) { console.error('[BOT] access_token WhatsApp manquant dans clients'); return; }
+
   let replyWaId = null;
   try {
     const { data: wd } = await axios.post(
@@ -137,7 +140,8 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
     replyWaId = wd.messages?.[0]?.id ?? null;
     console.log('[BOT] envoyé OK — waId:', replyWaId);
   } catch (e) {
-    console.error('[BOT] WhatsApp send error:', e.response?.data || e.message);
+    const errDetail = e.response?.data || e.message;
+    console.error('[BOT] WhatsApp ERREUR:', JSON.stringify(errDetail));
     return;
   }
 
