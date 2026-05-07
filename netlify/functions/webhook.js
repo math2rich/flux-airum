@@ -161,8 +161,9 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
       customer_phone: customerPhone,
       direction:      'outbound',
       content:        replyText,
-      wa_message_id:  dedupeId,   // ID stable basé sur le message entrant
+      wa_message_id:  dedupeId,
       is_read:        false,
+      created_at:     new Date().toISOString(),
     }, {
       headers: {
         apikey:        process.env.SUPABASE_SERVICE_ROLE_KEY,
