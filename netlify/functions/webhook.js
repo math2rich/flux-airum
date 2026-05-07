@@ -101,7 +101,7 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
   } else if (apiMessages.at(-1)?.role !== 'user') {
     apiMessages.push({ role: 'user', content: currentMessage });
   }
-  console.log('[BOT]', apiMessages.length, 'messages, dernier rôle:', apiMessages.at(-1)?.role);
+  console.log('[BOT]', apiMessages.length, 'messages | historique:', JSON.stringify(apiMessages));
 
   // 4. System prompt
   const system = (bot.system_prompt || bot.biz_info || '').trim()
@@ -118,7 +118,9 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
       { model: 'claude-haiku-4-5-20251001', max_tokens: 350, system, messages: apiMessages },
       { headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' } }
     );
-    replyText = data.content?.[0]?.text?.trim();
+    replyText = (data.content?.[0]?.text || '')
+      .replace(/\[SHOW_CTA\]/gi, '')   // tag pour chat widget, inutile sur WhatsApp
+      .trim();
     console.log('[BOT] Anthropic OK:', replyText?.slice(0, 80));
   } catch (e) {
     console.error('[BOT] Anthropic error:', e.response?.data || e.message);
@@ -145,12 +147,17 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
     return;
   }
 
-  // 7. Stocker la réponse
-  await sbInsert('messages', {
-    client_id: clientId, customer_phone: customerPhone,
-    direction: 'outbound', content: replyText,
-    wa_message_id: replyWaId, is_read: false,
-  });
+  // 7. Stocker la réponse du bot
+  await sbUpsert('messages', {
+    client_id:      clientId,
+    customer_phone: customerPhone,
+    direction:      'outbound',
+    content:        replyText,
+    wa_message_id:  replyWaId || `bot-${Date.now()}`,
+    is_read:        false,
+    created_at:     new Date().toISOString(),
+  }, 'wa_message_id');
+  console.log('[BOT] réponse stockée en base');
 }
 
 // ── HANDLER ───────────────────────────────────────────────────────────────────
@@ -272,9 +279,14 @@ exports.handler = async (event) => {
 
     // Stocker le message
     await sbUpsert('messages', {
-      client_id: client.id, customer_phone: customerPhone,
-      content: messageContent, direction: 'inbound',
-      wa_message_id: message.id, media_type: mediaType, is_read: false,
+      client_id:      client.id,
+      customer_phone: customerPhone,
+      content:        messageContent,
+      direction:      'inbound',
+      wa_message_id:  message.id,
+      media_type:     mediaType,
+      is_read:        false,
+      created_at:     new Date().toISOString(),
     }, 'wa_message_id');
 
     // Auto-reply bot
