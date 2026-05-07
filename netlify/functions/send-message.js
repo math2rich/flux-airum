@@ -136,7 +136,6 @@ exports.handler = async (event) => {
       content:        isMedia ? '' : text,
       media_url:      isMedia ? text : null,
       media_type:     detectedMediaType,
-      quoted_text:    quotedText || null,
       wa_message_id:  waMessageId,
       is_read:        false
     });
