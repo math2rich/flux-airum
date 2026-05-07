@@ -58,15 +58,19 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 // ── AUTO-REPLY BOT ────────────────────────────────────────────────────────────
 async function autoReply(clientId, phoneId, customerPhone, accessToken) {
   try {
-    // 1. Fetch active bot linked to this client
-    const { data: bot } = await supabase
-      .from('bots')
-      .select('*')
-      .eq('client_id', clientId)
-      .eq('active', true)
-      .single();
+    // 1. Fetch active bot — par client_id d'abord, sinon le premier actif
+    let bot = null;
+    const { data: botByClient } = await supabase
+      .from('bots').select('*').eq('client_id', clientId).eq('active', true).single();
+    bot = botByClient;
 
-    if (!bot) return; // Pas de bot configuré pour ce client
+    if (!bot) {
+      const { data: anyBot } = await supabase
+        .from('bots').select('*').eq('active', true).single();
+      bot = anyBot;
+    }
+
+    if (!bot) { console.log('autoReply: aucun bot actif trouvé'); return; }
 
     // 2. Historique de la conversation (20 derniers messages avec ce contact)
     const { data: history } = await supabase
