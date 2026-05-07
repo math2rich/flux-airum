@@ -57,120 +57,104 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 
 // ── AUTO-REPLY BOT ────────────────────────────────────────────────────────────
 async function autoReply(clientId, phoneId, customerPhone, accessToken, currentMessage) {
+  console.log('[BOT] autoReply start — client:', clientId, 'phone:', customerPhone);
   try {
-    // 1. Fetch active bot — par client_id d'abord, sinon le premier actif
+    // 1. Chercher un bot actif
     let bot = null;
-    const { data: botByClient } = await supabase
+    const { data: b1, error: e1 } = await supabase
       .from('bots').select('*').eq('client_id', clientId).eq('active', true).single();
-    bot = botByClient;
-
-    if (!bot) {
-      const { data: anyBot } = await supabase
+    if (b1) { bot = b1; console.log('[BOT] bot trouvé via client_id:', bot.biz_name); }
+    else {
+      console.log('[BOT] pas de bot via client_id, fallback...', e1?.message);
+      const { data: b2, error: e2 } = await supabase
         .from('bots').select('*').eq('active', true).single();
-      bot = anyBot;
+      if (b2) { bot = b2; console.log('[BOT] bot trouvé (fallback):', bot.biz_name); }
+      else { console.log('[BOT] aucun bot actif:', e2?.message); return; }
     }
 
-    if (!bot) { console.log('autoReply: aucun bot actif trouvé'); return; }
-
-    // 2. Historique de la conversation (20 derniers messages avec ce contact)
-    const { data: history } = await supabase
+    // 2. Historique
+    const { data: history, error: hErr } = await supabase
       .from('messages')
-      .select('direction, content, created_at')
+      .select('direction, content')
       .eq('client_id', clientId)
       .eq('customer_phone', customerPhone)
       .not('content', 'is', null)
       .order('created_at', { ascending: true })
       .limit(20);
+    if (hErr) console.log('[BOT] historique error:', hErr.message);
+    console.log('[BOT] historique:', (history || []).length, 'messages');
 
-    // 3. Construire les messages pour l'API Anthropic (doit alterner user/assistant)
+    // 3. Construire les messages Anthropic
     const raw = (history || []).filter(m => m.content?.trim());
-
     const mapped = raw.map(m => ({
       role: m.direction === 'inbound' ? 'user' : 'assistant',
       content: m.content.trim(),
     }));
 
-    // Fusionner les messages consécutifs du même rôle
+    // Fusionner les consécutifs du même rôle
     const apiMessages = [];
     for (const msg of mapped) {
       const last = apiMessages[apiMessages.length - 1];
-      if (last && last.role === msg.role) {
-        last.content += '\n' + msg.content;
-      } else {
-        apiMessages.push({ ...msg });
-      }
+      if (last && last.role === msg.role) last.content += '\n' + msg.content;
+      else apiMessages.push({ ...msg });
     }
 
-    // Anthropic exige que le premier message soit 'user'
-    while (apiMessages.length > 0 && apiMessages[0].role === 'assistant') {
-      apiMessages.shift();
-    }
+    // Doit commencer par 'user'
+    while (apiMessages.length > 0 && apiMessages[0].role === 'assistant') apiMessages.shift();
 
-    // Si l'historique est vide (insert raté ou timing), utiliser le message courant
     if (apiMessages.length === 0) {
-      if (!currentMessage) { console.warn('autoReply: pas de message disponible'); return; }
+      if (!currentMessage) { console.warn('[BOT] pas de message disponible'); return; }
       apiMessages.push({ role: 'user', content: currentMessage });
     }
+    console.log('[BOT] apiMessages count:', apiMessages.length, '| last role:', apiMessages[apiMessages.length-1]?.role);
 
-    // 4. Système prompt — system_prompt en priorité, sinon biz_info, sinon défaut
+    // 4. System prompt
     const rawScript = (bot.system_prompt || bot.biz_info || '').trim();
-    const system = rawScript || `Tu es l'assistant virtuel de "${bot.biz_name}". Réponds en français de manière concise. Ne te présente jamais comme une IA.`;
+    const system = rawScript || `Tu es l'assistant de "${bot.biz_name}". Réponds en français de manière concise.`;
+    console.log('[BOT] system prompt length:', system.length);
 
-    // 5. Appel Anthropic
-    const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 350,
-        system,
-        messages: apiMessages,
-      }),
-    });
+    // 5. Appel Anthropic (via axios)
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+    if (!apiKey) { console.error('[BOT] ANTHROPIC_API_KEY manquant'); return; }
 
-    if (!anthropicRes.ok) {
-      console.error('Anthropic error:', anthropicRes.status, await anthropicRes.text());
+    let replyText;
+    try {
+      const { data: aiData } = await axios.post(
+        'https://api.anthropic.com/v1/messages',
+        { model: 'claude-haiku-4-5-20251001', max_tokens: 350, system, messages: apiMessages },
+        { headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' } }
+      );
+      replyText = aiData.content?.[0]?.text?.trim();
+      console.log('[BOT] Anthropic OK, réponse:', replyText?.slice(0, 80));
+    } catch (aiErr) {
+      console.error('[BOT] Anthropic error:', aiErr.response?.data || aiErr.message);
       return;
     }
 
-    const anthropicData = await anthropicRes.json();
-    const replyText = anthropicData.content?.[0]?.text?.trim();
-    if (!replyText) return;
+    if (!replyText) { console.warn('[BOT] réponse vide'); return; }
 
     // 6. Envoi WhatsApp
-    const waSendRes = await axios.post(
-      `https://graph.facebook.com/v21.0/${phoneId}/messages`,
-      {
-        messaging_product: 'whatsapp',
-        recipient_type: 'individual',
-        to: customerPhone,
-        type: 'text',
-        text: { body: replyText },
-      },
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
+    try {
+      const { data: waData } = await axios.post(
+        `https://graph.facebook.com/v21.0/${phoneId}/messages`,
+        { messaging_product: 'whatsapp', recipient_type: 'individual', to: customerPhone, type: 'text', text: { body: replyText } },
+        { headers: { Authorization: `Bearer ${accessToken}` } }
+      );
+      const replyWaId = waData.messages?.[0]?.id ?? null;
+      console.log('[BOT] WhatsApp envoyé OK:', replyWaId);
 
-    const replyWaId = waSendRes.data?.messages?.[0]?.id ?? null;
-
-    // 7. Stocker la réponse du bot en base
-    await supabase.from('messages').insert({
-      client_id:      clientId,
-      customer_phone: customerPhone,
-      direction:      'outbound',
-      content:        replyText,
-      wa_message_id:  replyWaId,
-      is_read:        false,
-    });
-
-    console.log('Auto-reply envoyé OK:', replyWaId);
+      // 7. Stocker la réponse
+      await supabase.from('messages').insert({
+        client_id: clientId, customer_phone: customerPhone,
+        direction: 'outbound', content: replyText,
+        wa_message_id: replyWaId, is_read: false,
+      });
+    } catch (waErr) {
+      console.error('[BOT] WhatsApp send error:', waErr.response?.data || waErr.message);
+    }
 
   } catch (err) {
-    // Ne jamais faire planter le webhook à cause du bot
-    console.error('autoReply error:', err.message);
+    console.error('[BOT] autoReply crash:', err.message);
   }
 }
 
