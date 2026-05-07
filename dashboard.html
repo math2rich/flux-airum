@@ -2349,6 +2349,7 @@ async function createBot() {
     cta_url:      (document.getElementById('botUrl').value || '').trim() || null,
     cta_address:  (document.getElementById('botAddress').value || '').trim() || null,
     cta_whatsapp: (document.getElementById('botWhatsapp').value || '').trim() || null,
+    client_id:    currentClient?.id || null,
     active:       true,
     created_at:   new Date().toISOString(),
     updated_at:   new Date().toISOString(),
