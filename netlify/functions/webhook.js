@@ -147,17 +147,27 @@ async function autoReply(clientId, phoneId, customerPhone, accessToken, currentM
     return;
   }
 
-  // 7. Stocker la réponse du bot
-  await sbUpsert('messages', {
-    client_id:      clientId,
-    customer_phone: customerPhone,
-    direction:      'outbound',
-    content:        replyText,
-    wa_message_id:  replyWaId || `bot-${Date.now()}`,
-    is_read:        false,
-    created_at:     new Date().toISOString(),
-  }, 'wa_message_id');
-  console.log('[BOT] réponse stockée en base');
+  // 7. Stocker la réponse du bot — INSERT simple, pas d'upsert
+  try {
+    await axios.post(`${process.env.SUPABASE_URL}/rest/v1/messages`, {
+      client_id:      clientId,
+      customer_phone: customerPhone,
+      direction:      'outbound',
+      content:        replyText,
+      wa_message_id:  replyWaId || `bot-${Date.now()}`,
+      is_read:        false,
+    }, {
+      headers: {
+        apikey:        process.env.SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer:        'return=minimal',
+      },
+    });
+    console.log('[BOT] réponse stockée en base ✓');
+  } catch (e) {
+    console.error('[BOT] erreur stockage réponse:', e.response?.data || e.message);
+  }
 }
 
 // ── HANDLER ───────────────────────────────────────────────────────────────────
