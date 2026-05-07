@@ -2352,15 +2352,15 @@ async function saveBot() {
 
   } else {
     const slug = generateSlug(name) + '-' + Date.now().toString(36);
-    // INSERT avec seulement les colonnes garanties
-    const { data: created, error } = await _sb.from('bots').insert({
+    // INSERT sans RETURNING — évite les conflits RLS SELECT
+    const { error } = await _sb.from('bots').insert({
       slug,
       biz_name:   name,
       biz_info:   script,
       active:     true,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
-    }).select('id').single();
+    });
 
     if (error) {
       showToast(error.message || 'Erreur création', '❌');
@@ -2368,13 +2368,12 @@ async function saveBot() {
       btn.querySelector('span').textContent = 'Enregistrer';
       return;
     }
-    // Tenter d'ajouter les colonnes optionnelles (silencieux si elles n'existent pas)
-    if (created?.id) {
-      await _sb.from('bots').update({
-        system_prompt: script,
-        client_id:     currentClient?.id || null,
-      }).eq('id', created.id);
-    }
+    // Tenter d'enrichir avec les colonnes optionnelles via le slug
+    await _sb.from('bots').update({
+      system_prompt: script,
+      client_id:     currentClient?.id || null,
+    }).eq('slug', slug);
+
     showToast('Bot créé !', '🤖');
     resetBotForm();
   }
