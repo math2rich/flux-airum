@@ -1,9 +1,11 @@
 const { createClient } = require('@supabase/supabase-js');
+const ws = require('ws');
 
 // Utilise la SERVICE_ROLE_KEY pour créer des users (jamais exposée côté client)
 const supabase = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  { realtime: { transport: ws } }
 );
 
 const ALLOWED_ORIGIN = process.env.SITE_URL || 'https://fluxairum.com';
