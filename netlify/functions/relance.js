@@ -2,7 +2,7 @@
 // Scheduled function — tourne 2x/jour : 9h et 18h (heure Paris)
 // Config dans netlify.toml :
 //   [functions."relance"]
-//   schedule = "0 7,16 * * *"   ← 9h et 18h Paris = 7h et 16h UTC
+//   schedule = "0 7,16 * * *"   ← 9h et 18h Paris = 7h et 16h UTC (heure d'été)
 
 const axios = require('axios');
 
@@ -38,66 +38,87 @@ async function sbUpdate(table, qs, payload) {
   }
 }
 
-// Détermine si on est le matin (9h) ou le soir (18h)
-function isMorning() {
-  const hour = new Date().getUTCHours();
-  return hour < 12; // avant midi UTC = run du matin
+// Heure Paris en tenant compte de l'heure d'été / hiver
+function getParisHour() {
+  const now = new Date();
+  const parisStr = now.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', hour12: false });
+  return parseInt(parisStr, 10);
 }
 
-// Génère le message de relance selon le contexte mémorisé
-function buildRelanceMessage(memory, bizName) {
-  const morning = isMorning();
-  const greeting = morning ? 'Bonsoir' : 'Bonjour';
+// Run du soir (16h UTC / 18h Paris) → relancer les contacts du matin
+// Run du matin (7h UTC / 9h Paris) → relancer les contacts du soir précédent
+function isSoirRun() {
+  const parisHour = getParisHour();
+  return parisHour >= 16; // 16h-23h Paris = run du soir
+}
 
-  // Si on a des infos sur le projet
+// Calcule la fenêtre de contacts à relancer selon le run
+function getContactWindow() {
+  const now = new Date();
+
+  // Offset Paris en minutes
+  const parisOffset = parseInt(
+    new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris', timeZoneName: 'short' })
+      .split('GMT')[1]?.split(':')[0] || '1',
+    10
+  ) * 60;
+
+  const soirRun = isSoirRun();
+
+  if (soirRun) {
+    // Run du soir → relancer contacts qui ont écrit ce matin (6h-12h Paris)
+    const todayParis = new Date(now.getTime());
+    const start = new Date(todayParis);
+    start.setHours(6 - (parisOffset / 60), 0, 0, 0);
+    const end = new Date(todayParis);
+    end.setHours(12 - (parisOffset / 60), 0, 0, 0);
+    return { start: start.toISOString(), end: end.toISOString(), label: 'soir → relance contacts matin' };
+  } else {
+    // Run du matin → relancer contacts qui ont écrit hier soir (18h-23h Paris)
+    const yesterday = new Date(now.getTime() - 86400000);
+    const start = new Date(yesterday);
+    start.setHours(18 - (parisOffset / 60), 0, 0, 0);
+    const end = new Date(yesterday);
+    end.setHours(23 - (parisOffset / 60), 59, 59, 999);
+    return { start: start.toISOString(), end: end.toISOString(), label: 'matin → relance contacts soir précédent' };
+  }
+}
+
+function buildRelanceMessage(memory, bizName) {
+  const soirRun = isSoirRun();
+  const greeting = soirRun ? 'Bonsoir' : 'Bonjour';
+
   if (memory.activite || memory.dimensions || memory.region) {
     const parts = [];
-    if (memory.activite) parts.push(memory.activite);
-    if (memory.dimensions) parts.push(`${memory.dimensions}`);
-    if (memory.region) parts.push(memory.region);
+    if (memory.activite)   parts.push(memory.activite);
+    if (memory.dimensions) parts.push(memory.dimensions);
+    if (memory.region)     parts.push(memory.region);
     const context = parts.join(', ');
 
     return `${greeting} ! 👋 Nous revenons vers vous concernant votre projet${context ? ` (${context})` : ''}. Notre équipe est disponible pour répondre à vos questions et préparer un devis personnalisé. N'hésitez pas à nous écrire !`;
   }
 
-  // Relance générique si pas d'infos
-  return `${greeting} ! 👋 Vous avez contacté ${bizName} ce${morning ? ' matin' : ' soir'}. Notre équipe est disponible pour répondre à vos questions. N'hésitez pas à nous écrire !`;
+  return `${greeting} ! 👋 Vous avez contacté ${bizName} aujourd'hui. Notre équipe est disponible pour répondre à vos questions. N'hésitez pas à nous écrire !`;
 }
 
 exports.handler = async () => {
   console.log('[RELANCE] start —', new Date().toISOString());
+  console.log('[RELANCE] heure Paris:', getParisHour() + 'h', '| run:', isSoirRun() ? 'soir' : 'matin');
 
-  const morning = isMorning();
-  console.log('[RELANCE] run:', morning ? 'soir (relance contacts matin)' : 'matin (relance contacts soir)');
+  const window = getContactWindow();
+  console.log('[RELANCE]', window.label);
+  console.log('[RELANCE] fenêtre:', window.start, '→', window.end);
 
-  // Fenêtre : contacts du matin si run du soir, contacts du soir si run du matin
-  // "matin" = entre 5h et 13h UTC | "soir" = entre 13h et 23h UTC
-  const now = new Date();
-  const todayUTC = now.toISOString().slice(0, 10); // YYYY-MM-DD
-
-  let windowStart, windowEnd;
-  if (morning) {
-    // Run du matin → relancer les contacts du soir précédent (13h-23h UTC hier)
-    const yesterday = new Date(now - 86400000).toISOString().slice(0, 10);
-    windowStart = `${yesterday}T13:00:00.000Z`;
-    windowEnd   = `${yesterday}T23:59:59.999Z`;
-  } else {
-    // Run du soir → relancer les contacts du matin (5h-13h UTC aujourd'hui)
-    windowStart = `${todayUTC}T05:00:00.000Z`;
-    windowEnd   = `${todayUTC}T13:00:00.000Z`;
-  }
-
-  console.log('[RELANCE] fenêtre:', windowStart, '→', windowEnd);
-
-  // Chercher les mémoires avec last_contact_at dans la fenêtre
-  // ET qui n'ont pas encore reçu de relance aujourd'hui
-  // ET dont le lead n'est pas encore converti
+  // Chercher les mémoires :
+  // - last_contact_at dans la fenêtre horaire
+  // - PAS encore relancé (relance_count = 0) ← UNE SEULE relance max
+  // - lead pas converti
   const memories = await sbGet(
     'conversation_memory',
-    `last_contact_at=gte.${windowStart}&last_contact_at=lte.${windowEnd}&lead_score=neq.converted&relance_count=lt.3&select=*`
+    `last_contact_at=gte.${window.start}&last_contact_at=lte.${window.end}&relance_count=eq.0&lead_score=neq.converted&select=*`
   );
 
-  console.log('[RELANCE]', memories.length, 'contacts à relancer');
+  console.log('[RELANCE]', memories.length, 'contacts éligibles');
 
   if (!memories.length) {
     console.log('[RELANCE] aucun contact à relancer');
@@ -108,17 +129,7 @@ exports.handler = async () => {
   let failed = 0;
 
   for (const memory of memories) {
-    // Vérifier qu'on n'a pas déjà relancé aujourd'hui
-    if (memory.relance_sent_at) {
-      const lastRelance = new Date(memory.relance_sent_at);
-      const todayStart  = new Date(`${todayUTC}T00:00:00.000Z`);
-      if (lastRelance >= todayStart) {
-        console.log('[RELANCE] skip — déjà relancé aujourd\'hui:', memory.customer_phone);
-        continue;
-      }
-    }
-
-    // Récupérer le client pour avoir access_token et phone_number_id
+    // Récupérer le client
     const clients = await sbGet(
       'clients',
       `id=eq.${memory.client_id}&select=id,access_token,phone_number_id,business_name&limit=1`
@@ -130,11 +141,11 @@ exports.handler = async () => {
     const client = clients[0];
 
     if (!client.access_token || !client.phone_number_id) {
-      console.warn('[RELANCE] access_token ou phone_number_id manquant pour client:', client.id);
+      console.warn('[RELANCE] tokens manquants pour client:', client.id);
       continue;
     }
 
-    // Récupérer le bot actif pour le nom du business
+    // Nom du bot/business
     const bots = await sbGet('bots', `client_id=eq.${client.id}&active=eq.true&limit=1`);
     const bizName = bots[0]?.biz_name || client.business_name || 'notre équipe';
 
@@ -158,22 +169,22 @@ exports.handler = async () => {
         }
       );
 
-      // Mettre à jour la mémoire
+      // Marquer comme relancé — relance_count passe à 1, ne repassera plus jamais par eq.0
       await sbUpdate(
         'conversation_memory',
         `client_id=eq.${memory.client_id}&customer_phone=eq.${encodeURIComponent(memory.customer_phone)}`,
         {
           relance_sent_at: new Date().toISOString(),
-          relance_count:   (memory.relance_count || 0) + 1,
+          relance_count:   1,
           updated_at:      new Date().toISOString(),
         }
       );
 
-      console.log('[RELANCE] envoyé →', memory.customer_phone, '|', message.slice(0, 60));
+      console.log('[RELANCE] ✓ envoyé →', memory.customer_phone, '|', message.slice(0, 60));
       sent++;
 
     } catch (e) {
-      console.error('[RELANCE] erreur envoi →', memory.customer_phone, e.response?.data || e.message);
+      console.error('[RELANCE] ✗ erreur →', memory.customer_phone, e.response?.data || e.message);
       failed++;
     }
   }
