@@ -13,7 +13,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
-<style>:root{--bg:#030303;--surface:#0a0a0a;--text:#fff;--text-muted:#999;--accent:#25D366;--border:#222;--font-display:'Syncopate',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-body:'Inter',sans-serif;--nav-h:68px;}*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.8;overflow-x:hidden;}.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.25;pointer-events:none;}.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);background:rgba(3,3,3,.97);height:var(--nav-h);}.nav-inner{max-width:800px;margin:0 auto;display:flex;justify-content:space-between;height:100%;align-items:center;padding:0 24px;}.logo{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:-1px;}.logo span{color:var(--accent);}.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:10px 20px;text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-block;border-radius:4px;font-size:.78rem;letter-spacing:1px;transition:all .25s;border:1px solid var(--accent);}.btn:hover{background:#fff;border-color:#fff;}article{max-width:740px;margin:0 auto;padding:calc(var(--nav-h) + 48px) 24px 80px;}article h1{font-family:var(--font-display);font-size:clamp(1.4rem,4vw,2.4rem);line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:16px;letter-spacing:-1px;}.article-meta{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);margin-bottom:40px;display:flex;gap:16px;flex-wrap:wrap;}article h2{font-family:var(--font-display);font-size:clamp(1rem,2.5vw,1.5rem);text-transform:uppercase;color:#fff;margin:48px 0 16px;letter-spacing:-.5px;}article h3{font-family:var(--font-mono);font-size:1rem;color:var(--accent);margin:32px 0 12px;}article p{color:var(--text-muted);font-size:1.05rem;line-height:1.85;margin-bottom:20px;text-align:left;max-width:none;}article p strong{color:#ddd;}article blockquote{background:rgba(37,211,102,.04);border-left:3px solid var(--accent);padding:18px 24px;border-radius:0 6px 6px 0;margin:28px 0;}article blockquote p{color:#ccc;font-style:italic;margin:0;}article ul{color:var(--text-muted);font-size:1rem;margin:0 0 20px 24px;line-height:1.85;}article li{margin-bottom:8px;}article li strong{color:#ddd;}.msg-example{background:#0b141a;border:1px solid #1a2530;border-radius:12px;padding:16px;margin:20px 0;}.msg-bubble{background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 14px;max-width:88%;}.msg-bubble p{font-size:.85rem;color:#e9edef;margin:0;line-height:1.55;}.msg-label{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:block;}.cta-box{background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,rgba(37,211,102,.02) 100%);border:1px solid rgba(37,211,102,.3);border-radius:10px;padding:32px;text-align:center;margin:48px 0;}.cta-box h3{font-family:var(--font-display);font-size:1.2rem;color:#fff;text-transform:uppercase;margin-bottom:12px;}.cta-box p{text-align:center;margin-bottom:20px;}footer{padding:40px 0;background:#000;border-top:1px solid var(--border);text-align:center;}footer p{font-size:.78rem;color:#444;margin:0;}@media(max-width:768px){article{padding:calc(var(--nav-h) + 28px) 16px 48px;}article h1{font-size:clamp(1.1rem,6vw,1.6rem)!important;}}</style>
+<style>:root{--bg:#0c0c0e;--surface:#161618;--text:#f5f5f7;--text-muted:#a8a8ad;--accent:#25D366;--border:#2a2a2e;--font-display:'Syncopate',sans-serif;--font-mono:'Inter',sans-serif;--font-body:'Inter',sans-serif;--nav-h:68px;}*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.8;overflow-x:hidden;}.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.08;pointer-events:none;}.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);background:rgba(3,3,3,.97);height:var(--nav-h);}.nav-inner{max-width:800px;margin:0 auto;display:flex;justify-content:space-between;height:100%;align-items:center;padding:0 24px;}.logo{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:-1px;}.logo span{color:var(--accent);}.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:10px 20px;text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-block;border-radius:8px;font-size:.78rem;letter-spacing:1px;transition:all .25s;border:1px solid var(--accent);}.btn:hover{background:#fff;border-color:#fff;}article{max-width:740px;margin:0 auto;padding:calc(var(--nav-h) + 48px) 24px 80px;}article h1{font-family:var(--font-display);font-size:clamp(1.4rem,4vw,2.4rem);line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:16px;letter-spacing:-1px;}.article-meta{font-family:var(--font-body);font-size:.72rem;color:var(--accent);margin-bottom:40px;display:flex;gap:16px;flex-wrap:wrap;}article h2{font-family:var(--font-display);font-size:clamp(1rem,2.5vw,1.5rem);text-transform:uppercase;color:#fff;margin:48px 0 16px;letter-spacing:-.5px;}article h3{font-family:var(--font-body);font-size:1rem;color:var(--accent);margin:32px 0 12px;}article p{color:var(--text-muted);font-size:1.05rem;line-height:1.85;margin-bottom:20px;text-align:left;max-width:none;}article p strong{color:#ddd;}article blockquote{background:rgba(37,211,102,.04);border-left:3px solid var(--accent);padding:18px 24px;border-radius:0 6px 6px 0;margin:28px 0;}article blockquote p{color:#ccc;font-style:italic;margin:0;}article ul{color:var(--text-muted);font-size:1rem;margin:0 0 20px 24px;line-height:1.85;}article li{margin-bottom:8px;}article li strong{color:#ddd;}.msg-example{background:#0b141a;border:1px solid #1a2530;border-radius:12px;padding:16px;margin:20px 0;}.msg-bubble{background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 14px;max-width:88%;}.msg-bubble p{font-size:.85rem;color:#e9edef;margin:0;line-height:1.55;}.msg-label{font-family:var(--font-body);font-size:.65rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:block;}.cta-box{background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,rgba(37,211,102,.02) 100%);border:1px solid rgba(37,211,102,.3);border-radius:10px;padding:32px;text-align:center;margin:48px 0;}.cta-box h3{font-family:var(--font-display);font-size:1.2rem;color:#fff;text-transform:uppercase;margin-bottom:12px;}.cta-box p{text-align:center;margin-bottom:20px;}footer{padding:40px 0;background:#000;border-top:1px solid var(--border);text-align:center;}footer p{font-size:.78rem;color:#444;margin:0;}@media(max-width:768px){article{padding:calc(var(--nav-h) + 28px) 16px 48px;}article h1{font-size:clamp(1.1rem,6vw,1.6rem)!important;}}
+/* === RESPONSIVE HELPER (unifié 2026) === */
+html,body{overflow-x:hidden;max-width:100vw;}
+img,iframe,video{max-width:100%;height:auto;}
+table{max-width:100%;display:block;overflow-x:auto;}
+pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
+@media(max-width:1024px){
+  .container,.nav-inner{padding-left:24px!important;padding-right:24px!important;}
+  .grid-3,.grid-2,.testi-grid{grid-template-columns:repeat(2,1fr)!important;gap:1.2rem!important;}
+  .plans-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .contact-split,.enterprise-inner,.roi-grid,.split,.story-grid,.about-grid,.value-grid{grid-template-columns:1fr!important;gap:24px!important;}
+  .footer-top{grid-template-columns:repeat(3,1fr)!important;gap:24px!important;}
+}
+@media(max-width:768px){
+  .container,.nav-inner{padding-left:16px!important;padding-right:16px!important;}
+  .section{padding:48px 0!important;}
+  .grid-3,.grid-2,.testi-grid,.plans-grid,.contact-split,.enterprise-inner,.roi-grid,.faq-list,.split,.story-grid,.about-grid,.value-grid,.cards-grid{grid-template-columns:1fr!important;gap:14px!important;}
+  .nav-link-item{display:none!important;}
+  .lang-switch,.nav-cta{font-size:.7rem!important;padding:6px 10px!important;}
+  .logo{font-size:.92rem!important;}
+  .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
+  h1{font-size:clamp(1.1rem,6vw,1.7rem)!important;letter-spacing:-.5px!important;line-height:1.2!important;}
+  h2{font-size:clamp(1rem,5vw,1.4rem)!important;line-height:1.25!important;}
+  h3{font-size:clamp(.95rem,4.5vw,1.15rem)!important;}
+  p{font-size:.95rem!important;}
+  .btn{font-size:.78rem!important;padding:11px 18px!important;letter-spacing:.5px!important;}
+  .btn-full,.btn-block{width:100%!important;text-align:center!important;}
+  .hero-buttons,.btn-wrapper,.btn-row{flex-direction:column!important;align-items:stretch!important;width:100%!important;}
+  .hero-buttons .btn,.btn-wrapper .btn,.btn-row .btn{width:100%!important;text-align:center!important;}
+  article{padding:calc(var(--nav-h) + 28px) 16px 48px!important;max-width:100%!important;}
+  article h1{font-size:clamp(1.15rem,6vw,1.7rem)!important;}
+  article h2{font-size:clamp(1rem,5vw,1.35rem)!important;margin:32px 0 14px!important;}
+  article h3{font-size:clamp(.95rem,4.5vw,1.1rem)!important;}
+  article p,article ul,article ol{font-size:.97rem!important;line-height:1.75!important;}
+  article ul,article ol{margin-left:18px!important;}
+  article blockquote{padding:14px 18px!important;margin:22px 0!important;}
+  .cta-box{padding:22px 16px!important;margin:36px 0!important;}
+  .cta-box h3{font-size:1.05rem!important;}
+  .card-dark,.card,.plan-card{padding:1.6rem 1.2rem!important;}
+  .plan-name{font-size:1.15rem!important;}
+  .plan-price{font-size:1.85rem!important;}
+  .clean-form,.contact-form,.form-card{padding:20px 14px!important;}
+  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding-left:16px!important;padding-right:16px!important;}
+  .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-left:16px!important;padding-right:16px!important;}
+  .commit-banner{flex-direction:column!important;text-align:center!important;gap:6px!important;}
+  .scroll-arrow{display:none!important;}
+  .currency-toggle{margin:0 auto 14px!important;}
+  .modal-content{width:94%!important;padding:22px 16px!important;}
+}
+@media(max-width:480px){
+  .container,.nav-inner{padding-left:12px!important;padding-right:12px!important;}
+  .section{padding:36px 0!important;}
+  .logo{font-size:.82rem!important;}
+  h1{font-size:clamp(1rem,7vw,1.4rem)!important;}
+  h2{font-size:clamp(.95rem,5.5vw,1.2rem)!important;}
+  .btn{font-size:.74rem!important;padding:11px 16px!important;}
+  .footer-top{grid-template-columns:1fr!important;}
+  article{padding:calc(var(--nav-h) + 22px) 12px 36px!important;}
+  article h1{font-size:clamp(1.05rem,6.5vw,1.5rem)!important;}
+  .cta-box{padding:18px 14px!important;margin:28px 0!important;}
+  .plan-card{padding:18px 14px!important;}
+  .plan-price{font-size:1.65rem!important;}
+}
+/* === FIN RESPONSIVE HELPER === */
+</style>
 </head>
 <body>
 <div class="bg-grid"></div>
@@ -34,9 +98,9 @@
 
 <p>Le résultat : votre planning est soit vide (hiver), soit saturé (mars-juin), avec des trous imprévisibles entre les deux. Et des dizaines de clients passés qui auraient pu remplir ces trous ne le font pas — simplement parce que personne ne les a relancés.</p>
 
-<h2>Les 4 séquences qui changent tout</h2>
+<h2>Les 4 campagnes qui changent tout</h2>
 
-<h3>Séquence 1 : Le suivi post-chantier (J+1)</h3>
+<h3>Campagne 1 : Le suivi post-chantier (J+1)</h3>
 
 <p>Le lendemain du chantier, le client reçoit un message WhatsApp automatique. Deux objectifs : récolter un avis Google (essentiel pour le SEO local) et poser les bases de la relation future.</p>
 
@@ -49,7 +113,7 @@
 
 <p>Ce message a un taux de réponse de 30 à 45% chez nos clients paysagistes. Il génère en moyenne 15 à 25 avis Google par mois pour un paysagiste faisant 60 à 80 chantiers/mois.</p>
 
-<h3>Séquence 2 : La relance devis dormant (J+7 à J+14)</h3>
+<h3>Campagne 2 : La relance devis dormant (J+7 à J+14)</h3>
 
 <p>40% des devis paysagisme envoyés n'obtiennent jamais de suite. Pas parce que le client refuse — parce qu'il repousse. Un message WhatsApp à J+7 rappelle que le devis existe et crée un sentiment d'urgence naturel.</p>
 
@@ -62,9 +126,9 @@
 
 <p>Résultat moyen : <strong>25 à 35% des devis dormants sont relancés avec succès</strong>. Sur 100 devis sans suite, vous en récupérez 25 à 35 qui auraient été perdus sans ce simple message.</p>
 
-<h3>Séquence 3 : La relance saisonnière (M+8 à M+12)</h3>
+<h3>Campagne 3 : La relance saisonnière (M+8 à M+12)</h3>
 
-<p>C'est la séquence la plus rentable pour les paysagistes. À la fin de l'hiver (février-mars), chaque client de l'année précédente reçoit un message proposant de planifier les travaux de printemps. Le timing est crucial : assez tôt pour réserver un créneau, assez tard pour que le printemps soit dans l'esprit du client.</p>
+<p>C'est la campagne la plus rentable pour les paysagistes. À la fin de l'hiver (février-mars), chaque client de l'année précédente reçoit un message proposant de planifier les travaux de printemps. Le timing est crucial : assez tôt pour réserver un créneau, assez tard pour que le printemps soit dans l'esprit du client.</p>
 
 <div class="msg-example">
 <span class="msg-label">MARS · Relance printemps</span>
@@ -73,9 +137,9 @@
 </div>
 </div>
 
-<p>Taux de réactivation moyen sur cette séquence : <strong>18 à 24%</strong>. C'est la plus haute de toutes les séquences paysagisme, parce que le timing est parfait et le besoin est réel.</p>
+<p>Taux de réactivation moyen sur cette campagne : <strong>18 à 24%</strong>. C'est la plus haute de toutes les campagnes paysagisme, parce que le timing est parfait et le besoin est réel.</p>
 
-<h3>Séquence 4 : La conversion chantier → entretien (M+6)</h3>
+<h3>Campagne 4 : La conversion chantier → entretien (M+6)</h3>
 
 <p>Six mois après un chantier de création (terrasse, clôture, plantation), le client reçoit une proposition d'entretien régulier. C'est le moment où le jardin créé commence à avoir besoin de soin.</p>
 
@@ -86,7 +150,7 @@
 </div>
 </div>
 
-<p>C'est cette séquence qui transforme un paysagiste en entreprise à revenus récurrents. En moyenne, <strong>1 client sur 5 signe un contrat annuel</strong> via ce message. Sur 100 chantiers/an, c'est 20 contrats d'entretien récurrents.</p>
+<p>C'est cette campagne qui transforme un paysagiste en entreprise à revenus récurrents. En moyenne, <strong>1 client sur 5 signe un contrat annuel</strong> via ce message. Sur 100 chantiers/an, c'est 20 contrats d'entretien récurrents.</p>
 
 <h2>L'impact sur votre business</h2>
 
