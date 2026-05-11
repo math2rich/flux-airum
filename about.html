@@ -31,6 +31,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
     <style>
 :root {
+    --nav-h: 72px;
     --bg:#0c0c0e; --surface:#161618; --text:#f5f5f7; --text-muted:#a8a8ad;
     --accent: #25D366; --accent-glow: rgba(37,211,102,0.15); --border:#2a2a2e;
     --font-display: 'Syncopate', sans-serif;
@@ -61,7 +62,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 /* HERO */
 .about-hero { padding: 120px 0 72px; border-bottom: 1px solid var(--border); }
 .about-hero-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: center; }
-.about-avatar { width: 100%; aspect-ratio: 1; max-width: 340px; background: linear-gradient(145deg, #0f1f14 0%, #030303 60%); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.about-avatar { width: 100%; aspect-ratio: 1; max-width: 340px; background: linear-gradient(145deg, #0f1f14 0%, #0c0c0e 60%); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
 .about-avatar::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(37,211,102,0.08) 0%, transparent 60%); }
 .avatar-initials { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); color: var(--accent); opacity: 0.9; position: relative; z-index: 1; }
 .avatar-wrap { position: relative; }
@@ -194,8 +195,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
 }
 @media(max-width:480px){
-  .container{padding:0 11px!important;}
-  .nav-inner{padding:0 10px!important;}
+  .container{padding:0 16px!important;}
+  .nav-inner{padding:0 14px!important;}
   .nav-right .btn{padding:6px 10px;font-size:.64rem;}
   h1,.about-hero h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
   h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
@@ -207,8 +208,25 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .social-links{gap:6px;}
   .social-link{font-size:.62rem;padding:5px 8px;}
   .about-cta .btn{width:100%;text-align:center;padding:14px 20px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
-  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
+  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
+}
+/* HAMBURGER */
+.hamburger-about{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:1px solid #222;border-radius:4px;padding:7px;flex-shrink:0;transition:border-color .2s;}
+.hamburger-about:hover{border-color:#25D366;}
+.hamburger-about span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:all .25s ease;}
+.hamburger-about.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger-about.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger-about.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav-about{position:fixed;top:72px;left:0;width:100%;background:rgba(3,3,3,.98);border-bottom:1px solid #222;z-index:998;padding:0 20px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(12px);overflow:hidden;max-height:0;opacity:0;transition:max-height .32s ease,opacity .2s ease,padding .32s ease;pointer-events:none;}
+.mobile-nav-about.open{max-height:320px;opacity:1;pointer-events:all;padding:16px 20px;}
+.mobile-nav-about a{font-family:'Inter',sans-serif;font-size:.78rem;color:#888;text-decoration:none;padding:13px 16px;border:1px solid #222;border-radius:4px;transition:.2s;text-transform:uppercase;letter-spacing:1px;display:block;text-align:center;}
+.mobile-nav-about a:hover,.mobile-nav-about button:hover{color:#25D366;border-color:#25D366;}
+.mobile-nav-about .btn{width:100%;text-align:center;font-size:.8rem;padding:13px 16px;color:#000;}
+.mobile-nav-about .m-lang-btn{font-family:'Inter',sans-serif;font-size:.78rem;color:#fff;padding:13px 16px;border:1px solid #222;border-radius:4px;background:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:.2s;text-align:center;width:100%;}
+@media(max-width:768px){
+  .hamburger-about{display:flex;}
+  .nav-right{display:none!important;}
 }
 
 /* === RESPONSIVE HELPER (unifié 2026) === */
@@ -289,8 +307,17 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
             <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'Inter',sans-serif;font-size:0.72rem;cursor:pointer;border-radius:4px;transition:0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
             <a href="index.html#contact" class="btn" style="font-size:0.72rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
         </div>
+        <button class="hamburger-about" id="hamburger-about" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
     </div>
 </nav>
+<div class="mobile-nav-about" id="mobile-nav-about" aria-hidden="true">
+    <a href="blog.html" data-fr="BLOG" data-en="BLOG">BLOG</a>
+    <a href="index.html#pricing" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
+    <button class="m-lang-btn" id="lang-btn-about-mobile">FR / EN</button>
+    <a href="index.html#contact" class="btn" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
+</div>
 
 <main>
 <!-- HERO -->
@@ -398,7 +425,7 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
                 <div class="story-block reveal" id="mission">
                     <span class="story-year" data-fr="MISSION · AUJOURD'HUI" data-en="MISSION · TODAY">MISSION · AUJOURD'HUI</span>
                     <h2 data-fr="Aider 100 PME à ne plus jamais laisser un client dormant." data-en="Help 100 SMEs never let a client go dormant again.">Aider 100 PME à ne plus jamais laisser un client dormant.</h2>
-                    <p data-fr="Fluxairum n'est pas une agence de marketing généraliste. C'est un système spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong>" data-en="Fluxairum isn't a generalist marketing agency. It's a specialized system built around a single obsession: <strong>bringing back clients who have already said yes to you.</strong>">Fluxairum n'est pas une agence de marketing généraliste. C'est un système spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong></p>
+                    <p data-fr="Fluxairum n'est pas une agence de marketing généraliste. C'est une solution spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong>" data-en="Fluxairum isn't a generalist marketing agency. It's a specialized solution built around a single obsession: <strong>bringing back clients who have already said yes to you.</strong>">Fluxairum n'est pas une agence de marketing généraliste. C'est une solution spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong></p>
                     <p data-fr="Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong>" data-en="My promise is simple: <strong>if you entrust me with your client base, I prove that money is sleeping in it — or your second month is free.</strong>">Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong></p>
                 </div>
             </div>
@@ -457,7 +484,7 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
   <div class="footer-top">
     <div class="footer-brand reveal">
       <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p data-fr="Système de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation system for SMEs.">Système de rétention client et d'automatisation WhatsApp pour les PME.</p>
+      <p data-fr="Solution de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation solution for SMEs.">Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
       <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
     </div>
     <div class="reveal">
@@ -489,7 +516,9 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
       <span class="footer-title" data-fr="DISPONIBILITÉ" data-en="AVAILABILITY">DISPONIBILITÉ</span>
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
       </div>
       <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;" data-fr="Heures de bureau : 9h–19h (heure locale)" data-en="Business hours: 9am–7pm (local time)">Heures de bureau : 9h–19h (heure locale)</p>
     </div>
@@ -504,7 +533,7 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
-        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : 06 49 45 45 32</p>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : +33 6 49 45 45 32</p>
         <h4>2. Hébergement</h4>
         <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
         <h4>3. Propriété intellectuelle</h4>
@@ -536,17 +565,45 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 // ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
 let currentLang='fr';
 const langBtn=document.getElementById('lang-btn');
-if(langBtn){langBtn.addEventListener('click',()=>{
-  currentLang=currentLang==='fr'?'en':'fr';
-  langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-  document.querySelectorAll('[data-fr]').forEach(el=>{
-    const val=el.getAttribute('data-'+currentLang);
-    if(val) el.innerHTML=val;
-  });
-});}
+const langBtnMobile=document.getElementById('lang-btn-about-mobile');
+function applyLangAbout(){
+  document.documentElement.lang=currentLang==='fr'?'fr':'en';
+  document.querySelectorAll('[data-fr]').forEach(el=>{const val=el.getAttribute('data-'+currentLang);if(val)el.innerHTML=val;});
+  if(langBtn) langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+  if(langBtnMobile) langBtnMobile.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+}
+if(langBtn) langBtn.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
+if(langBtnMobile) langBtnMobile.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
+
+// ─── HAMBURGER ABOUT ─────────────────────────────────────────────────────────
+const hambAbout=document.getElementById('hamburger-about');
+const mnavAbout=document.getElementById('mobile-nav-about');
+function closeMnavAbout(){if(hambAbout)hambAbout.classList.remove('open');if(mnavAbout)mnavAbout.classList.remove('open');}
+if(hambAbout&&mnavAbout){
+  hambAbout.addEventListener('click',()=>{const o=mnavAbout.classList.toggle('open');hambAbout.classList.toggle('open',o);});
+  mnavAbout.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMnavAbout));
+  document.addEventListener('click',e=>{if(!hambAbout.contains(e.target)&&!mnavAbout.contains(e.target))closeMnavAbout();});
+}
 
 // ─── WORLD CLOCKS ────────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
+function updateClocks(){
+  const now=new Date();
+  const zones=[
+    {id:'clock-fr',tz:'Europe/Paris'},
+    {id:'clock-au',tz:'Australia/Sydney'},
+    {id:'clock-ch',tz:'Europe/Zurich'},
+    {id:'clock-ae',tz:'Asia/Dubai'}
+  ];
+  zones.forEach(({id,tz})=>{
+    try{
+      const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));
+      const el=document.getElementById(id);if(!el)return;
+      const h=d.getHours(),m=d.getMinutes();
+      el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+      el.classList.toggle('active-hours',h>=9&&h<19);
+    }catch(e){}
+  });
+}
 updateClocks();setInterval(updateClocks,30000);
 
 // ─── MODALS ──────────────────────────────────────────────────────────────────

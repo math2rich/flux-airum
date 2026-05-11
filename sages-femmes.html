@@ -60,6 +60,10 @@ p{color:var(--text-muted);font-size:1rem;max-width:660px;margin:0 auto 22px;text
 .back-link{font-family:var(--font-body);font-size:.7rem;color:#555;text-decoration:none;transition:.2s;}.back-link:hover{color:var(--accent);}
 footer{padding:40px 0;background:#000;border-top:1px solid var(--border);text-align:center;}
 footer p{font-size:.78rem;color:#444;margin:0;}
+/* ─── FOOTER ─── */
+.footer-top{max-width:1180px;margin:0 auto 48px;padding:0 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;text-align:left;}.footer-brand p{color:#888;font-size:.85rem;margin-top:10px;max-width:240px;text-align:left;}.footer-title{color:#fff;font-family:var(--font-body);font-size:.8rem;margin-bottom:14px;display:block;font-weight:700;}.footer-links{list-style:none;padding:0;margin:0;}.footer-links li{margin-bottom:8px;}.footer-links a{color:#999;text-decoration:none;font-size:.85rem;transition:.3s;}.footer-links a:hover{color:var(--accent);}.footer-bottom{border-top:1px solid #111;padding-top:22px;max-width:1180px;margin:0 auto;padding-left:36px;padding-right:36px;display:flex;justify-content:space-between;align-items:center;}.footer-bottom p{margin:0;color:#444;font-size:.75rem;}.world-clocks{display:flex;gap:14px;flex-wrap:wrap;}.clock-item{display:flex;flex-direction:column;gap:2px;}.clock-country{font-family:var(--font-body);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}.clock-time{font-family:var(--font-body);font-size:.82rem;color:#666;font-weight:700;}.clock-time.active-hours{color:var(--accent);}
+/* ─── MODALS ─── */
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:all .3s;}.modal-overlay.active{opacity:1;visibility:visible;}.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;max-width:560px;max-height:80vh;overflow-y:auto;padding:30px;position:relative;transform:translateY(20px);transition:all .3s;}.modal-overlay.active .modal-content{transform:translateY(0);}.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}.modal-close:hover{color:var(--accent);}.modal-body h3{font-family:var(--font-display);font-size:.95rem;color:var(--accent);margin-bottom:14px;}.modal-body h4{font-size:.88rem;color:#fff;margin:14px 0 6px;}.modal-body p{color:#aaa;font-size:.84rem;text-align:left;margin-bottom:8px;}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 
@@ -95,21 +99,21 @@ footer p{font-size:.78rem;color:#444;margin:0;}
   .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
 }
 @media(max-width:480px){
-  .container{padding:0 11px!important;}
-  .nav-inner{padding:0 10px!important;}
+  .container{padding:0 16px!important;}
+  .nav-inner{padding:0 14px!important;}
   .navbar{height:58px;}
   h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
   h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .section{padding:36px 0;}
+  .section{padding:40px 0;}
   .hero{padding:calc(var(--nav-h) + 28px) 0 40px!important;}
   .stat-big{font-size:1.8rem;}
   .stats-row{grid-template-columns:1fr 1fr!important;}
   .season-grid{grid-template-columns:1fr!important;}
   .timeline-item{grid-template-columns:1fr!important;gap:4px;}
   .timeline-day{display:inline-block;margin-bottom:4px;}
-  .clean-form{padding:16px 12px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
-  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
+  .clean-form{padding:18px 16px;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
+  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
 }
 
 /* === RESPONSIVE HELPER (unifié 2026) === */
@@ -309,10 +313,53 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
 </section>
 
 <footer>
-  <div class="container">
-    <a href="index.html" class="logo" style="display:inline-block;margin-bottom:12px;">FLUX<span>AIRUM</span></a>
-    <p>© 2026 Fluxairum Automation · <a href="index.html" style="color:var(--accent);text-decoration:none;" data-fr="Retour à l'accueil" data-en="Back to home">Retour à l'accueil</a></p>
+  <div class="footer-top">
+    <div class="footer-brand reveal">
+      <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
+      <p>Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
+      <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
+    </div>
+    <div class="reveal">
+      <span class="footer-title">LÉGAL</span>
+      <ul class="footer-links">
+        <li><a href="#" onclick="openModal('modal-legales');return false;">Mentions Légales</a></li>
+        <li><a href="#" onclick="openModal('modal-rgpd');return false;">Confidentialité</a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="footer-title">CONTACT</span>
+      <ul class="footer-links">
+        <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
+        <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener">Avis Google</a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="footer-title">RESSOURCES</span>
+      <ul class="footer-links">
+        <li><a href="blog.html">Blog &amp; Ressources</a></li>
+        <li><a href="index.html#pricing">Nos plans</a></li>
+        <li><a href="benchmarks.html">Benchmarks</a></li>
+        <li><a href="about.html">À propos</a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="footer-title">DISPONIBILITÉ</span>
+      <div class="world-clocks">
+        <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+      </div>
+      <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;">Heures de bureau : 9h–19h (heure locale)</p>
+    </div>
   </div>
+  <div class="footer-bottom reveal">
+    <p>FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+  </div>
+  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button><div class="modal-body"><h3>MENTIONS LÉGALES</h3><h4>Éditeur</h4><p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. contact@fluxairum.com · +33 6 49 45 45 32</p><h4>Hébergement</h4><p>Netlify, Inc., San Francisco, CA, États-Unis.</p></div></div></div>
+  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button><div class="modal-body"><h3>POLITIQUE DE CONFIDENTIALITÉ</h3><h4>Collecte</h4><p>Les données du formulaire sont utilisées uniquement pour la gestion commerciale. Jamais revendues.</p><h4>Vos droits</h4><p>Accès, rectification, suppression : contact@fluxairum.com</p></div></div></div>
 </footer>
 <script>
 const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1});
@@ -329,7 +376,7 @@ document.getElementById('lang-btn').addEventListener('click',function(){
 });
 
 // ─── WORLD CLOCKS ─────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
+function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
 updateClocks();setInterval(updateClocks,30000);
 // ─── MODALS ───────────────────────────────────────────────────────────────
 function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}

@@ -173,19 +173,19 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
 }
 @media(max-width:480px){
-  .container{padding:0 11px!important;}
-  .nav-inner{padding:0 10px!important;}
-  .section{padding:36px 0;}
+  .container{padding:0 16px!important;}
+  .nav-inner{padding:0 14px!important;}
+  .section{padding:40px 0;}
   h1{font-size:clamp(.9rem,6vw,1.2rem)!important;}
   h2{font-size:clamp(.88rem,5.5vw,1.05rem)!important;}
   .stats-bar{grid-template-columns:1fr!important;}
   .stat-num{font-size:1.8rem;}
   .sector-table th,.sector-table td{padding:8px 8px;font-size:.76rem;}
   .rate-bar{display:none;}
-  .compare-card{padding:18px 14px;}
-  .cta-band{padding:18px 14px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
-  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
+  .compare-card{padding:18px 16px;}
+  .cta-band{padding:18px 16px;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
+  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
   .meta-badge{font-size:.6rem;padding:4px 7px;}
 }
 
@@ -480,7 +480,7 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
   <div class="footer-top">
     <div class="footer-brand reveal">
       <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p>Client retention and WhatsApp automation system for SMEs. FR & AU.</p>
+      <p>Client retention and WhatsApp automation solution for SMEs. FR & AU.</p>
       <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
     </div>
     <div class="reveal"><span class="footer-title">LEGAL</span><ul class="footer-links"><li><a href="#" onclick="openModal('modal-legal');return false;">Legal Notice</a></li><li><a href="#" onclick="openModal('modal-privacy');return false;">Privacy Policy</a></li></ul></div>
@@ -491,6 +491,8 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
         <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australia</span><span class="clock-time" id="clock-au">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Switzerland</span><span class="clock-time" id="clock-ch">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubai</span><span class="clock-time" id="clock-ae">--:--</span></div>
       </div>
     </div>
   </div>
@@ -503,7 +505,7 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
 <script>
 const revObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
+function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
 updateClocks();setInterval(updateClocks,30000);
 function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
 function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
