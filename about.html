@@ -31,11 +31,10 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
     <style>
 :root {
-    --nav-h: 72px;
-    --bg: #030303; --surface: #0a0a0a; --text: #ffffff; --text-muted: #999;
-    --accent: #25D366; --accent-glow: rgba(37,211,102,0.15); --border: #222;
+    --bg:#0c0c0e; --surface:#161618; --text:#f5f5f7; --text-muted:#a8a8ad;
+    --accent: #25D366; --accent-glow: rgba(37,211,102,0.15); --border:#2a2a2e;
     --font-display: 'Syncopate', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-mono: 'Inter',sans-serif;
     --font-body: 'Inter', sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -52,7 +51,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: #fff; text-decoration: none; letter-spacing: -1px; }
 .logo span { color: var(--accent); }
 .nav-right { display: flex; align-items: center; gap: 10px; }
-.btn { font-family: var(--font-body); background: var(--accent); color: #000; padding: 10px 20px; text-transform: uppercase; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; border-radius: 4px; border: 1px solid var(--accent); font-size: 0.78rem; letter-spacing: 1px; transition: all 0.25s ease; white-space: nowrap; }
+.btn { font-family: var(--font-body); background: var(--accent); color: #000; padding: 10px 20px; text-transform: uppercase; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; border-radius:8px; border: 1px solid var(--accent); font-size: 0.78rem; letter-spacing: 1px; transition: all 0.25s ease; white-space: nowrap; }
 .btn:hover { background: #fff; border-color: #fff; }
 .btn-ghost { background: transparent; border-color: #444; color: #fff; }
 .btn-ghost:hover { background: #fff; color: #000; border-color: #fff; }
@@ -67,41 +66,41 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .avatar-initials { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); color: var(--accent); opacity: 0.9; position: relative; z-index: 1; }
 .avatar-wrap { position: relative; }
 .about-avatar-badge { position: absolute; bottom: -16px; right: -16px; background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 16px; }
-.badge-label { font-family: var(--font-mono); font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
+.badge-label { font-family: var(--font-body); font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
 .badge-value { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); }
-.section-subtitle { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; font-weight: 700; }
+.section-subtitle { font-family: var(--font-body); font-size: 0.82rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; font-weight: 700; }
 .about-intro h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.8rem); line-height: 1.1; text-transform: uppercase; color: #fff; margin-bottom: 8px; letter-spacing: -1px; }
-.about-intro .role { font-family: var(--font-mono); font-size: 0.88rem; color: var(--accent); margin-bottom: 24px; display: block; }
+.about-intro .role { font-family: var(--font-body); font-size: 0.88rem; color: var(--accent); margin-bottom: 24px; display: block; }
 .about-intro p { color: var(--text-muted); font-size: 1rem; line-height: 1.75; margin-bottom: 18px; text-align: left; }
 .about-intro p strong { color: #ddd; }
 
 /* SOCIAL */
 .social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.social-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.7rem; color: #888; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; text-decoration: none; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+.social-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 0.7rem; color: #888; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; text-decoration: none; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; }
 .social-link:hover { color: var(--accent); border-color: var(--accent); }
 
 /* STATS */
 .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 56px 0; border-bottom: 1px solid var(--border); }
 .stat-item { text-align: center; }
 .stat-num { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.6rem); color: var(--accent); line-height: 1; }
-.stat-label { font-family: var(--font-mono); font-size: 0.68rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; display: block; }
+.stat-label { font-family: var(--font-body); font-size: 0.68rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; display: block; }
 
 /* STORY */
 .story-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
 .story-grid { display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start; }
 .story-nav { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 4px; }
-.story-nav-label { font-family: var(--font-mono); font-size: 0.62rem; color: #333; text-transform: uppercase; letter-spacing: 2px; padding: 8px 16px; display: block; }
-.story-nav-item { font-family: var(--font-mono); font-size: 0.7rem; color: #444; text-transform: uppercase; letter-spacing: 1px; padding: 10px 16px; border-left: 2px solid transparent; transition: 0.2s; cursor: pointer; text-decoration: none; }
+.story-nav-label { font-family: var(--font-body); font-size: 0.62rem; color: #333; text-transform: uppercase; letter-spacing: 2px; padding: 8px 16px; display: block; }
+.story-nav-item { font-family: var(--font-body); font-size: 0.7rem; color: #444; text-transform: uppercase; letter-spacing: 1px; padding: 10px 16px; border-left: 2px solid transparent; transition: 0.2s; cursor: pointer; text-decoration: none; }
 .story-nav-item:hover, .story-nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(37,211,102,0.04); }
 .story-block { margin-bottom: 56px; padding-bottom: 56px; border-bottom: 1px solid #111; }
 .story-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.story-year { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.story-year { font-family: var(--font-body); font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; display: block; }
 .story-block h2 { font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.6rem); color: #fff; text-transform: uppercase; margin-bottom: 14px; line-height: 1.2; }
 .story-block p { color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 14px; }
 .story-block p strong { color: #ccc; }
 .pull-quote { background: rgba(37,211,102,0.04); border-left: 3px solid var(--accent); padding: 20px 24px; margin: 20px 0; border-radius: 0 6px 6px 0; }
 .pull-quote p { color: #ccc; font-size: 1rem; font-style: italic; margin: 0; line-height: 1.7; }
-.pull-quote cite { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-top: 10px; display: block; }
+.pull-quote cite { font-family: var(--font-body); font-size: 0.7rem; color: var(--accent); margin-top: 10px; display: block; }
 
 /* VALUES */
 .values-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
@@ -109,7 +108,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .value-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px 24px; transition: border-color 0.25s; }
 .value-card:hover { border-color: rgba(37,211,102,0.3); }
 .value-num { font-family: var(--font-display); font-size: 2.2rem; color: rgba(37,211,102,0.15); line-height: 1; margin-bottom: 14px; }
-.value-title { font-family: var(--font-mono); font-size: 0.82rem; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.value-title { font-family: var(--font-body); font-size: 0.82rem; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
 .value-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; text-align: left; margin: 0; }
 
 /* CTA */
@@ -119,7 +118,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .founder-card { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 32px; padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); max-width: 380px; margin-left: auto; margin-right: auto; }
 .founder-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg,#25D366 0%,#1aa854 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; color: #000; font-weight: 700; flex-shrink: 0; }
 .founder-info { text-align: left; }
-.founder-name { font-family: var(--font-mono); font-size: 0.88rem; color: #fff; font-weight: 700; }
+.founder-name { font-family: var(--font-body); font-size: 0.88rem; color: #fff; font-weight: 700; }
 .founder-status { font-size: 0.78rem; color: var(--accent); margin-top: 2px; }
 .founder-wa { margin-left: auto; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3); border-radius: 8px; transition: 0.2s; flex-shrink: 0; text-decoration: none; }
 .founder-wa:hover { background: rgba(37,211,102,0.2); }
@@ -129,19 +128,19 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 .footer-top{max-width:1200px;margin:0 auto 48px;padding:0 24px;
   display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;text-align:left;}
-.footer-brand p{color:#555;font-size:.85rem;margin-top:12px;max-width:240px;text-align:left;}
-.footer-title{color:#fff;font-family:var(--font-mono);font-size:.8rem;margin-bottom:16px;display:block;font-weight:700;}
+.footer-brand p{color:#888;font-size:.85rem;margin-top:12px;max-width:240px;text-align:left;}
+.footer-title{color:#fff;font-family:var(--font-body);font-size:.8rem;margin-bottom:16px;display:block;font-weight:700;}
 .footer-links{list-style:none;padding:0;margin:0;}
 .footer-links li{margin-bottom:9px;}
-.footer-links a{color:#666;text-decoration:none;font-size:.85rem;transition:.3s;}
+.footer-links a{color:#999;text-decoration:none;font-size:.85rem;transition:.3s;}
 .footer-links a:hover{color:var(--accent);}
 .footer-bottom{border-top:1px solid #111;padding-top:24px;max-width:1200px;
   margin:0 auto;padding-left:24px;padding-right:24px;display:flex;justify-content:space-between;align-items:center;}
 .footer-bottom p{margin:0;color:#444;font-size:.75rem;text-align:left;}
 .world-clocks{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
 .clock-item{display:flex;flex-direction:column;gap:2px;}
-.clock-country{font-family:var(--font-mono);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}
-.clock-time{font-family:var(--font-mono);font-size:.85rem;color:#666;font-weight:700;transition:color .3s;}
+.clock-country{font-family:var(--font-body);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}
+.clock-time{font-family:var(--font-body);font-size:.85rem;color:#666;font-weight:700;transition:color .3s;}
 .clock-time.active-hours{color:var(--accent);}
 .modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);
   backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;
@@ -195,8 +194,8 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
 }
 @media(max-width:480px){
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
+  .container{padding:0 11px!important;}
+  .nav-inner{padding:0 10px!important;}
   .nav-right .btn{padding:6px 10px;font-size:.64rem;}
   h1,.about-hero h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
   h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
@@ -208,26 +207,73 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   .social-links{gap:6px;}
   .social-link{font-size:.62rem;padding:5px 8px;}
   .about-cta .btn{width:100%;text-align:center;padding:14px 20px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
-  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
+  .footer-top{grid-template-columns:1fr!important;padding:0 11px!important;}
+  .footer-bottom{padding-left:11px!important;padding-right:11px!important;}
 }
-/* HAMBURGER */
-.hamburger-about{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:1px solid #222;border-radius:4px;padding:7px;flex-shrink:0;transition:border-color .2s;}
-.hamburger-about:hover{border-color:#25D366;}
-.hamburger-about span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:all .25s ease;}
-.hamburger-about.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger-about.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.hamburger-about.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-nav-about{position:fixed;top:72px;left:0;width:100%;background:rgba(3,3,3,.98);border-bottom:1px solid #222;z-index:998;padding:0 20px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(12px);overflow:hidden;max-height:0;opacity:0;transition:max-height .32s ease,opacity .2s ease,padding .32s ease;pointer-events:none;}
-.mobile-nav-about.open{max-height:320px;opacity:1;pointer-events:all;padding:16px 20px;}
-.mobile-nav-about a{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#888;text-decoration:none;padding:13px 16px;border:1px solid #222;border-radius:4px;transition:.2s;text-transform:uppercase;letter-spacing:1px;display:block;text-align:center;}
-.mobile-nav-about a:hover,.mobile-nav-about button:hover{color:#25D366;border-color:#25D366;}
-.mobile-nav-about .btn{width:100%;text-align:center;font-size:.8rem;padding:13px 16px;color:#000;}
-.mobile-nav-about .m-lang-btn{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#fff;padding:13px 16px;border:1px solid #222;border-radius:4px;background:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:.2s;text-align:center;width:100%;}
+
+/* === RESPONSIVE HELPER (unifié 2026) === */
+html,body{overflow-x:hidden;max-width:100vw;}
+img,iframe,video{max-width:100%;height:auto;}
+table{max-width:100%;display:block;overflow-x:auto;}
+pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
+@media(max-width:1024px){
+  .container,.nav-inner{padding-left:24px!important;padding-right:24px!important;}
+  .grid-3,.grid-2,.testi-grid{grid-template-columns:repeat(2,1fr)!important;gap:1.2rem!important;}
+  .plans-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .contact-split,.enterprise-inner,.roi-grid,.split,.story-grid,.about-grid,.value-grid{grid-template-columns:1fr!important;gap:24px!important;}
+  .footer-top{grid-template-columns:repeat(3,1fr)!important;gap:24px!important;}
+}
 @media(max-width:768px){
-  .hamburger-about{display:flex;}
-  .nav-right{display:none!important;}
+  .container,.nav-inner{padding-left:16px!important;padding-right:16px!important;}
+  .section{padding:48px 0!important;}
+  .grid-3,.grid-2,.testi-grid,.plans-grid,.contact-split,.enterprise-inner,.roi-grid,.faq-list,.split,.story-grid,.about-grid,.value-grid,.cards-grid{grid-template-columns:1fr!important;gap:14px!important;}
+  .nav-link-item{display:none!important;}
+  .lang-switch,.nav-cta{font-size:.7rem!important;padding:6px 10px!important;}
+  .logo{font-size:.92rem!important;}
+  .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
+  h1{font-size:clamp(1.1rem,6vw,1.7rem)!important;letter-spacing:-.5px!important;line-height:1.2!important;}
+  h2{font-size:clamp(1rem,5vw,1.4rem)!important;line-height:1.25!important;}
+  h3{font-size:clamp(.95rem,4.5vw,1.15rem)!important;}
+  p{font-size:.95rem!important;}
+  .btn{font-size:.78rem!important;padding:11px 18px!important;letter-spacing:.5px!important;}
+  .btn-full,.btn-block{width:100%!important;text-align:center!important;}
+  .hero-buttons,.btn-wrapper,.btn-row{flex-direction:column!important;align-items:stretch!important;width:100%!important;}
+  .hero-buttons .btn,.btn-wrapper .btn,.btn-row .btn{width:100%!important;text-align:center!important;}
+  article{padding:calc(var(--nav-h) + 28px) 16px 48px!important;max-width:100%!important;}
+  article h1{font-size:clamp(1.15rem,6vw,1.7rem)!important;}
+  article h2{font-size:clamp(1rem,5vw,1.35rem)!important;margin:32px 0 14px!important;}
+  article h3{font-size:clamp(.95rem,4.5vw,1.1rem)!important;}
+  article p,article ul,article ol{font-size:.97rem!important;line-height:1.75!important;}
+  article ul,article ol{margin-left:18px!important;}
+  article blockquote{padding:14px 18px!important;margin:22px 0!important;}
+  .cta-box{padding:22px 16px!important;margin:36px 0!important;}
+  .cta-box h3{font-size:1.05rem!important;}
+  .card-dark,.card,.plan-card{padding:1.6rem 1.2rem!important;}
+  .plan-name{font-size:1.15rem!important;}
+  .plan-price{font-size:1.85rem!important;}
+  .clean-form,.contact-form,.form-card{padding:20px 14px!important;}
+  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding-left:16px!important;padding-right:16px!important;}
+  .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-left:16px!important;padding-right:16px!important;}
+  .commit-banner{flex-direction:column!important;text-align:center!important;gap:6px!important;}
+  .scroll-arrow{display:none!important;}
+  .currency-toggle{margin:0 auto 14px!important;}
+  .modal-content{width:94%!important;padding:22px 16px!important;}
 }
+@media(max-width:480px){
+  .container,.nav-inner{padding-left:12px!important;padding-right:12px!important;}
+  .section{padding:36px 0!important;}
+  .logo{font-size:.82rem!important;}
+  h1{font-size:clamp(1rem,7vw,1.4rem)!important;}
+  h2{font-size:clamp(.95rem,5.5vw,1.2rem)!important;}
+  .btn{font-size:.74rem!important;padding:11px 16px!important;}
+  .footer-top{grid-template-columns:1fr!important;}
+  article{padding:calc(var(--nav-h) + 22px) 12px 36px!important;}
+  article h1{font-size:clamp(1.05rem,6.5vw,1.5rem)!important;}
+  .cta-box{padding:18px 14px!important;margin:28px 0!important;}
+  .plan-card{padding:18px 14px!important;}
+  .plan-price{font-size:1.65rem!important;}
+}
+/* === FIN RESPONSIVE HELPER === */
 </style>
 </head>
 <body>
@@ -238,22 +284,13 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
     <div class="nav-inner">
         <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
         <div class="nav-right">
-            <a href="blog.html" style="font-family:var(--font-mono);font-size:0.72rem;color:#888;text-decoration:none;padding:6px 10px;border:1px solid #222;border-radius:4px;transition:0.2s;" onmouseover="this.style.color='#25D366';this.style.borderColor='#25D366'" onmouseout="this.style.color='#888';this.style.borderColor='#222'" data-fr="BLOG" data-en="BLOG">BLOG</a>
+            <a href="blog.html" style="font-family:var(--font-body);font-size:0.72rem;color:#888;text-decoration:none;padding:6px 10px;border:1px solid #222;border-radius:4px;transition:0.2s;" onmouseover="this.style.color='#25D366';this.style.borderColor='#25D366'" onmouseout="this.style.color='#888';this.style.borderColor='#222'" data-fr="BLOG" data-en="BLOG">BLOG</a>
             <a href="index.html#pricing" class="btn btn-ghost" style="font-size:0.72rem;padding:8px 12px;" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
-            <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;cursor:pointer;border-radius:4px;transition:0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
+            <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'Inter',sans-serif;font-size:0.72rem;cursor:pointer;border-radius:4px;transition:0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
             <a href="index.html#contact" class="btn" style="font-size:0.72rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
         </div>
-        <button class="hamburger-about" id="hamburger-about" aria-label="Menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
     </div>
 </nav>
-<div class="mobile-nav-about" id="mobile-nav-about" aria-hidden="true">
-    <a href="blog.html" data-fr="BLOG" data-en="BLOG">BLOG</a>
-    <a href="index.html#pricing" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
-    <button class="m-lang-btn" id="lang-btn-about-mobile">FR / EN</button>
-    <a href="index.html#contact" class="btn" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
-</div>
 
 <main>
 <!-- HERO -->
@@ -270,7 +307,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
                 </div>
             </div>
             <div class="about-intro reveal">
-                <span class="section-subtitle" data-fr="// À PROPOS" data-en="// ABOUT">// À PROPOS</span>
+                <span class="section-subtitle" data-fr="À PROPOS" data-en="ABOUT">À PROPOS</span>
                 <h1>Mathys<br>Dumillier</h1>
                 <span class="role" data-fr="Fondateur — Fluxairum Automation" data-en="Founder — Fluxairum Automation">Fondateur — Fluxairum Automation</span>
                 <p data-fr="Je ne suis pas un marketeur. Je suis quelqu'un qui a regardé des centaines de PME perdre de l'argent de manière <strong>silencieuse et évitable</strong> — non pas parce qu'elles avaient un mauvais service, mais parce qu'elles avaient oublié de rester en contact avec leurs clients." data-en="I'm not a marketer. I'm someone who watched hundreds of SMEs lose money <strong>silently and avoidably</strong> — not because their service was bad, but because they forgot to stay in touch with their clients.">Je ne suis pas un marketeur. Je suis quelqu'un qui a regardé des centaines de PME perdre de l'argent de manière <strong>silencieuse et évitable</strong> — non pas parce qu'elles avaient un mauvais service, mais parce qu'elles avaient oublié de rester en contact avec leurs clients.</p>
@@ -331,7 +368,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
             </nav>
             <div class="story-content">
                 <div class="story-block reveal" id="origine">
-                    <span class="story-year" data-fr="// ORIGINE · 2024" data-en="// ORIGIN · 2024">// ORIGINE · 2024</span>
+                    <span class="story-year" data-fr="ORIGINE · 2024" data-en="ORIGIN · 2024">ORIGINE · 2024</span>
                     <h2 data-fr="Tout a commencé avec une question simple." data-en="It all started with one simple question.">Tout a commencé avec une question simple.</h2>
                     <p data-fr="En 2024, en observant les résultats de plusieurs entreprises locales — un garage, un cabinet d'ostéopathie, un institut de beauté — je me suis posé une question qui semblait évidente mais que personne ne posait vraiment : <strong>pourquoi ces clients, clairement satisfaits, ne revenaient-ils pas ?</strong>" data-en="In 2024, watching the results of several local businesses — a garage, an osteopathy practice, a beauty salon — I asked myself a question that seemed obvious but nobody was really asking: <strong>why weren't these clearly satisfied clients coming back?</strong>">En 2024, en observant les résultats de plusieurs entreprises locales — un garage, un cabinet d'ostéopathie, un institut de beauté — je me suis posé une question qui semblait évidente mais que personne ne posait vraiment : <strong>pourquoi ces clients, clairement satisfaits, ne revenaient-ils pas ?</strong></p>
                     <p data-fr="La réponse n'était pas l'insatisfaction. Elle n'était pas le prix. Elle était quelque chose de beaucoup plus banal et beaucoup plus réparable : <strong>l'oubli.</strong>" data-en="The answer wasn't dissatisfaction. It wasn't price. It was something far more ordinary and far more fixable: <strong>forgetting.</strong>">La réponse n'était pas l'insatisfaction. Elle n'était pas le prix. Elle était quelque chose de beaucoup plus banal et beaucoup plus réparable : <strong>l'oubli.</strong></p>
@@ -342,16 +379,16 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
                 </div>
 
                 <div class="story-block reveal" id="constat">
-                    <span class="story-year" data-fr="// CONSTAT · 2025" data-en="// INSIGHT · 2025">// CONSTAT · 2025</span>
+                    <span class="story-year" data-fr="CONSTAT · 2025" data-en="INSIGHT · 2025">CONSTAT · 2025</span>
                     <h2 data-fr="70% de chiffre d'affaires dormait dans des bases inutilisées." data-en="70% of revenue was sleeping in unused databases.">70% de chiffre d'affaires dormait dans des bases inutilisées.</h2>
                     <p data-fr="En travaillant avec des dizaines de TPE et PME, le même pattern se répétait systématiquement. Des centaines, parfois des milliers de contacts dans un logiciel métier — <strong>et zéro système de relance structuré.</strong>" data-en="Working with dozens of small businesses, the same pattern repeated itself. Hundreds, sometimes thousands of contacts in a business tool — <strong>and zero structured follow-up system.</strong>">En travaillant avec des dizaines de TPE et PME, le même pattern se répétait systématiquement. Des centaines, parfois des milliers de contacts dans un logiciel métier — <strong>et zéro système de relance structuré.</strong></p>
                     <p data-fr="Le coût de cette inaction ? En moyenne, <strong>entre 20 000€ et 150 000€ de chiffre d'affaires récupérable par an</strong>, dormant dans des bases jamais exploitées." data-en="The cost of this inaction? On average, <strong>between €20,000 and €150,000 in recoverable revenue per year</strong>, sleeping in unused databases.">Le coût de cette inaction ? En moyenne, <strong>entre 20 000€ et 150 000€ de chiffre d'affaires récupérable par an</strong>, dormant dans des bases jamais exploitées.</p>
                 </div>
 
                 <div class="story-block reveal" id="solution">
-                    <span class="story-year" data-fr="// LA SOLUTION · 2026" data-en="// THE SOLUTION · 2026">// LA SOLUTION · 2026</span>
+                    <span class="story-year" data-fr="LA SOLUTION · 2026" data-en="THE SOLUTION · 2026">LA SOLUTION · 2026</span>
                     <h2 data-fr="WhatsApp + Automatisation + Conformité = Fluxairum." data-en="WhatsApp + Automation + Compliance = Fluxairum.">WhatsApp + Automatisation + Conformité = Fluxairum.</h2>
-                    <p data-fr="J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'automatisation réelle</strong> — séquences déclenchées au bon moment sans intervention quotidienne. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté." data-en="I spent several months testing, refining, and validating an approach combining three rarely combined elements: <strong>1. WhatsApp</strong> — 98% open rate, personal and direct. <strong>2. Real automation</strong> — sequences triggered at the right moment without daily intervention. <strong>3. GDPR compliance</strong> — every send is based on documented consent.">J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'automatisation réelle</strong> — séquences déclenchées au bon moment sans intervention quotidienne. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté.</p>
+                    <p data-fr="J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'automatisation réelle</strong> — campagnes déclenchées au bon moment sans intervention quotidienne. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté." data-en="I spent several months testing, refining, and validating an approach combining three rarely combined elements: <strong>1. WhatsApp</strong> — 98% open rate, personal and direct. <strong>2. Real automation</strong> — campaigns triggered at the right moment without daily intervention. <strong>3. GDPR compliance</strong> — every send is based on documented consent.">J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'automatisation réelle</strong> — campagnes déclenchées au bon moment sans intervention quotidienne. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté.</p>
                     <div class="pull-quote">
                         <p data-fr="\"Je voulais créer quelque chose que je pourrais moi-même recommander à un ami chef d'entreprise sans aucune réserve. Un système qui fonctionne, qui est légal, et qui respecte les clients.\"" data-en="\"I wanted to build something I could recommend to a business-owner friend without any reservation. A system that works, is legal, and respects clients.\"">"Je voulais créer quelque chose que je pourrais moi-même recommander à un ami chef d'entreprise sans aucune réserve. Un système qui fonctionne, qui est légal, et qui respecte les clients."</p>
                         <cite>— Mathys Dumillier</cite>
@@ -359,9 +396,9 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
                 </div>
 
                 <div class="story-block reveal" id="mission">
-                    <span class="story-year" data-fr="// MISSION · AUJOURD'HUI" data-en="// MISSION · TODAY">// MISSION · AUJOURD'HUI</span>
+                    <span class="story-year" data-fr="MISSION · AUJOURD'HUI" data-en="MISSION · TODAY">MISSION · AUJOURD'HUI</span>
                     <h2 data-fr="Aider 100 PME à ne plus jamais laisser un client dormant." data-en="Help 100 SMEs never let a client go dormant again.">Aider 100 PME à ne plus jamais laisser un client dormant.</h2>
-                    <p data-fr="Fluxairum n'est pas une agence de marketing généraliste. C'est une infrastructure spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong>" data-en="Fluxairum isn't a generalist marketing agency. It's a specialized infrastructure built around a single obsession: <strong>bringing back clients who have already said yes to you.</strong>">Fluxairum n'est pas une agence de marketing généraliste. C'est une infrastructure spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong></p>
+                    <p data-fr="Fluxairum n'est pas une agence de marketing généraliste. C'est un système spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong>" data-en="Fluxairum isn't a generalist marketing agency. It's a specialized system built around a single obsession: <strong>bringing back clients who have already said yes to you.</strong>">Fluxairum n'est pas une agence de marketing généraliste. C'est un système spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong></p>
                     <p data-fr="Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong>" data-en="My promise is simple: <strong>if you entrust me with your client base, I prove that money is sleeping in it — or your second month is free.</strong>">Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong></p>
                 </div>
             </div>
@@ -372,7 +409,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 <!-- VALEURS -->
 <section class="values-section">
     <div class="container">
-        <span class="section-subtitle reveal" style="text-align:center;display:block;" data-fr="// CE EN QUOI JE CROIS" data-en="// WHAT I BELIEVE IN">// CE EN QUOI JE CROIS</span>
+        <span class="section-subtitle reveal" style="text-align:center;display:block;" data-fr="CE EN QUOI JE CROIS" data-en="WHAT I BELIEVE IN">CE EN QUOI JE CROIS</span>
         <h2 style="font-family:var(--font-display);font-size:clamp(1.2rem,3vw,1.8rem);text-transform:uppercase;text-align:center;margin-bottom:0;" class="reveal" data-fr="Les 3 Principes de Fluxairum." data-en="Fluxairum's 3 Principles.">Les 3 Principes de Fluxairum.</h2>
         <div class="values-grid">
             <div class="value-card reveal">
@@ -397,7 +434,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
 <!-- CTA -->
 <section class="about-cta">
     <div class="container reveal">
-        <span class="section-subtitle" style="text-align:center;display:block;" data-fr="// TRAVAILLONS ENSEMBLE" data-en="// LET'S WORK TOGETHER">// TRAVAILLONS ENSEMBLE</span>
+        <span class="section-subtitle" style="text-align:center;display:block;" data-fr="TRAVAILLONS ENSEMBLE" data-en="LET'S WORK TOGETHER">TRAVAILLONS ENSEMBLE</span>
         <h2 data-fr="Vous avez une base client.<br>Je sais quoi en faire." data-en="You have a client base.<br>I know what to do with it.">Vous avez une base client.<br>Je sais quoi en faire.</h2>
         <p data-fr="15 minutes d'appel pour analyser ensemble le potentiel de votre base. Sans engagement. Avec des chiffres réels." data-en="15 minutes on a call to analyse the potential of your database together. No commitment. Real numbers.">15 minutes d'appel pour analyser ensemble le potentiel de votre base. Sans engagement. Avec des chiffres réels.</p>
         <a href="index.html#contact" class="btn" style="font-size:0.95rem;padding:16px 36px;" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</a>
@@ -420,7 +457,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
   <div class="footer-top">
     <div class="footer-brand reveal">
       <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p data-fr="Infrastructure de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation infrastructure for SMEs.">Infrastructure de rétention client et d'automatisation WhatsApp pour les PME.</p>
+      <p data-fr="Système de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation system for SMEs.">Système de rétention client et d'automatisation WhatsApp pour les PME.</p>
       <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
     </div>
     <div class="reveal">
@@ -452,9 +489,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <span class="footer-title" data-fr="DISPONIBILITÉ" data-en="AVAILABILITY">DISPONIBILITÉ</span>
       <div class="world-clocks">
         <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
-        <div class="clock-item"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
-        <div class="clock-item"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
       </div>
       <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;" data-fr="Heures de bureau : 9h–19h (heure locale)" data-en="Business hours: 9am–7pm (local time)">Heures de bureau : 9h–19h (heure locale)</p>
     </div>
@@ -469,7 +504,7 @@ footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
-        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : +33 6 49 45 45 32</p>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : 06 49 45 45 32</p>
         <h4>2. Hébergement</h4>
         <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
         <h4>3. Propriété intellectuelle</h4>
@@ -501,45 +536,17 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 // ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
 let currentLang='fr';
 const langBtn=document.getElementById('lang-btn');
-const langBtnMobile=document.getElementById('lang-btn-about-mobile');
-function applyLangAbout(){
-  document.documentElement.lang=currentLang==='fr'?'fr':'en';
-  document.querySelectorAll('[data-fr]').forEach(el=>{const val=el.getAttribute('data-'+currentLang);if(val)el.innerHTML=val;});
-  if(langBtn) langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-  if(langBtnMobile) langBtnMobile.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-}
-if(langBtn) langBtn.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
-if(langBtnMobile) langBtnMobile.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
-
-// ─── HAMBURGER ABOUT ─────────────────────────────────────────────────────────
-const hambAbout=document.getElementById('hamburger-about');
-const mnavAbout=document.getElementById('mobile-nav-about');
-function closeMnavAbout(){if(hambAbout)hambAbout.classList.remove('open');if(mnavAbout)mnavAbout.classList.remove('open');}
-if(hambAbout&&mnavAbout){
-  hambAbout.addEventListener('click',()=>{const o=mnavAbout.classList.toggle('open');hambAbout.classList.toggle('open',o);});
-  mnavAbout.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMnavAbout));
-  document.addEventListener('click',e=>{if(!hambAbout.contains(e.target)&&!mnavAbout.contains(e.target))closeMnavAbout();});
-}
+if(langBtn){langBtn.addEventListener('click',()=>{
+  currentLang=currentLang==='fr'?'en':'fr';
+  langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
+  document.querySelectorAll('[data-fr]').forEach(el=>{
+    const val=el.getAttribute('data-'+currentLang);
+    if(val) el.innerHTML=val;
+  });
+});}
 
 // ─── WORLD CLOCKS ────────────────────────────────────────────────────────────
-function updateClocks(){
-  const now=new Date();
-  const zones=[
-    {id:'clock-fr',tz:'Europe/Paris'},
-    {id:'clock-au',tz:'Australia/Sydney'},
-    {id:'clock-ch',tz:'Europe/Zurich'},
-    {id:'clock-ae',tz:'Asia/Dubai'}
-  ];
-  zones.forEach(({id,tz})=>{
-    try{
-      const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));
-      const el=document.getElementById(id);if(!el)return;
-      const h=d.getHours(),m=d.getMinutes();
-      el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-      el.classList.toggle('active-hours',h>=9&&h<19);
-    }catch(e){}
-  });
-}
+function updateClocks(){const now=new Date();try{const fr=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'}));const au=new Date(now.toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const fmt=d=>d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');const active=d=>{const h=d.getHours();return h>=9&&h<19;};const ef=document.getElementById('clock-fr');const ea=document.getElementById('clock-au');if(ef){ef.textContent=fmt(fr);ef.classList.toggle('active-hours',active(fr));}if(ea){ea.textContent=fmt(au);ea.classList.toggle('active-hours',active(au));}}catch(e){}}
 updateClocks();setInterval(updateClocks,30000);
 
 // ─── MODALS ──────────────────────────────────────────────────────────────────
