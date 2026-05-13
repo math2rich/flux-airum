@@ -754,7 +754,17 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
 
   <div class="commit-banner reveal">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-    <span>Business 12 mois : frais de setup divisés par 2 — <strong style="color:#fff;">395€ HT</strong> au lieu de 790€.</span>
+    <span>Business 12 mois : frais de setup divisés par 2 — <strong style="color:#fff;" data-eur="395€ HT" data-aud="A$760 HT" data-chf="460 CHF HT" data-aed="1 820 AED HT">395€ HT</strong> au lieu de <span data-eur="790€" data-aud="A$1 520" data-chf="920 CHF" data-aed="3 650 AED">790€</span>.</span>
+  </div>
+
+  <!-- TOGGLE DEVISES -->
+  <div class="reveal" style="display:flex;justify-content:center;margin-bottom:18px;">
+    <div class="currency-toggle">
+      <button id="btn-eur" class="cur-btn active">€ EUR</button>
+      <button id="btn-aud" class="cur-btn">A$ AUD</button>
+      <button id="btn-chf" class="cur-btn">CHF</button>
+      <button id="btn-aed" class="cur-btn">AED</button>
+    </div>
   </div>
 
   <!-- 3 PLANS -->
@@ -764,8 +774,8 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
     <div class="plan-card">
       <div class="plan-badge" data-fr="Cible : Solo, TPE" data-en="Target: Solo, SMB">Cible : Solo, TPE</div>
       <div class="plan-name">STARTER</div>
-      <div class="plan-setup">390€ HT <span>· Setup unique</span></div>
-      <div class="plan-price">169€<span>&nbsp;/ mois HT</span></div>
+      <div class="plan-setup"><span data-eur="390€ HT" data-aud="A$750 HT" data-chf="450 CHF HT" data-aed="1 800 AED HT">390€ HT</span> <span>· Setup unique</span></div>
+      <div class="plan-price"><span data-eur="169€" data-aud="A$330" data-chf="180 CHF" data-aed="770 AED">169€</span><span>&nbsp;/ mois HT</span></div>
       <div class="plan-engagement" data-fr="Engagement 6 mois" data-en="6-month commitment">Engagement 6 mois</div>
       <div class="plan-divider"></div>
       <ul class="plan-features">
@@ -785,8 +795,8 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
       <div class="plan-badge" data-fr="Cible : Cabinets, PME" data-en="Target: Practices, SMEs">Cible : Cabinets, PME</div>
       <div class="plan-tag" data-fr="LE PLUS POPULAIRE" data-en="MOST POPULAR">LE PLUS POPULAIRE</div>
       <div class="plan-name">BUSINESS</div>
-      <div class="plan-setup">790€ HT <span>· Setup — <strong style="color:var(--accent)">395€</strong> avec 12 mois</span></div>
-      <div class="plan-price">299€<span>&nbsp;/ mois HT</span></div>
+      <div class="plan-setup"><span data-eur="790€ HT" data-aud="A$1 520 HT" data-chf="920 CHF HT" data-aed="3 650 AED HT">790€ HT</span> <span>· Setup — <strong style="color:var(--accent)" data-eur="395€" data-aud="A$760" data-chf="460 CHF" data-aed="1 820 AED">395€</strong> avec 12 mois</span></div>
+      <div class="plan-price"><span data-eur="299€" data-aud="A$580" data-chf="320 CHF" data-aed="1 360 AED">299€</span><span>&nbsp;/ mois HT</span></div>
       <div class="plan-engagement" data-fr="Engagement 12 mois · Setup -50%" data-en="12-month commitment · Setup -50%">Engagement 12 mois · Setup -50%</div>
       <div class="plan-divider"></div>
       <ul class="plan-features">
@@ -806,8 +816,8 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
     <div class="plan-card">
       <div class="plan-badge" data-fr="Cible : Multi-sites, franchises" data-en="Target: Multi-site, franchises">Cible : Multi-sites, franchises</div>
       <div class="plan-name">ENTERPRISE</div>
-      <div class="plan-setup">Sur devis <span>· à partir de 1 490€</span></div>
-      <div class="plan-price" style="font-size:1.4rem;line-height:1.25;margin-bottom:4px;">À partir de 549€<span>&nbsp;/ mois HT</span></div>
+      <div class="plan-setup">Sur devis <span>· à partir de <span data-eur="1 490€" data-aud="A$2 870" data-chf="1 720 CHF" data-aed="6 880 AED">1 490€</span></span></div>
+      <div class="plan-price" style="font-size:1.4rem;line-height:1.25;margin-bottom:4px;">À partir de <span data-eur="549€" data-aud="A$1 070" data-chf="590 CHF" data-aed="2 500 AED">549€</span><span>&nbsp;/ mois HT</span></div>
       <div class="plan-engagement" data-fr="Engagement 12 mois" data-en="12-month commitment">Engagement 12 mois</div>
       <div class="plan-divider"></div>
       <ul class="plan-features">
