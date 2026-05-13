@@ -240,6 +240,17 @@ function setCurrency(cur) {
     if (btn) btn.className = 'cur-btn' + (cur === c.toUpperCase() ? ' active' : '');
   });
 
+  // Met à jour les prix figés des 3 plans (data-eur/aud/chf/aed)
+  // — utilisés sur la section pricing principale, séparés du configurateur dynamique.
+  const attr = 'data-' + cur.toLowerCase();
+  document.querySelectorAll('[data-eur]').forEach(el => {
+    const v = el.getAttribute(attr);
+    if (v !== null) el.textContent = v;
+  });
+
+  // Persiste le choix devise pour les visites suivantes
+  try { localStorage.setItem('fxa_currency', cur); } catch {}
+
   const maxEUR = CFG_EUR[5][5];
   const maxSaved = Math.round(maxEUR * CFG_MUL[cur] * 0.20 * 3 / 5) * 5;
   const s = SYM[cur];
@@ -413,6 +424,11 @@ updateClocks();
 setInterval(updateClocks, 30000);
 
 // ── INIT ──────────────────────────────────────────────
+let savedCurrency = 'EUR';
+try {
+  const stored = localStorage.getItem('fxa_currency');
+  if (stored && ['EUR','AUD','CHF','AED'].includes(stored)) savedCurrency = stored;
+} catch {}
 updateROI();
 cfgUpdate();
-setCurrency('EUR');
+setCurrency(savedCurrency);
