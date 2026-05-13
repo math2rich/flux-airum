@@ -2415,8 +2415,16 @@ async function saveBot() {
     resetBotForm();
 
   } else {
+    // Garde-fou : pas de client → on bloque (sinon on crée un bot orphelin que RLS interdit)
+    if (!currentClient?.id) {
+      showToast('Aucun client associé à votre compte', '❌');
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Enregistrer';
+      return;
+    }
+
     const slug = generateSlug(name) + '-' + Date.now().toString(36);
-    // INSERT sans RETURNING — évite les conflits RLS SELECT
+    // INSERT avec client_id directement → passe la policy RLS dès le 1er insert
     const { error } = await _sb.from('bots').insert({
       slug,
       biz_name:   name,
@@ -2424,6 +2432,7 @@ async function saveBot() {
       sector:     'Autre',
       tone:       'Professionnel',
       active:     true,
+      client_id:  currentClient.id,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     });
@@ -2434,11 +2443,8 @@ async function saveBot() {
       btn.querySelector('span').textContent = 'Enregistrer';
       return;
     }
-    // Tenter d'enrichir avec les colonnes optionnelles via le slug
-    await _sb.from('bots').update({
-      system_prompt: script,
-      client_id:     currentClient?.id || null,
-    }).eq('slug', slug);
+    // Enrichissement system_prompt (colonne optionnelle, peut ne pas exister)
+    await _sb.from('bots').update({ system_prompt: script }).eq('slug', slug);
 
     showToast('Bot créé !', '🤖');
     resetBotForm();
@@ -2450,9 +2456,18 @@ async function loadBots() {
   const container = document.getElementById('botsList');
   container.innerHTML = '<div class="bots-empty">Chargement…</div>';
 
+  // Garde-fou : sans client courant, on ne fetch rien (évite de leak les bots des autres)
+  if (!currentClient?.id) {
+    container.innerHTML = '<div class="bots-empty">Aucun client associé à votre compte</div>';
+    return;
+  }
+
+  // Filtre explicite par client_id : chaque user ne voit QUE ses propres bots,
+  // même si RLS n'est pas (encore) activée côté Supabase.
   const { data, error } = await _sb
     .from('bots')
     .select('id, slug, biz_name, biz_info, active')
+    .eq('client_id', currentClient.id)
     .order('created_at', { ascending: false });
 
   if (error || !data) {
