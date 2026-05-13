@@ -383,6 +383,9 @@ const SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
 const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 
+/* ── ADMIN BYPASS (synchronisé avec admin.html) ── */
+const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
+
 /* ── SECTOR → EMOJI ── */
 const SECTOR_EMOJI = {
   dentiste: '🦷', dentisterie: '🦷',
@@ -409,11 +412,13 @@ function sectorEmoji(sector) {
   return '🤖';
 }
 
-/* ── STATE ── */
+/* ── STATE (per-session, par bot, par user) ── */
 let botConfig = null;
 let conversation = []; // { role: 'user'|'assistant', content: string }
 let ctaShown = false;
 let isThinking = false;
+let storageKey = null;     // sessionStorage key isolant la conv (slug + userId)
+let currentUserId = null;  // user Supabase loggé
 
 /* ── URL ── */
 function getSlug() {
@@ -431,38 +436,56 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-/* ── SYSTEM PROMPT ── */
-function buildSystem(cfg) {
-  const ctas = [];
-  if (cfg.cta_phone)    ctas.push('téléphone');
-  if (cfg.cta_url)      ctas.push('url rendez-vous');
-  if (cfg.cta_whatsapp) ctas.push('whatsapp');
-  if (cfg.cta_address)  ctas.push('adresse');
+/* ── PERSISTENCE (isolation sessionStorage par slug + userId) ── */
+function loadConversation() {
+  if (!storageKey) return;
+  try {
+    const raw = sessionStorage.getItem(storageKey);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      conversation = parsed;
+      ctaShown = conversation.some(m => /\[SHOW_CTA\]/.test(m.content || ''));
+    }
+  } catch { /* corruption silencieuse, on repart à zéro */ }
+}
 
-  return `Tu es l'assistant virtuel de "${cfg.biz_name}", un ${cfg.sector}.
-Ton style : ${cfg.tone}. Réponds en français.
-Infos business : ${cfg.biz_info}
-CTA disponibles : ${ctas.join(', ') || 'aucun'}
-Après 1-3 échanges quand le client est prêt, insère [SHOW_CTA] sur une ligne seule dans ta réponse.
-Ne te présente jamais comme une IA.`;
+function persistConversation() {
+  if (!storageKey) return;
+  try { sessionStorage.setItem(storageKey, JSON.stringify(conversation)); } catch {}
+}
+
+/* ── ÉCRANS D'ÉTAT (loader, erreurs) ── */
+function hideLoader() {
+  const loader = document.getElementById('loadScreen');
+  if (!loader) return;
+  loader.style.opacity = '0';
+  setTimeout(() => loader.remove(), 320);
+}
+
+function renderError(kind) {
+  const app = document.getElementById('app');
+  const variants = {
+    'forbidden': { icon: '🔒', title: 'Accès refusé', sub: "Ce bot n'appartient pas à votre compte. Contactez l'administrateur si vous pensez qu'il s'agit d'une erreur." },
+    'not-found': { icon: '🤖', title: 'Bot introuvable', sub: "Ce bot n'existe pas ou a été désactivé." },
+    'no-slug':   { icon: '❓', title: 'Aucun bot spécifié', sub: "L'URL doit contenir un identifiant de bot (ex : /bot/mon-cabinet)." }
+  };
+  const v = variants[kind] || variants['not-found'];
+  app.innerHTML = `
+    <div class="bot-header">
+      <div style="font-family:var(--font-body);font-weight:700;font-size:.8rem;letter-spacing:1px;">FLUX<span style="color:var(--accent)">AIRUM</span></div>
+    </div>
+    <div class="error-state">
+      <div class="error-icon">${v.icon}</div>
+      <div class="error-title">${v.title}</div>
+      <div class="error-sub">${v.sub}</div>
+    </div>`;
 }
 
 /* ── RENDER ── */
 function renderApp() {
   const app = document.getElementById('app');
-
-  if (!botConfig) {
-    app.innerHTML = `
-      <div class="bot-header">
-        <div style="font-family:var(--font-body);font-weight:700;font-size:.8rem;letter-spacing:1px;">FLUX<span style="color:var(--accent)">AIRUM</span></div>
-      </div>
-      <div class="error-state">
-        <div class="error-icon">🤖</div>
-        <div class="error-title">Bot introuvable</div>
-        <div class="error-sub">Ce bot n'existe pas ou a été désactivé.</div>
-      </div>`;
-    return;
-  }
+  if (!botConfig) { renderError('not-found'); return; }
 
   const emoji = sectorEmoji(botConfig.sector);
   app.innerHTML = `
@@ -538,26 +561,18 @@ function renderCTA() {
   </div>`;
 }
 
-/* ── API CALL ── */
+/* ── API CALL ──
+   Le system prompt est construit côté serveur à partir du slug.
+   Le JWT Supabase est passé en Authorization → la function valide
+   l'auth + l'ownership avant de toucher à l'API IA. ───── */
 async function callAPI(isWelcome) {
-  const system = buildSystem(botConfig);
-
   isThinking = true;
   renderMessages();
 
   try {
-    // Construction de l'historique envoyé à l'API
-    let apiMessages = [];
-
-    if (isWelcome) {
-      // Premier appel : on simule le "Bonjour" déclencheur
-      apiMessages = [{ role: 'user', content: 'Bonjour' }];
-    } else {
-      // On préfixe toujours avec le Bonjour implicite
-      // pour que l'historique soit cohérent dès le début
-      apiMessages = [{ role: 'user', content: 'Bonjour' }];
-
-      // On ajoute tout l'historique réel (sans [SHOW_CTA])
+    // Historique envoyé à l'API (préfixé d'un "Bonjour" implicite)
+    let apiMessages = [{ role: 'user', content: 'Bonjour' }];
+    if (!isWelcome) {
       conversation.forEach(m => {
         apiMessages.push({
           role: m.role,
@@ -565,11 +580,26 @@ async function callAPI(isWelcome) {
         });
       });
     }
-console.log('MESSAGES ENVOYÉS:', JSON.stringify(apiMessages, null, 2));
+
+    // Récup du JWT en cours (peut avoir été refresh entre temps)
+    const { data: { session } } = await _sb.auth.getSession();
+    if (!session) {
+      // Session expirée → on renvoie sur login en gardant l'URL bot
+      const redirect = encodeURIComponent(window.location.pathname + window.location.search);
+      window.location.href = '/login.html?redirect=' + redirect;
+      return;
+    }
+
     const res = await fetch('/api/chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: apiMessages, system }),
+      headers: {
+        'Content-Type':  'application/json',
+        'Authorization': 'Bearer ' + session.access_token,
+      },
+      body: JSON.stringify({
+        messages: apiMessages,
+        slug:     botConfig.slug,
+      }),
     });
 
     if (!res.ok) {
@@ -587,12 +617,14 @@ console.log('MESSAGES ENVOYÉS:', JSON.stringify(apiMessages, null, 2));
     }
 
     conversation.push({ role: 'assistant', content: text });
+    persistConversation();
     renderMessages();
 
   } catch (err) {
     isThinking = false;
     console.error('callAPI error:', err.message);
     conversation.push({ role: 'assistant', content: 'Désolé, une erreur est survenue. Veuillez réessayer.' });
+    persistConversation();
     renderMessages();
   }
 }
@@ -609,6 +641,7 @@ async function sendMessage() {
   btn.disabled = true;
 
   conversation.push({ role: 'user', content: text });
+  persistConversation();
   renderMessages();
 
   await callAPI(false);
@@ -628,35 +661,73 @@ function autoResize(el) {
   el.style.height = Math.min(el.scrollHeight, 120) + 'px';
 }
 
-/* ── INIT ── */
+/* ── INIT ───────────────────────────────────
+   Pipeline strict :
+   1. Auth check   → si pas de session, redirect login
+   2. Slug check   → si absent, écran "no-slug"
+   3. Fetch bot    → si introuvable/inactif, écran "not-found"
+   4. Ownership    → si non-propriétaire ET non-admin, écran "forbidden"
+   5. Storage key  → conv isolée par (userId + slug)
+   6. Render + 1er message si conv vide
+─────────────────────────────────────────── */
 async function init() {
+  // 1. AUTH
+  const { data: { session } } = await _sb.auth.getSession();
+  if (!session) {
+    const redirect = encodeURIComponent(window.location.pathname + window.location.search);
+    window.location.href = '/login.html?redirect=' + redirect;
+    return;
+  }
+  currentUserId = session.user.id;
+  const userEmail = (session.user.email || '').toLowerCase();
+  const isAdmin   = ADMIN_EMAILS.includes(userEmail);
+
+  // 2. SLUG
   const slug = getSlug();
+  if (!slug) { hideLoader(); renderError('no-slug'); return; }
 
-  if (slug) {
+  // 3. FETCH BOT
+  let bot = null;
+  try {
+    const { data, error } = await _sb
+      .from('bots')
+      .select('*')
+      .eq('slug', slug)
+      .eq('active', true)
+      .single();
+    if (!error) bot = data;
+  } catch {}
+  if (!bot) { hideLoader(); renderError('not-found'); return; }
+
+  // 4. OWNERSHIP CHECK (admin bypass)
+  if (!isAdmin) {
+    let ownsBot = false;
     try {
-      const { data, error } = await _sb
-        .from('bots')
-        .select('*')
-        .eq('slug', slug)
-        .eq('active', true)
+      const { data: client } = await _sb
+        .from('clients')
+        .select('id')
+        .eq('user_id', currentUserId)
         .single();
-
-      if (!error && data) {
-        botConfig = data;
-        document.title = `${botConfig.biz_name} — Assistant IA`;
-      }
-    } catch { /* botConfig stays null */ }
+      ownsBot = !!(client && bot.client_id === client.id);
+    } catch {}
+    if (!ownsBot) { hideLoader(); renderError('forbidden'); return; }
   }
 
-  // Hide loader
-  const loader = document.getElementById('loadScreen');
-  loader.style.opacity = '0';
-  setTimeout(() => loader.remove(), 320);
+  // 5. STORAGE KEY isolant la conv (jamais de mélange entre bots / users)
+  botConfig  = bot;
+  storageKey = `fluxairum_bot_${currentUserId}_${slug}`;
+  document.title = `${botConfig.biz_name} — Assistant IA`;
+  loadConversation();
 
+  // 6. RENDER
+  hideLoader();
   renderApp();
 
-  if (botConfig) {
+  // 1er message uniquement si conv vide (sinon on garde l'historique)
+  if (conversation.length === 0) {
     await callAPI(true);
+  } else {
+    renderMessages();
   }
 }
 

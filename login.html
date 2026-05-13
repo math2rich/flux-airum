@@ -504,6 +504,15 @@ const _supabase = supabase.createClient(
 // Supabase encode le type dans le hash de l'URL lors du clic sur le mail de reset
 let isRecoveryMode = window.location.hash.includes('type=recovery');
 
+/* ── REDIRECT POST-LOGIN (avec garde anti open-redirect) ── */
+function getRedirectUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const r = params.get('redirect');
+  // Doit commencer par "/" mais pas "//" (sinon ce serait //evil.com)
+  if (r && r.startsWith('/') && !r.startsWith('//')) return r;
+  return '/dashboard.html';
+}
+
 /* ── HELPERS UI ─────────────────────────── */
 function showMsg(text, type = 'error') {
   const el = document.getElementById('msgEl');
@@ -529,14 +538,14 @@ _supabase.auth.onAuthStateChange((event, session) => {
     isRecoveryMode = true;
     showView('reset');
   } else if (event === 'SIGNED_IN' && !isRecoveryMode) {
-    window.location.href = '/dashboard.html';
+    window.location.href = getRedirectUrl();
   }
 });
 
 /* ── REDIRECT SI DÉJÀ CONNECTÉ ──────────── */
 if (!isRecoveryMode) {
   _supabase.auth.getSession().then(({ data: { session } }) => {
-    if (session) window.location.href = '/dashboard.html';
+    if (session) window.location.href = getRedirectUrl();
   });
 } else {
   showView('reset');
@@ -565,7 +574,7 @@ async function login() {
     btnText.textContent = 'Se connecter';
   } else {
     btnText.textContent = 'Redirection…';
-    window.location.href = '/dashboard.html';
+    window.location.href = getRedirectUrl();
   }
 }
 
@@ -617,7 +626,7 @@ async function updatePassword() {
   } else {
     isRecoveryMode = false;
     showMsg('✓ Mot de passe mis à jour — connexion en cours…', 'success');
-    setTimeout(() => { window.location.href = '/dashboard.html'; }, 1500);
+    setTimeout(() => { window.location.href = getRedirectUrl(); }, 1500);
   }
 }
 
