@@ -293,9 +293,14 @@ exports.handler = async (event) => {
       const { code, email } = body;
       if (!code || !email) return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Missing code or email' }) };
 
-      const { data: tokenData } = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
-        params: { client_id: process.env.META_APP_ID, client_secret: process.env.META_APP_SECRET, code, redirect_uri: process.env.META_REDIRECT_URI },
-      });
+const { data: tokenData } = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
+  params: { 
+    client_id: process.env.META_APP_ID, 
+    client_secret: process.env.META_APP_SECRET, 
+    code,
+    redirect_uri: ''
+  },
+});
       const accessToken = tokenData.access_token;
 
       let wabaId = null, phoneNumberId = null, phoneNumber = null, wabaName = null;
