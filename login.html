@@ -656,16 +656,19 @@ function launchWhatsAppSignup() {
   spinner.style.display = 'block';
   waTxt.textContent = 'Ouverture…';
 
-  FB.login(function(response) {
+FB.login(function(response) {
     console.log('META RESPONSE COMPLÈTE:', JSON.stringify(response));
     spinner.style.display = 'none';
     waBtn.disabled = false;
     waTxt.textContent = 'Connecter votre entreprise WhatsApp';
 
-    if (!response.authResponse) {
+    if (!response.authResponse || !response.authResponse.code) {
       showMsg('→ Connexion annulée. Réessayez.', 'error');
       return;
     }
+
+    console.log('CODE RÉCUPÉRÉ:', response.authResponse.code);
+    showMsg('⏳ Connexion en cours...', 'success');
 
     fetch('/.netlify/functions/webhook', {
       method : 'POST',
@@ -676,20 +679,22 @@ function launchWhatsAppSignup() {
         email: email
       })
     })
-    .then(res => res.json())
-    .then(() => {
-      showMsg('✓ Compte WhatsApp connecté — vérifiez votre email', 'success');
+    .then(res => res.text())
+    .then(text => {
+      console.log('WEBHOOK RESPONSE:', text);
+      showMsg('✓ Compte WhatsApp connecté !', 'success');
     })
-    .catch(() => {
+    .catch(err => {
+      console.log('WEBHOOK ERROR:', err);
       showMsg('→ Erreur serveur. Contactez contact@fluxairum.com', 'error');
     });
 
   }, {
-    config_id                   : '1521059322896750',
-    response_type               : 'code',
+    config_id: '1521059322896750',
+    response_type: 'code',
     override_default_response_type: true,
     extras: {
-      version    : 'v4',
+      version: 'v4',
       featureName: 'whatsapp_embedded_signup',
       sessionInfoVersion: '3'
     }
