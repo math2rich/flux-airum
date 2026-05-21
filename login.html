@@ -657,6 +657,7 @@ function launchWhatsAppSignup() {
   waTxt.textContent = 'Ouverture…';
 
   FB.login(function(response) {
+    console.log('META RESPONSE COMPLÈTE:', JSON.stringify(response));
     spinner.style.display = 'none';
     waBtn.disabled = false;
     waTxt.textContent = 'Connecter votre entreprise WhatsApp';
