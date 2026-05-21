@@ -1,5 +1,6 @@
 /*
   Content-Language: fr-FR
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://graph.facebook.com https://*.facebook.com https://connect.facebook.net https://www.fluxairum.com https://fluxairum.com https://api.emailjs.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://www.facebook.com https://web.facebook.com; img-src 'self' data: https://*.facebook.com https://*.fbcdn.net
 
 /benchmarks-en.html
   Content-Language: en-AU
