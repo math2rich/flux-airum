@@ -396,9 +396,9 @@ exports.handler = async (event) => {
     }
 
     return { statusCode: 200, headers: CORS, body: 'OK' };
-
-  } catch (err) {
+    
+} catch (err) {
     console.error('Webhook crash:', err.message, err.stack);
-    return { statusCode: 200, headers: CORS, body: 'OK' };
+    return { statusCode: 200, headers: CORS, body: JSON.stringify({ error: err.message, detail: err.response?.data }) };
   }
 };
