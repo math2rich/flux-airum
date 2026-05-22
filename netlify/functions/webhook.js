@@ -1,409 +1,406 @@
+const { createClient } = require('@supabase/supabase-js');
 const axios = require('axios');
 
-const CORS = {
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY
+);
+
+const headers = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 };
 
-function sbHeaders(extra = {}) {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return {
-    apikey: key,
-    Authorization: `Bearer ${key}`,
-    'Content-Type': 'application/json',
-    ...extra,
-  };
-}
-
-const SB = () => process.env.SUPABASE_URL + '/rest/v1';
-
-async function sbGet(table, qs) {
+// ── MEDIA DOWNLOAD & STORAGE ─────────────────────────────────────────────────
+async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
   try {
-    const { data } = await axios.get(`${SB()}/${table}?${qs}`, { headers: sbHeaders() });
-    return Array.isArray(data) ? data : (data ? [data] : []);
-  } catch (e) {
-    console.error('sbGet error:', e.response?.data || e.message);
-    return [];
-  }
-}
-
-async function sbUpsert(table, payload, conflict) {
-  try {
-    await axios.post(`${SB()}/${table}?on_conflict=${conflict}`, payload, {
-      headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
-    });
-  } catch (e) {
-    console.error('sbUpsert error:', e.response?.data || e.message);
-  }
-}
-
-async function sbUpdate(table, qs, payload) {
-  try {
-    await axios.patch(`${SB()}/${table}?${qs}`, payload, {
-      headers: sbHeaders({ Prefer: 'return=minimal' }),
-    });
-  } catch (e) {
-    console.error('sbUpdate error:', e.response?.data || e.message);
-  }
-}
-
-// ── MÉMOIRE : extraire les infos clés + résumé via IA ────────────────────────
-async function updateMemory(clientId, customerPhone, apiMessages, apiKey) {
-  try {
-    const { data } = await axios.post(
-      'https://api.anthropic.com/v1/messages',
-      {
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 300,
-        system: `Tu analyses une conversation et extrais les informations clés en JSON uniquement.
-Réponds UNIQUEMENT avec ce JSON, sans texte avant ou après :
-{
-  "activite": "type d'activité mentionné ou null",
-  "dimensions": "dimensions mentionnées ou null",
-  "region": "région/département mentionné ou null",
-  "budget": "budget mentionné ou null",
-  "urgence": true ou false,
-  "lead_score": "new|warm|hot|converted",
-  "summary": "résumé en 1-2 phrases de la conversation et du besoin du client"
-}
-
-Règles lead_score :
-- "new" : premier contact, pas d'infos
-- "warm" : a répondu aux questions, projet défini
-- "hot" : urgent, devis demandé, ou a dit vouloir être contacté
-- "converted" : a pris RDV ou contacté l'équipe`,
-        messages: [
-          {
-            role: 'user',
-            content: `Voici la conversation :\n${apiMessages.map(m => `${m.role === 'user' ? 'Client' : 'Bot'}: ${m.content}`).join('\n')}`
-          }
-        ],
-      },
-      {
-        headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'Content-Type': 'application/json',
-        },
-      }
+    const metaRes = await axios.get(
+      `https://graph.facebook.com/v21.0/${mediaId}`,
+      { headers: { Authorization: `Bearer ${accessToken}` } }
     );
+    const downloadUrl = metaRes.data?.url;
+    const mime = mimeType || metaRes.data?.mime_type || 'image/jpeg';
 
-    const raw = data.content?.[0]?.text || '{}';
-    const clean = raw.replace(/```json|```/g, '').trim();
-    const info = JSON.parse(clean);
+    const mediaRes = await axios.get(downloadUrl, {
+      responseType: 'arraybuffer',
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
 
-    await sbUpsert('conversation_memory', {
-      client_id:       clientId,
-      customer_phone:  customerPhone,
-      activite:        info.activite    || null,
-      dimensions:      info.dimensions  || null,
-      region:          info.region      || null,
-      budget:          info.budget      || null,
-      urgence:         info.urgence     || false,
-      lead_score:      info.lead_score  || 'warm',
-      summary:         info.summary     || null,
-      last_contact_at: new Date().toISOString(),
-      updated_at:      new Date().toISOString(),
-    }, 'client_id,customer_phone');
+    const extMap = {
+      'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif',
+      'image/webp': 'webp', 'video/mp4': 'mp4', 'audio/ogg': 'ogg',
+      'audio/mpeg': 'mp3', 'application/pdf': 'pdf'
+    };
+    const ext = extMap[mime] || 'bin';
+    const path = `chat-media/${customerPhone}/${Date.now()}_${mediaId}.${ext}`;
 
-    console.log('[MEMORY] mise à jour OK — score:', info.lead_score);
-  } catch (e) {
-    console.error('[MEMORY] erreur:', e.message);
+    const { error: upErr } = await supabase.storage
+      .from('chat-media')
+      .upload(path, Buffer.from(mediaRes.data), {
+        contentType: mime,
+        upsert: false
+      });
+
+    if (upErr) {
+      console.error('Storage upload error:', upErr.message);
+      return { url: null, stored: false };
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('chat-media')
+      .getPublicUrl(path);
+
+    console.log('Media stored OK:', publicUrl);
+    return { url: publicUrl, stored: true };
+
+  } catch (err) {
+    console.error('downloadAndStore error:', err.message);
+    return { url: null, stored: false };
   }
 }
 
-// ── AUTO-REPLY ────────────────────────────────────────────────────────────────
-async function autoReply(clientId, phoneId, customerPhone, accessToken, currentMessage, inboundWaId) {
-  console.log('[BOT] start — client:', clientId);
+// ── NEW CLIENT — EMBEDDED SIGNUP ─────────────────────────────────────────────
+// Appelé depuis login.html quand un client connecte son WhatsApp Business
+// Flow : code OAuth → échange → token système permanent → stockage Supabase
+async function handleNewClient(code, email) {
+  console.log('[NEW_CLIENT] Code reçu pour:', email);
 
-  // Anti-doublon
-  const dedupeId = `reply-${inboundWaId}`;
-  const alreadyReplied = await sbGet('messages', `wa_message_id=eq.${encodeURIComponent(dedupeId)}&limit=1`);
-  if (alreadyReplied.length > 0) { console.log('[BOT] déjà traité, skip'); return; }
-
-  // 1. Bot actif
-  let bots = await sbGet('bots', `client_id=eq.${clientId}&active=eq.true&limit=1`);
-  if (!bots.length) bots = await sbGet('bots', 'active=eq.true&limit=1');
-  if (!bots.length) { console.log('[BOT] aucun bot actif'); return; }
-  const bot = bots[0];
-  console.log('[BOT] bot:', bot.biz_name);
-
-  // 2. Mémoire longue durée — récupérer le contexte des sessions précédentes
-  const memories = await sbGet(
-    'conversation_memory',
-    `client_id=eq.${clientId}&customer_phone=eq.${encodeURIComponent(customerPhone)}&limit=1`
-  );
-  const memory = memories[0] || null;
-
-  // Construire le contexte mémorisé à injecter dans le system prompt
-  let memoryContext = '';
-  if (memory?.summary || memory?.activite) {
-    memoryContext = '\n\n--- MÉMOIRE DES CONVERSATIONS PRÉCÉDENTES ---\n';
-    if (memory.summary)    memoryContext += `Résumé : ${memory.summary}\n`;
-    if (memory.activite)   memoryContext += `Activité connue : ${memory.activite}\n`;
-    if (memory.dimensions) memoryContext += `Dimensions connues : ${memory.dimensions}\n`;
-    if (memory.region)     memoryContext += `Région connue : ${memory.region}\n`;
-    if (memory.urgence)    memoryContext += `URGENT : oui\n`;
-    memoryContext += 'IMPORTANT : Tu te souviens de ces infos. Ne repose JAMAIS une question déjà répondue dans les sessions précédentes.\n';
-    memoryContext += '---\n';
+  // 1. Échanger le code OAuth contre un token d'accès
+  //    Cet appel doit être server-to-server (jamais côté client)
+  let tokenData;
+  try {
+    const tokenRes = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
+      params: {
+        client_id    : process.env.META_APP_ID,
+        client_secret: process.env.META_APP_SECRET,
+        code         : code,
+        redirect_uri : process.env.META_REDIRECT_URI  // doit correspondre à l'URI configurée dans Meta
+      }
+    });
+    tokenData = tokenRes.data;
+    console.log('[NEW_CLIENT] Token obtenu:', tokenData.token_type);
+  } catch (err) {
+    console.error('[NEW_CLIENT] Erreur échange token:', err.response?.data || err.message);
+    throw new Error('Token exchange failed');
   }
 
-  // 3. Historique session courante (30 min)
-  const windowStart = new Date(Date.now() - 30 * 60 * 1000).toISOString();
-  const history = await sbGet(
-    'messages',
-    `client_id=eq.${clientId}&customer_phone=eq.${encodeURIComponent(customerPhone)}&created_at=gte.${windowStart}&order=created_at.asc&limit=30`
-  );
-  console.log('[BOT] historique (30min):', history.length, 'msgs');
+  const accessToken = tokenData.access_token;
 
-  const historyWithoutCurrent = history.filter(m => m.wa_message_id !== inboundWaId);
+  // 2. Récupérer le WABA ID et le Phone Number ID associés au token
+  let wabaId, phoneNumberId, phoneNumber, wabaName;
+  try {
+    const debugRes = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
+      params: {
+        input_token: accessToken,
+        access_token: `${process.env.META_APP_ID}|${process.env.META_APP_SECRET}`
+      }
+    });
 
-  // 4. Construire les messages Anthropic
-  const mapped = historyWithoutCurrent
-    .filter(m => m.content?.trim())
-    .map(m => ({
-      role: m.direction === 'inbound' ? 'user' : 'assistant',
-      content: m.content.trim(),
-    }));
+    const granularScopes = debugRes.data?.data?.granular_scopes || [];
+    // Extraire le WABA ID depuis les scopes
+    const wabaScope = granularScopes.find(s => s.scope === 'whatsapp_business_management');
+    wabaId = wabaScope?.target_ids?.[0] || null;
+    console.log('[NEW_CLIENT] WABA ID:', wabaId);
+  } catch (err) {
+    console.error('[NEW_CLIENT] Erreur debug_token:', err.response?.data || err.message);
+    // Non bloquant — on continue avec ce qu'on a
+  }
 
-  const apiMessages = [];
-  for (const msg of mapped) {
-    const last = apiMessages[apiMessages.length - 1];
-    if (last && last.role === msg.role) {
-      last.content += '\n' + msg.content;
-    } else {
-      apiMessages.push({ ...msg });
+  // 3. Récupérer les infos du WABA et le numéro de téléphone
+  if (wabaId) {
+    try {
+      const wabaRes = await axios.get(`https://graph.facebook.com/v20.0/${wabaId}`, {
+        params: {
+          fields      : 'name,phone_numbers',
+          access_token: accessToken
+        }
+      });
+      wabaName = wabaRes.data?.name;
+      const phones = wabaRes.data?.phone_numbers?.data;
+      if (phones?.length > 0) {
+        phoneNumberId = phones[0].id;
+        phoneNumber   = phones[0].display_phone_number;
+      }
+      console.log('[NEW_CLIENT] WABA Name:', wabaName, '| Phone:', phoneNumber);
+    } catch (err) {
+      console.error('[NEW_CLIENT] Erreur récup WABA:', err.response?.data || err.message);
     }
   }
 
-  while (apiMessages.length && apiMessages[0].role === 'assistant') apiMessages.shift();
+  // 4. Upsert dans Supabase — table "clients"
+  //    Si le client existe déjà (même email), on met à jour le token
+  const { data: clientData, error: upsertErr } = await supabase
+    .from('clients')
+    .upsert([{
+      email           : email,
+      access_token    : accessToken,
+      waba_id         : wabaId         || null,
+      phone_number_id : phoneNumberId  || null,
+      phone_number    : phoneNumber     || null,
+      business_name   : wabaName        || null,
+      connected_at    : new Date().toISOString(),
+      status          : 'active'
+    }], { onConflict: 'email' })
+    .select()
+    .single();
 
-  const lastMsg = apiMessages[apiMessages.length - 1];
-  if (lastMsg && lastMsg.role === 'user') {
-    if (lastMsg.content !== currentMessage) lastMsg.content += '\n' + currentMessage;
-  } else {
-    apiMessages.push({ role: 'user', content: currentMessage });
+  if (upsertErr) {
+    console.error('[NEW_CLIENT] Erreur Supabase upsert:', upsertErr.message);
+    throw new Error('Database error');
   }
 
-  console.log('[BOT] apiMessages:', apiMessages.length, 'msgs');
+  console.log('[NEW_CLIENT] Client enregistré OK — id:', clientData.id);
 
-  // 5. System prompt + mémoire injectée
-  const rawScript = (bot.system_prompt || bot.biz_info || '').trim();
-  const baseSystem = rawScript
-    || `Tu es l'assistant de "${bot.biz_name}". Réponds en français de manière concise (2-3 phrases max). Ne te présente jamais comme une IA. Une seule question à la fois.`;
-
-  const system = baseSystem + memoryContext;
-  console.log('[BOT] mémoire injectée:', memory ? 'oui' : 'non');
-
-  // 6. API Anthropic
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) { console.error('[BOT] ANTHROPIC_API_KEY manquant'); return; }
-
-  let replyText;
-  try {
-    const { data } = await axios.post(
-      'https://api.anthropic.com/v1/messages',
-      { model: 'claude-haiku-4-5-20251001', max_tokens: 350, system, messages: apiMessages },
-      { headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' } }
-    );
-    replyText = (data.content?.[0]?.text || '').replace(/\[SHOW_CTA\]/gi, '').trim();
-    console.log('[BOT] Anthropic OK:', replyText?.slice(0, 80));
-  } catch (e) {
-    console.error('[BOT] Anthropic error:', e.response?.data || e.message);
-    return;
+  // 5. (Optionnel) Abonner le numéro à l'app pour recevoir les webhooks
+  if (phoneNumberId) {
+    try {
+      await axios.post(
+        `https://graph.facebook.com/v20.0/${phoneNumberId}/subscribed_apps`,
+        {},
+        { headers: { Authorization: `Bearer ${accessToken}` } }
+      );
+      console.log('[NEW_CLIENT] Webhook subscribed OK');
+    } catch (err) {
+      // Non bloquant
+      console.warn('[NEW_CLIENT] Webhook subscribe warning:', err.response?.data || err.message);
+    }
   }
 
-  if (!replyText) { console.warn('[BOT] réponse vide'); return; }
+  return { success: true, clientId: clientData.id, wabaId, phoneNumberId };
+}
 
-  // 7. Envoi WhatsApp
-  if (!accessToken) { console.error('[BOT] access_token manquant'); return; }
 
-  try {
-    const { data: wd } = await axios.post(
-      `https://graph.facebook.com/v21.0/${phoneId}/messages`,
-      {
-        messaging_product: 'whatsapp',
-        recipient_type: 'individual',
-        to: customerPhone,
-        type: 'text',
-        text: { body: replyText },
-      },
-      { headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' } }
-    );
-    console.log('[BOT] envoyé OK — waId:', wd.messages?.[0]?.id ?? null);
-  } catch (e) {
-    console.error('[BOT] WhatsApp ERREUR:', JSON.stringify(e.response?.data || e.message));
-    return;
-  }
 
-  // 8. Stocker la réponse (+1s pour ordre correct)
+// ── ONESIGNAL PUSH NOTIFICATION ──────────────────────────────────────────────
+const ONESIGNAL_APP_ID  = 'c92b1454-b3b5-4073-9f0a-72eb9cb2da86';
+const ONESIGNAL_API_KEY = 'os_v2_app_zevrivftwvahhhykolvzzmw2qywoyrddthoex2uu77nc6fltil5m6e7ufqcezsquin2k2fm2xpjbuhvw4ispc6benpihg7bldulrdli';
+
+async function sendPushNotification(title, message, clientId) {
   try {
     await axios.post(
-      `${process.env.SUPABASE_URL}/rest/v1/messages`,
+      'https://api.onesignal.com/notifications',
       {
-        client_id:      clientId,
-        customer_phone: customerPhone,
-        direction:      'outbound',
-        content:        replyText,
-        wa_message_id:  dedupeId,
-        is_read:        false,
-        created_at:     new Date(Date.now() + 1000).toISOString(),
+        app_id:             ONESIGNAL_APP_ID,
+        included_segments:  ['All'],
+        headings:           { en: title, fr: title },
+        contents:           { en: message, fr: message },
+        data:               { clientId },
+        android_group:      'fluxairum-messages',
+        thread_id:          'fluxairum-messages',
+        ios_badgeType:      'Increase',
+        ios_badgeCount:     1,
       },
       {
         headers: {
-          apikey:        process.env.SUPABASE_SERVICE_ROLE_KEY,
-          Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+          Authorization:  `Key ${ONESIGNAL_API_KEY}`,
           'Content-Type': 'application/json',
-          Prefer:        'return=minimal',
         },
       }
     );
-    console.log('[BOT] réponse stockée ✓');
+    console.log('[ONESIGNAL] Notif envoyée:', title);
   } catch (e) {
-    console.error('[BOT] erreur stockage:', e.response?.data || e.message);
+    console.error('[ONESIGNAL] Erreur:', e.response?.data || e.message);
   }
-
-  // 9. Mettre à jour la mémoire longue durée (async, non bloquant)
-  const allMessages = [...apiMessages, { role: 'assistant', content: replyText }];
-  updateMemory(clientId, customerPhone, allMessages, apiKey).catch(e => {
-    console.error('[MEMORY] erreur async:', e.message);
-  });
 }
 
-// ── HANDLER ───────────────────────────────────────────────────────────────────
-exports.handler = async (event) => {
-  if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: CORS, body: '' };
-
-  if (event.httpMethod === 'GET') {
-    const p = event.queryStringParameters || {};
-    if (p['hub.mode'] === 'subscribe' && p['hub.verify_token'] === process.env.VERIFY_TOKEN) {
-      return { statusCode: 200, headers: CORS, body: p['hub.challenge'] };
-    }
-    return { statusCode: 403, headers: CORS, body: 'Forbidden' };
-  }
-
-  if (event.httpMethod !== 'POST') return { statusCode: 405, headers: CORS, body: 'Method Not Allowed' };
-
+// ── EMAIL BIENVENUE ───────────────────────────────────────────────────────────
+async function sendWelcomeEmail(email, businessName, phoneNumber) {
+  if (!email) return;
   try {
-    const body = JSON.parse(event.body);
-
-    // Nouveau client Embedded Signup
-    if (body.type === 'NEW_CLIENT') {
-      const { code, email } = body;
-      if (!code || !email) return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Missing code or email' }) };
-
-const { data: tokenData } = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
-  params: { 
-    client_id: process.env.META_APP_ID, 
-    client_secret: process.env.META_APP_SECRET, 
-    code,
-    redirect_uri: ''
-  },
-});
-      const accessToken = tokenData.access_token;
-
-      let wabaId = null, phoneNumberId = null, phoneNumber = null, wabaName = null;
-      try {
-        const { data: dbg } = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
-          params: { input_token: accessToken, access_token: `${process.env.META_APP_ID}|${process.env.META_APP_SECRET}` },
-        });
-        const wabaScope = (dbg.data?.granular_scopes || []).find(s => s.scope === 'whatsapp_business_management');
-        wabaId = wabaScope?.target_ids?.[0] || null;
-      } catch (e) { console.warn('debug_token error:', e.message); }
-
-      if (wabaId) {
-        try {
-          const { data: waba } = await axios.get(`https://graph.facebook.com/v20.0/${wabaId}`, {
-            params: { fields: 'name,phone_numbers', access_token: accessToken },
-          });
-          wabaName = waba.name;
-          const phones = waba.phone_numbers?.data;
-          if (phones?.length) { phoneNumberId = phones[0].id; phoneNumber = phones[0].display_phone_number; }
-        } catch (e) { console.warn('WABA fetch error:', e.message); }
-      }
-
-      await sbUpsert('clients', {
-        email, access_token: accessToken, waba_id: wabaId, phone_number_id: phoneNumberId,
-        phone_number: phoneNumber, business_name: wabaName, connected_at: new Date().toISOString(), status: 'active',
-      }, 'email');
-
-      if (phoneNumberId) {
-        try {
-          await axios.post(`https://graph.facebook.com/v20.0/${phoneNumberId}/subscribed_apps`, {},
-            { headers: { Authorization: `Bearer ${accessToken}` } });
-        } catch (e) { console.warn('subscribe warning:', e.message); }
-      }
-
-      return { statusCode: 200, headers: CORS, body: JSON.stringify({ success: true }) };
-    }
-
-    // Événements WhatsApp
-    if (body.object !== 'whatsapp_business_account') return { statusCode: 200, headers: CORS, body: 'OK' };
-
-    const value = body.entry?.[0]?.changes?.[0]?.value;
-
-    if (value?.statuses) {
-      for (const s of value.statuses) {
-        if (['delivered', 'read', 'failed'].includes(s.status)) {
-          await sbUpdate('messages', `wa_message_id=eq.${encodeURIComponent(s.id)}`, { wa_status: s.status });
-        }
-      }
-      return { statusCode: 200, headers: CORS, body: 'OK' };
-    }
-
-    if (!value?.messages) return { statusCode: 200, headers: CORS, body: 'OK' };
-
-    const message       = value.messages[0];
-    const phoneId       = value.metadata.phone_number_id;
-    const customerPhone = message.from;
-    const msgType       = message.type;
-    console.log('MSG:', msgType, 'FROM:', customerPhone);
-
-    const clients = await sbGet('clients', `phone_number_id=eq.${encodeURIComponent(phoneId)}&select=id,access_token&limit=1`);
-    if (!clients.length) { console.warn('Client not found:', phoneId); return { statusCode: 200, headers: CORS, body: 'OK' }; }
-    const client = clients[0];
-
-    let messageContent = null, mediaType = null;
-
-    if (msgType === 'text') {
-      messageContent = message.text.body;
-    } else if (msgType === 'button') {
-      messageContent = message.button.text;
-    } else if (msgType === 'interactive') {
-      const i = message.interactive;
-      messageContent = i.type === 'button_reply' ? i.button_reply.title : (i.list_reply?.title || null);
-    } else if (msgType === 'image') {
-      mediaType = 'image'; messageContent = message.image.caption || null;
-    } else if (msgType === 'document') {
-      mediaType = 'document'; messageContent = message.document.filename || null;
-    } else if (msgType === 'audio') {
-      mediaType = 'audio';
-    } else if (msgType === 'video') {
-      mediaType = 'video';
-    }
-
-    if (!messageContent && !mediaType) return { statusCode: 200, headers: CORS, body: 'OK' };
-
-    await sbUpsert('messages', {
-      client_id:      client.id,
-      customer_phone: customerPhone,
-      content:        messageContent,
-      direction:      'inbound',
-      wa_message_id:  message.id,
-      media_type:     mediaType,
-      is_read:        false,
-      created_at:     new Date().toISOString(),
-    }, 'wa_message_id');
-
-    if (messageContent) {
-      await autoReply(client.id, phoneId, customerPhone, client.access_token, messageContent, message.id);
-    }
-
-    return { statusCode: 200, headers: CORS, body: 'OK' };
-    
-} catch (err) {
-    console.error('Webhook crash:', err.message, err.stack);
-    return { statusCode: 200, headers: CORS, body: JSON.stringify({ error: err.message, detail: err.response?.data }) };
+    await axios.post('https://api.emailjs.com/api/v1.0/email/send', {
+      service_id:      'service_a3ksxbh',
+      template_id:     'template_zrgfhto',
+      user_id:         'EKhc1K4Wusr3mE9uu',
+      template_params: {
+        to_email:      email,
+        to_name:       businessName || email,
+        business_name: businessName || email,
+        email:         email,
+        phone_number:  phoneNumber  || '—',
+        date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
+      },
+    });
+    console.log('[WELCOME] Email envoyé à:', email);
+  } catch (e) {
+    console.error('[WELCOME] Erreur email:', e.response?.data || e.message);
   }
+}
+
+// ── HANDLER PRINCIPAL ─────────────────────────────────────────────────────────
+exports.handler = async (event) => {
+
+  // Preflight CORS
+  if (event.httpMethod === 'OPTIONS') {
+    return { statusCode: 200, headers, body: '' };
+  }
+
+  // ── GET — Vérification webhook Meta ────────────────────────────────────────
+  if (event.httpMethod === 'GET') {
+    const mode      = event.queryStringParameters?.['hub.mode'];
+    const token     = event.queryStringParameters?.['hub.verify_token'];
+    const challenge = event.queryStringParameters?.['hub.challenge'];
+    if (mode === 'subscribe' && token === process.env.VERIFY_TOKEN) {
+      console.log('WEBHOOK_VERIFIED');
+      return { statusCode: 200, headers, body: challenge };
+    }
+    return { statusCode: 403, headers, body: 'Forbidden' };
+  }
+
+  // ── POST ───────────────────────────────────────────────────────────────────
+  if (event.httpMethod === 'POST') {
+    try {
+      const data = JSON.parse(event.body);
+
+      // ── CAS 1 : Nouveau client Embedded Signup ────────────────────────────
+      if (data.type === 'NEW_CLIENT') {
+        const { code, email } = data;
+
+        if (!code || !email) {
+          return {
+            statusCode: 400,
+            headers,
+            body: JSON.stringify({ error: 'Missing code or email' })
+          };
+        }
+
+        const result = await handleNewClient(code, email);
+        return {
+          statusCode: 200,
+          headers,
+          body: JSON.stringify(result)
+        };
+      }
+
+      // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
+      if (data.object !== 'whatsapp_business_account') {
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
+      const value = data.entry?.[0]?.changes?.[0]?.value;
+
+      // Statuts de livraison/lecture
+      if (value?.statuses) {
+        for (const status of value.statuses) {
+          const { id: waMessageId, status: waStatus } = status;
+          if (['delivered', 'read', 'failed'].includes(waStatus)) {
+            await supabase.from('messages')
+              .update({ wa_status: waStatus })
+              .eq('wa_message_id', waMessageId);
+          }
+        }
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
+      if (!value?.messages) {
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
+      const message       = value.messages[0];
+      const phoneId       = value.metadata.phone_number_id;
+      const customerPhone = message.from;
+      const msgType       = message.type;
+
+      console.log('MSG TYPE:', msgType, '| FROM:', customerPhone);
+
+      // Récupérer le client ET son access_token
+      const { data: client } = await supabase
+        .from('clients')
+        .select('id, access_token')
+        .eq('phone_number_id', phoneId)
+        .single();
+
+      if (!client) {
+        console.warn('Client not found for phone_number_id:', phoneId);
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
+      const accessToken = client.access_token;
+
+      let messageContent = null;
+      let mediaId        = null;
+      let mediaUrl       = null;
+      let mediaType      = null;
+
+      if (msgType === 'text') {
+        messageContent = message.text.body;
+
+      } else if (msgType === 'button') {
+        messageContent = message.button.text;
+        console.log('Quick Reply cliqué:', messageContent);
+
+      } else if (msgType === 'interactive') {
+        const interactive = message.interactive;
+        if (interactive.type === 'button_reply') {
+          messageContent = interactive.button_reply.title;
+        } else if (interactive.type === 'list_reply') {
+          messageContent = interactive.list_reply.title;
+        }
+
+      } else if (msgType === 'image') {
+        mediaId = message.image.id;
+        messageContent = message.image.caption || null;
+        mediaType = 'image';
+        const r = await downloadAndStore(mediaId, customerPhone, 'image/jpeg', accessToken);
+        mediaUrl = r.url;
+
+      } else if (msgType === 'document') {
+        mediaId = message.document.id;
+        messageContent = message.document.filename || null;
+        mediaType = 'document';
+        const r = await downloadAndStore(mediaId, customerPhone, message.document.mime_type, accessToken);
+        mediaUrl = r.url;
+
+      } else if (msgType === 'video') {
+        mediaId = message.video.id;
+        mediaType = 'video';
+        const r = await downloadAndStore(mediaId, customerPhone, 'video/mp4', accessToken);
+        mediaUrl = r.url;
+
+      } else if (msgType === 'audio') {
+        mediaId = message.audio.id;
+        mediaType = 'audio';
+        const r = await downloadAndStore(mediaId, customerPhone, 'audio/ogg', accessToken);
+        mediaUrl = r.url;
+
+      } else if (msgType === 'sticker') {
+        mediaId = message.sticker.id;
+        mediaType = 'image';
+        const r = await downloadAndStore(mediaId, customerPhone, 'image/webp', accessToken);
+        mediaUrl = r.url;
+
+      } else {
+        console.warn('Type de message non géré:', msgType, JSON.stringify(message));
+      }
+
+      if (messageContent === null && mediaUrl === null) {
+        console.warn('Message ignoré (contenu vide) — type:', msgType);
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
+
+      const { error: insertErr } = await supabase.from('messages').upsert([{
+        client_id:      client.id,
+        customer_phone: customerPhone,
+        content:        messageContent,
+        direction:      'inbound',
+        wa_message_id:  message.id,
+        media_id:       mediaId,
+        media_url:      mediaUrl,
+        media_type:     mediaType,
+        is_read:        false
+      }], { onConflict: 'wa_message_id' });
+
+      if (insertErr) console.error('Insert error:', insertErr.message);
+      else console.log('Inséré OK — type:', msgType);
+
+      return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+
+    } catch (err) {
+      console.error('Webhook error:', err.message);
+      // On retourne toujours 200 à Meta pour éviter les retries
+      return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+    }
+  }
+
+  return { statusCode: 405, headers, body: 'Method Not Allowed' };
 };
