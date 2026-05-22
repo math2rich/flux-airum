@@ -1,4 +1,5 @@
 const { createClient } = require('@supabase/supabase-js');
+const ws = require('ws');
 
 /* ── CONFIG ────────────────────────────────────────────── */
 const SUPA_URL      = process.env.SUPABASE_URL      || 'https://vhmegqcazxdvobutmnit.supabase.co';
@@ -50,8 +51,9 @@ exports.handler = async (event) => {
 
   // 3. Client Supabase avec JWT injecté → RLS appliquée
   const sb = createClient(SUPA_URL, SUPA_ANON_KEY, {
-    global: { headers: { Authorization: `Bearer ${jwt}` } },
-    auth:   { persistSession: false, autoRefreshToken: false },
+    global:   { headers: { Authorization: `Bearer ${jwt}` } },
+    auth:     { persistSession: false, autoRefreshToken: false },
+    realtime: { transport: ws },
   });
 
   // 4. Validation du JWT (renvoie 401 si expiré/invalide)
