@@ -34,8 +34,8 @@
   --surface:#161618;
   --surface-2:#1c1c1f;
   --surface-3:  #141414;
-  --border:     #1e1e1e;
-  --border-hi:  #2a2a2a;
+  --border:#2a2a2e;
+  --border-hi:#3a3a3e;
   --text:#f5f5f7;
   --text-muted: #666;
   --text-sub:   #444;
@@ -1148,6 +1148,19 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
 }
 /* === FIN RESPONSIVE HELPER === */
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "c92b1454-b3b5-4073-9f0a-72eb9cb2da86",
+      safari_web_id: "web.onesignal.auto.c92b1454-b3b5-4073-9f0a-72eb9cb2da86",
+      notifyButton: { enable: false },
+      allowLocalhostAsSecureOrigin: false,
+    });
+  });
+</script>
+
 </head>
 <body>
 
@@ -1603,7 +1616,6 @@ async function submitCampaign() {
 
 function showSidebar() { document.getElementById('sidebar').classList.remove('hidden'); }
 
-/* ══════════════════ DATA ══════════════════ */
 async function loadClientData() {
   applyTranslations();
   const { data: { user: u } } = await _sb.auth.getUser();
@@ -1619,14 +1631,34 @@ async function loadClientData() {
     return;
   }
   // ─────────────────────────────────────────────
+
   if (client) {
     currentClient = client;
     await Promise.all([loadAllMessages(), loadContactNotes()]);
     renderContacts();
     setupRealtime();
   }
+
   document.getElementById('loadingScreen').classList.add('gone');
+  initPushNotifications(); // ← juste ici
   startSessionTimer();
+}
+
+// ── ONESIGNAL ─────────────────────────────────
+async function initPushNotifications() {
+  try {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      const permission = await OneSignal.Notifications.permission;
+      if (!permission) {
+        setTimeout(async () => {
+          await OneSignal.Notifications.requestPermission();
+        }, 3000);
+      }
+    });
+  } catch (e) {
+    console.warn('OneSignal init error:', e.message);
+  }
 }
 
 async function loadAllMessages() {
