@@ -1611,6 +1611,14 @@ async function loadClientData() {
   user = u;
 
   const { data: client } = await _sb.from('clients').select('*').eq('user_id', user.id).single();
+
+  // ── CHECK ABONNEMENT ─────────────────────────
+  if (client && client.is_active === false) {
+    const status = client.subscription_status || 'inactive';
+    window.location.href = `/payment-required.html?status=${status}`;
+    return;
+  }
+  // ─────────────────────────────────────────────
   if (client) {
     currentClient = client;
     await Promise.all([loadAllMessages(), loadContactNotes()]);
