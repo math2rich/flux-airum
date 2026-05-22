@@ -71,21 +71,45 @@ function verifyStripeSignature(payload, signature, secret) {
 }
 
 // ── NOTIFICATIONS EMAIL ──────────────────────────────────────────────────────
-async function sendAdminAlert(subject, message) {
+const EMAILJS_SERVICE  = 'service_ruq8hl9';
+const EMAILJS_PUBKEY   = 'EKhc1K4Wusr3mE9uu';
+const TEMPLATE_PAYMENT_FAILED = 'template_42191jl';
+
+async function sendEmailJS(templateId, params) {
   try {
     await axios.post('https://api.emailjs.com/api/v1.0/email/send', {
-      service_id: process.env.EMAILJS_SERVICE_ID,
-      template_id: process.env.EMAILJS_TEMPLATE_ID,
-      user_id: process.env.EMAILJS_PUBLIC_KEY,
-      template_params: {
-        to_email: 'contact@fluxairum.com',
-        subject,
-        message,
-      }
+      service_id:      EMAILJS_SERVICE,
+      template_id:     templateId,
+      user_id:         EMAILJS_PUBKEY,
+      template_params: params,
     });
+    console.log('[EMAIL] Envoyé — template:', templateId, '→', params.to_email || params.to_name);
   } catch (e) {
-    console.error('Email alert error:', e.message);
+    console.error('[EMAIL] Erreur:', e.response?.data || e.message);
   }
+}
+
+async function sendAdminAlert(subject, message) {
+  await sendEmailJS(EMAILJS_SERVICE, {
+    to_email: 'contact@fluxairum.com',
+    subject,
+    message,
+  });
+}
+
+async function sendPaymentFailedEmail(client, attemptCount, amountDue, currency, isBlocked) {
+  if (!client?.email) return;
+  const amount = `${(amountDue / 100).toLocaleString('fr-FR')} ${currency.toUpperCase()}`;
+  const date   = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  await sendEmailJS(TEMPLATE_PAYMENT_FAILED, {
+    to_email:   client.email,
+    to_name:    client.business_name || client.email,
+    attempt:    String(attemptCount),
+    amount,
+    blocked:    isBlocked ? 'true' : '',
+    date,
+  });
 }
 
 // ── HANDLER PRINCIPAL ────────────────────────────────────────────────────────
@@ -222,10 +246,17 @@ exports.handler = async (event) => {
           resolved: false,
         });
 
-        await sendAdminAlert(
-          `⚠️ Paiement échoué — ${client.business_name || client.email}`,
-          `Tentative ${attemptCount}/3 — ${(obj.amount_due || 0) / 100} ${(obj.currency || 'eur').toUpperCase()}\nClient: ${client.email}\n${attemptCount >= 3 ? '⛔ Compte bloqué automatiquement.' : 'Stripe va relancer automatiquement.'}`
+        // Email au client
+        await sendPaymentFailedEmail(
+          client,
+          attemptCount,
+          obj.amount_due || 0,
+          obj.currency || 'eur',
+          attemptCount >= 3
         );
+
+        // Alerte admin (via console log — pas de 2ème template EmailJS)
+        console.warn(`[STRIPE] ⚠️ Paiement échoué — ${client.email} — tentative ${attemptCount}/3 — ${(obj.amount_due||0)/100} ${(obj.currency||'eur').toUpperCase()} — ${attemptCount>=3?'COMPTE BLOQUÉ':'Stripe relancera'}`);
 
         break;
       }
@@ -255,10 +286,7 @@ exports.handler = async (event) => {
           resolved: false,
         });
 
-        await sendAdminAlert(
-          `🔴 Abonnement annulé — ${client.business_name || client.email}`,
-          `L'abonnement de ${client.email} a été annulé.\nCompte désactivé automatiquement.`
-        );
+        console.warn(`[STRIPE] 🔴 Abonnement annulé — ${client.email} — compte désactivé`);
 
         console.log('[STRIPE] Compte désactivé — client:', client.email);
         break;
@@ -301,10 +329,7 @@ exports.handler = async (event) => {
           resolved: false,
         });
 
-        await sendAdminAlert(
-          `⏳ Fin d'essai dans 3 jours — ${client.business_name || client.email}`,
-          `La période d'essai de ${client.email} se termine le ${new Date(obj.trial_end * 1000).toLocaleDateString('fr-FR')}.\nStripe va prélever automatiquement.`
-        );
+        console.warn(`[STRIPE] ⏳ Fin d'essai dans 3 jours — ${client.email}`);
 
         break;
       }
