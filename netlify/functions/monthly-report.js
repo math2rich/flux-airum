@@ -1,9 +1,9 @@
 const axios = require('axios');
 
 // ── CONFIG ───────────────────────────────────────────────────────────────────
-const EMAILJS_SERVICE  = 'service_ruq8hl9';
-const EMAILJS_PUBKEY   = 'EKhc1K4Wusr3mE9uu';
-const TEMPLATE_REPORT  = 'template_report_monthly'; // ← à remplacer par ton template ID
+const EMAILJS_SERVICE  = 'service_a3ksxbh';
+const EMAILJS_PUBKEY   = 'EKhc1K4Wusr3mE9uu'; // même clé publique // même clé publique
+const TEMPLATE_REPORT  = 'template_gfnr1th';
 
 // ── SUPABASE ─────────────────────────────────────────────────────────────────
 function sbHeaders() {
