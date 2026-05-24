@@ -1662,8 +1662,13 @@ async function initPushNotifications() {
 }
 
 async function loadAllMessages() {
+  // Charger les 30 derniers jours seulement au démarrage
+  const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
   const { data } = await _sb.from('messages').select('*')
-    .eq('client_id', currentClient.id).order('created_at', { ascending: true });
+    .eq('client_id', currentClient.id)
+    .gte('created_at', cutoff)
+    .order('created_at', { ascending: true })
+    .limit(2000);
   allMessages = data || [];
 }
 
