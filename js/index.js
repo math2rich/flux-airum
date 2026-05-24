@@ -50,7 +50,8 @@ let currentLang = 'fr';
 // ── FORMATAGE ─────────────────────────────────────────
 function fmtRaw(val) {
   const s = SYM[currentCurrency];
-  return s.pre + Math.round(val).toLocaleString('fr-FR') + s.suf;
+  const formatted = val.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return s.pre + formatted + s.suf;
 }
 function fmtNum(n) { return Math.round(n).toLocaleString('fr-FR'); }
 function moSuffix() { return currentLang === 'fr' ? SYM[currentCurrency].mo_fr : SYM[currentCurrency].mo_en; }
