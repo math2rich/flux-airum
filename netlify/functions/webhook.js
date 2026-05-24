@@ -266,12 +266,19 @@ exports.handler = async (event) => {
           };
         }
 
-        const result = await handleNewClient(code, email);
-        return {
-          statusCode: 200,
-          headers,
-          body: JSON.stringify(result)
-        };
+const result = await handleNewClient(code, email);
+
+// Email de bienvenue (async, non bloquant)
+const clientInfo = await supabase.from('clients').select('business_name,phone_number').eq('email', email).single();
+sendWelcomeEmail(email, clientInfo.data?.business_name, clientInfo.data?.phone_number).catch(e => {
+  console.error('[WELCOME] erreur async:', e.message);
+});
+
+return {
+  statusCode: 200,
+  headers,
+  body: JSON.stringify(result)
+};
       }
 
       // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
