@@ -1,539 +1,349 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mathys Dumillier — Fondateur Fluxairum | WhatsApp Automation PME</title>
-    <meta name="description" content="Mathys Dumillier, fondateur de Fluxairum. Expert en automatisation WhatsApp et rétention client pour TPE et PME françaises. Découvrez la vision et l'histoire.">
-    <meta property="og:title" content="Mathys Dumillier — Fondateur Fluxairum">
-    <meta property="og:description" content="L'histoire de Fluxairum, une obsession pour la rétention client et l'automatisation WhatsApp au service des PME.">
-    <meta property="og:type" content="profile">
-    <meta property="og:url" content="https://www.fluxairum.com/about.html">
-    <meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.fluxairum.com/about.html">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mathys Dumillier",
-      "jobTitle": "Fondateur & CEO",
-      "worksFor": { "@type": "Organization", "name": "Fluxairum", "url": "https://www.fluxairum.com" },
-      "url": "https://www.fluxairum.com/about.html",
-      "knowsAbout": ["WhatsApp Business API", "Marketing Automation", "Customer Retention", "RGPD Compliance"],
-      "sameAs": ["https://www.linkedin.com/company/fluxairum", "https://instagram.com/fluxairum"]
-    }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
-    <style>
-:root {
-    --nav-h: 72px;
-    --bg:#0c0c0e; --surface:#161618; --text:#f5f5f7; --text-muted:#a8a8ad;
-    --accent: #25D366; --accent-glow: rgba(37,211,102,0.15); --border:#2a2a2e;
-    --font-display: 'Syncopate', sans-serif;
-    --font-mono: 'Inter',sans-serif;
-    --font-body: 'Inter', sans-serif;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
-
-.bg-grid { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;
-    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 80px 80px; opacity: 0.3; pointer-events: none; }
-
-/* NAV */
-.navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid var(--border); background: rgba(3,3,3,0.97); height: 72px; }
-.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; height: 100%; align-items: center; padding: 0 24px; }
-.logo { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: #fff; text-decoration: none; letter-spacing: -1px; }
-.logo span { color: var(--accent); }
-.nav-right { display: flex; align-items: center; gap: 10px; }
-.btn { font-family: var(--font-body); background: var(--accent); color: #000; padding: 10px 20px; text-transform: uppercase; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; border-radius:8px; border: 1px solid var(--accent); font-size: 0.78rem; letter-spacing: 1px; transition: all 0.25s ease; white-space: nowrap; }
-.btn:hover { background: #fff; border-color: #fff; }
-.btn-ghost { background: transparent; border-color: #444; color: #fff; }
-.btn-ghost:hover { background: #fff; color: #000; border-color: #fff; }
-
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-/* HERO */
-.about-hero { padding: 120px 0 72px; border-bottom: 1px solid var(--border); }
-.about-hero-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: center; }
-.about-avatar { width: 100%; aspect-ratio: 1; max-width: 340px; background: linear-gradient(145deg, #0f1f14 0%, #0c0c0e 60%); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-.about-avatar::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(37,211,102,0.08) 0%, transparent 60%); }
-.avatar-initials { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); color: var(--accent); opacity: 0.9; position: relative; z-index: 1; }
-.avatar-wrap { position: relative; }
-.about-avatar-badge { position: absolute; bottom: -16px; right: -16px; background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 16px; }
-.badge-label { font-family: var(--font-body); font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
-.badge-value { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); }
-.section-subtitle { font-family: var(--font-body); font-size: 0.82rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; display: block; font-weight: 700; }
-.about-intro h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.8rem); line-height: 1.1; text-transform: uppercase; color: #fff; margin-bottom: 8px; letter-spacing: -1px; }
-.about-intro .role { font-family: var(--font-body); font-size: 0.88rem; color: var(--accent); margin-bottom: 24px; display: block; }
-.about-intro p { color: var(--text-muted); font-size: 1rem; line-height: 1.75; margin-bottom: 18px; text-align: left; }
-.about-intro p strong { color: #ddd; }
-
-/* SOCIAL */
-.social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.social-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 0.7rem; color: #888; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; text-decoration: none; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; }
-.social-link:hover { color: var(--accent); border-color: var(--accent); }
-
-/* STATS */
-.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 56px 0; border-bottom: 1px solid var(--border); }
-.stat-item { text-align: center; }
-.stat-num { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.6rem); color: var(--accent); line-height: 1; }
-.stat-label { font-family: var(--font-body); font-size: 0.68rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; display: block; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathys Dumillier — Fondateur Fluxairum · IA WhatsApp pour PME</title>
+  <meta name="description" content="L'histoire de Fluxairum : une obsession pour la rétention client et l'IA WhatsApp au service des PME. Par Mathys Dumillier, fondateur.">
+  <meta property="og:title" content="Mathys Dumillier — Fondateur Fluxairum">
+  <meta property="og:description" content="L'histoire de Fluxairum, une obsession pour la rétention client et l'IA WhatsApp au service des PME.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://www.fluxairum.com/about.html">
+  <meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.fluxairum.com/about.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mathys Dumillier",
+    "jobTitle": "Fondateur & CEO",
+    "worksFor": { "@type": "Organization", "name": "Fluxairum", "url": "https://www.fluxairum.com" },
+    "url": "https://www.fluxairum.com/about.html",
+    "knowsAbout": ["WhatsApp Business API","Marketing Automation","Customer Retention","RGPD Compliance"],
+    "sameAs": ["https://www.linkedin.com/company/fluxairum","https://instagram.com/fluxairum"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/shared.css">
+<style>
+/* About-specific */
+.about-hero{padding:calc(var(--nav-h) + 80px) 48px 80px;}
+.about-hero-grid{display:grid;grid-template-columns:340px 1fr;gap:72px;align-items:center;max-width:var(--max);margin:0 auto;}
+.about-avatar-wrap{position:relative;}
+.about-avatar{width:100%;aspect-ratio:1;max-width:340px;background:linear-gradient(145deg,#0f1f14 0%,#0c0c0e 60%);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.about-avatar::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,transparent 60%);}
+.avatar-initials{font-family:var(--font-display);font-size:clamp(3.5rem,8vw,6rem);color:var(--accent);position:relative;z-index:1;letter-spacing:4px;}
+.about-avatar-badge{position:absolute;bottom:-16px;right:-16px;background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:10px 16px;}
+.badge-label{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:3px;}
+.badge-value{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);letter-spacing:1px;}
+.about-intro h1{font-family:var(--font-display);font-size:clamp(2.6rem,5.5vw,5rem);line-height:.98;text-transform:uppercase;letter-spacing:-1px;margin-bottom:8px;}
+.about-intro .role{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);margin:6px 0 24px;display:block;letter-spacing:1.5px;text-transform:uppercase;}
+.about-intro p{color:var(--muted);font-size:1.02rem;line-height:1.75;margin-bottom:16px;}
+.about-intro p strong{color:var(--text);font-weight:500;}
+.social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.social-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);border:1px solid var(--border-hi);border-radius:6px;padding:8px 14px;text-decoration:none;transition:.2s;text-transform:uppercase;letter-spacing:1px;}
+.social-link:hover{color:var(--accent);border-color:var(--accent);}
+.social-link.wa{color:var(--accent);border-color:rgba(37,211,102,.35);}
 
 /* STORY */
-.story-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
-.story-grid { display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start; }
-.story-nav { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 4px; }
-.story-nav-label { font-family: var(--font-body); font-size: 0.62rem; color: #333; text-transform: uppercase; letter-spacing: 2px; padding: 8px 16px; display: block; }
-.story-nav-item { font-family: var(--font-body); font-size: 0.7rem; color: #444; text-transform: uppercase; letter-spacing: 1px; padding: 10px 16px; border-left: 2px solid transparent; transition: 0.2s; cursor: pointer; text-decoration: none; }
-.story-nav-item:hover, .story-nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(37,211,102,0.04); }
-.story-block { margin-bottom: 56px; padding-bottom: 56px; border-bottom: 1px solid #111; }
-.story-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.story-year { font-family: var(--font-body); font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; display: block; }
-.story-block h2 { font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.6rem); color: #fff; text-transform: uppercase; margin-bottom: 14px; line-height: 1.2; }
-.story-block p { color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 14px; }
-.story-block p strong { color: #ccc; }
-.pull-quote { background: rgba(37,211,102,0.04); border-left: 3px solid var(--accent); padding: 20px 24px; margin: 20px 0; border-radius: 0 6px 6px 0; }
-.pull-quote p { color: #ccc; font-size: 1rem; font-style: italic; margin: 0; line-height: 1.7; }
-.pull-quote cite { font-family: var(--font-body); font-size: 0.7rem; color: var(--accent); margin-top: 10px; display: block; }
+.story-grid{display:grid;grid-template-columns:240px 1fr;gap:72px;align-items:start;}
+.story-nav{position:sticky;top:calc(var(--nav-h) + 24px);display:flex;flex-direction:column;gap:2px;}
+.story-nav-label{font-family:var(--font-mono);font-size:.6rem;color:var(--sub);text-transform:uppercase;letter-spacing:2px;padding:8px 16px;display:block;}
+.story-nav-item{font-family:var(--font-body);font-size:.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 16px;border-left:2px solid transparent;transition:.2s;cursor:pointer;text-decoration:none;}
+.story-nav-item:hover,.story-nav-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(37,211,102,.04);}
+.story-block{margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid var(--border);}
+.story-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.story-year{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:block;}
+.story-block h2{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.6rem);color:var(--text);text-transform:uppercase;letter-spacing:-.5px;margin-bottom:18px;line-height:1.08;}
+.story-block p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:14px;}
+.story-block p strong{color:var(--text);font-weight:500;}
+.pull-quote{border-left:3px solid var(--accent);padding:20px 28px;background:rgba(37,211,102,.04);border-radius:0 8px 8px 0;margin:24px 0;font-style:italic;}
+.pull-quote p{color:var(--text);font-size:1.05rem;line-height:1.6;margin-bottom:8px;}
+.pull-quote cite{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);font-style:normal;letter-spacing:1px;text-transform:uppercase;}
 
 /* VALUES */
-.values-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
-.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 36px; }
-.value-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px 24px; transition: border-color 0.25s; }
-.value-card:hover { border-color: rgba(37,211,102,0.3); }
-.value-num { font-family: var(--font-display); font-size: 2.2rem; color: rgba(37,211,102,0.15); line-height: 1; margin-bottom: 14px; }
-.value-title { font-family: var(--font-body); font-size: 0.82rem; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
-.value-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; text-align: left; margin: 0; }
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:48px;}
+.value-card{background:var(--surface);padding:40px 32px;display:flex;flex-direction:column;transition:.2s;}
+.value-card:hover{background:var(--surface-2);}
+.value-num{font-family:var(--font-display);font-size:3rem;color:var(--accent);line-height:1;margin-bottom:18px;letter-spacing:1px;}
+.value-title{font-family:var(--font-body);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:12px;}
+.value-card p{font-size:.9rem;color:var(--muted);line-height:1.7;}
 
 /* CTA */
-.about-cta { padding: 72px 0; text-align: center; }
-.about-cta h2 { font-family: var(--font-display); font-size: clamp(1.2rem, 3vw, 2rem); text-transform: uppercase; margin-bottom: 14px; }
-.about-cta > .container > p { color: var(--text-muted); margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
-.founder-card { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 32px; padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); max-width: 380px; margin-left: auto; margin-right: auto; }
-.founder-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg,#25D366 0%,#1aa854 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; color: #000; font-weight: 700; flex-shrink: 0; }
-.founder-info { text-align: left; }
-.founder-name { font-family: var(--font-body); font-size: 0.88rem; color: #fff; font-weight: 700; }
-.founder-status { font-size: 0.78rem; color: var(--accent); margin-top: 2px; }
-.founder-wa { margin-left: auto; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3); border-radius: 8px; transition: 0.2s; flex-shrink: 0; text-decoration: none; }
-.founder-wa:hover { background: rgba(37,211,102,0.2); }
-
-/* FOOTER */
-/* ─── FOOTER UNIFIÉ ─── */
-footer{padding:72px 0 36px;background:#000;border-top:1px solid var(--border);}
-.footer-top{max-width:1200px;margin:0 auto 48px;padding:0 24px;
-  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;text-align:left;}
-.footer-brand p{color:#888;font-size:.85rem;margin-top:12px;max-width:240px;text-align:left;}
-.footer-title{color:#fff;font-family:var(--font-body);font-size:.8rem;margin-bottom:16px;display:block;font-weight:700;}
-.footer-links{list-style:none;padding:0;margin:0;}
-.footer-links li{margin-bottom:9px;}
-.footer-links a{color:#999;text-decoration:none;font-size:.85rem;transition:.3s;}
-.footer-links a:hover{color:var(--accent);}
-.footer-bottom{border-top:1px solid #111;padding-top:24px;max-width:1200px;
-  margin:0 auto;padding-left:24px;padding-right:24px;display:flex;justify-content:space-between;align-items:center;}
-.footer-bottom p{margin:0;color:#444;font-size:.75rem;text-align:left;}
-.world-clocks{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
-.clock-item{display:flex;flex-direction:column;gap:2px;}
-.clock-country{font-family:var(--font-body);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}
-.clock-time{font-family:var(--font-body);font-size:.85rem;color:#666;font-weight:700;transition:color .3s;}
-.clock-time.active-hours{color:var(--accent);}
-.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);
-  backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;
-  opacity:0;visibility:hidden;transition:all .3s ease;}
-.modal-overlay.active{opacity:1;visibility:visible;}
-.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;
-  max-width:560px;max-height:80vh;overflow-y:auto;padding:32px;position:relative;
-  transform:translateY(20px);transition:all .3s ease;}
-.modal-overlay.active .modal-content{transform:translateY(0);}
-.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;
-  font-size:1.4rem;cursor:pointer;transition:.3s;}
-.modal-close:hover{color:var(--accent);}
-.modal-body h3{font-family:var(--font-display);font-size:1rem;color:var(--accent);margin-bottom:16px;}
-.modal-body h4{font-size:.9rem;color:#fff;margin:16px 0 7px;}
-.modal-body p{color:#aaa;font-size:.85rem;text-align:left;margin-bottom:10px;}
-
-/* REVEAL */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease, transform 0.4s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-
-/* ============ RESPONSIVE ============ */
+.about-cta{text-align:center;padding:120px 0;}
+.about-cta .section-title{margin-left:auto;margin-right:auto;}
+.founder-card{display:inline-flex;align-items:center;gap:14px;padding:18px 22px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-top:32px;}
+.founder-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.05rem;color:#000;letter-spacing:1px;}
+.founder-name{font-size:.88rem;font-weight:600;color:var(--text);text-align:left;}
+.founder-status{font-size:.72rem;color:var(--accent);text-align:left;margin-top:2px;}
+.founder-wa{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:8px;transition:.2s;text-decoration:none;margin-left:8px;}
+.founder-wa:hover{background:rgba(37,211,102,.22);}
 
 @media(max-width:1024px){
-  .about-hero-grid{gap:32px;}
-  .container{padding:0 28px;}
-  .nav-inner{padding:0 28px;}
-  .stats-row{grid-template-columns:repeat(2,1fr);gap:1rem;padding:36px 0;}
-  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 28px!important;}
-  .footer-bottom{padding-left:28px!important;padding-right:28px!important;}
+  .about-hero-grid{grid-template-columns:1fr;gap:48px;}
+  .about-avatar{max-width:280px;margin:0 auto;}
+  .story-grid{grid-template-columns:1fr;gap:32px;}
+  .story-nav{position:static;flex-direction:row;flex-wrap:wrap;overflow-x:auto;border-bottom:1px solid var(--border);padding-bottom:8px;}
+  .story-nav-item{border-left:none;border-bottom:2px solid transparent;white-space:nowrap;}
+  .story-nav-item:hover,.story-nav-item.active{border-left:none;border-bottom-color:var(--accent);background:transparent;}
+  .values-grid{grid-template-columns:1fr;}
 }
 @media(max-width:768px){
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .nav-right{gap:6px;}
-  .nav-right .btn{padding:7px 12px;font-size:.68rem;}
-  h1,.about-hero h1{font-size:clamp(1.1rem,5.5vw,1.7rem)!important;}
-  h2{font-size:clamp(1rem,4.5vw,1.35rem)!important;}
-  .about-hero{padding:calc(var(--nav-h) + 36px) 0 52px!important;}
-  .about-hero-grid{grid-template-columns:1fr!important;gap:28px;text-align:center;}
-  .about-avatar{width:100px;height:100px;}
-  .avatar-initials{font-size:2rem;}
-  .about-avatar-badge{right:-10px;top:-10px;}
-  .stats-row{grid-template-columns:repeat(2,1fr)!important;gap:1rem;padding:32px 0;}
-  .values-grid{grid-template-columns:1fr!important;gap:.8rem;}
-  .story-nav{display:none;}
-  .pull-quote{padding:16px 18px;}
-  .about-cta{padding:44px 0;}
-  .social-links{justify-content:center;}
-  .section{padding:52px 0;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding:0 16px!important;margin-bottom:28px!important;}
-  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
+  .about-hero{padding:calc(var(--nav-h) + 40px) 20px 60px;}
+  .about-cta{padding:72px 0;}
+  .founder-card{flex-wrap:wrap;justify-content:center;}
 }
-@media(max-width:480px){
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .nav-right .btn{padding:6px 10px;font-size:.64rem;}
-  h1,.about-hero h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
-  h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .about-hero{padding:calc(var(--nav-h) + 24px) 0 36px!important;}
-  .stats-row{grid-template-columns:1fr 1fr!important;gap:.75rem;padding:24px 0;}
-  .stat-num{font-size:1.5rem;}
-  .story-block h2{font-size:1rem;}
-  .pull-quote{padding:12px 14px;}
-  .social-links{gap:6px;}
-  .social-link{font-size:.62rem;padding:5px 8px;}
-  .about-cta .btn{width:100%;text-align:center;padding:14px 20px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
-  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
-}
-/* HAMBURGER */
-.hamburger-about{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:1px solid #222;border-radius:4px;padding:7px;flex-shrink:0;transition:border-color .2s;}
-.hamburger-about:hover{border-color:#25D366;}
-.hamburger-about span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:all .25s ease;}
-.hamburger-about.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger-about.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.hamburger-about.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-nav-about{position:fixed;top:72px;left:0;width:100%;background:rgba(3,3,3,.98);border-bottom:1px solid #222;z-index:998;padding:0 20px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(12px);overflow:hidden;max-height:0;opacity:0;transition:max-height .32s ease,opacity .2s ease,padding .32s ease;pointer-events:none;}
-.mobile-nav-about.open{max-height:320px;opacity:1;pointer-events:all;padding:16px 20px;}
-.mobile-nav-about a{font-family:'Inter',sans-serif;font-size:.78rem;color:#888;text-decoration:none;padding:13px 16px;border:1px solid #222;border-radius:4px;transition:.2s;text-transform:uppercase;letter-spacing:1px;display:block;text-align:center;}
-.mobile-nav-about a:hover,.mobile-nav-about button:hover{color:#25D366;border-color:#25D366;}
-.mobile-nav-about .btn{width:100%;text-align:center;font-size:.8rem;padding:13px 16px;color:#000;}
-.mobile-nav-about .m-lang-btn{font-family:'Inter',sans-serif;font-size:.78rem;color:#fff;padding:13px 16px;border:1px solid #222;border-radius:4px;background:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:.2s;text-align:center;width:100%;}
-@media(max-width:768px){
-  .hamburger-about{display:flex;}
-  .nav-right{display:none!important;}
-}
-
-/* === RESPONSIVE HELPER (unifié 2026) === */
-html,body{overflow-x:hidden;max-width:100vw;}
-img,iframe,video{max-width:100%;height:auto;}
-table{max-width:100%;display:block;overflow-x:auto;}
-pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
-@media(max-width:1024px){
-  .container,.nav-inner{padding-left:24px!important;padding-right:24px!important;}
-  .grid-3,.grid-2,.testi-grid{grid-template-columns:repeat(2,1fr)!important;gap:1.2rem!important;}
-  .plans-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .contact-split,.enterprise-inner,.roi-grid,.split,.story-grid,.about-grid,.value-grid{grid-template-columns:1fr!important;gap:24px!important;}
-  .footer-top{grid-template-columns:repeat(3,1fr)!important;gap:24px!important;}
-}
-@media(max-width:768px){
-  .container,.nav-inner{padding-left:16px!important;padding-right:16px!important;}
-  .section{padding:48px 0!important;}
-  .grid-3,.grid-2,.testi-grid,.plans-grid,.contact-split,.enterprise-inner,.roi-grid,.faq-list,.split,.story-grid,.about-grid,.value-grid,.cards-grid{grid-template-columns:1fr!important;gap:14px!important;}
-  .nav-link-item{display:none!important;}
-  .lang-switch,.nav-cta{font-size:.7rem!important;padding:6px 10px!important;}
-  .logo{font-size:.92rem!important;}
-  .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
-  h1{font-size:clamp(1.1rem,6vw,1.7rem)!important;letter-spacing:-.5px!important;line-height:1.2!important;}
-  h2{font-size:clamp(1rem,5vw,1.4rem)!important;line-height:1.25!important;}
-  h3{font-size:clamp(.95rem,4.5vw,1.15rem)!important;}
-  p{font-size:.95rem!important;}
-  .btn{font-size:.78rem!important;padding:11px 18px!important;letter-spacing:.5px!important;}
-  .btn-full,.btn-block{width:100%!important;text-align:center!important;}
-  .hero-buttons,.btn-wrapper,.btn-row{flex-direction:column!important;align-items:stretch!important;width:100%!important;}
-  .hero-buttons .btn,.btn-wrapper .btn,.btn-row .btn{width:100%!important;text-align:center!important;}
-  article{padding:calc(var(--nav-h) + 28px) 16px 48px!important;max-width:100%!important;}
-  article h1{font-size:clamp(1.15rem,6vw,1.7rem)!important;}
-  article h2{font-size:clamp(1rem,5vw,1.35rem)!important;margin:32px 0 14px!important;}
-  article h3{font-size:clamp(.95rem,4.5vw,1.1rem)!important;}
-  article p,article ul,article ol{font-size:.97rem!important;line-height:1.75!important;}
-  article ul,article ol{margin-left:18px!important;}
-  article blockquote{padding:14px 18px!important;margin:22px 0!important;}
-  .cta-box{padding:22px 16px!important;margin:36px 0!important;}
-  .cta-box h3{font-size:1.05rem!important;}
-  .card-dark,.card,.plan-card{padding:1.6rem 1.2rem!important;}
-  .plan-name{font-size:1.15rem!important;}
-  .plan-price{font-size:1.85rem!important;}
-  .clean-form,.contact-form,.form-card{padding:20px 14px!important;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding-left:16px!important;padding-right:16px!important;}
-  .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-left:16px!important;padding-right:16px!important;}
-  .commit-banner{flex-direction:column!important;text-align:center!important;gap:6px!important;}
-  .scroll-arrow{display:none!important;}
-  .currency-toggle{margin:0 auto 14px!important;}
-  .modal-content{width:94%!important;padding:22px 16px!important;}
-}
-@media(max-width:480px){
-  .container,.nav-inner{padding-left:12px!important;padding-right:12px!important;}
-  .section{padding:36px 0!important;}
-  .logo{font-size:.82rem!important;}
-  h1{font-size:clamp(1rem,7vw,1.4rem)!important;}
-  h2{font-size:clamp(.95rem,5.5vw,1.2rem)!important;}
-  .btn{font-size:.74rem!important;padding:11px 16px!important;}
-  .footer-top{grid-template-columns:1fr!important;}
-  article{padding:calc(var(--nav-h) + 22px) 12px 36px!important;}
-  article h1{font-size:clamp(1.05rem,6.5vw,1.5rem)!important;}
-  .cta-box{padding:18px 14px!important;margin:28px 0!important;}
-  .plan-card{padding:18px 14px!important;}
-  .plan-price{font-size:1.65rem!important;}
-}
-/* === FIN RESPONSIVE HELPER === */
 </style>
 </head>
 <body>
-<div class="bg-grid"></div>
 
-<!-- NAV -->
-<nav class="navbar">
-    <div class="nav-inner">
-        <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-        <div class="nav-right">
-            <a href="blog.html" style="font-family:var(--font-body);font-size:0.72rem;color:#888;text-decoration:none;padding:6px 10px;border:1px solid #222;border-radius:4px;transition:0.2s;" onmouseover="this.style.color='#25D366';this.style.borderColor='#25D366'" onmouseout="this.style.color='#888';this.style.borderColor='#222'" data-fr="BLOG" data-en="BLOG">BLOG</a>
-            <a href="index.html#pricing" class="btn btn-ghost" style="font-size:0.72rem;padding:8px 12px;" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
-            <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'Inter',sans-serif;font-size:0.72rem;cursor:pointer;border-radius:4px;transition:0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
-            <a href="index.html#contact" class="btn" style="font-size:0.72rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
-        </div>
-        <button class="hamburger-about" id="hamburger-about" aria-label="Menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
+<div class="bg-noise"></div>
+<div class="bg-glow"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link active" data-fr="À propos" data-en="About">À propos</a>
+      <a href="blog.html" class="nav-link" data-fr="Blog" data-en="Blog">Blog</a>
+      <a href="benchmarks.html" class="nav-link" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+      <button id="lang-btn" class="lang-switch">FR / EN</button>
+      <a href="index.html#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
-<div class="mobile-nav-about" id="mobile-nav-about" aria-hidden="true">
-    <a href="blog.html" data-fr="BLOG" data-en="BLOG">BLOG</a>
-    <a href="index.html#pricing" data-fr="NOS PLANS" data-en="OUR PLANS">NOS PLANS</a>
-    <button class="m-lang-btn" id="lang-btn-about-mobile">FR / EN</button>
-    <a href="index.html#contact" class="btn" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+  <a href="about.html" data-fr="À propos" data-en="About">À propos</a>
+  <a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a>
+  <a href="benchmarks.html" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+  <button id="lang-btn-mobile" class="lang-switch">FR / EN</button>
+  <a href="index.html#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
 </div>
 
 <main>
-<!-- HERO -->
+<!-- ═══ HERO ═══ -->
 <section class="about-hero">
-    <div class="container">
-        <div class="about-hero-grid">
-            <div class="avatar-wrap reveal">
-                <div class="about-avatar">
-                    <span class="avatar-initials">MD</span>
-                </div>
-                <div class="about-avatar-badge">
-                    <span class="badge-label" data-fr="Fondateur depuis" data-en="Founder since">Fondateur depuis</span>
-                    <span class="badge-value">2026</span>
-                </div>
-            </div>
-            <div class="about-intro reveal">
-                <span class="section-subtitle" data-fr="À PROPOS" data-en="ABOUT">À PROPOS</span>
-                <h1>Mathys<br>Dumillier</h1>
-                <span class="role" data-fr="Fondateur — Fluxairum Automation" data-en="Founder — Fluxairum Automation">Fondateur — Fluxairum Automation</span>
-                <p data-fr="Je ne suis pas un marketeur. Je suis quelqu'un qui a regardé des centaines de PME perdre de l'argent de manière <strong>silencieuse et évitable</strong> — non pas parce qu'elles avaient un mauvais service, mais parce qu'elles avaient oublié de rester en contact avec leurs clients." data-en="I'm not a marketer. I'm someone who watched hundreds of SMEs lose money <strong>silently and avoidably</strong> — not because their service was bad, but because they forgot to stay in touch with their clients.">Je ne suis pas un marketeur. Je suis quelqu'un qui a regardé des centaines de PME perdre de l'argent de manière <strong>silencieuse et évitable</strong> — non pas parce qu'elles avaient un mauvais service, mais parce qu'elles avaient oublié de rester en contact avec leurs clients.</p>
-                <p data-fr="Fluxairum est né d'une conviction simple : <strong>la meilleure vente que vous ferez demain, c'est à un client que vous avez déjà conquis hier.</strong>" data-en="Fluxairum was born from a simple conviction: <strong>the best sale you'll make tomorrow is to a client you already won yesterday.</strong>">Fluxairum est né d'une conviction simple : <strong>la meilleure vente que vous ferez demain, c'est à un client que vous avez déjà conquis hier.</strong></p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener" class="social-link">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://instagram.com/fluxairum" target="_blank" rel="noopener" class="social-link">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                        Instagram
-                    </a>
-                    <a href="https://wa.me/33649454532" target="_blank" rel="noopener" class="social-link" style="color:#25D366;border-color:rgba(37,211,102,0.3);">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                        WhatsApp
-                    </a>
-                </div>
-            </div>
-        </div>
+  <div class="about-hero-grid">
+    <div class="about-avatar-wrap reveal">
+      <div class="about-avatar">
+        <span class="avatar-initials">MD</span>
+      </div>
+      <div class="about-avatar-badge">
+        <span class="badge-label" data-fr="Fondateur depuis" data-en="Founder since">Fondateur depuis</span>
+        <span class="badge-value">2026</span>
+      </div>
     </div>
+    <div class="about-intro reveal reveal-d1">
+      <span class="section-tag" data-fr="À propos" data-en="About">À propos</span>
+      <h1>Mathys<br>Dumillier</h1>
+      <span class="role" data-fr="Fondateur · Fluxairum Automation" data-en="Founder · Fluxairum Automation">Fondateur · Fluxairum Automation</span>
+      <p data-fr="Je ne suis pas un marketeur. Je suis quelqu'un qui a regardé des centaines de PME perdre de l'argent de manière <strong>silencieuse et évitable</strong> — non pas parce qu'elles avaient un mauvais service, mais parce qu'elles avaient oublié de rester en contact avec leurs clients." data-en="I'm not a marketer. I'm someone who watched hundreds of SMEs lose money <strong>silently and avoidably</strong> — not because their service was bad, but because they forgot to stay in touch with their clients.">Je ne suis pas un marketeur. Je suis quelqu'un qui a regardé des centaines de PME perdre de l'argent de manière <strong>silencieuse et évitable</strong> — non pas parce qu'elles avaient un mauvais service, mais parce qu'elles avaient oublié de rester en contact avec leurs clients.</p>
+      <p data-fr="Fluxairum est né d'une conviction simple : <strong>la meilleure vente que vous ferez demain, c'est à un client que vous avez déjà conquis hier.</strong>" data-en="Fluxairum was born from a simple conviction: <strong>the best sale you'll make tomorrow is to a client you already won yesterday.</strong>">Fluxairum est né d'une conviction simple : <strong>la meilleure vente que vous ferez demain, c'est à un client que vous avez déjà conquis hier.</strong></p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener" class="social-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://instagram.com/fluxairum" target="_blank" rel="noopener" class="social-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/33649454532" target="_blank" rel="noopener" class="social-link wa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- STATS -->
-<section style="border-bottom:1px solid var(--border);">
-    <div class="container">
-        <div class="stats-row">
-            <div class="stat-item reveal">
-                <div class="stat-num">+200</div>
-                <span class="stat-label" data-fr="Clients réactivés" data-en="Clients reactivated">Clients réactivés</span>
-            </div>
-            <div class="stat-item reveal" style="transition-delay:0.08s;">
-                <div class="stat-num">98%</div>
-                <span class="stat-label" data-fr="Taux d'ouverture" data-en="Open rate">Taux d'ouverture</span>
-            </div>
-            <div class="stat-item reveal" style="transition-delay:0.16s;">
-                <div class="stat-num">15+</div>
-                <span class="stat-label" data-fr="Secteurs accompagnés" data-en="Sectors served">Secteurs accompagnés</span>
-            </div>
-            <div class="stat-item reveal" style="transition-delay:0.24s;">
-                <div class="stat-num">100%</div>
-                <span class="stat-label" data-fr="Conformité RGPD" data-en="GDPR compliant">Conformité RGPD</span>
-            </div>
-        </div>
+<!-- ═══ STATS ═══ -->
+<section style="padding:48px 0;">
+  <div class="wrap">
+    <div class="stats-band reveal">
+      <div class="stat-item">
+        <div class="stat-num">+200</div>
+        <div class="stat-label" data-fr="Clients réactivés" data-en="Clients reactivated">Clients réactivés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label" data-fr="Taux d'ouverture WhatsApp" data-en="WhatsApp open rate">Taux d'ouverture WhatsApp</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label" data-fr="Secteurs accompagnés" data-en="Sectors served">Secteurs accompagnés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label" data-fr="Conformité RGPD" data-en="GDPR compliant">Conformité RGPD</div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- STORY -->
-<section class="story-section">
-    <div class="container">
-        <div class="story-grid">
-            <nav class="story-nav">
-                <span class="story-nav-label">NAVIGATION</span>
-                <a href="#origine" class="story-nav-item active" data-fr="L'Origine" data-en="The Origin">L'Origine</a>
-                <a href="#constat" class="story-nav-item" data-fr="Le Constat" data-en="The Insight">Le Constat</a>
-                <a href="#solution" class="story-nav-item" data-fr="La Solution" data-en="The Solution">La Solution</a>
-                <a href="#mission" class="story-nav-item" data-fr="La Mission" data-en="The Mission">La Mission</a>
-            </nav>
-            <div class="story-content">
-                <div class="story-block reveal" id="origine">
-                    <span class="story-year" data-fr="ORIGINE · 2024" data-en="ORIGIN · 2024">ORIGINE · 2024</span>
-                    <h2 data-fr="Tout a commencé avec une question simple." data-en="It all started with one simple question.">Tout a commencé avec une question simple.</h2>
-                    <p data-fr="En 2024, en observant les résultats de plusieurs entreprises locales — un garage, un cabinet d'ostéopathie, un institut de beauté — je me suis posé une question qui semblait évidente mais que personne ne posait vraiment : <strong>pourquoi ces clients, clairement satisfaits, ne revenaient-ils pas ?</strong>" data-en="In 2024, watching the results of several local businesses — a garage, an osteopathy practice, a beauty salon — I asked myself a question that seemed obvious but nobody was really asking: <strong>why weren't these clearly satisfied clients coming back?</strong>">En 2024, en observant les résultats de plusieurs entreprises locales — un garage, un cabinet d'ostéopathie, un institut de beauté — je me suis posé une question qui semblait évidente mais que personne ne posait vraiment : <strong>pourquoi ces clients, clairement satisfaits, ne revenaient-ils pas ?</strong></p>
-                    <p data-fr="La réponse n'était pas l'insatisfaction. Elle n'était pas le prix. Elle était quelque chose de beaucoup plus banal et beaucoup plus réparable : <strong>l'oubli.</strong>" data-en="The answer wasn't dissatisfaction. It wasn't price. It was something far more ordinary and far more fixable: <strong>forgetting.</strong>">La réponse n'était pas l'insatisfaction. Elle n'était pas le prix. Elle était quelque chose de beaucoup plus banal et beaucoup plus réparable : <strong>l'oubli.</strong></p>
-                    <div class="pull-quote">
-                        <p data-fr="\"Ces entreprises avaient fait le plus dur — convaincre quelqu'un de leur faire confiance une première fois. Et elles laissaient cet actif dormir, sans jamais le réactiver.\"" data-en="\"These businesses had done the hardest part — convincing someone to trust them for the first time. And they were letting that asset lie dormant, never reactivating it.\"">"Ces entreprises avaient fait le plus dur — convaincre quelqu'un de leur faire confiance une première fois. Et elles laissaient cet actif dormir, sans jamais le réactiver."</p>
-                        <cite>— Mathys Dumillier</cite>
-                    </div>
-                </div>
-
-                <div class="story-block reveal" id="constat">
-                    <span class="story-year" data-fr="CONSTAT · 2025" data-en="INSIGHT · 2025">CONSTAT · 2025</span>
-                    <h2 data-fr="70% de chiffre d'affaires dormait dans des bases inutilisées." data-en="70% of revenue was sleeping in unused databases.">70% de chiffre d'affaires dormait dans des bases inutilisées.</h2>
-                    <p data-fr="En travaillant avec des dizaines de TPE et PME, le même pattern se répétait systématiquement. Des centaines, parfois des milliers de contacts dans un logiciel métier — <strong>et zéro système de relance structuré.</strong>" data-en="Working with dozens of small businesses, the same pattern repeated itself. Hundreds, sometimes thousands of contacts in a business tool — <strong>and zero structured follow-up system.</strong>">En travaillant avec des dizaines de TPE et PME, le même pattern se répétait systématiquement. Des centaines, parfois des milliers de contacts dans un logiciel métier — <strong>et zéro système de relance structuré.</strong></p>
-                    <p data-fr="Le coût de cette inaction ? En moyenne, <strong>entre 20 000€ et 150 000€ de chiffre d'affaires récupérable par an</strong>, dormant dans des bases jamais exploitées." data-en="The cost of this inaction? On average, <strong>between €20,000 and €150,000 in recoverable revenue per year</strong>, sleeping in unused databases.">Le coût de cette inaction ? En moyenne, <strong>entre 20 000€ et 150 000€ de chiffre d'affaires récupérable par an</strong>, dormant dans des bases jamais exploitées.</p>
-                </div>
-
-                <div class="story-block reveal" id="solution">
-                    <span class="story-year" data-fr="LA SOLUTION · 2026" data-en="THE SOLUTION · 2026">LA SOLUTION · 2026</span>
-                    <h2 data-fr="WhatsApp + Automatisation + Conformité = Fluxairum." data-en="WhatsApp + Automation + Compliance = Fluxairum.">WhatsApp + Automatisation + Conformité = Fluxairum.</h2>
-                    <p data-fr="J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'automatisation réelle</strong> — campagnes déclenchées au bon moment sans intervention quotidienne. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté." data-en="I spent several months testing, refining, and validating an approach combining three rarely combined elements: <strong>1. WhatsApp</strong> — 98% open rate, personal and direct. <strong>2. Real automation</strong> — campaigns triggered at the right moment without daily intervention. <strong>3. GDPR compliance</strong> — every send is based on documented consent.">J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'automatisation réelle</strong> — campagnes déclenchées au bon moment sans intervention quotidienne. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté.</p>
-                    <div class="pull-quote">
-                        <p data-fr="\"Je voulais créer quelque chose que je pourrais moi-même recommander à un ami chef d'entreprise sans aucune réserve. Un système qui fonctionne, qui est légal, et qui respecte les clients.\"" data-en="\"I wanted to build something I could recommend to a business-owner friend without any reservation. A system that works, is legal, and respects clients.\"">"Je voulais créer quelque chose que je pourrais moi-même recommander à un ami chef d'entreprise sans aucune réserve. Un système qui fonctionne, qui est légal, et qui respecte les clients."</p>
-                        <cite>— Mathys Dumillier</cite>
-                    </div>
-                </div>
-
-                <div class="story-block reveal" id="mission">
-                    <span class="story-year" data-fr="MISSION · AUJOURD'HUI" data-en="MISSION · TODAY">MISSION · AUJOURD'HUI</span>
-                    <h2 data-fr="Aider 100 PME à ne plus jamais laisser un client dormant." data-en="Help 100 SMEs never let a client go dormant again.">Aider 100 PME à ne plus jamais laisser un client dormant.</h2>
-                    <p data-fr="Fluxairum n'est pas une agence de marketing généraliste. C'est une solution spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong>" data-en="Fluxairum isn't a generalist marketing agency. It's a specialized solution built around a single obsession: <strong>bringing back clients who have already said yes to you.</strong>">Fluxairum n'est pas une agence de marketing généraliste. C'est une solution spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong></p>
-                    <p data-fr="Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong>" data-en="My promise is simple: <strong>if you entrust me with your client base, I prove that money is sleeping in it — or your second month is free.</strong>">Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong></p>
-                </div>
-            </div>
+<!-- ═══ STORY ═══ -->
+<section class="section">
+  <div class="wrap">
+    <div class="story-grid">
+      <nav class="story-nav reveal">
+        <span class="story-nav-label" data-fr="Navigation" data-en="Navigation">Navigation</span>
+        <a href="#origine" class="story-nav-item active" data-fr="L'Origine" data-en="The Origin">L'Origine</a>
+        <a href="#constat" class="story-nav-item" data-fr="Le Constat" data-en="The Insight">Le Constat</a>
+        <a href="#solution" class="story-nav-item" data-fr="La Solution" data-en="The Solution">La Solution</a>
+        <a href="#mission" class="story-nav-item" data-fr="La Mission" data-en="The Mission">La Mission</a>
+      </nav>
+      <div class="story-content">
+        <div class="story-block reveal" id="origine">
+          <span class="story-year" data-fr="Origine · 2024" data-en="Origin · 2024">Origine · 2024</span>
+          <h2 data-fr="Tout a commencé avec une question simple." data-en="It all started with one simple question.">Tout a commencé avec une question simple.</h2>
+          <p data-fr="En 2024, en observant les résultats de plusieurs entreprises locales — un garage, un cabinet d'ostéopathie, un institut de beauté — je me suis posé une question qui semblait évidente mais que personne ne posait vraiment : <strong>pourquoi ces clients, clairement satisfaits, ne revenaient-ils pas ?</strong>" data-en="In 2024, watching the results of several local businesses — a garage, an osteopathy practice, a beauty salon — I asked myself a question that seemed obvious but nobody was really asking: <strong>why weren't these clearly satisfied clients coming back?</strong>">En 2024, en observant les résultats de plusieurs entreprises locales — un garage, un cabinet d'ostéopathie, un institut de beauté — je me suis posé une question qui semblait évidente mais que personne ne posait vraiment : <strong>pourquoi ces clients, clairement satisfaits, ne revenaient-ils pas ?</strong></p>
+          <p data-fr="La réponse n'était pas l'insatisfaction. Elle n'était pas le prix. Elle était quelque chose de beaucoup plus banal et beaucoup plus réparable : <strong>l'oubli.</strong>" data-en="The answer wasn't dissatisfaction. It wasn't price. It was something far more ordinary and far more fixable: <strong>forgetting.</strong>">La réponse n'était pas l'insatisfaction. Elle n'était pas le prix. Elle était quelque chose de beaucoup plus banal et beaucoup plus réparable : <strong>l'oubli.</strong></p>
+          <div class="pull-quote">
+            <p data-fr="« Ces entreprises avaient fait le plus dur — convaincre quelqu'un de leur faire confiance une première fois. Et elles laissaient cet actif dormir, sans jamais le réactiver. »" data-en="“These businesses had done the hardest part — convincing someone to trust them for the first time. And they were letting that asset lie dormant, never reactivating it.”">« Ces entreprises avaient fait le plus dur — convaincre quelqu'un de leur faire confiance une première fois. Et elles laissaient cet actif dormir, sans jamais le réactiver. »</p>
+            <cite>— Mathys Dumillier</cite>
+          </div>
         </div>
+
+        <div class="story-block reveal" id="constat">
+          <span class="story-year" data-fr="Constat · 2025" data-en="Insight · 2025">Constat · 2025</span>
+          <h2 data-fr="70% de chiffre d'affaires dormait dans des bases inutilisées." data-en="70% of revenue was sleeping in unused databases.">70% de chiffre d'affaires dormait dans des bases inutilisées.</h2>
+          <p data-fr="En travaillant avec des dizaines de TPE et PME, le même pattern se répétait systématiquement. Des centaines, parfois des milliers de contacts dans un logiciel métier — <strong>et zéro système de relance structuré.</strong>" data-en="Working with dozens of small businesses, the same pattern repeated itself. Hundreds, sometimes thousands of contacts in a business tool — <strong>and zero structured follow-up system.</strong>">En travaillant avec des dizaines de TPE et PME, le même pattern se répétait systématiquement. Des centaines, parfois des milliers de contacts dans un logiciel métier — <strong>et zéro système de relance structuré.</strong></p>
+          <p data-fr="Le coût de cette inaction ? En moyenne, <strong>entre 20 000€ et 150 000€ de chiffre d'affaires récupérable par an</strong>, dormant dans des bases jamais exploitées." data-en="The cost of this inaction? On average, <strong>between €20,000 and €150,000 in recoverable revenue per year</strong>, sleeping in unused databases.">Le coût de cette inaction ? En moyenne, <strong>entre 20 000€ et 150 000€ de chiffre d'affaires récupérable par an</strong>, dormant dans des bases jamais exploitées.</p>
+        </div>
+
+        <div class="story-block reveal" id="solution">
+          <span class="story-year" data-fr="Solution · 2026" data-en="Solution · 2026">Solution · 2026</span>
+          <h2 data-fr="WhatsApp + IA + Conformité = Fluxairum." data-en="WhatsApp + AI + Compliance = Fluxairum.">WhatsApp + IA + Conformité = Fluxairum.</h2>
+          <p data-fr="J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'IA générative</strong> — qui répond à votre place, en 4 secondes, à toute heure. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté." data-en="I spent several months testing, refining, and validating an approach combining three rarely combined elements: <strong>1. WhatsApp</strong> — 98% open rate, personal and direct. <strong>2. Generative AI</strong> — that replies for you, in 4 seconds, around the clock. <strong>3. GDPR compliance</strong> — every send is based on documented consent.">J'ai passé plusieurs mois à tester, affiner, et valider une approche qui combine trois éléments rarement réunis : <strong>1. WhatsApp</strong> — 98% d'ouverture, personnel et direct. <strong>2. L'IA générative</strong> — qui répond à votre place, en 4 secondes, à toute heure. <strong>3. La conformité RGPD</strong> — chaque envoi repose sur un consentement documenté.</p>
+          <div class="pull-quote">
+            <p data-fr="« Je voulais créer quelque chose que je pourrais moi-même recommander à un ami chef d'entreprise sans aucune réserve. Un système qui fonctionne, qui est légal, et qui respecte les clients. »" data-en="“I wanted to build something I could recommend to a business-owner friend without any reservation. A system that works, is legal, and respects clients.”">« Je voulais créer quelque chose que je pourrais moi-même recommander à un ami chef d'entreprise sans aucune réserve. Un système qui fonctionne, qui est légal, et qui respecte les clients. »</p>
+            <cite>— Mathys Dumillier</cite>
+          </div>
+        </div>
+
+        <div class="story-block reveal" id="mission">
+          <span class="story-year" data-fr="Mission · Aujourd'hui" data-en="Mission · Today">Mission · Aujourd'hui</span>
+          <h2 data-fr="Aider 100 PME à ne plus jamais laisser un client dormant." data-en="Help 100 SMEs never let a client go dormant again.">Aider 100 PME à ne plus jamais laisser un client dormant.</h2>
+          <p data-fr="Fluxairum n'est pas une agence de marketing généraliste. C'est une solution spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong>" data-en="Fluxairum isn't a generalist marketing agency. It's a specialized solution built around a single obsession: <strong>bringing back clients who have already said yes to you.</strong>">Fluxairum n'est pas une agence de marketing généraliste. C'est une solution spécialisée, construite autour d'une seule obsession : <strong>faire revenir les clients qui vous ont déjà dit oui.</strong></p>
+          <p data-fr="Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong>" data-en="My promise is simple: <strong>if you entrust me with your client base, I prove that money is sleeping in it — or your second month is free.</strong>">Ma promesse est simple : <strong>si vous me confiez votre base client, je vous prouve que de l'argent y dort — ou votre deuxième mois est offert.</strong></p>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- VALEURS -->
-<section class="values-section">
-    <div class="container">
-        <span class="section-subtitle reveal" style="text-align:center;display:block;" data-fr="CE EN QUOI JE CROIS" data-en="WHAT I BELIEVE IN">CE EN QUOI JE CROIS</span>
-        <h2 style="font-family:var(--font-display);font-size:clamp(1.2rem,3vw,1.8rem);text-transform:uppercase;text-align:center;margin-bottom:0;" class="reveal" data-fr="Les 3 Principes de Fluxairum." data-en="Fluxairum's 3 Principles.">Les 3 Principes de Fluxairum.</h2>
-        <div class="values-grid">
-            <div class="value-card reveal">
-                <div class="value-num">01</div>
-                <div class="value-title" data-fr="L'honnêteté avant la vente" data-en="Honesty before the sale">L'honnêteté avant la vente</div>
-                <p data-fr="Si votre base n'est pas exploitable ou si votre secteur n'est pas adapté à notre système, je vous le dis avant de signer. Un client mal accompagné est un échec pour les deux parties." data-en="If your database isn't usable or your sector isn't suited to our system, I tell you before signing. A poorly served client is a failure for both parties.">Si votre base n'est pas exploitable ou si votre secteur n'est pas adapté à notre système, je vous le dis avant de signer. Un client mal accompagné est un échec pour les deux parties.</p>
-            </div>
-            <div class="value-card reveal" style="transition-delay:0.08s;">
-                <div class="value-num">02</div>
-                <div class="value-title" data-fr="La preuve par les chiffres" data-en="Proof through numbers">La preuve par les chiffres</div>
-                <p data-fr="Chaque mois, vous recevez un rapport clair : messages envoyés, taux d'ouverture, réponses, conversions. Pas de promesses vagues. Des métriques concrètes." data-en="Every month you receive a clear report: messages sent, open rates, replies, conversions. No vague promises. Concrete metrics to act on.">Chaque mois, vous recevez un rapport clair : messages envoyés, taux d'ouverture, réponses, conversions. Pas de promesses vagues. Des métriques concrètes.</p>
-            </div>
-            <div class="value-card reveal" style="transition-delay:0.16s;">
-                <div class="value-num">03</div>
-                <div class="value-title" data-fr="Le respect du client final" data-en="Respect for the end client">Le respect du client final</div>
-                <p data-fr="Les clients de vos clients ne sont pas des cibles. Ce sont des personnes qui ont choisi de vous faire confiance. Chaque message cherche à renforcer cette confiance, jamais à l'exploiter." data-en="Your clients' clients aren't targets. They're people who chose to trust you. Every message is designed to reinforce that trust, never to exploit it.">Les clients de vos clients ne sont pas des cibles. Ce sont des personnes qui ont choisi de vous faire confiance. Chaque message cherche à renforcer cette confiance, jamais à l'exploiter.</p>
-            </div>
-        </div>
+<!-- ═══ VALEURS ═══ -->
+<section class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Ce en quoi je crois" data-en="What I believe in">Ce en quoi je crois</span>
+    <h2 class="section-title reveal" data-fr="Les 3 principes<br>de Fluxairum." data-en="Fluxairum's<br>3 principles.">Les 3 principes<br>de Fluxairum.</h2>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-num">01</div>
+        <div class="value-title" data-fr="L'honnêteté avant la vente" data-en="Honesty before the sale">L'honnêteté avant la vente</div>
+        <p data-fr="Si votre base n'est pas exploitable ou si votre secteur n'est pas adapté à notre système, je vous le dis avant de signer. Un client mal accompagné est un échec pour les deux parties." data-en="If your database isn't usable or your sector isn't suited to our system, I tell you before signing. A poorly served client is a failure for both parties.">Si votre base n'est pas exploitable ou si votre secteur n'est pas adapté à notre système, je vous le dis avant de signer. Un client mal accompagné est un échec pour les deux parties.</p>
+      </div>
+      <div class="value-card reveal reveal-d1">
+        <div class="value-num">02</div>
+        <div class="value-title" data-fr="La preuve par les chiffres" data-en="Proof through numbers">La preuve par les chiffres</div>
+        <p data-fr="Chaque mois, vous recevez un rapport clair : messages envoyés, taux d'ouverture, réponses, conversions. Pas de promesses vagues. Des métriques concrètes." data-en="Every month you receive a clear report: messages sent, open rates, replies, conversions. No vague promises. Concrete metrics.">Chaque mois, vous recevez un rapport clair : messages envoyés, taux d'ouverture, réponses, conversions. Pas de promesses vagues. Des métriques concrètes.</p>
+      </div>
+      <div class="value-card reveal reveal-d2">
+        <div class="value-num">03</div>
+        <div class="value-title" data-fr="Le respect du client final" data-en="Respect for the end client">Le respect du client final</div>
+        <p data-fr="Les clients de vos clients ne sont pas des cibles. Ce sont des personnes qui ont choisi de vous faire confiance. Chaque message cherche à renforcer cette confiance, jamais à l'exploiter." data-en="Your clients' clients aren't targets. They're people who chose to trust you. Every message is designed to reinforce that trust, never to exploit it.">Les clients de vos clients ne sont pas des cibles. Ce sont des personnes qui ont choisi de vous faire confiance. Chaque message cherche à renforcer cette confiance, jamais à l'exploiter.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- CTA -->
+<!-- ═══ CTA ═══ -->
 <section class="about-cta">
-    <div class="container reveal">
-        <span class="section-subtitle" style="text-align:center;display:block;" data-fr="TRAVAILLONS ENSEMBLE" data-en="LET'S WORK TOGETHER">TRAVAILLONS ENSEMBLE</span>
-        <h2 data-fr="Vous avez une base client.<br>Je sais quoi en faire." data-en="You have a client base.<br>I know what to do with it.">Vous avez une base client.<br>Je sais quoi en faire.</h2>
-        <p data-fr="15 minutes d'appel pour analyser ensemble le potentiel de votre base. Sans engagement. Avec des chiffres réels." data-en="15 minutes on a call to analyse the potential of your database together. No commitment. Real numbers.">15 minutes d'appel pour analyser ensemble le potentiel de votre base. Sans engagement. Avec des chiffres réels.</p>
-        <a href="index.html#contact" class="btn" style="font-size:0.95rem;padding:16px 36px;" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</a>
-        <p style="font-size:0.72rem;color:#333;margin-top:12px;" data-fr="Réponse sous 2h · Appel de 15 min · Sans engagement" data-en="Reply within 2h · 15 min call · No commitment">Réponse sous 2h · Appel de 15 min · Sans engagement</p>
-        <div class="founder-card">
-            <div class="founder-avatar">MD</div>
-            <div class="founder-info">
-                <div class="founder-name">Mathys Dumillier</div>
-                <div class="founder-status" data-fr="Fondateur · Répond sous 2h" data-en="Founder · Replies within 2h">Fondateur · Répond sous 2h</div>
-            </div>
-            <a href="https://wa.me/33649454532" target="_blank" rel="noopener" class="founder-wa">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            </a>
-        </div>
+  <div class="wrap reveal" style="text-align:center;">
+    <span class="section-tag" data-fr="Travaillons ensemble" data-en="Let's work together">Travaillons ensemble</span>
+    <h2 class="section-title" data-fr="Vous avez une base client.<br>Je sais quoi en faire." data-en="You have a client base.<br>I know what to do with it.">Vous avez une base client.<br>Je sais quoi en faire.</h2>
+    <p class="section-sub center" data-fr="15 minutes d'appel pour analyser ensemble le potentiel de votre base. Sans engagement. Avec des chiffres réels." data-en="15 minutes on a call to analyse the potential of your database together. No commitment. Real numbers.">15 minutes d'appel pour analyser ensemble le potentiel de votre base. Sans engagement. Avec des chiffres réels.</p>
+    <a href="index.html#contact" class="btn-primary" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</a>
+    <p style="font-size:.72rem;color:var(--sub);margin-top:14px;" data-fr="Réponse sous 2h · Appel de 15 min · Sans engagement" data-en="Reply within 2h · 15 min call · No commitment">Réponse sous 2h · Appel de 15 min · Sans engagement</p>
+    <div class="founder-card">
+      <div class="founder-avatar">MD</div>
+      <div>
+        <div class="founder-name">Mathys Dumillier</div>
+        <div class="founder-status" data-fr="Fondateur · Répond sous 2h" data-en="Founder · Replies within 2h">Fondateur · Répond sous 2h</div>
+      </div>
+      <a href="https://wa.me/33649454532" target="_blank" rel="noopener" class="founder-wa" aria-label="WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </a>
     </div>
+  </div>
 </section>
 </main>
 
+<!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand reveal">
-      <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p data-fr="Solution de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation solution for SMEs.">Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
-      <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
-    </div>
-    <div class="reveal">
-      <span class="footer-title" data-fr="LÉGAL" data-en="LEGAL">LÉGAL</span>
-      <ul class="footer-links">
-        <li><a href="#" onclick="openModal('modal-legales');return false;" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
-        <li><a href="#" onclick="openModal('modal-rgpd');return false;" data-fr="Confidentialité" data-en="Privacy Policy">Confidentialité</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title" data-fr="CONTACT" data-en="CONTACT">CONTACT</span>
-      <ul class="footer-links">
-        <li><a href="/cdn-cgi/l/email-protection#cba8a4a5bfaaa8bf8bada7beb3aaa2b9bea6e5a8a4a6"><span class="__cf_email__" data-cfemail="167579786277756256707a636e777f64637b3875797b">[email&#160;protected]</span></a></li>
-        <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener" data-fr="Avis Google" data-en="Google Reviews">Avis Google</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title" data-fr="RESSOURCES" data-en="RESOURCES">RESSOURCES</span>
-      <ul class="footer-links">
-        <li><a href="blog.html" data-fr="Blog &amp; Ressources" data-en="Blog &amp; Resources">Blog &amp; Ressources</a></li>
-        <li><a href="index.html#pricing" data-fr="Nos plans" data-en="Our plans">Nos plans</a></li>
-        <li><a href="index.html#roi" data-fr="Simulateur ROI" data-en="ROI Simulator">Simulateur ROI</a></li>
-        <li><a href="about.html" data-fr="À propos" data-en="About">À propos</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title" data-fr="DISPONIBILITÉ" data-en="AVAILABILITY">DISPONIBILITÉ</span>
-      <div class="world-clocks">
-        <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
-        <div class="clock-item"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
-        <div class="clock-item"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand reveal">
+        <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+        <p data-fr="Solution de rétention client et d'automatisation WhatsApp pour les PME." data-en="Client retention and WhatsApp automation solution for SMEs.">Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
+        <small>SIRET : 940 394 026 000 14</small>
       </div>
-      <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;" data-fr="Heures de bureau : 9h–19h (heure locale)" data-en="Business hours: 9am–7pm (local time)">Heures de bureau : 9h–19h (heure locale)</p>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Légal" data-en="Legal">Légal</span>
+        <ul class="footer-links">
+          <li><a href="#" class="js-modal-link" data-modal="modal-legales" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
+          <li><a href="#" class="js-modal-link" data-modal="modal-rgpd" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Contact" data-en="Contact">Contact</span>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
+          <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Ressources" data-en="Resources">Ressources</span>
+        <ul class="footer-links">
+          <li><a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a></li>
+          <li><a href="index.html#pricing" data-fr="Tarifs" data-en="Pricing">Tarifs</a></li>
+          <li><a href="index.html#roi" data-fr="Simulateur ROI" data-en="ROI Simulator">Simulateur ROI</a></li>
+          <li><a href="about.html" data-fr="À propos" data-en="About">À propos</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Disponibilité" data-en="Availability">Disponibilité</span>
+        <div class="world-clocks">
+          <div class="clock-item"><span>🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
+          <div class="clock-item"><span>🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+          <div class="clock-item"><span>🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+          <div class="clock-item"><span>🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="footer-bottom reveal">
-    <p data-fr="FLUXAIRUM AUTOMATION © 2026. Tous droits réservés." data-en="FLUXAIRUM AUTOMATION © 2026. All rights reserved.">FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+    <div class="footer-bottom reveal">
+      <p data-fr="FLUXAIRUM AUTOMATION © 2026. Tous droits réservés." data-en="FLUXAIRUM AUTOMATION © 2026. All rights reserved.">FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+      <p data-fr="Conçu en France · Opéré dans le monde" data-en="Crafted in France · Operated worldwide">Conçu en France · Opéré dans le monde</p>
+    </div>
   </div>
 
   <!-- MODALS -->
-  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')">
-    <div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button>
+  <div id="modal-legales" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-legales">&times;</button>
       <div class="modal-body">
         <h3>MENTIONS LÉGALES</h3>
         <h4>1. Éditeur du site</h4>
-        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25464a4b51444651654349505d444c5750480b464a48">[email&#160;protected]</a>. Téléphone : +33 6 49 45 45 32</p>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : contact@fluxairum.com. Téléphone : +33 6 49 45 45 32</p>
         <h4>2. Hébergement</h4>
         <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
         <h4>3. Propriété intellectuelle</h4>
@@ -541,8 +351,8 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
       </div>
     </div>
   </div>
-  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')">
-    <div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button>
+  <div id="modal-rgpd" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-rgpd">&times;</button>
       <div class="modal-body">
         <h3>POLITIQUE DE CONFIDENTIALITÉ (RGPD)</h3>
         <h4>1. Collecte des données</h4>
@@ -550,66 +360,13 @@ pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
         <h4>2. Conservation et Sécurité</h4>
         <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
         <h4>3. Vos droits</h4>
-        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec8f8382988d8f98ac8a8099948d859e9981c28f8381">[email&#160;protected]</a></p>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : contact@fluxairum.com</p>
       </div>
     </div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-<script>
-// ─── SCROLL REVEAL ───────────────────────────────────────────────────────────
-const revObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+<script src="/js/shared.js" defer></script>
 
-// ─── LANGUAGE SWITCHER ───────────────────────────────────────────────────────
-let currentLang='fr';
-const langBtn=document.getElementById('lang-btn');
-const langBtnMobile=document.getElementById('lang-btn-about-mobile');
-function applyLangAbout(){
-  document.documentElement.lang=currentLang==='fr'?'fr':'en';
-  document.querySelectorAll('[data-fr]').forEach(el=>{const val=el.getAttribute('data-'+currentLang);if(val)el.innerHTML=val;});
-  if(langBtn) langBtn.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-  if(langBtnMobile) langBtnMobile.textContent=currentLang==='fr'?'FR / EN':'EN / FR';
-}
-if(langBtn) langBtn.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
-if(langBtnMobile) langBtnMobile.addEventListener('click',()=>{currentLang=currentLang==='fr'?'en':'fr';applyLangAbout();});
-
-// ─── HAMBURGER ABOUT ─────────────────────────────────────────────────────────
-const hambAbout=document.getElementById('hamburger-about');
-const mnavAbout=document.getElementById('mobile-nav-about');
-function closeMnavAbout(){if(hambAbout)hambAbout.classList.remove('open');if(mnavAbout)mnavAbout.classList.remove('open');}
-if(hambAbout&&mnavAbout){
-  hambAbout.addEventListener('click',()=>{const o=mnavAbout.classList.toggle('open');hambAbout.classList.toggle('open',o);});
-  mnavAbout.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMnavAbout));
-  document.addEventListener('click',e=>{if(!hambAbout.contains(e.target)&&!mnavAbout.contains(e.target))closeMnavAbout();});
-}
-
-// ─── WORLD CLOCKS ────────────────────────────────────────────────────────────
-function updateClocks(){
-  const now=new Date();
-  const zones=[
-    {id:'clock-fr',tz:'Europe/Paris'},
-    {id:'clock-au',tz:'Australia/Sydney'},
-    {id:'clock-ch',tz:'Europe/Zurich'},
-    {id:'clock-ae',tz:'Asia/Dubai'}
-  ];
-  zones.forEach(({id,tz})=>{
-    try{
-      const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));
-      const el=document.getElementById(id);if(!el)return;
-      const h=d.getHours(),m=d.getMinutes();
-      el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-      el.classList.toggle('active-hours',h>=9&&h<19);
-    }catch(e){}
-  });
-}
-updateClocks();setInterval(updateClocks,30000);
-
-// ─── MODALS ──────────────────────────────────────────────────────────────────
-function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
-function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
-function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
-</script>
 </body>
 </html>
