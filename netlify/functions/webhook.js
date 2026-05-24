@@ -402,6 +402,15 @@ return {
       if (insertErr) console.error('Insert error:', insertErr.message);
       else console.log('Inséré OK — type:', msgType);
 
+      // Push notification OneSignal
+if (messageContent) {
+  const senderName = customerPhone.replace(/^33/, '0') || customerPhone;
+  const preview = messageContent.length > 80 ? messageContent.slice(0, 80) + '…' : messageContent;
+  sendPushNotification(senderName, preview, client.id).catch(e => {
+    console.error('[ONESIGNAL] erreur async:', e.message);
+  });
+}
+      
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
 
     } catch (err) {
