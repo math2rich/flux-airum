@@ -206,6 +206,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
 .plan-card.featured .plan-badge{margin-top:16px;}
 .plan-name{font-family:var(--font-display);font-size:1.9rem;text-transform:uppercase;color:var(--text);letter-spacing:1px;margin-bottom:18px;}
 .plan-price{font-family:var(--font-display);font-size:clamp(2.4rem,3.2vw,3.2rem);color:var(--text);line-height:1;margin-bottom:6px;letter-spacing:1px;}
+.plan-from{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
 .plan-price span:last-child{font-family:var(--font-body);font-size:.72rem;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;}
 .plan-engagement{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:26px;}
 .plan-divider{height:1px;background:var(--border);margin-bottom:22px;}
@@ -706,11 +707,8 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
       <div class="plan-card">
         <div class="plan-badge" data-fr="Multi-sites · franchises · réseaux" data-en="Multi-site · franchises · networks">Multi-sites · franchises · réseaux</div>
         <div class="plan-name">Enterprise</div>
-        <div class="plan-price" style="font-size:1.7rem;line-height:1.25;">
-          <span style="font-family:var(--font-body);font-size:.75rem;color:var(--muted);font-weight:400;letter-spacing:0;" data-fr="À partir de" data-en="From">À partir de</span>
-          <span data-eur="549€" data-aud="A$1 070" data-chf="590 CHF" data-aed="2 500 AED">549€</span>
-          <span>/ mois HT</span>
-        </div>
+        <div class="plan-from" data-fr="À partir de" data-en="From">À partir de</div>
+        <div class="plan-price"><span data-eur="549€" data-aud="A$1 070" data-chf="590 CHF" data-aed="2 500 AED">549€</span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">

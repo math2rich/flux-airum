@@ -1,570 +1,486 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Automatisation WhatsApp pour Paysagistes | Réactivation Clients | Fluxairum</title>
-<meta name="description" content="Fluxairum transforme vos chantiers uniques en contrats annuels via WhatsApp automatisé. Relances saisonnières, devis dormants, avis Google. Résultats en 7 jours.">
-<meta property="og:title" content="Réactivez vos clients paysagistes par WhatsApp | Fluxairum">
-<meta property="og:description" content="Fluxairum transforme vos chantiers uniques en contrats annuels via WhatsApp automatisé. Relances saisonnières, devis dormants, avis Google. Résultats en 7 jours.">
-<meta property="og:url" content="https://www.fluxairum.com/paysagistes.html">
-<meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
-<meta property="og:type" content="website">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.fluxairum.com/paysagistes.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"Automatisation WhatsApp pour Paysagistes","provider":{"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com"},"serviceType":"Réactivation clients paysagisme par WhatsApp","areaServed":"FR"}
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA WhatsApp pour Paysagistes · Réactivation Clients · Fluxairum</title>
+  <meta name="description" content="Fluxairum transforme vos chantiers uniques en contrats annuels via WhatsApp automatisé. Relances saisonnières, devis dormants, avis Google. Résultats en 7 jours.">
+  <meta property="og:title" content="Réactivez vos clients paysagistes par WhatsApp · Fluxairum">
+  <meta property="og:description" content="Fluxairum transforme vos chantiers uniques en contrats annuels via WhatsApp automatisé. Relances saisonnières, devis dormants, avis Google. Résultats en 7 jours.">
+  <meta property="og:url" content="https://www.fluxairum.com/paysagistes.html">
+  <meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.fluxairum.com/paysagistes.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Service","name":"Automatisation WhatsApp pour Paysagistes","provider":{"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com"},"serviceType":"Réactivation clients paysagisme par WhatsApp","areaServed":"FR"}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/shared.css">
 <style>
-:root{--bg:#0c0c0e;--surface:#161618;--text:#f5f5f7;--text-muted:#a8a8ad;--accent:#25D366;--accent-glow:rgba(37,211,102,.15);--border:#2a2a2e;--font-display:'Syncopate',sans-serif;--font-mono:'Inter',sans-serif;--font-body:'Inter',sans-serif;--nav-h:68px;}
-*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
-.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.08;pointer-events:none;}
-.bg-glow{position:fixed;bottom:-10vh;right:-10vw;width:50vw;height:50vw;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);z-index:-1;filter:blur(80px);pointer-events:none;}
-.container{max-width:1180px;margin:0 auto;padding:0 36px;}
-.section{padding:88px 0;border-bottom:1px solid var(--border);}
-.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);background:rgba(3,3,3,.95);height:var(--nav-h);}
-.nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;height:100%;align-items:center;padding:0 36px;}
-.logo{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:-1px;}.logo span{color:var(--accent);}
-.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:13px 26px;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;border-radius:8px;border:1px solid var(--accent);transition:all .25s;letter-spacing:.8px;position:relative;overflow:hidden;z-index:1;white-space:nowrap;}
-.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:#fff;transition:all .25s;z-index:-1;}
-.btn:hover::before{left:0;}.btn:hover{color:#000;border-color:#fff;}
-.btn-ghost{background:transparent;border-color:#444;color:#fff;}.btn-ghost:hover{color:#000;}
-.tag{font-size:.65rem;color:var(--accent);letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:18px;display:inline-block;padding:7px 14px;border-radius:50px;border:1px solid var(--accent);}
-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.2rem,3vw,2.6rem);line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:24px;text-align:center;letter-spacing:-1px;}
-h2{font-family:var(--font-display);font-size:clamp(1.1rem,3.2vw,2rem);margin-bottom:16px;text-transform:uppercase;text-align:center;letter-spacing:-.5px;}
-.section-subtitle{font-family:var(--font-body);font-size:.82rem;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;text-align:center;width:100%;display:block;font-weight:700;}
-p{color:var(--text-muted);font-size:1rem;max-width:660px;margin:0 auto 22px;text-align:center;}
-.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav-h);}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:36px;}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:36px;}
-.card{background:var(--surface);padding:2.2rem 1.6rem;border:1px solid var(--border);text-align:left;border-radius:8px;transition:all .35s;}
-.card:hover{border-color:rgba(37,211,102,.4);transform:translateY(-3px);}
-.card h3{font-family:var(--font-body);font-weight:700;color:#fff;margin-bottom:10px;font-size:1rem;}
-.card p{text-align:left;margin:0;font-size:.92rem;}
-.stat-block{text-align:center;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
-.stat-big{font-family:var(--font-display);font-size:2.8rem;color:var(--accent);line-height:1;}
-.stat-label{font-size:.82rem;color:#888;margin-top:6px;}
-.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
-.clean-form{background:#050505;border:1px solid var(--border);padding:32px;border-radius:8px;text-align:left;}
-.input-group{margin-bottom:16px;}
-.input-group label{display:block;margin-bottom:6px;color:#ccc;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
-.input-group input,.input-group select{width:100%;padding:12px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.93rem;border-radius:8px;transition:.3s;}
-.input-group input:focus,.input-group select:focus{border-color:var(--accent);outline:none;}
-.input-group select{appearance:none;cursor:pointer;}
-.back-link{font-family:var(--font-body);font-size:.7rem;color:#555;text-decoration:none;transition:.2s;}.back-link:hover{color:var(--accent);}
-footer{padding:40px 0;background:#000;border-top:1px solid var(--border);text-align:center;}
-footer p{font-size:.78rem;color:#444;margin:0;}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-/* ─── ROI CALCULATOR ─── */
-.roi-calc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:36px 28px;margin-top:36px;position:relative;overflow:hidden;}
-.roi-calc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent);}
-.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
-.roi-slider-group{margin-bottom:24px;}
-.roi-slider-group label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.8rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
-.roi-slider-group label span{font-family:var(--font-body);color:var(--accent);font-size:.9rem;}
-.roi-slider{-webkit-appearance:none;width:100%;height:3px;background:var(--border);border-radius:2px;outline:none;cursor:pointer;}
-.roi-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--accent);border-radius:50%;cursor:pointer;box-shadow:0 0 10px var(--accent-glow);}
-.roi-results{background:#000;border:1px solid #1a1a1a;border-radius:8px;padding:28px;}
-.roi-metric{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #111;}
-.roi-metric:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
-.roi-metric-label{font-size:.72rem;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
-.roi-metric-value{font-family:var(--font-display);font-size:1.7rem;color:var(--accent);line-height:1;}
-.roi-metric-value.red{color:#ff4d4d;}
-.roi-metric-sub{font-size:.72rem;color:#555;margin-top:3px;}
-@media(max-width:768px){.roi-grid{grid-template-columns:1fr!important;gap:20px;}.roi-calc{padding:22px 16px;}.roi-results{padding:20px 14px;}}
-/* ─── FOOTER ─── */
-.footer-top{max-width:1180px;margin:0 auto 48px;padding:0 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;text-align:left;}
-.footer-brand p{color:#888;font-size:.85rem;margin-top:10px;max-width:240px;text-align:left;}
-.footer-title{color:#fff;font-family:var(--font-body);font-size:.8rem;margin-bottom:14px;display:block;font-weight:700;}
-.footer-links{list-style:none;padding:0;margin:0;}
-.footer-links li{margin-bottom:8px;}
-.footer-links a{color:#999;text-decoration:none;font-size:.85rem;transition:.3s;}
-.footer-links a:hover{color:var(--accent);}
-.footer-bottom{border-top:1px solid #111;padding-top:22px;max-width:1180px;margin:0 auto;padding-left:36px;padding-right:36px;display:flex;justify-content:space-between;align-items:center;}
-.footer-bottom p{margin:0;color:#444;font-size:.75rem;}
-.world-clocks{display:flex;gap:14px;flex-wrap:wrap;}
-.clock-item{display:flex;flex-direction:column;gap:2px;}
-.clock-country{font-family:var(--font-body);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}
-.clock-time{font-family:var(--font-body);font-size:.82rem;color:#666;font-weight:700;}
-.clock-time.active-hours{color:var(--accent);}
-/* ─── MODALS ─── */
-.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:all .3s;}
-.modal-overlay.active{opacity:1;visibility:visible;}
-.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;max-width:560px;max-height:80vh;overflow-y:auto;padding:30px;position:relative;transform:translateY(20px);transition:all .3s;}
-.modal-overlay.active .modal-content{transform:translateY(0);}
-.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}
-.modal-close:hover{color:var(--accent);}
-.modal-body h3{font-family:var(--font-display);font-size:.95rem;color:var(--accent);margin-bottom:14px;}
-.modal-body h4{font-size:.88rem;color:#fff;margin:14px 0 6px;}
-.modal-body p{color:#aaa;font-size:.84rem;text-align:left;margin-bottom:8px;}
+/* ─── PAYSAGISTES PAGE-SPECIFIC STYLES ─── */
+.pay-checklist{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+.pay-checklist li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--text);list-style:none;}
+.pay-checklist li svg{flex-shrink:0;margin-top:3px;}
 
-/* ─── RESPONSIVE ─── */
-@media(max-width:1024px){
-  .container{padding:0 28px;}
-  .nav-inner{padding:0 28px;}
-  .grid-3,.grid-2{grid-template-columns:repeat(2,1fr);gap:12px;}
-  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 28px!important;}
-  .footer-bottom{padding-left:28px!important;padding-right:28px!important;}
+/* ─── WHATSAPP CHAT MOCKUP (adapted from index .chat-mock) ─── */
+.pay-chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px;}
+.pay-chat-mock{background:#0b141a;border-radius:18px;border:1px solid #1a2530;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);}
+.pay-chat-header{background:#1f2c34;padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2a3a44;}
+.pay-chat-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.85rem;color:#000;}
+.pay-chat-name{font-size:.85rem;font-weight:600;color:#e9edef;}
+.pay-chat-status{font-size:.65rem;color:#8696a0;}
+.pay-chat-body{padding:18px 14px;display:flex;flex-direction:column;gap:9px;}
+.pay-msg-in,.pay-msg-out{padding:9px 13px;border-radius:8px;font-size:.8rem;line-height:1.5;max-width:86%;}
+.pay-msg-in{background:#005c4b;color:#e9edef;border-radius:0 8px 8px 8px;align-self:flex-start;}
+.pay-msg-out{background:#1f2c34;color:#cfd8dc;border-radius:8px 0 8px 8px;align-self:flex-end;}
+.pay-msg-time{font-size:.58rem;color:#8696a0;text-align:right;margin-top:3px;}
+.pay-chat-label{text-align:center;padding:12px;border-top:1px solid #1a2530;font-family:var(--font-mono);font-size:.58rem;color:var(--accent);letter-spacing:1px;}
+
+/* ─── ROI CALCULATOR (adapted from index .roi-wrap) ─── */
+.pay-roi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:48px;}
+.pay-roi-inputs{background:var(--surface);padding:44px 36px;}
+.pay-roi-results{background:var(--surface-2);padding:44px 36px;}
+.pay-roi-inputs h3,.pay-roi-results h3{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;}
+.pay-slider-group{margin-bottom:26px;}
+.pay-slider-group label{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.pay-slider-group label span:last-child{font-family:var(--font-mono);color:var(--accent);font-size:.88rem;}
+.pay-slider-hint{font-family:var(--font-mono);font-size:.6rem;color:var(--sub);margin-top:6px;letter-spacing:.5px;}
+.pay-slider-hint a{color:var(--accent);text-decoration:none;}
+.pay-roi-metric{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border);}
+.pay-roi-metric:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.pay-roi-metric-lbl{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.pay-roi-metric-val{font-family:var(--font-display);font-size:2.7rem;color:var(--accent);line-height:1;letter-spacing:1px;}
+.pay-roi-metric-val.red{color:var(--red);}
+.pay-roi-metric-sub{font-size:.74rem;color:var(--muted);margin-top:4px;line-height:1.5;}
+.pay-roi-cta{margin-top:28px;}
+
+@media(max-width:900px){
+  .pay-roi-wrap,.pay-chat-grid{grid-template-columns:1fr;}
+  .pay-roi-inputs,.pay-roi-results{padding:28px 22px;}
+  .pay-chat-grid{gap:18px;}
 }
-@media(max-width:768px){
-  .bg-grid,.bg-glow{display:none;}
-  .section{padding:48px 0;}
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .navbar{height:64px;}
-  h1{font-size:clamp(1.1rem,5.5vw,1.75rem)!important;letter-spacing:-.5px;}
-  h2{font-size:clamp(1rem,4.5vw,1.35rem)!important;}
-  p{font-size:.93rem;}
-  .hero{padding:calc(var(--nav-h) + 40px) 0 52px!important;min-height:auto!important;}
-  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:10px;}
-  .stat-big{font-size:2.2rem;}
-  .contact-split{grid-template-columns:1fr!important;gap:20px;}
-  .clean-form{padding:20px 14px;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:18px!important;padding:0 16px!important;margin-bottom:28px!important;}
-  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
-}
-@media(max-width:480px){
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .navbar{height:58px;}
-  h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
-  h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .section{padding:40px 0;}
-  .hero{padding:calc(var(--nav-h) + 28px) 0 40px!important;}
-  .stat-big{font-size:1.8rem;}
-  .grid-3,.grid-2{gap:12px;}
-  .card{padding:1.6rem 1.4rem;}
-  .clean-form{padding:18px 16px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
-  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
-}
-/* === RESPONSIVE HELPER (unifié 2026) === */
-html,body{overflow-x:hidden;max-width:100vw;}
-img,iframe,video{max-width:100%;height:auto;}
-table{max-width:100%;display:block;overflow-x:auto;}
-pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
-@media(max-width:1024px){
-  .container,.nav-inner{padding-left:24px!important;padding-right:24px!important;}
-  .grid-3,.grid-2,.testi-grid{grid-template-columns:repeat(2,1fr)!important;gap:1.2rem!important;}
-  .plans-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .contact-split,.enterprise-inner,.roi-grid,.split,.story-grid,.about-grid,.value-grid{grid-template-columns:1fr!important;gap:24px!important;}
-  .footer-top{grid-template-columns:repeat(3,1fr)!important;gap:24px!important;}
-}
-@media(max-width:768px){
-  .container,.nav-inner{padding-left:16px!important;padding-right:16px!important;}
-  .section{padding:48px 0!important;}
-  .grid-3,.grid-2,.testi-grid,.plans-grid,.contact-split,.enterprise-inner,.roi-grid,.faq-list,.split,.story-grid,.about-grid,.value-grid,.cards-grid{grid-template-columns:1fr!important;gap:14px!important;}
-  .nav-link-item{display:none!important;}
-  .lang-switch,.nav-cta{font-size:.7rem!important;padding:6px 10px!important;}
-  .logo{font-size:.92rem!important;}
-  .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
-  h1{font-size:clamp(1.1rem,6vw,1.7rem)!important;letter-spacing:-.5px!important;line-height:1.2!important;}
-  h2{font-size:clamp(1rem,5vw,1.4rem)!important;line-height:1.25!important;}
-  h3{font-size:clamp(.95rem,4.5vw,1.15rem)!important;}
-  p{font-size:.95rem!important;}
-  .btn{font-size:.78rem!important;padding:11px 18px!important;letter-spacing:.5px!important;}
-  .btn-full,.btn-block{width:100%!important;text-align:center!important;}
-  .hero-buttons,.btn-wrapper,.btn-row{flex-direction:column!important;align-items:stretch!important;width:100%!important;}
-  .hero-buttons .btn,.btn-wrapper .btn,.btn-row .btn{width:100%!important;text-align:center!important;}
-  article{padding:calc(var(--nav-h) + 28px) 16px 48px!important;max-width:100%!important;}
-  article h1{font-size:clamp(1.15rem,6vw,1.7rem)!important;}
-  article h2{font-size:clamp(1rem,5vw,1.35rem)!important;margin:32px 0 14px!important;}
-  article h3{font-size:clamp(.95rem,4.5vw,1.1rem)!important;}
-  article p,article ul,article ol{font-size:.97rem!important;line-height:1.75!important;}
-  article ul,article ol{margin-left:18px!important;}
-  article blockquote{padding:14px 18px!important;margin:22px 0!important;}
-  .cta-box{padding:22px 16px!important;margin:36px 0!important;}
-  .cta-box h3{font-size:1.05rem!important;}
-  .card-dark,.card,.plan-card{padding:1.6rem 1.2rem!important;}
-  .plan-name{font-size:1.15rem!important;}
-  .plan-price{font-size:1.85rem!important;}
-  .clean-form,.contact-form,.form-card{padding:20px 14px!important;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding-left:16px!important;padding-right:16px!important;}
-  .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-left:16px!important;padding-right:16px!important;}
-  .commit-banner{flex-direction:column!important;text-align:center!important;gap:6px!important;}
-  .scroll-arrow{display:none!important;}
-  .currency-toggle{margin:0 auto 14px!important;}
-  .modal-content{width:94%!important;padding:22px 16px!important;}
-}
-@media(max-width:480px){
-  .container,.nav-inner{padding-left:12px!important;padding-right:12px!important;}
-  .section{padding:36px 0!important;}
-  .logo{font-size:.82rem!important;}
-  h1{font-size:clamp(1rem,7vw,1.4rem)!important;}
-  h2{font-size:clamp(.95rem,5.5vw,1.2rem)!important;}
-  .btn{font-size:.74rem!important;padding:11px 16px!important;}
-  .footer-top{grid-template-columns:1fr!important;}
-  article{padding:calc(var(--nav-h) + 22px) 12px 36px!important;}
-  article h1{font-size:clamp(1.05rem,6.5vw,1.5rem)!important;}
-  .cta-box{padding:18px 14px!important;margin:28px 0!important;}
-  .plan-card{padding:18px 14px!important;}
-  .plan-price{font-size:1.65rem!important;}
-}
-/* === FIN RESPONSIVE HELPER === */
 </style>
 </head>
 <body>
-<div class="bg-grid"></div><div class="bg-glow"></div>
-<nav class="navbar">
+
+<div class="bg-noise"></div>
+<div class="bg-glow"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <a href="index.html" class="back-link">← Accueil</a>
-      <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 9px;font-family:var(--font-body);font-size:.68rem;border-radius:4px;cursor:pointer;transition:.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='#222'">FR / EN</button><a href="#contact" class="btn" style="padding:9px 16px;font-size:.72rem;">AUDIT GRATUIT</a>
+    <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link" data-fr="À propos" data-en="About">À propos</a>
+      <a href="blog.html" class="nav-link" data-fr="Blog" data-en="Blog">Blog</a>
+      <a href="benchmarks.html" class="nav-link" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+      <button id="lang-btn" class="lang-switch">FR / EN</button>
+      <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+  <a href="about.html" data-fr="À propos" data-en="About">À propos</a>
+  <a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a>
+  <a href="benchmarks.html" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+  <button id="lang-btn-mobile" class="lang-switch">FR / EN</button>
+  <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
+</div>
 
-<header class="hero container " style="text-align:center;">
-  <div>
-    <span class="tag">🌿 POUR LES PAYSAGISTES</span>
-    <h1>Un chantier terminé. Un client fidèle pour 10 ans.</h1>
-    <p style="font-size:1.1rem;color:#ddd;max-width:min(700px,100%);">Vos clients payent pour une belle terrasse, une haie taillée, un jardin transformé — et vous ne les revoyez jamais. Fluxairum les relance avant la bonne saison, pour des contrats d'entretien récurrents.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-      <a href="#contact" class="btn">Calculer mes devis dormants →</a>
-      <a href="#usecases" class="btn btn-ghost" style="width:auto;">Cas d'usage concrets</a>
-    </div>
-    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-      <div style="font-family:var(--font-body);font-size:.72rem;color:#666;">✓ RGPD conforme</div>
-      <div style="font-family:var(--font-body);font-size:.72rem;color:#666;">✓ Résultats en 7 jours</div>
-      <div style="font-family:var(--font-body);font-size:.72rem;color:#666;">✓ Garantie 60 jours</div>
+<main>
+<!-- ═══ HERO ═══ -->
+<header class="page-hero">
+  <div class="wrap">
+    <span class="page-hero-tag" data-fr="Pour les paysagistes" data-en="For landscapers">Pour les paysagistes</span>
+    <h1 data-fr="Un chantier terminé.<br><span class='accent'>Un client fidèle pour 10 ans.</span>" data-en="One job finished.<br><span class='accent'>A client loyal for 10 years.</span>">Un chantier terminé.<br><span class="accent">Un client fidèle pour 10 ans.</span></h1>
+    <p class="page-hero-sub" data-fr="Vos clients payent pour une belle terrasse, une haie taillée, un jardin transformé — et vous ne les revoyez jamais. Fluxairum les <strong>relance avant la bonne saison</strong>, pour des contrats d'entretien récurrents." data-en="Your clients pay for a beautiful terrace, a trimmed hedge, a transformed garden — and you never see them again. Fluxairum <strong>follows up before the right season</strong>, for recurring maintenance contracts.">Vos clients payent pour une belle terrasse, une haie taillée, un jardin transformé — et vous ne les revoyez jamais. Fluxairum les <strong>relance avant la bonne saison</strong>, pour des contrats d'entretien récurrents.</p>
+    <a href="#contact" class="btn-primary" data-fr="Calculer mes devis dormants →" data-en="Calculate my dormant quotes →">Calculer mes devis dormants →</a>
+    <div class="page-hero-meta">
+      <span data-fr="✓ RGPD conforme" data-en="✓ GDPR compliant">✓ RGPD conforme</span>
+      <span data-fr="✓ Résultats en 7 jours" data-en="✓ Results in 7 days">✓ Résultats en 7 jours</span>
+      <span data-fr="✓ Garantie 60 jours" data-en="✓ 60-day guarantee">✓ Garantie 60 jours</span>
     </div>
   </div>
 </header>
 
-<!-- CHIFFRES -->
-<section class="section container">
-  <span class="section-subtitle reveal">LA RÉALITÉ DU PAYSAGISTE INDÉPENDANT</span>
-  <h2 class="reveal">VOS DEVIS DORMENT. VOS CLIENTS AUSSI.</h2>
-  <div class="grid-3">
-    <div class="stat-block reveal">
-      <div class="stat-big">40%</div>
-      <div class="stat-label">des devis de paysagisme envoyés ne sont jamais relancés après 1 semaine sans réponse</div>
+<!-- ═══ STATS BAND ═══ -->
+<div class="wrap">
+  <div class="stats-band reveal">
+    <div class="stat-item">
+      <div class="stat-num">40%</div>
+      <div class="stat-label" data-fr="des devis de paysagisme envoyés ne sont jamais relancés après 1 semaine sans réponse" data-en="of landscaping quotes are never followed up after 1 week without reply">des devis de paysagisme envoyés ne sont jamais relancés après 1 semaine sans réponse</div>
     </div>
-    <div class="stat-block reveal">
-      <div class="stat-big">1 800€</div>
-      <div class="stat-label">valeur moyenne d'un contrat d'entretien annuel de jardin en France</div>
+    <div class="stat-item">
+      <div class="stat-num">1 800€</div>
+      <div class="stat-label" data-fr="valeur moyenne d'un contrat d'entretien annuel de jardin en France" data-en="average value of an annual garden maintenance contract in France">valeur moyenne d'un contrat d'entretien annuel de jardin en France</div>
     </div>
-    <div class="stat-block reveal">
-      <div class="stat-big">×8</div>
-      <div class="stat-label">plus rentable de fidéliser un client existant que d'en acquérir un nouveau</div>
+    <div class="stat-item">
+      <div class="stat-num">×8</div>
+      <div class="stat-label" data-fr="plus rentable de fidéliser un client existant que d'en acquérir un nouveau" data-en="more profitable to retain an existing client than acquire a new one">plus rentable de fidéliser un client existant que d'en acquérir un nouveau</div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- CAS D'USAGE -->
-<section id="usecases" class="section container">
-  <span class="section-subtitle reveal">3 MOMENTS CLÉ POUR RELANCER</span>
-  <h2 class="reveal">QUAND ET COMMENT FLUXAIRUM AGIT</h2>
-  <div class="grid-3">
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3>🌱 J+1 — APRÈS UN CHANTIER</h3>
-      <p>"Bonjour [Prénom], merci pour votre confiance ! Votre [terrasse / jardin] est terminée. Satisfait(e) ? Un avis Google nous aide beaucoup et une photo de votre jardin serait superbe →"</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3>⏰ M+3 — DEVIS SANS SUITE</h3>
-      <p>"Bonjour [Prénom], nous vous avions transmis un devis en [mois]. Le printemps arrive — si le projet est toujours d'actualité, nos disponibilités se remplissent vite. Souhaitez-vous en discuter ?"</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3>📅 M+12 — RELANCE ANNUELLE</h3>
-      <p>"Bonjour [Prénom], un an s'est écoulé depuis notre dernier passage. Souhaitez-vous planifier une taille de haies / un entretien de printemps ? Créneaux disponibles en avril →"</p>
-    </div>
-  </div>
-</section>
-
-<!-- SAISONNALITÉ -->
-<section class="section container">
-  <span class="section-subtitle reveal">CAMPAGNES SAISONNIÈRES</span>
-  <h2 class="reveal">LE BON MESSAGE AU BON MOMENT</h2>
-  <p class="reveal">Le paysagisme est par nature saisonnier. Fluxairum programme automatiquement des messages adaptés à chaque période de l'année.</p>
-  <div class="grid-2" style="max-width:min(820px,100%);margin:36px auto 0;">
-    <div class="card reveal">
-      <h3>🌸 MARS–AVRIL : Relance printemps</h3>
-      <p>Tous vos clients de l'année passée reçoivent un message début mars : "Le printemps approche — souhaitez-vous planifier la taille et la remise en état de votre jardin ?"</p>
-    </div>
-    <div class="card reveal">
-      <h3>🍂 SEPTEMBRE : Préparer l'hiver</h3>
-      <p>Relance pour taille d'automne, plantations, préparation hivernale. Les créneaux de septembre-octobre se remplissent 2 mois à l'avance.</p>
-    </div>
-    <div class="card reveal">
-      <h3>💧 JUIN : Été & arrosage</h3>
-      <p>Suivi pour installation de systèmes d'arrosage, entretien estival. Idéal pour les clients maison secondaire qui partent en vacances.</p>
-    </div>
-    <div class="card reveal">
-      <h3>🎄 NOVEMBRE : Décoration hivernale</h3>
-      <p>Relance pour décorations de Noël, illuminations, protection du jardin pour l'hiver. Service premium à forte valeur ajoutée.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SIMULATEUR ROI PAYSAGISTE -->
-<section id="roi" class="section container">
-  <span class="section-subtitle reveal">SIMULATEUR PAYSAGISTE</span>
-  <h2 class="reveal">COMBIEN VAUT VOTRE BASE CLIENTS ?</h2>
-  <p class="reveal">Ajustez les curseurs. Les valeurs par défaut correspondent à un paysagiste indépendant en France.</p>
-  <div class="roi-calc reveal">
-    <div class="roi-grid">
-      <div>
-        <h3 style="font-family:var(--font-body);font-size:.9rem;color:var(--accent);margin-bottom:24px;letter-spacing:1px;">▸ VOTRE ACTIVITÉ</h3>
-        <div class="roi-slider-group">
-          <label>Clients dans votre base <span id="pv-clients">200</span></label>
-          <input type="range" class="roi-slider" id="ps-clients" min="20" max="2000" step="10" value="200">
-        </div>
-        <div class="roi-slider-group">
-          <label>Panier moyen (€) <span id="pv-value">350€</span></label>
-          <input type="range" class="roi-slider" id="ps-value" min="50" max="5000" step="50" value="350">
-        </div>
-        <div class="roi-slider-group">
-          <label>Interventions / an <span id="pv-freq">2x</span></label>
-          <input type="range" class="roi-slider" id="ps-freq" min="1" max="12" step="1" value="2">
-        </div>
-        <div class="roi-slider-group">
-          <label>Taux de réactivation (%) <span id="pv-rate">16%</span></label>
-          <input type="range" class="roi-slider" id="ps-rate" min="1" max="40" step="1" value="16">
-          <p style="font-size:.62rem;color:#444;margin:4px 0 0;text-align:left;max-width:none;">Moyenne paysagisme : 12 à 20% — <a href="benchmarks.html" style="color:var(--accent);text-decoration:none;">voir nos benchmarks</a></p>
-        </div>
+<!-- ═══ CAS D'USAGE — 3 MOMENTS CLÉ ═══ -->
+<section id="usecases" class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="3 moments clé pour relancer" data-en="3 key moments to reactivate">3 moments clé pour relancer</span>
+    <h2 class="section-title reveal" data-fr="Quand et comment<br>Fluxairum <span class='accent'>agit.</span>" data-en="When and how<br>Fluxairum <span class='accent'>acts.</span>">Quand et comment<br>Fluxairum <span class="accent">agit.</span></h2>
+    <div class="grid-3">
+      <div class="cell reveal">
+        <div class="cell-icon">🌱</div>
+        <div class="cell-title" data-fr="J+1 — Après un chantier" data-en="D+1 — After a project">J+1 — Après un chantier</div>
+        <div class="cell-desc" data-fr="« Bonjour [Prénom], merci pour votre confiance ! Votre [terrasse / jardin] est terminée. Satisfait(e) ? Un avis Google nous aide beaucoup et une photo de votre jardin serait superbe → »" data-en="“Hi [First name], thank you for your trust! Your [terrace / garden] is finished. Satisfied? A Google review helps us a lot and a photo of your garden would be great →”">« Bonjour [Prénom], merci pour votre confiance ! Votre [terrasse / jardin] est terminée. Satisfait(e) ? Un avis Google nous aide beaucoup et une photo de votre jardin serait superbe → »</div>
       </div>
-      <div class="roi-results">
-        <h3 style="font-family:var(--font-body);font-size:.75rem;color:#666;margin-bottom:18px;letter-spacing:2px;text-transform:uppercase;">RÉSULTATS ESTIMÉS / AN</h3>
-        <div class="roi-metric">
-          <div class="roi-metric-label">Clients dormants (70%)</div>
-          <div class="roi-metric-value red" id="pr-dormant">140</div>
-          <div class="roi-metric-sub">clients qui ne vous rappelleront pas d'eux-mêmes</div>
-        </div>
-        <div class="roi-metric">
-          <div class="roi-metric-label">Manque à gagner annuel</div>
-          <div class="roi-metric-value red" id="pr-lost">98 000€</div>
-          <div class="roi-metric-sub">de CA laissé à vos concurrents</div>
-        </div>
-        <div class="roi-metric">
-          <div class="roi-metric-label">CA récupérable</div>
-          <div class="roi-metric-value" id="pr-recover">15 680€</div>
-          <div class="roi-metric-sub" id="pr-rate-sub">avec un taux de réactivation de 16%</div>
-        </div>
-        <div class="roi-metric">
-          <div class="roi-metric-label" id="pr-roi-label">ROI annuel net (plan RETENTION)</div>
-          <div class="roi-metric-value" id="pr-roi">x2.7</div>
-          <div class="roi-metric-sub" id="pr-roi-sub">après déduction de l'abonnement</div>
-        </div>
-        <a href="#contact" class="btn" style="width:100%;text-align:center;margin-top:20px;" id="pr-cta">RÉCUPÉRER CES REVENUS →</a>
+      <div class="cell reveal reveal-d1">
+        <div class="cell-icon">⏰</div>
+        <div class="cell-title" data-fr="M+3 — Devis sans suite" data-en="M+3 — Quote without follow-up">M+3 — Devis sans suite</div>
+        <div class="cell-desc" data-fr="« Bonjour [Prénom], nous vous avions transmis un devis en [mois]. Le printemps arrive — si le projet est toujours d'actualité, nos disponibilités se remplissent vite. Souhaitez-vous en discuter ? »" data-en="“Hi [First name], we sent you a quote in [month]. Spring is coming — if the project is still on, our availability is filling up fast. Want to discuss it?”">« Bonjour [Prénom], nous vous avions transmis un devis en [mois]. Le printemps arrive — si le projet est toujours d'actualité, nos disponibilités se remplissent vite. Souhaitez-vous en discuter ? »</div>
+      </div>
+      <div class="cell reveal reveal-d2">
+        <div class="cell-icon">📅</div>
+        <div class="cell-title" data-fr="M+12 — Relance annuelle" data-en="M+12 — Annual follow-up">M+12 — Relance annuelle</div>
+        <div class="cell-desc" data-fr="« Bonjour [Prénom], un an s'est écoulé depuis notre dernier passage. Souhaitez-vous planifier une taille de haies / un entretien de printemps ? Créneaux disponibles en avril → »" data-en="“Hi [First name], a year has passed since our last visit. Would you like to schedule hedge trimming / spring maintenance? Slots available in April →”">« Bonjour [Prénom], un an s'est écoulé depuis notre dernier passage. Souhaitez-vous planifier une taille de haies / un entretien de printemps ? Créneaux disponibles en avril → »</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- MOCKUP WHATSAPP PAYSAGISTE -->
-<section class="section container">
-  <span class="section-subtitle reveal">CONCRÈTEMENT</span>
-  <h2 class="reveal">VOILÀ CE QUE VOS CLIENTS REÇOIVENT.</h2>
-  <div class="reveal" style="display:flex;justify-content:center;gap:28px;margin-top:36px;flex-wrap:wrap;">
-    <div style="width:280px;background:#0b141a;border-radius:24px;padding:16px 12px;border:1px solid #1a2530;box-shadow:0 20px 60px rgba(0,0,0,.6);">
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #1a2530;">
-        <div style="width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;font-family:var(--font-display);">JV</div>
-        <div><div style="font-size:.82rem;color:#fff;font-weight:600;">Jardins Verts</div><div style="font-size:.65rem;color:#8696a0;">Message professionnel</div></div>
+<!-- ═══ SAISONNALITÉ — 4 CARDS ═══ -->
+<section class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Campagnes saisonnières" data-en="Seasonal campaigns">Campagnes saisonnières</span>
+    <h2 class="section-title reveal" data-fr="Le bon message<br>au <span class='accent'>bon moment.</span>" data-en="The right message<br>at the <span class='accent'>right time.</span>">Le bon message<br>au <span class="accent">bon moment.</span></h2>
+    <p class="section-sub reveal" data-fr="Le paysagisme est par nature saisonnier. Fluxairum programme automatiquement des messages adaptés à chaque période de l'année." data-en="Landscaping is seasonal by nature. Fluxairum automatically schedules messages tailored to every period of the year.">Le paysagisme est par nature saisonnier. Fluxairum programme automatiquement des messages adaptés à chaque période de l'année.</p>
+    <div class="grid-2">
+      <div class="cell reveal">
+        <div class="cell-icon">🌸</div>
+        <div class="cell-title" data-fr="Mars–Avril : Relance printemps" data-en="March–April: Spring follow-up">Mars–Avril : Relance printemps</div>
+        <div class="cell-desc" data-fr="Tous vos clients de l'année passée reçoivent un message début mars : « Le printemps approche — souhaitez-vous planifier la taille et la remise en état de votre jardin ? »" data-en="All your previous-year clients receive a message in early March: “Spring is coming — would you like to schedule hedge trimming and garden refresh?”">Tous vos clients de l'année passée reçoivent un message début mars : « Le printemps approche — souhaitez-vous planifier la taille et la remise en état de votre jardin ? »</div>
       </div>
-      <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px;">
-        <div style="background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 12px;max-width:92%;">
-          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;">Bonjour Thomas 🌿<br><br>Le printemps arrive ! L'an dernier on avait fait la taille de vos haies et le nettoyage de la terrasse.<br><br>On commence les plannings mars-avril. Souhaitez-vous qu'on vous réserve un passage ?</p>
-          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">08:45 ✓✓</span>
-        </div>
-        <div style="background:#1f2c34;border-radius:8px 0 8px 8px;padding:10px 12px;max-width:75%;align-self:flex-end;">
-          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;">Oui carrément ! Début avril ce serait parfait 👍</p>
-          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">08:52</span>
-        </div>
-        <div style="background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 12px;max-width:92%;">
-          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;">Super Thomas ! Je vous cale le créneau semaine du 7 avril ✅ On vous recontacte la veille pour confirmer l'heure.</p>
-          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">08:53 ✓✓</span>
-        </div>
+      <div class="cell reveal reveal-d1">
+        <div class="cell-icon">💧</div>
+        <div class="cell-title" data-fr="Juin : Été & arrosage" data-en="June: Summer & watering">Juin : Été & arrosage</div>
+        <div class="cell-desc" data-fr="Suivi pour installation de systèmes d'arrosage, entretien estival. Idéal pour les clients maison secondaire qui partent en vacances." data-en="Follow-up for irrigation system installation, summer maintenance. Ideal for second-home clients heading on holiday.">Suivi pour installation de systèmes d'arrosage, entretien estival. Idéal pour les clients maison secondaire qui partent en vacances.</div>
       </div>
-      <div style="text-align:center;padding-top:10px;border-top:1px solid #1a2530;">
-        <span style="font-family:var(--font-body);font-size:.6rem;color:var(--accent);letter-spacing:1px;">CAMPAGNE M+12 · RELANCE PRINTEMPS</span>
+      <div class="cell reveal">
+        <div class="cell-icon">🍂</div>
+        <div class="cell-title" data-fr="Septembre : Préparer l'hiver" data-en="September: Prep for winter">Septembre : Préparer l'hiver</div>
+        <div class="cell-desc" data-fr="Relance pour taille d'automne, plantations, préparation hivernale. Les créneaux de septembre-octobre se remplissent 2 mois à l'avance." data-en="Follow-up for autumn pruning, plantings, winter prep. September-October slots fill up 2 months in advance.">Relance pour taille d'automne, plantations, préparation hivernale. Les créneaux de septembre-octobre se remplissent 2 mois à l'avance.</div>
       </div>
-    </div>
-    <div style="width:280px;background:#0b141a;border-radius:24px;padding:16px 12px;border:1px solid #1a2530;box-shadow:0 20px 60px rgba(0,0,0,.6);">
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 4px 14px;border-bottom:1px solid #1a2530;">
-        <div style="width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;font-family:var(--font-display);">JV</div>
-        <div><div style="font-size:.82rem;color:#fff;font-weight:600;">Jardins Verts</div><div style="font-size:.65rem;color:#8696a0;">Message professionnel</div></div>
-      </div>
-      <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px;">
-        <div style="background:#005c4b;border-radius:0 8px 8px 8px;padding:10px 12px;max-width:92%;">
-          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;">Bonjour Claire 🏡<br><br>L'équipe espère que vous êtes satisfaite de la nouvelle clôture posée hier.<br><br>Votre avis nous aide énormément :<br>⭐ <span style="color:#53bdeb;text-decoration:underline;">Laisser un avis Google</span><br><br>Merci !</p>
-          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">09:30 ✓✓</span>
-        </div>
-        <div style="background:#1f2c34;border-radius:8px 0 8px 8px;padding:10px 12px;max-width:75%;align-self:flex-end;">
-          <p style="font-size:.8rem;color:#e9edef;margin:0;text-align:left;max-width:none;line-height:1.5;">Très contente du résultat ! Je mets 5 étoiles 🌟</p>
-          <span style="font-size:.6rem;color:#8696a0;float:right;margin-top:4px;">09:41</span>
-        </div>
-      </div>
-      <div style="text-align:center;padding-top:10px;border-top:1px solid #1a2530;">
-        <span style="font-family:var(--font-body);font-size:.6rem;color:var(--accent);letter-spacing:1px;">CAMPAGNE J+1 · AVIS GOOGLE</span>
+      <div class="cell reveal reveal-d1">
+        <div class="cell-icon">🎄</div>
+        <div class="cell-title" data-fr="Novembre : Décoration hivernale" data-en="November: Winter decoration">Novembre : Décoration hivernale</div>
+        <div class="cell-desc" data-fr="Relance pour décorations de Noël, illuminations, protection du jardin pour l'hiver. Service premium à forte valeur ajoutée." data-en="Follow-up for Christmas decorations, lights, winter garden protection. A premium, high-value-added service.">Relance pour décorations de Noël, illuminations, protection du jardin pour l'hiver. Service premium à forte valeur ajoutée.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- OPTIMISATION IA -->
-<section class="section container" style="background:linear-gradient(180deg,rgba(37,211,102,.03) 0%,transparent 100%);">
-  <div class="reveal" style="max-width:min(740px,100%);margin:0 auto;text-align:center;">
-    <span class="section-subtitle">OPTIMISATION CONTINUE</span>
-    <h2>CHAQUE MESSAGE EST TESTÉ ET AMÉLIORÉ.</h2>
-    <p>Nos campagnes ne sont pas figées. Chaque envoi génère des données : taux de réponse, délai de réponse, mots-clés déclencheurs. On analyse, on A/B teste, on optimise. Votre taux de réactivation s'améliore mois après mois.</p>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 16px;text-align:center;">
-        <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--accent);line-height:1;">A/B</div>
-        <p style="font-size:.78rem;margin:8px 0 0;max-width:none;">Test systématique de chaque variante de message sur votre base</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 16px;text-align:center;">
-        <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--accent);line-height:1;">📊</div>
-        <p style="font-size:.78rem;margin:8px 0 0;max-width:none;">Analyse des taux de réponse par timing, ton et format de message</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 16px;text-align:center;">
-        <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--accent);line-height:1;">↗️</div>
-        <p style="font-size:.78rem;margin:8px 0 0;max-width:none;">Amélioration continue : vos campagnes s'affinent chaque mois</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="section container">
-  <div class="contact-split">
-    <div class="reveal">
-      <span class="section-subtitle" style="text-align:left;">DÉMARRER</span>
-      <h2 style="text-align:left;">AUDIT GRATUIT POUR VOTRE ENTREPRISE</h2>
-      <p style="text-align:left;">Envoyez-nous votre liste clients et nous calculons votre potentiel de réactivation en direct. 15 minutes, sans engagement.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
-        <div style="display:flex;align-items:center;gap:10px;font-size:.88rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Campagnes rédigées avec le vocabulaire paysagisme</div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.88rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Compatible votre logiciel de devis (Batigest, Sage, etc.)</div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.88rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Garantie résultat 60 jours</div>
-      </div>
-    </div>
-    <div class="clean-form reveal">
-      <form name="fluxairum-paysagistes" method="POST" data-netlify="true">
-        <div class="input-group"><label>NOM DE L'ENTREPRISE</label><input type="text" name="company" placeholder="Jardins Dupont..." required></div>
-        <div class="input-group"><label>EMAIL PROFESSIONNEL</label><input type="email" name="email" required></div>
-        <div class="input-group"><label>TÉLÉPHONE (OPTIONNEL)</label><input type="tel" name="phone" placeholder="..."></div>
-        <div class="input-group"><label>NOMBRE DE CLIENTS ACTIFS</label>
-          <select name="clients">
-            <option value="STARTER" data-fr="Moins de 150 clients → Plan STARTER (147€/mois)" data-en="Under 150 → STARTER Plan (€147/mo)">Moins de 150 clients → Plan STARTER (147€/mois)</option>
-            <option value="RETENTION" data-fr="150 à 750 clients → Plan RETENTION (490€/mois)" data-en="150 to 750 → RETENTION Plan (€490/mo)">150 à 750 clients → Plan RETENTION (490€/mois)</option>
-            <option value="AUTHORITY" data-fr="Plus de 750 clients → Plan AUTHORITY (1 190€/mois)" data-en="Over 750 → AUTHORITY Plan (€1,190/mo)">Plus de 750 clients → Plan AUTHORITY (1 190€/mois)</option>
-          </select>
+<!-- ═══ MOCKUP WHATSAPP ═══ -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Concrètement" data-en="In practice">Concrètement</span>
+    <h2 class="section-title reveal" data-fr="Voilà ce que vos clients<br><span class='accent'>reçoivent.</span>" data-en="Here's what your clients<br><span class='accent'>actually receive.</span>">Voilà ce que vos clients<br><span class="accent">reçoivent.</span></h2>
+    <div class="pay-chat-grid reveal">
+      <div class="pay-chat-mock">
+        <div class="pay-chat-header">
+          <div class="pay-chat-avatar">JV</div>
+          <div>
+            <div class="pay-chat-name">Jardins Verts</div>
+            <div class="pay-chat-status" data-fr="Campagne M+12 · Relance printemps" data-en="M+12 sequence · Spring follow-up">Campagne M+12 · Relance printemps</div>
+          </div>
         </div>
-        <button type="submit" class="btn" style="width:100%;text-align:center;">RÉSERVER MON AUDIT GRATUIT →</button>
-        <p style="font-size:.7rem;color:#444;text-align:center;margin-top:10px;margin-bottom:0;">15 min · Sans engagement · <a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">WhatsApp direct</a></p>
-      </form>
+        <div class="pay-chat-body">
+          <div class="pay-msg-in">
+            <span data-fr="Bonjour Thomas 🌿 Le printemps arrive ! L'an dernier on avait fait la taille de vos haies et le nettoyage de la terrasse. On commence les plannings mars-avril. Souhaitez-vous qu'on vous réserve un passage ?" data-en="Hi Thomas 🌿 Spring is coming! Last year we did your hedge trimming and terrace cleaning. We're starting the March-April schedule. Want us to book you in?">Bonjour Thomas 🌿 Le printemps arrive ! L'an dernier on avait fait la taille de vos haies et le nettoyage de la terrasse. On commence les plannings mars-avril. Souhaitez-vous qu'on vous réserve un passage ?</span>
+            <div class="pay-msg-time">08:45 ✓✓</div>
+          </div>
+          <div class="pay-msg-out">
+            <span data-fr="Oui carrément ! Début avril ce serait parfait 👍" data-en="Yes for sure! Early April would be perfect 👍">Oui carrément ! Début avril ce serait parfait 👍</span>
+            <div class="pay-msg-time">08:52</div>
+          </div>
+          <div class="pay-msg-in">
+            <span data-fr="Super Thomas ! Je vous cale le créneau semaine du 7 avril ✅ On vous recontacte la veille pour confirmer l'heure." data-en="Great Thomas! I'm booking you for the week of April 7th ✅ We'll get back to you the day before to confirm the time.">Super Thomas ! Je vous cale le créneau semaine du 7 avril ✅ On vous recontacte la veille pour confirmer l'heure.</span>
+            <div class="pay-msg-time">08:53 ✓✓</div>
+          </div>
+        </div>
+        <div class="pay-chat-label" data-fr="Campagne M+12 · Relance printemps automatique" data-en="M+12 sequence · Auto spring follow-up">Campagne M+12 · Relance printemps automatique</div>
+      </div>
+
+      <div class="pay-chat-mock">
+        <div class="pay-chat-header">
+          <div class="pay-chat-avatar">JV</div>
+          <div>
+            <div class="pay-chat-name">Jardins Verts</div>
+            <div class="pay-chat-status" data-fr="Campagne J+1 · Avis Google" data-en="D+1 sequence · Google review">Campagne J+1 · Avis Google</div>
+          </div>
+        </div>
+        <div class="pay-chat-body">
+          <div class="pay-msg-in">
+            <span data-fr="Bonjour Claire 🏡 L'équipe espère que vous êtes satisfaite de la nouvelle clôture posée hier. Votre avis nous aide énormément : ⭐ Laisser un avis Google. Merci !" data-en="Hi Claire 🏡 The team hopes you're happy with the new fence installed yesterday. Your review helps us a lot: ⭐ Leave a Google review. Thanks!">Bonjour Claire 🏡 L'équipe espère que vous êtes satisfaite de la nouvelle clôture posée hier. Votre avis nous aide énormément : ⭐ Laisser un avis Google. Merci !</span>
+            <div class="pay-msg-time">09:30 ✓✓</div>
+          </div>
+          <div class="pay-msg-out">
+            <span data-fr="Très contente du résultat ! Je mets 5 étoiles 🌟" data-en="Very happy with the result! I'm giving 5 stars 🌟">Très contente du résultat ! Je mets 5 étoiles 🌟</span>
+            <div class="pay-msg-time">09:41</div>
+          </div>
+        </div>
+        <div class="pay-chat-label" data-fr="Campagne J+1 · Avis Google automatique" data-en="D+1 sequence · Auto Google review">Campagne J+1 · Avis Google automatique</div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ═══ ROI CALCULATOR PAYSAGISTE ═══ -->
+<section id="roi" class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Simulateur paysagiste" data-en="Landscaper simulator">Simulateur paysagiste</span>
+    <h2 class="section-title reveal" data-fr="Combien vaut<br>votre <span class='accent'>base clients ?</span>" data-en="What is your<br>client base <span class='accent'>worth?</span>">Combien vaut<br>votre <span class="accent">base clients ?</span></h2>
+    <p class="section-sub reveal" data-fr="Ajustez les curseurs. Les valeurs par défaut correspondent à un paysagiste indépendant en France." data-en="Adjust the sliders. Defaults match a typical independent landscaper in France.">Ajustez les curseurs. Les valeurs par défaut correspondent à un paysagiste indépendant en France.</p>
+    <div class="pay-roi-wrap reveal">
+      <div class="pay-roi-inputs">
+        <h3 data-fr="▸ Votre activité" data-en="▸ Your business">▸ Votre activité</h3>
+        <div class="pay-slider-group">
+          <label><span data-fr="Clients dans votre base" data-en="Clients in your database">Clients dans votre base</span><span id="pay-out-clients">200</span></label>
+          <input type="range" id="pay-clients" min="20" max="2000" step="10" value="200">
+        </div>
+        <div class="pay-slider-group">
+          <label><span data-fr="Panier moyen (€)" data-en="Average basket (€)">Panier moyen (€)</span><span id="pay-out-value">350€</span></label>
+          <input type="range" id="pay-value" min="50" max="5000" step="50" value="350">
+        </div>
+        <div class="pay-slider-group">
+          <label><span data-fr="Interventions / an" data-en="Visits per year">Interventions / an</span><span id="pay-out-freq">2x</span></label>
+          <input type="range" id="pay-freq" min="1" max="12" step="1" value="2">
+        </div>
+        <div class="pay-slider-group">
+          <label><span data-fr="Taux de réactivation (%)" data-en="Reactivation rate (%)">Taux de réactivation (%)</span><span id="pay-out-rate">16%</span></label>
+          <input type="range" id="pay-rate" min="1" max="40" step="1" value="16">
+          <p class="pay-slider-hint" data-fr="Moyenne paysagisme : 12 à 20% — <a href='benchmarks.html'>voir nos benchmarks</a>" data-en="Landscaping average: 12 to 20% — <a href='benchmarks.html'>see our benchmarks</a>">Moyenne paysagisme : 12 à 20% — <a href="benchmarks.html">voir nos benchmarks</a></p>
+        </div>
+      </div>
+      <div class="pay-roi-results">
+        <h3 data-fr="Résultats estimés / an" data-en="Estimated results / year">Résultats estimés / an</h3>
+        <div class="pay-roi-metric">
+          <div class="pay-roi-metric-lbl" data-fr="Clients dormants (70%)" data-en="Dormant clients (70%)">Clients dormants (70%)</div>
+          <div class="pay-roi-metric-val red" id="pay-res-dormant">140</div>
+          <div class="pay-roi-metric-sub" data-fr="clients qui ne vous rappelleront pas d'eux-mêmes" data-en="clients who won't call you back on their own">clients qui ne vous rappelleront pas d'eux-mêmes</div>
+        </div>
+        <div class="pay-roi-metric">
+          <div class="pay-roi-metric-lbl" data-fr="Manque à gagner annuel" data-en="Annual missed revenue">Manque à gagner annuel</div>
+          <div class="pay-roi-metric-val red" id="pay-res-lost">98 000€</div>
+          <div class="pay-roi-metric-sub" data-fr="de CA laissé à vos concurrents" data-en="revenue left to your competitors">de CA laissé à vos concurrents</div>
+        </div>
+        <div class="pay-roi-metric">
+          <div class="pay-roi-metric-lbl" data-fr="CA récupérable" data-en="Recoverable revenue">CA récupérable</div>
+          <div class="pay-roi-metric-val" id="pay-res-recover">15 680€</div>
+          <div class="pay-roi-metric-sub" id="pay-res-rate-sub" data-fr="avec un taux de réactivation de 16%" data-en="with a 16% reactivation rate">avec un taux de réactivation de 16%</div>
+        </div>
+        <div class="pay-roi-metric">
+          <div class="pay-roi-metric-lbl" id="pay-res-roi-label" data-fr="ROI annuel net (plan RETENTION)" data-en="Net annual ROI (RETENTION plan)">ROI annuel net (plan RETENTION)</div>
+          <div class="pay-roi-metric-val" id="pay-res-roi">x2.7</div>
+          <div class="pay-roi-metric-sub" id="pay-res-roi-sub" data-fr="après déduction de l'abonnement" data-en="after subscription deduction">après déduction de l'abonnement</div>
+        </div>
+        <div class="pay-roi-cta">
+          <a href="#contact" class="btn-primary btn-block" id="pay-res-cta" data-fr="Récupérer ces revenus →" data-en="Recover this revenue →">Récupérer ces revenus →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OPTIMISATION IA ═══ -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Optimisation continue" data-en="Continuous optimisation">Optimisation continue</span>
+    <h2 class="section-title reveal" data-fr="Chaque message est<br>testé et <span class='accent'>amélioré.</span>" data-en="Every message is<br>tested and <span class='accent'>improved.</span>">Chaque message est<br>testé et <span class="accent">amélioré.</span></h2>
+    <p class="section-sub reveal" data-fr="Nos campagnes ne sont pas figées. Chaque envoi génère des données : taux de réponse, délai de réponse, mots-clés déclencheurs. On analyse, on A/B teste, on optimise. Votre taux de réactivation s'améliore mois après mois." data-en="Our campaigns aren't set in stone. Every send generates data: reply rate, reply delay, trigger keywords. We analyse, A/B test, optimise. Your reactivation rate improves month after month.">Nos campagnes ne sont pas figées. Chaque envoi génère des données : taux de réponse, délai de réponse, mots-clés déclencheurs. On analyse, on A/B teste, on optimise. Votre taux de réactivation s'améliore mois après mois.</p>
+    <div class="grid-3">
+      <div class="cell reveal">
+        <div class="cell-num">A/B</div>
+        <div class="cell-title" data-fr="Test systématique" data-en="Systematic testing">Test systématique</div>
+        <div class="cell-desc" data-fr="Chaque variante de message est testée sur votre base. On garde ce qui convertit, on jette ce qui dort." data-en="Each message variant is tested on your database. We keep what converts, discard what dies.">Chaque variante de message est testée sur votre base. On garde ce qui convertit, on jette ce qui dort.</div>
+      </div>
+      <div class="cell reveal reveal-d1">
+        <div class="cell-icon">📊</div>
+        <div class="cell-title" data-fr="Analyse multi-axes" data-en="Multi-axis analytics">Analyse multi-axes</div>
+        <div class="cell-desc" data-fr="Analyse des taux de réponse par timing, ton et format de message. Les meilleures heures, les meilleurs jours, le bon vocabulaire." data-en="Reply rates analysed by timing, tone and message format. Best hours, best days, the right vocabulary.">Analyse des taux de réponse par timing, ton et format de message. Les meilleures heures, les meilleurs jours, le bon vocabulaire.</div>
+      </div>
+      <div class="cell reveal reveal-d2">
+        <div class="cell-icon">↗</div>
+        <div class="cell-title" data-fr="Amélioration continue" data-en="Continuous improvement">Amélioration continue</div>
+        <div class="cell-desc" data-fr="Vos campagnes s'affinent chaque mois. Le système apprend votre clientèle et votre style, votre taux grimpe sans intervention." data-en="Your campaigns refine themselves each month. The system learns your clientele and your style, your rate climbs hands-free.">Vos campagnes s'affinent chaque mois. Le système apprend votre clientèle et votre style, votre taux grimpe sans intervention.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="contact-split">
+      <div class="reveal">
+        <span class="section-tag" data-fr="Démarrer" data-en="Get started">Démarrer</span>
+        <h2 class="section-title" data-fr="Audit gratuit<br>pour votre <span class='accent'>entreprise.</span>" data-en="Free audit<br>for your <span class='accent'>business.</span>">Audit gratuit<br>pour votre <span class="accent">entreprise.</span></h2>
+        <p class="section-sub" data-fr="Envoyez-nous votre liste clients et nous calculons votre potentiel de réactivation en direct. <strong>15 minutes, sans engagement.</strong>" data-en="Send us your client list and we'll calculate your reactivation potential live. <strong>15 minutes, no strings attached.</strong>">Envoyez-nous votre liste clients et nous calculons votre potentiel de réactivation en direct. <strong>15 minutes, sans engagement.</strong></p>
+        <ul class="pay-checklist">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Campagnes rédigées avec le vocabulaire paysagisme" data-en="Campaigns written with landscaping vocabulary">Campagnes rédigées avec le vocabulaire paysagisme</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Compatible votre logiciel de devis (Batigest, Sage, etc.)" data-en="Compatible with your quoting software (Batigest, Sage, etc.)">Compatible votre logiciel de devis (Batigest, Sage, etc.)</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Garantie résultat 60 jours" data-en="60-day results guarantee">Garantie résultat 60 jours</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="RGPD · API Meta officielle" data-en="GDPR · Official Meta API">RGPD · API Meta officielle</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="contact-form-wrap">
+          <form name="fluxairum-paysagistes" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+            <input type="hidden" name="bot-field" style="display:none">
+            <div class="input-group"><label data-fr="Nom de l'entreprise" data-en="Company name">Nom de l'entreprise</label><input type="text" name="company" placeholder="Jardins Dupont..." required></div>
+            <div class="input-group"><label data-fr="Email professionnel" data-en="Work email">Email professionnel</label><input type="email" name="email" required></div>
+            <div class="input-group"><label data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label><input type="tel" name="phone" placeholder="+33 ..."></div>
+            <div class="input-group">
+              <label data-fr="Nombre de clients actifs" data-en="Active client count">Nombre de clients actifs</label>
+              <select name="clients">
+                <option value="STARTER" data-fr="Moins de 150 clients → Plan STARTER (147€/mois)" data-en="Under 150 clients → STARTER Plan (€147/mo)">Moins de 150 clients → Plan STARTER (147€/mois)</option>
+                <option value="RETENTION" data-fr="150 à 750 clients → Plan RETENTION (490€/mois)" data-en="150 to 750 clients → RETENTION Plan (€490/mo)">150 à 750 clients → Plan RETENTION (490€/mois)</option>
+                <option value="AUTHORITY" data-fr="Plus de 750 clients → Plan AUTHORITY (1 190€/mois)" data-en="Over 750 clients → AUTHORITY Plan (€1,190/mo)">Plus de 750 clients → Plan AUTHORITY (1 190€/mois)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
+            <p class="form-note">15 min · Sans engagement · <a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">WhatsApp direct</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand reveal">
-      <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p>Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
-      <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">LÉGAL</span>
-      <ul class="footer-links">
-        <li><a href="#" onclick="openModal('modal-legales');return false;">Mentions Légales</a></li>
-        <li><a href="#" onclick="openModal('modal-rgpd');return false;">Confidentialité</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">CONTACT</span>
-      <ul class="footer-links">
-        <li><a href="/cdn-cgi/l/email-protection#ccafa3a2b8adafb88caaa0b9b4ada5beb9a1e2afa3a1"><span class="__cf_email__" data-cfemail="781b17160c191b0c381e140d0019110a0d15561b1715">[email&#160;protected]</span></a></li>
-        <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener">Avis Google</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">RESSOURCES</span>
-      <ul class="footer-links">
-        <li><a href="blog.html">Blog &amp; Ressources</a></li>
-        <li><a href="index.html#pricing">Nos plans</a></li>
-        <li><a href="index.html#roi">Simulateur ROI</a></li>
-        <li><a href="about.html">À propos</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">DISPONIBILITÉ</span>
-      <div class="world-clocks">
-        <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand reveal">
+        <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+        <p data-fr="Solution de rétention client et d'IA WhatsApp pour les PME et les réseaux." data-en="Client retention and WhatsApp AI solution for SMEs and networks.">Solution de rétention client et d'IA WhatsApp pour les PME et les réseaux.</p>
+        <small>SIRET : 940 394 026 000 14</small>
       </div>
-      <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;">Heures de bureau : 9h–19h (heure locale)</p>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Légal" data-en="Legal">Légal</span>
+        <ul class="footer-links">
+          <li><a href="#" class="js-modal-link" data-modal="modal-legales" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
+          <li><a href="#" class="js-modal-link" data-modal="modal-rgpd" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Contact" data-en="Contact">Contact</span>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
+          <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Ressources" data-en="Resources">Ressources</span>
+        <ul class="footer-links">
+          <li><a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a></li>
+          <li><a href="index.html#pricing" data-fr="Tarifs" data-en="Pricing">Tarifs</a></li>
+          <li><a href="index.html#roi" data-fr="Simulateur ROI" data-en="ROI Simulator">Simulateur ROI</a></li>
+          <li><a href="about.html" data-fr="À propos" data-en="About">À propos</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Disponibilité" data-en="Availability">Disponibilité</span>
+        <div class="world-clocks">
+          <div class="clock-item"><span>🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
+          <div class="clock-item"><span>🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+          <div class="clock-item"><span>🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+          <div class="clock-item"><span>🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom reveal">
+      <p data-fr="FLUXAIRUM AUTOMATION © 2026. Tous droits réservés." data-en="FLUXAIRUM AUTOMATION © 2026. All rights reserved.">FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+      <p data-fr="Conçu en France · Opéré dans le monde" data-en="Crafted in France · Operated worldwide">Conçu en France · Opéré dans le monde</p>
     </div>
   </div>
-  <div class="footer-bottom reveal">
-    <p>FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+
+  <!-- MODALS -->
+  <div id="modal-legales" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-legales">&times;</button>
+      <div class="modal-body">
+        <h3>MENTIONS LÉGALES</h3>
+        <h4>1. Éditeur du site</h4>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : contact@fluxairum.com. Téléphone : +33 6 49 45 45 32</p>
+        <h4>2. Hébergement</h4>
+        <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
+        <h4>3. Propriété intellectuelle</h4>
+        <p>L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur.</p>
+      </div>
+    </div>
   </div>
-  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button><div class="modal-body"><h3>MENTIONS LÉGALES</h3><h4>Éditeur</h4><p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="177478796376746357717b626f767e65627a3974787a">[email&#160;protected]</a> · +33 6 49 45 45 32</p><h4>Hébergement</h4><p>Netlify, Inc., San Francisco, CA, États-Unis.</p></div></div></div>
-  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button><div class="modal-body"><h3>POLITIQUE DE CONFIDENTIALITÉ</h3><h4>Collecte</h4><p>Les données du formulaire sont utilisées uniquement pour la gestion commerciale. Jamais revendues.</p><h4>Vos droits</h4><p>Accès, rectification, suppression : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e2818d8c96838196a2848e979a838b90978fcc818d8f">[email&#160;protected]</a></p></div></div></div>
+  <div id="modal-rgpd" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-rgpd">&times;</button>
+      <div class="modal-body">
+        <h3>POLITIQUE DE CONFIDENTIALITÉ (RGPD)</h3>
+        <h4>1. Collecte des données</h4>
+        <p>Les informations recueillies via notre formulaire sont enregistrées par Fluxairum pour la gestion de la clientèle et la prise de contact.</p>
+        <h4>2. Conservation et Sécurité</h4>
+        <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
+        <h4>3. Vos droits</h4>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : contact@fluxairum.com</p>
+      </div>
+    </div>
+  </div>
 </footer>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+
+<script src="/js/shared.js" defer></script>
 <script>
-// ─── SCROLL REVEAL ──────────────────────────────────────────────────────────
-const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-// ─── ROI CALCULATOR PAYSAGISTE ──────────────────────────────────────────────
-const SKIP=new Set(['pv-clients','pv-value','pv-freq','pv-rate','pr-dormant','pr-lost','pr-recover','pr-roi','pr-roi-label','pr-roi-sub','pr-rate-sub','pr-cta']);
-function updatePaysROI(){
-  const c=parseInt(document.getElementById('ps-clients')?.value)||200;
-  const v=parseInt(document.getElementById('ps-value')?.value)||350;
-  const f=parseInt(document.getElementById('ps-freq')?.value)||2;
-  const r=parseInt(document.getElementById('ps-rate')?.value)||16;
-  const el=id=>document.getElementById(id);
-  if(el('pv-clients'))el('pv-clients').textContent=c;
-  if(el('pv-value'))el('pv-value').textContent=v+'€';
-  if(el('pv-freq'))el('pv-freq').textContent=f+'x';
-  if(el('pv-rate'))el('pv-rate').textContent=r+'%';
-  const dormant=Math.round(c*0.70);
-  const lostYear=Math.round(dormant*v*f);
-  const recoverYear=Math.round(dormant*(r/100)*v*f);
-  let planName,planCost;
-  if(c<=150){planName='STARTER';planCost=147;}
-  else if(c<=750){planName='RETENTION';planCost=490;}
-  else{planName='AUTHORITY';planCost=1190;}
-  const annualCost=planCost*12;
-  const netROI=recoverYear>0?(recoverYear/annualCost).toFixed(1):'0';
-  if(el('pr-dormant'))el('pr-dormant').textContent=dormant.toLocaleString('fr-FR');
-  if(el('pr-lost'))el('pr-lost').textContent=lostYear.toLocaleString('fr-FR')+'€';
-  if(el('pr-recover'))el('pr-recover').textContent=recoverYear.toLocaleString('fr-FR')+'€';
-  if(el('pr-roi'))el('pr-roi').textContent='x'+netROI;
-  if(el('pr-roi-label'))el('pr-roi-label').textContent='ROI annuel net (plan '+planName+')';
-  if(el('pr-roi-sub'))el('pr-roi-sub').textContent='après déduction de '+annualCost.toLocaleString('fr-FR')+'€/an';
-  if(el('pr-rate-sub'))el('pr-rate-sub').textContent='avec un taux de réactivation de '+r+'%';
-  if(el('pr-cta'))el('pr-cta').textContent='RÉCUPÉRER MES '+recoverYear.toLocaleString('fr-FR')+'€ →';
-}
-['ps-clients','ps-value','ps-freq','ps-rate'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',updatePaysROI);});
-updatePaysROI();
-
-// ─── LANGUAGE SWITCHER ──────────────────────────────────────────────────────
-let lang='fr';
-const langBtn=document.getElementById('lang-btn');
-if(langBtn){langBtn.addEventListener('click',function(){
-  lang=lang==='fr'?'en':'fr';this.textContent=lang==='fr'?'FR / EN':'EN / FR';
-  document.querySelectorAll('[data-fr]').forEach(el=>{if(SKIP.has(el.id))return;const val=lang==='fr'?el.dataset.fr:el.dataset.en;if(val)el.innerHTML=val;});
-});}
-
-// ─── WORLD CLOCKS ───────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
-updateClocks();setInterval(updateClocks,30000);
-
-// ─── MODALS ─────────────────────────────────────────────────────────────────
-function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
-function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
-function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
+// ─── ROI CALCULATOR PAYSAGISTE (page-local) ──────────────────────────────────
+(function(){
+  function $(id){return document.getElementById(id);}
+  function fmt(n){return n.toLocaleString('fr-FR');}
+  function updatePayROI(){
+    var c=parseInt($('pay-clients')&&$('pay-clients').value)||200;
+    var v=parseInt($('pay-value')&&$('pay-value').value)||350;
+    var f=parseInt($('pay-freq')&&$('pay-freq').value)||2;
+    var r=parseInt($('pay-rate')&&$('pay-rate').value)||16;
+    if($('pay-out-clients'))$('pay-out-clients').textContent=c;
+    if($('pay-out-value'))$('pay-out-value').textContent=v+'€';
+    if($('pay-out-freq'))$('pay-out-freq').textContent=f+'x';
+    if($('pay-out-rate'))$('pay-out-rate').textContent=r+'%';
+    var dormant=Math.round(c*0.70);
+    var lostYear=Math.round(dormant*v*f);
+    var recoverYear=Math.round(dormant*(r/100)*v*f);
+    var planName,planCost;
+    if(c<=150){planName='STARTER';planCost=147;}
+    else if(c<=750){planName='RETENTION';planCost=490;}
+    else{planName='AUTHORITY';planCost=1190;}
+    var annualCost=planCost*12;
+    var netROI=recoverYear>0?(recoverYear/annualCost).toFixed(1):'0';
+    if($('pay-res-dormant'))$('pay-res-dormant').textContent=fmt(dormant);
+    if($('pay-res-lost'))$('pay-res-lost').textContent=fmt(lostYear)+'€';
+    if($('pay-res-recover'))$('pay-res-recover').textContent=fmt(recoverYear)+'€';
+    if($('pay-res-roi'))$('pay-res-roi').textContent='x'+netROI;
+    if($('pay-res-roi-label'))$('pay-res-roi-label').textContent='ROI annuel net (plan '+planName+')';
+    if($('pay-res-roi-sub'))$('pay-res-roi-sub').textContent='après déduction de '+fmt(annualCost)+'€/an';
+    if($('pay-res-rate-sub'))$('pay-res-rate-sub').textContent='avec un taux de réactivation de '+r+'%';
+    if($('pay-res-cta'))$('pay-res-cta').textContent='Récupérer mes '+fmt(recoverYear)+'€ →';
+  }
+  ['pay-clients','pay-value','pay-freq','pay-rate'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('input',updatePayROI);
+  });
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',updatePayROI);}else{updatePayROI();}
+})();
 </script>
+
 </body>
 </html>

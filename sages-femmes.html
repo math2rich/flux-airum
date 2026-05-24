@@ -1,387 +1,288 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Automatisation WhatsApp pour Sages-Femmes | Suivi Post-Natal | Fluxairum</title>
-<meta name="description" content="Fluxairum automatise le suivi post-natal et la réactivation de vos patientes via WhatsApp. Rappels rééducation périnéale, consultations annuelles, avis Google. RGPD conforme. Garantie 60 jours.">
-<meta property="og:title" content="Automatisation WhatsApp pour Sages-Femmes | Fluxairum">
-<meta property="og:description" content="58% des jeunes mamans n'effectuent pas leur suivi complet. Un message WhatsApp au bon moment change tout. RGPD + secret médical garantis.">
-<meta property="og:url" content="https://www.fluxairum.com/sages-femmes.html">
-<meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.fluxairum.com/sages-femmes.html">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"Automatisation WhatsApp pour Sages-Femmes","provider":{"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com"},"serviceType":"Suivi patientes sages-femmes par WhatsApp","areaServed":["FR","BE","CH"],"description":"Automatisation WhatsApp pour le suivi post-natal et la réactivation des patientes de sages-femmes. Rappels rééducation périnéale, suivi nourrisson, consultations annuelles. RGPD et secret médical garantis.","offers":{"@type":"AggregateOffer","lowPrice":"147","highPrice":"690","priceCurrency":"EUR"}}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA WhatsApp pour sages-femmes · Fluxairum</title>
+  <meta name="description" content="Suivi post-natal automatisé par WhatsApp pour sages-femmes libérales. Rappels rééducation périnéale, consultations nourrisson, suivi gynécologique. RGPD et secret médical garantis.">
+  <meta property="og:title" content="IA WhatsApp pour sages-femmes · Fluxairum">
+  <meta property="og:description" content="58% des jeunes mamans n'effectuent pas leur suivi complet. Un message WhatsApp au bon moment change tout. RGPD + secret médical garantis.">
+  <meta property="og:url" content="https://www.fluxairum.com/sages-femmes.html">
+  <meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.fluxairum.com/sages-femmes.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Service","name":"IA WhatsApp pour Sages-Femmes","provider":{"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com"},"serviceType":"Suivi post-natal et réactivation patientes par WhatsApp","areaServed":["FR","BE","CH"],"description":"Automatisation WhatsApp pour le suivi post-natal et la réactivation des patientes de sages-femmes. Rappels rééducation périnéale, suivi nourrisson, consultations annuelles. RGPD et secret médical garantis.","offers":{"@type":"AggregateOffer","lowPrice":"147","highPrice":"1190","priceCurrency":"EUR"}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/shared.css">
 <style>
-:root{--bg:#0c0c0e;--surface:#161618;--text:#f5f5f7;--text-muted:#a8a8ad;--accent:#25D366;--accent-glow:rgba(37,211,102,.15);--border:#2a2a2e;--font-display:'Syncopate',sans-serif;--font-mono:'Inter',sans-serif;--font-body:'Inter',sans-serif;--nav-h:68px;}
-*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
-.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.08;pointer-events:none;}
-.bg-glow{position:fixed;top:-15vh;right:-10vw;width:50vw;height:50vw;background:radial-gradient(circle,rgba(37,211,102,.1) 0%,transparent 60%);z-index:-1;filter:blur(80px);pointer-events:none;}
-.container{max-width:1180px;margin:0 auto;padding:0 32px;}
-.section{padding:80px 0;border-bottom:1px solid var(--border);}
-.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);background:rgba(3,3,3,.97);height:var(--nav-h);}
-.nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;height:100%;align-items:center;padding:0 32px;}
-.logo{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:-1px;}.logo span{color:var(--accent);}
-.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:12px 24px;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;border-radius:8px;border:1px solid var(--accent);transition:all .25s;letter-spacing:.8px;position:relative;overflow:hidden;z-index:1;white-space:nowrap;}
-.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:#fff;transition:all .25s;z-index:-1;}
-.btn:hover::before{left:0;}.btn:hover{color:#000;border-color:#fff;}
-.btn-ghost{background:transparent;border-color:#444;color:#fff;}.btn-ghost:hover{color:#000;}
-.tag{font-size:.65rem;color:var(--accent);letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:18px;display:inline-block;padding:7px 14px;border-radius:50px;border:1px solid var(--accent);}
-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,3.5vw,2.6rem);line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:24px;text-align:center;letter-spacing:-1px;}
-h2{font-family:var(--font-display);font-size:clamp(1.1rem,3vw,2rem);margin-bottom:16px;text-transform:uppercase;text-align:center;letter-spacing:-.5px;}
-.section-subtitle{font-family:var(--font-body);font-size:.82rem;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;text-align:center;width:100%;display:block;font-weight:700;}
-p{color:var(--text-muted);font-size:1rem;max-width:660px;margin:0 auto 22px;text-align:center;}
-.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav-h);}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:36px;}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:36px;}
-.card{background:var(--surface);padding:2rem 1.6rem;border:1px solid var(--border);text-align:left;border-radius:8px;transition:all .35s;}
-.card:hover{border-color:rgba(37,211,102,.4);transform:translateY(-3px);}
-.card h3{font-family:var(--font-body);font-weight:700;color:#fff;margin-bottom:10px;font-size:.95rem;}
-.card p{text-align:left;margin:0;font-size:.9rem;max-width:none;}
-.stat-block{text-align:center;padding:24px 20px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
-.stat-big{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);color:var(--accent);line-height:1;}
-.stat-label{font-size:.82rem;color:#888;margin-top:8px;line-height:1.4;}
-.rgpd-note{background:rgba(37,211,102,.04);border:1px solid rgba(37,211,102,.2);border-radius:8px;padding:20px 24px;margin-top:36px;text-align:center;}
-.rgpd-note p{font-size:.88rem;color:#888;margin:0;max-width:none;}
-.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
-.clean-form{background:#050505;border:1px solid var(--border);padding:32px;border-radius:8px;text-align:left;}
-.input-group{margin-bottom:16px;}
-.input-group label{display:block;margin-bottom:6px;color:#ccc;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
-.input-group input,.input-group select{width:100%;padding:12px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.9rem;border-radius:8px;transition:.3s;}
-.input-group input:focus,.input-group select:focus{border-color:var(--accent);outline:none;}
-.input-group select{appearance:none;cursor:pointer;}
-.back-link{font-family:var(--font-body);font-size:.7rem;color:#555;text-decoration:none;transition:.2s;}.back-link:hover{color:var(--accent);}
-footer{padding:40px 0;background:#000;border-top:1px solid var(--border);text-align:center;}
-footer p{font-size:.78rem;color:#444;margin:0;}
-/* ─── FOOTER ─── */
-.footer-top{max-width:1180px;margin:0 auto 48px;padding:0 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;text-align:left;}.footer-brand p{color:#888;font-size:.85rem;margin-top:10px;max-width:240px;text-align:left;}.footer-title{color:#fff;font-family:var(--font-body);font-size:.8rem;margin-bottom:14px;display:block;font-weight:700;}.footer-links{list-style:none;padding:0;margin:0;}.footer-links li{margin-bottom:8px;}.footer-links a{color:#999;text-decoration:none;font-size:.85rem;transition:.3s;}.footer-links a:hover{color:var(--accent);}.footer-bottom{border-top:1px solid #111;padding-top:22px;max-width:1180px;margin:0 auto;padding-left:36px;padding-right:36px;display:flex;justify-content:space-between;align-items:center;}.footer-bottom p{margin:0;color:#444;font-size:.75rem;}.world-clocks{display:flex;gap:14px;flex-wrap:wrap;}.clock-item{display:flex;flex-direction:column;gap:2px;}.clock-country{font-family:var(--font-body);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}.clock-time{font-family:var(--font-body);font-size:.82rem;color:#666;font-weight:700;}.clock-time.active-hours{color:var(--accent);}
-/* ─── MODALS ─── */
-.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:all .3s;}.modal-overlay.active{opacity:1;visibility:visible;}.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;max-width:560px;max-height:80vh;overflow-y:auto;padding:30px;position:relative;transform:translateY(20px);transition:all .3s;}.modal-overlay.active .modal-content{transform:translateY(0);}.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}.modal-close:hover{color:var(--accent);}.modal-body h3{font-family:var(--font-display);font-size:.95rem;color:var(--accent);margin-bottom:14px;}.modal-body h4{font-size:.88rem;color:#fff;margin:14px 0 6px;}.modal-body p{color:#aaa;font-size:.84rem;text-align:left;margin-bottom:8px;}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-/* ===== RESPONSIVE ===== */
-
-@media(max-width:1024px){
-  .container{padding:0 28px;}
-  .nav-inner{padding:0 28px;}
-  .grid-3,.grid-2{grid-template-columns:repeat(2,1fr);gap:12px;}
-  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 28px!important;}
-  .footer-bottom{padding-left:28px!important;padding-right:28px!important;}
-}
-@media(max-width:768px){
-  .bg-grid,.bg-glow{display:none;}
-  .section{padding:48px 0;}
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .navbar{height:64px;}
-  h1{font-size:clamp(1.1rem,5.5vw,1.75rem)!important;}
-  h2{font-size:clamp(1rem,4.5vw,1.35rem)!important;}
-  .hero{padding:calc(var(--nav-h) + 40px) 0 52px!important;min-height:auto!important;}
-  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:10px;}
-  .season-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px;}
-  .contact-split{grid-template-columns:1fr!important;gap:20px;}
-  .clean-form{padding:20px 14px;}
-  .btn-wrapper{flex-direction:column;align-items:stretch;}
-  .btn-wrapper .btn{width:100%;text-align:center;}
-  .timeline-item{grid-template-columns:56px 1fr!important;gap:10px;}
-  .stat-big{font-size:2.2rem;}
-  .stats-row{grid-template-columns:repeat(2,1fr)!important;gap:10px;}
-  .rgpd-note{padding:14px;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:18px!important;padding:0 16px!important;margin-bottom:28px!important;}
-  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
-}
-@media(max-width:480px){
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .navbar{height:58px;}
-  h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
-  h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .section{padding:40px 0;}
-  .hero{padding:calc(var(--nav-h) + 28px) 0 40px!important;}
-  .stat-big{font-size:1.8rem;}
-  .stats-row{grid-template-columns:1fr 1fr!important;}
-  .season-grid{grid-template-columns:1fr!important;}
-  .timeline-item{grid-template-columns:1fr!important;gap:4px;}
-  .timeline-day{display:inline-block;margin-bottom:4px;}
-  .clean-form{padding:18px 16px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
-  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
-}
-
-/* === RESPONSIVE HELPER (unifié 2026) === */
-html,body{overflow-x:hidden;max-width:100vw;}
-img,iframe,video{max-width:100%;height:auto;}
-table{max-width:100%;display:block;overflow-x:auto;}
-pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
-@media(max-width:1024px){
-  .container,.nav-inner{padding-left:24px!important;padding-right:24px!important;}
-  .grid-3,.grid-2,.testi-grid{grid-template-columns:repeat(2,1fr)!important;gap:1.2rem!important;}
-  .plans-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .contact-split,.enterprise-inner,.roi-grid,.split,.story-grid,.about-grid,.value-grid{grid-template-columns:1fr!important;gap:24px!important;}
-  .footer-top{grid-template-columns:repeat(3,1fr)!important;gap:24px!important;}
-}
-@media(max-width:768px){
-  .container,.nav-inner{padding-left:16px!important;padding-right:16px!important;}
-  .section{padding:48px 0!important;}
-  .grid-3,.grid-2,.testi-grid,.plans-grid,.contact-split,.enterprise-inner,.roi-grid,.faq-list,.split,.story-grid,.about-grid,.value-grid,.cards-grid{grid-template-columns:1fr!important;gap:14px!important;}
-  .nav-link-item{display:none!important;}
-  .lang-switch,.nav-cta{font-size:.7rem!important;padding:6px 10px!important;}
-  .logo{font-size:.92rem!important;}
-  .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
-  h1{font-size:clamp(1.1rem,6vw,1.7rem)!important;letter-spacing:-.5px!important;line-height:1.2!important;}
-  h2{font-size:clamp(1rem,5vw,1.4rem)!important;line-height:1.25!important;}
-  h3{font-size:clamp(.95rem,4.5vw,1.15rem)!important;}
-  p{font-size:.95rem!important;}
-  .btn{font-size:.78rem!important;padding:11px 18px!important;letter-spacing:.5px!important;}
-  .btn-full,.btn-block{width:100%!important;text-align:center!important;}
-  .hero-buttons,.btn-wrapper,.btn-row{flex-direction:column!important;align-items:stretch!important;width:100%!important;}
-  .hero-buttons .btn,.btn-wrapper .btn,.btn-row .btn{width:100%!important;text-align:center!important;}
-  article{padding:calc(var(--nav-h) + 28px) 16px 48px!important;max-width:100%!important;}
-  article h1{font-size:clamp(1.15rem,6vw,1.7rem)!important;}
-  article h2{font-size:clamp(1rem,5vw,1.35rem)!important;margin:32px 0 14px!important;}
-  article h3{font-size:clamp(.95rem,4.5vw,1.1rem)!important;}
-  article p,article ul,article ol{font-size:.97rem!important;line-height:1.75!important;}
-  article ul,article ol{margin-left:18px!important;}
-  article blockquote{padding:14px 18px!important;margin:22px 0!important;}
-  .cta-box{padding:22px 16px!important;margin:36px 0!important;}
-  .cta-box h3{font-size:1.05rem!important;}
-  .card-dark,.card,.plan-card{padding:1.6rem 1.2rem!important;}
-  .plan-name{font-size:1.15rem!important;}
-  .plan-price{font-size:1.85rem!important;}
-  .clean-form,.contact-form,.form-card{padding:20px 14px!important;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding-left:16px!important;padding-right:16px!important;}
-  .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-left:16px!important;padding-right:16px!important;}
-  .commit-banner{flex-direction:column!important;text-align:center!important;gap:6px!important;}
-  .scroll-arrow{display:none!important;}
-  .currency-toggle{margin:0 auto 14px!important;}
-  .modal-content{width:94%!important;padding:22px 16px!important;}
-}
-@media(max-width:480px){
-  .container,.nav-inner{padding-left:12px!important;padding-right:12px!important;}
-  .section{padding:36px 0!important;}
-  .logo{font-size:.82rem!important;}
-  h1{font-size:clamp(1rem,7vw,1.4rem)!important;}
-  h2{font-size:clamp(.95rem,5.5vw,1.2rem)!important;}
-  .btn{font-size:.74rem!important;padding:11px 16px!important;}
-  .footer-top{grid-template-columns:1fr!important;}
-  article{padding:calc(var(--nav-h) + 22px) 12px 36px!important;}
-  article h1{font-size:clamp(1.05rem,6.5vw,1.5rem)!important;}
-  .cta-box{padding:18px 14px!important;margin:28px 0!important;}
-  .plan-card{padding:18px 14px!important;}
-  .plan-price{font-size:1.65rem!important;}
-}
-/* === FIN RESPONSIVE HELPER === */
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--text);list-style:none;}
+.checklist li svg{flex-shrink:0;margin-top:3px;}
+.msg-card .cell-title{font-family:var(--font-mono);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.msg-card .msg-quote{font-size:.95rem;color:var(--text);line-height:1.65;font-style:italic;border-left:2px solid var(--accent);padding-left:14px;}
 </style>
 </head>
 <body>
-<div class="bg-grid"></div><div class="bg-glow"></div>
-<nav class="navbar">
+
+<div class="bg-noise"></div>
+<div class="bg-glow"></div>
+
+<!-- =========== NAV =========== -->
+<nav class="nav" id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <a href="index.html" class="back-link">← <span data-fr="Accueil" data-en="Home">Accueil</span></a>
-      <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'Inter',sans-serif;font-size:.7rem;cursor:pointer;border-radius:4px;transition:.2s;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
-      <a href="#contact" class="btn" style="padding:9px 16px;font-size:.72rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
+    <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link" data-fr="À propos" data-en="About">À propos</a>
+      <a href="blog.html" class="nav-link" data-fr="Blog" data-en="Blog">Blog</a>
+      <a href="benchmarks.html" class="nav-link" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+      <button id="lang-btn" class="lang-switch">FR / EN</button>
+      <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+  <a href="about.html" data-fr="À propos" data-en="About">À propos</a>
+  <a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a>
+  <a href="benchmarks.html" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+  <button id="lang-btn-mobile" class="lang-switch">FR / EN</button>
+  <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
+</div>
 
-<header class="hero container " style="text-align:center;">
-  <div>
-    <span class="tag">👶 <span data-fr="POUR LES SAGES-FEMMES" data-en="FOR MIDWIVES">POUR LES SAGES-FEMMES</span></span>
-    <h1 data-fr="Un suivi post-natal automatisé. Des patientes qui reviennent." data-en="Automated post-natal follow-up. Patients who return.">Un suivi post-natal automatisé. Des patientes qui reviennent.</h1>
-    <p style="font-size:clamp(.95rem,2vw,1.1rem);color:#ddd;max-width:min(700px,100%);" data-fr="Après l'accouchement, vos patientes sont submergées. Elles oublient la rééducation périnéale, le suivi gynécologique, la consultation du nourrisson. Un message WhatsApp au bon moment change tout — sans surcharger votre secrétariat." data-en="After birth, your patients are overwhelmed. They forget pelvic floor rehab, gynaecological follow-up, infant check-ups. A WhatsApp message at the right moment changes everything — without overloading your staff.">Après l'accouchement, vos patientes sont submergées. Elles oublient la rééducation périnéale, le suivi gynécologique, la consultation du nourrisson. Un message WhatsApp au bon moment change tout.</p>
-    <div class="btn-wrapper" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-      <a href="#contact" class="btn" data-fr="Voir mon potentiel →" data-en="See my potential →">Voir mon potentiel →</a>
-      <a href="#sequences" class="btn btn-ghost" data-fr="Voir les campagnes type" data-en="See example campaigns">Voir les campagnes type</a>
-    </div>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-      <div style="font-family:var(--font-body);font-size:.7rem;color:#666;" data-fr="✓ RGPD conforme" data-en="✓ GDPR compliant">✓ RGPD conforme</div>
-      <div style="font-family:var(--font-body);font-size:.7rem;color:#666;" data-fr="✓ Secret médical respecté" data-en="✓ Medical confidentiality respected">✓ Secret médical respecté</div>
-      <div style="font-family:var(--font-body);font-size:.7rem;color:#666;" data-fr="✓ Garantie 60 jours" data-en="✓ 60-day guarantee">✓ Garantie 60 jours</div>
+<main>
+<!-- =========== HERO =========== -->
+<header class="page-hero">
+  <div class="wrap">
+    <span class="page-hero-tag" data-fr="Sages-femmes · périnatalité" data-en="Midwives · perinatal care">Sages-femmes · périnatalité</span>
+    <h1 data-fr="Un suivi post-natal.<br><span class='accent'>Des patientes qui reviennent.</span>" data-en="A post-natal follow-up.<br><span class='accent'>Patients who return.</span>">Un suivi post-natal.<br><span class="accent">Des patientes qui reviennent.</span></h1>
+    <p class="page-hero-sub" data-fr="Après l'accouchement, vos patientes sont submergées. Elles oublient la <strong>rééducation périnéale</strong>, le suivi gynécologique, la consultation du nourrisson. Une <strong>IA WhatsApp</strong> au bon moment change tout — sans surcharger votre secrétariat, sans jamais mentionner de données médicales sensibles." data-en="After birth, your patients are overwhelmed. They forget <strong>pelvic floor rehabilitation</strong>, gynaecological follow-ups, infant check-ups. A <strong>WhatsApp AI</strong> at the right moment changes everything — without overloading your staff, and without ever mentioning sensitive medical data.">Après l'accouchement, vos patientes sont submergées. Elles oublient la <strong>rééducation périnéale</strong>, le suivi gynécologique, la consultation du nourrisson. Une <strong>IA WhatsApp</strong> au bon moment change tout — sans surcharger votre secrétariat, sans jamais mentionner de données médicales sensibles.</p>
+    <a href="#contact" class="btn-primary" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</a>
+    <div class="page-hero-meta">
+      <span data-fr="✓ RGPD conforme" data-en="✓ GDPR compliant">✓ RGPD conforme</span>
+      <span data-fr="✓ Secret médical respecté" data-en="✓ Medical confidentiality">✓ Secret médical respecté</span>
+      <span data-fr="✓ Compatible Doctolib · Maiia" data-en="✓ Doctolib · Maiia compatible">✓ Compatible Doctolib · Maiia</span>
+      <span data-fr="✓ Garantie 60 jours" data-en="✓ 60-day guarantee">✓ Garantie 60 jours</span>
     </div>
   </div>
 </header>
 
-<!-- CHIFFRES -->
-<section class="section container">
-  <span class="section-subtitle reveal" data-fr="LA RÉALITÉ DES CABINETS DE SAGES-FEMMES" data-en="THE REALITY OF MIDWIFE PRACTICES">LA RÉALITÉ DES CABINETS DE SAGES-FEMMES</span>
-  <h2 class="reveal" data-fr="DES PATIENTES QUI DISPARAISSENT APRÈS L'ACCOUCHEMENT" data-en="PATIENTS WHO DISAPPEAR AFTER BIRTH">DES PATIENTES QUI DISPARAISSENT APRÈS L'ACCOUCHEMENT</h2>
-  <div class="grid-3">
-    <div class="stat-block reveal">
-      <div class="stat-big">58%</div>
-      <div class="stat-label" data-fr="des jeunes mamans n'effectuent pas leur suivi complet de rééducation périnéale" data-en="of new mothers don't complete their full pelvic floor rehabilitation follow-up">des jeunes mamans n'effectuent pas leur suivi complet de rééducation périnéale</div>
-    </div>
-    <div class="stat-block reveal">
-      <div class="stat-big">8 séances</div>
-      <div class="stat-label" data-fr="de rééducation remboursées = panier non réalisé de 300–400€ par patiente" data-en="of rehabilitation sessions reimbursed = unrealised basket of €300–400 per patient">de rééducation remboursées = panier non réalisé de 300–400€ par patiente</div>
-    </div>
-    <div class="stat-block reveal">
-      <div class="stat-big">3 ans</div>
-      <div class="stat-label" data-fr="durée de vie client moyenne quand les patientes sont bien suivies post-natal" data-en="average client lifetime when patients are properly followed post-natal">durée de vie client moyenne quand les patientes sont bien suivies post-natal</div>
-    </div>
-  </div>
-</section>
-
-<!-- RGPD -->
-<section class="section container">
-  <span class="section-subtitle reveal" data-fr="CONFORMITÉ & SECRET MÉDICAL" data-en="COMPLIANCE & MEDICAL CONFIDENTIALITY">CONFORMITÉ & SECRET MÉDICAL</span>
-  <h2 class="reveal" data-fr="CONÇU POUR LE SECTEUR MÉDICAL" data-en="DESIGNED FOR THE MEDICAL SECTOR">CONÇU POUR LE SECTEUR MÉDICAL</h2>
-  <p class="reveal" data-fr="Les métiers de santé ont des obligations particulières. Fluxairum les respecte entièrement." data-en="Healthcare professions have specific obligations. Fluxairum fully respects them.">Les métiers de santé ont des obligations particulières. Fluxairum les respecte entièrement.</p>
-  <div class="rgpd-note reveal">
-    <p><strong style="color:var(--accent);">🛡️ <span data-fr="Point important :" data-en="Important note:">Point important :</span></strong> <span data-fr="Nos messages ne mentionnent jamais de données médicales sensibles. Ils utilisent uniquement le prénom et le contexte général (ex : «votre suivi post-natal»). Aucune pathologie, aucun motif de consultation n'apparaît dans les messages. Conformité RGPD + secret médical garantis." data-en="Our messages never mention sensitive medical data. They use only the first name and general context (e.g. 'your post-natal follow-up'). No diagnosis, no consultation reason appears in messages. GDPR compliance + medical confidentiality guaranteed.">Nos messages ne mentionnent jamais de données médicales sensibles. Ils utilisent uniquement le prénom et le contexte général (ex : «votre suivi post-natal»). Aucune pathologie, aucun motif de consultation n'apparaît dans les messages. Conformité RGPD + secret médical garantis.</span></p>
-  </div>
-  <div class="grid-3" style="margin-top:28px;">
-    <div class="card reveal" style="border-left:3px solid var(--accent);">
-      <h3 data-fr="✓ MESSAGES NEUTRES" data-en="✓ NEUTRAL MESSAGES">✓ MESSAGES NEUTRES</h3>
-      <p data-fr="Aucune mention de données de santé dans les messages. Juste le prénom et le contexte général (« votre suivi post-natal »)." data-en="No mention of health data in messages. Just the first name and general context ('your post-natal follow-up').">Aucune mention de données de santé dans les messages. Juste le prénom et le contexte général.</p>
-    </div>
-    <div class="card reveal" style="border-left:3px solid var(--accent);">
-      <h3 data-fr="✓ OPT-IN DOCUMENTÉ" data-en="✓ DOCUMENTED OPT-IN">✓ OPT-IN DOCUMENTÉ</h3>
-      <p data-fr="Chaque patiente a consenti à recevoir vos messages WhatsApp lors de son dossier d'admission ou en re-consentement conforme." data-en="Every patient has consented to receive your WhatsApp messages during their admission file or via compliant re-consent.">Chaque patiente a consenti lors de son dossier d'admission ou en re-consentement conforme.</p>
-    </div>
-    <div class="card reveal" style="border-left:3px solid var(--accent);">
-      <h3 data-fr="✓ OPT-OUT IMMÉDIAT" data-en="✓ INSTANT OPT-OUT">✓ OPT-OUT IMMÉDIAT</h3>
-      <p data-fr="Chaque message intègre un OPT-OUT simple. La patiente répond STOP et est retirée de toutes les campagnes immédiatement." data-en="Every message includes a simple OPT-OUT. The patient replies STOP and is immediately removed from all campaigns.">Chaque message intègre un OPT-OUT simple. La patiente répond STOP et est retirée immédiatement.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CAMPAGNES -->
-<section id="sequences" class="section container">
-  <span class="section-subtitle reveal" data-fr="CAMPAGNES TYPE SAGES-FEMMES" data-en="EXAMPLE MIDWIFE SEQUENCES">CAMPAGNES TYPE SAGES-FEMMES</span>
-  <h2 class="reveal" data-fr="EXEMPLES DE MESSAGES ENVOYÉS" data-en="EXAMPLES OF MESSAGES SENT">EXEMPLES DE MESSAGES ENVOYÉS</h2>
-  <p class="reveal" data-fr="Chaque campagne est rédigée avec votre ton, votre charte, votre prénom. Voici des exemples génériques." data-en="Every campaign is written with your tone, your brand, your name. Here are generic examples.">Chaque campagne est rédigée avec votre ton, votre charte, votre prénom.</p>
-  <div class="grid-2">
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="J+7 — APRÈS L'ACCOUCHEMENT" data-en="D+7 — AFTER BIRTH">J+7 — APRÈS L'ACCOUCHEMENT</h3>
-      <p data-fr='"Bonjour [Prénom], j'espère que vous et bébé allez bien après votre retour à la maison. N'hésitez pas si vous avez des questions. Je vous rappellerai dans quelques semaines pour votre suivi."' data-en='"Hi [First name], I hope you and baby are doing well after coming home. Don't hesitate if you have any questions. I'll be in touch in a few weeks for your follow-up."'>"Bonjour [Prénom], j'espère que vous et bébé allez bien après votre retour à la maison. N'hésitez pas si vous avez des questions. Je vous rappellerai dans quelques semaines pour votre suivi."</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="S+6 — RÉÉDUCATION PÉRINÉALE" data-en="W+6 — PELVIC FLOOR REHAB">S+6 — RÉÉDUCATION PÉRINÉALE</h3>
-      <p data-fr='"Bonjour [Prénom], 6 semaines se sont écoulées depuis votre accouchement. C'est le bon moment pour commencer votre rééducation périnéale. Souhaitez-vous prendre rendez-vous ?"' data-en='"Hi [First name], 6 weeks have passed since your birth. It\'s the right time to start your pelvic floor rehabilitation. Would you like to book an appointment?"'>"Bonjour [Prénom], 6 semaines se sont écoulées depuis votre accouchement. C'est le bon moment pour commencer votre rééducation périnéale. Souhaitez-vous prendre rendez-vous ?"</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="M+2 — CONSULTATION NOURRISSON" data-en="M+2 — INFANT CHECK-UP">M+2 — CONSULTATION NOURRISSON</h3>
-      <p data-fr='"Bonjour [Prénom], la consultation du 2e mois de bébé approche. Je peux vous accompagner dans ce suivi si vous le souhaitez — répondez OUI pour que je vous rappelle."' data-en='"Hi [First name], your baby\'s 2-month check-up is approaching. I can support you through this follow-up if you wish — reply YES and I\'ll call you back."'>"Bonjour [Prénom], la consultation du 2e mois de bébé approche. Je peux vous accompagner dans ce suivi — répondez OUI pour que je vous rappelle."</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="M+12 — SUIVI GYNÉCOLOGIQUE" data-en="M+12 — GYNAECOLOGICAL FOLLOW-UP">M+12 — SUIVI GYNÉCOLOGIQUE</h3>
-      <p data-fr='"Bonjour [Prénom], votre suivi gynécologique annuel est recommandé. Souhaitez-vous planifier une consultation ? Je suis disponible ces prochaines semaines."' data-en='"Hi [First name], your annual gynaecological check-up is recommended. Would you like to schedule a consultation? I\'m available in the coming weeks."'>"Bonjour [Prénom], votre suivi gynécologique annuel est recommandé. Souhaitez-vous planifier une consultation ? Je suis disponible ces prochaines semaines."</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="section container">
-  <div class="contact-split">
-    <div class="reveal">
-      <span class="section-subtitle" style="text-align:left;" data-fr="DÉMARRER" data-en="GET STARTED">DÉMARRER</span>
-      <h2 style="text-align:left;" data-fr="AUDIT GRATUIT POUR VOTRE CABINET" data-en="FREE AUDIT FOR YOUR PRACTICE">AUDIT GRATUIT POUR VOTRE CABINET</h2>
-      <p style="text-align:left;max-width:none;" data-fr="15 minutes d'appel pour estimer votre potentiel de suivi et votre ROI. Sans engagement. La majorité des sages-femmes libérales commencent par le plan STARTER ou RETENTION." data-en="15 minutes on a call to estimate your follow-up potential and ROI. No commitment. Most independent midwives start with the STARTER or RETENTION plan.">15 minutes d'appel pour estimer votre potentiel et votre ROI. Sans engagement. La majorité des sages-femmes libérales commencent par le plan STARTER ou RETENTION.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
-        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Messages rédigés avec le vocabulaire médical adapté" data-en="Messages written in adapted medical vocabulary">Messages rédigés avec le vocabulaire médical adapté</span></div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Compatible Doctolib, Planity et vos outils de gestion" data-en="Compatible with Doctolib, Planity and your management tools">Compatible Doctolib, Planity et vos outils de gestion</span></div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Garantie résultat 60 jours" data-en="60-day results guarantee">Garantie résultat 60 jours</span></div>
+<!-- =========== STATS BAND =========== -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="La réalité des cabinets de sages-femmes" data-en="The reality of midwife practices">La réalité des cabinets de sages-femmes</span>
+    <h2 class="section-title reveal" data-fr="Des patientes qui disparaissent<br><span class='red'>après l'accouchement.</span>" data-en="Patients who disappear<br><span class='red'>after birth.</span>">Des patientes qui disparaissent<br><span class="red">après l'accouchement.</span></h2>
+    <div class="stats-band reveal" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat-item">
+        <div class="stat-num">58%</div>
+        <div class="stat-label" data-fr="des jeunes mamans n'effectuent pas leur suivi complet de rééducation périnéale" data-en="of new mothers don't complete their full pelvic floor rehabilitation follow-up">des jeunes mamans n'effectuent pas leur suivi complet de rééducation périnéale</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">300–400€</div>
+        <div class="stat-label" data-fr="de panier non réalisé par patiente — soit 8 séances de rééducation remboursées non honorées" data-en="of unrealised basket per patient — i.e. 8 reimbursed rehab sessions left undone">de panier non réalisé par patiente — soit 8 séances de rééducation remboursées non honorées</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3 ans</div>
+        <div class="stat-label" data-fr="durée de vie patiente moyenne quand le suivi post-natal est correctement maintenu" data-en="average patient lifetime when post-natal follow-up is properly maintained">durée de vie patiente moyenne quand le suivi post-natal est correctement maintenu</div>
       </div>
     </div>
-    <div class="clean-form reveal">
-      <form name="fluxairum-sages-femmes" method="POST" data-netlify="true">
-        <div class="input-group"><label data-fr="NOM DU CABINET" data-en="PRACTICE NAME">NOM DU CABINET</label><input type="text" name="cabinet" placeholder="Cabinet Dupont..." required></div>
-        <div class="input-group"><label data-fr="EMAIL PROFESSIONNEL" data-en="PROFESSIONAL EMAIL">EMAIL PROFESSIONNEL</label><input type="email" name="email" required></div>
-        <div class="input-group"><label data-fr="TÉLÉPHONE (OPTIONNEL)" data-en="PHONE (OPTIONAL)">TÉLÉPHONE (OPTIONNEL)</label><input type="tel" name="phone" placeholder="..."></div>
-        <div class="input-group"><label data-fr="NOMBRE DE PATIENTES ACTIVES" data-en="NUMBER OF ACTIVE PATIENTS">NOMBRE DE PATIENTES ACTIVES</label>
-          <select name="patients">
-            <option value="STARTER" data-fr="Moins de 150 patientes → Plan STARTER (147€/mois)" data-en="Under 150 → STARTER Plan (€147/mo)">Moins de 150 patientes → Plan STARTER (147€/mois)</option>
-            <option value="RETENTION" data-fr="150 à 750 patientes → Plan RETENTION (490€/mois)" data-en="150 to 750 → RETENTION Plan (€490/mo)">150 à 750 patientes → Plan RETENTION (490€/mois)</option>
-            <option value="AUTHORITY" data-fr="Plus de 750 patientes → Plan AUTHORITY (1 190€/mois)" data-en="Over 750 → AUTHORITY Plan (€1,190/mo)">Plus de 750 patientes → Plan AUTHORITY (1 190€/mois)</option>
-          </select>
+  </div>
+</section>
+
+<!-- =========== RGPD & CONFORMITÉ =========== -->
+<section class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Conformité & secret médical" data-en="Compliance & medical confidentiality">Conformité & secret médical</span>
+    <h2 class="section-title reveal" data-fr="Conçu pour<br><span class='accent'>le secteur médical.</span>" data-en="Built for<br><span class='accent'>the medical sector.</span>">Conçu pour<br><span class="accent">le secteur médical.</span></h2>
+    <p class="section-sub reveal" data-fr="Les métiers de santé ont des obligations particulières. Fluxairum les respecte intégralement : aucune donnée de santé ne transite par WhatsApp, et chaque patiente garde la maîtrise totale de ses messages." data-en="Healthcare professions have specific obligations. Fluxairum fully respects them: no health data transits through WhatsApp, and each patient retains complete control over their messages.">Les métiers de santé ont des obligations particulières. Fluxairum les respecte intégralement : aucune donnée de santé ne transite par WhatsApp, et chaque patiente garde la maîtrise totale de ses messages.</p>
+
+    <div class="callout reveal" style="margin-bottom:36px;">
+      <strong style="color:var(--accent);" data-fr="Point important." data-en="Important note.">Point important.</strong>
+      <span data-fr=" Nos messages ne mentionnent <strong>jamais</strong> de données médicales sensibles. Ils utilisent uniquement le prénom et le contexte général (ex : « votre suivi post-natal »). Aucune pathologie, aucun motif de consultation, aucun acte n'apparaît dans les messages. Conformité <strong>RGPD</strong> + <strong>secret médical</strong> garantis." data-en=" Our messages <strong>never</strong> mention sensitive medical data. They use only the first name and general context (e.g. 'your post-natal follow-up'). No diagnosis, no consultation reason, no medical act appears in any message. <strong>GDPR</strong> compliance + <strong>medical confidentiality</strong> guaranteed."> Nos messages ne mentionnent <strong>jamais</strong> de données médicales sensibles. Ils utilisent uniquement le prénom et le contexte général (ex : « votre suivi post-natal »). Aucune pathologie, aucun motif de consultation, aucun acte n'apparaît dans les messages. Conformité <strong>RGPD</strong> + <strong>secret médical</strong> garantis.</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="cell reveal">
+        <div class="cell-icon">🛡️</div>
+        <div class="cell-title" data-fr="Messages neutres" data-en="Neutral messages">Messages neutres</div>
+        <div class="cell-desc" data-fr="Aucune mention de données de santé dans les messages WhatsApp. Juste le prénom et un contexte général (« votre suivi », « votre rendez-vous »). Les détails restent dans votre logiciel médical." data-en="No mention of health data in WhatsApp messages. Just the first name and a general context ('your follow-up', 'your appointment'). Details stay inside your medical software.">Aucune mention de données de santé dans les messages WhatsApp. Juste le prénom et un contexte général (« votre suivi », « votre rendez-vous »). Les détails restent dans votre logiciel médical.</div>
+      </div>
+      <div class="cell reveal reveal-d1">
+        <div class="cell-icon">✍️</div>
+        <div class="cell-title" data-fr="Opt-in documenté" data-en="Documented opt-in">Opt-in documenté</div>
+        <div class="cell-desc" data-fr="Chaque patiente a consenti à recevoir vos messages WhatsApp lors de son dossier d'admission ou via un re-consentement conforme. Trace et horodatage conservés en cas de contrôle CNIL." data-en="Each patient has consented to receive your WhatsApp messages during their admission file or via compliant re-consent. Record and timestamp retained for any CNIL audit.">Chaque patiente a consenti à recevoir vos messages WhatsApp lors de son dossier d'admission ou via un re-consentement conforme. Trace et horodatage conservés en cas de contrôle CNIL.</div>
+      </div>
+      <div class="cell reveal reveal-d2">
+        <div class="cell-icon">🚪</div>
+        <div class="cell-title" data-fr="Opt-out immédiat" data-en="Instant opt-out">Opt-out immédiat</div>
+        <div class="cell-desc" data-fr="Chaque message intègre un opt-out simple. La patiente répond STOP et elle est retirée de toutes les campagnes en moins d'une seconde. Droit à l'oubli respecté sur simple demande." data-en="Every message includes a simple opt-out. The patient replies STOP and is removed from all campaigns in under a second. Right to erasure respected on simple request.">Chaque message intègre un opt-out simple. La patiente répond STOP et elle est retirée de toutes les campagnes en moins d'une seconde. Droit à l'oubli respecté sur simple demande.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========== CAMPAGNES TYPE =========== -->
+<section id="sequences" class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Campagnes type · périnatalité" data-en="Example campaigns · perinatal care">Campagnes type · périnatalité</span>
+    <h2 class="section-title reveal" data-fr="Exemples de messages<br>envoyés à vos patientes." data-en="Examples of messages<br>sent to your patients.">Exemples de messages<br>envoyés à vos patientes.</h2>
+    <p class="section-sub reveal" data-fr="Chaque campagne est rédigée avec votre ton, votre charte et le prénom de la patiente. Voici quatre déclenchements génériques utilisés par les cabinets de sages-femmes libérales." data-en="Each campaign is written with your tone, your branding and the patient's first name. Here are four generic triggers used by independent midwife practices.">Chaque campagne est rédigée avec votre ton, votre charte et le prénom de la patiente. Voici quatre déclenchements génériques utilisés par les cabinets de sages-femmes libérales.</p>
+
+    <div class="grid-2">
+      <div class="cell msg-card reveal">
+        <div class="cell-title" data-fr="J+8 · Retour à la maison" data-en="D+8 · Home return">J+8 · Retour à la maison</div>
+        <p class="msg-quote" data-fr="« Bonjour [Prénom], j'espère que vous et bébé vous installez bien à la maison. N'hésitez pas si vous avez la moindre question. Je vous recontacte dans quelques semaines pour la suite de votre suivi. »" data-en="« Hi [First name], I hope you and baby are settling in well at home. Don't hesitate if you have any question. I'll be in touch in a few weeks to plan the next step of your follow-up. »">« Bonjour [Prénom], j'espère que vous et bébé vous installez bien à la maison. N'hésitez pas si vous avez la moindre question. Je vous recontacte dans quelques semaines pour la suite de votre suivi. »</p>
+      </div>
+      <div class="cell msg-card reveal reveal-d1">
+        <div class="cell-title" data-fr="M+2 · Rééducation périnéale" data-en="M+2 · Pelvic floor rehab">M+2 · Rééducation périnéale</div>
+        <p class="msg-quote" data-fr="« Bonjour [Prénom], deux mois se sont écoulés depuis votre accouchement — c'est généralement le bon moment pour démarrer votre rééducation périnéale. Souhaitez-vous que je vous propose un créneau cette semaine ? »" data-en="« Hi [First name], two months have passed since your birth — it's usually the right time to start pelvic floor rehab. Would you like me to suggest a slot this week? »">« Bonjour [Prénom], deux mois se sont écoulés depuis votre accouchement — c'est généralement le bon moment pour démarrer votre rééducation périnéale. Souhaitez-vous que je vous propose un créneau cette semaine ? »</p>
+      </div>
+      <div class="cell msg-card reveal">
+        <div class="cell-title" data-fr="S+3 · Allaitement & nourrisson" data-en="W+3 · Breastfeeding & infant">S+3 · Allaitement & nourrisson</div>
+        <p class="msg-quote" data-fr="« Bonjour [Prénom], les premières semaines avec bébé peuvent soulever beaucoup de questions sur l'allaitement et le sommeil. Si vous le souhaitez, je peux passer un appel rapide pour faire le point ensemble. »" data-en="« Hi [First name], the first weeks with baby can raise a lot of questions about breastfeeding and sleep. If you'd like, I can hop on a quick call to take stock together. »">« Bonjour [Prénom], les premières semaines avec bébé peuvent soulever beaucoup de questions sur l'allaitement et le sommeil. Si vous le souhaitez, je peux passer un appel rapide pour faire le point ensemble. »</p>
+      </div>
+      <div class="cell msg-card reveal reveal-d1">
+        <div class="cell-title" data-fr="M+6 · Retour à l'activité" data-en="M+6 · Return to activity">M+6 · Retour à l'activité</div>
+        <p class="msg-quote" data-fr="« Bonjour [Prénom], la reprise d'une activité physique après accouchement se prépare. Si vous reprenez bientôt le sport ou le travail, je peux vous accompagner pour valider que tout est en ordre. Répondez OUI et je vous propose un rendez-vous. »" data-en="« Hi [First name], returning to physical activity after birth needs to be prepared. If you're going back to sport or work soon, I can help you make sure everything is in order. Reply YES and I'll suggest an appointment. »">« Bonjour [Prénom], la reprise d'une activité physique après accouchement se prépare. Si vous reprenez bientôt le sport ou le travail, je peux vous accompagner pour valider que tout est en ordre. Répondez OUI et je vous propose un rendez-vous. »</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========== CONTACT =========== -->
+<section id="contact" class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="contact-split">
+      <div class="reveal">
+        <span class="section-tag" data-fr="Démarrer" data-en="Get started">Démarrer</span>
+        <h2 class="section-title" data-fr="Audit gratuit<br>pour votre cabinet." data-en="Free audit<br>for your practice.">Audit gratuit<br>pour votre cabinet.</h2>
+        <p class="section-sub" data-fr="15 minutes d'appel pour estimer votre potentiel de réactivation post-natal et votre ROI. Sans engagement. La majorité des sages-femmes libérales démarrent avec le plan <strong>STARTER</strong> ou <strong>RETENTION</strong>." data-en="A 15-minute call to estimate your post-natal reactivation potential and ROI. No commitment. Most independent midwives start with the <strong>STARTER</strong> or <strong>RETENTION</strong> plan.">15 minutes d'appel pour estimer votre potentiel de réactivation post-natal et votre ROI. Sans engagement. La majorité des sages-femmes libérales démarrent avec le plan <strong>STARTER</strong> ou <strong>RETENTION</strong>.</p>
+        <ul class="checklist">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Messages rédigés avec le vocabulaire médical adapté" data-en="Messages written in adapted medical vocabulary">Messages rédigés avec le vocabulaire médical adapté</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Compatible Doctolib, Maiia, Planity et vos outils de gestion" data-en="Compatible with Doctolib, Maiia, Planity and your tools">Compatible Doctolib, Maiia, Planity et vos outils de gestion</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="RGPD + secret médical garantis · re-consentement géré" data-en="GDPR + medical confidentiality guaranteed · re-consent handled">RGPD + secret médical garantis · re-consentement géré</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Garantie résultat 60 jours" data-en="60-day results guarantee">Garantie résultat 60 jours</span></li>
+        </ul>
+        <div class="contact-mathys">
+          <div class="contact-mathys-avatar">M</div>
+          <div>
+            <div class="contact-mathys-name" data-fr="Mathys · Fondateur Fluxairum" data-en="Mathys · Fluxairum founder">Mathys · Fondateur Fluxairum</div>
+            <div class="contact-mathys-role" data-fr="Répond personnellement aux demandes du secteur médical" data-en="Personally replies to medical-sector requests">Répond personnellement aux demandes du secteur médical</div>
+          </div>
         </div>
-        <button type="submit" class="btn" style="width:100%;text-align:center;" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</button>
-        <p style="font-size:.68rem;color:#444;text-align:center;margin-top:10px;margin-bottom:0;" data-fr="15 min · Sans engagement · WhatsApp direct" data-en="15 min · No commitment · Direct WhatsApp">15 min · Sans engagement · <a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">WhatsApp direct</a></p>
-      </form>
+      </div>
+      <div class="reveal">
+        <div class="contact-form-wrap">
+          <form name="fluxairum-sages-femmes" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+            <input type="hidden" name="bot-field" style="display:none">
+            <div class="input-group"><label data-fr="Nom du cabinet" data-en="Practice name">Nom du cabinet</label><input type="text" name="cabinet" placeholder="Cabinet Dupont..." required></div>
+            <div class="input-group"><label data-fr="Email professionnel" data-en="Professional email">Email professionnel</label><input type="email" name="email" required></div>
+            <div class="input-group"><label data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label><input type="tel" name="phone" placeholder="06 ..."></div>
+            <div class="input-group">
+              <label data-fr="Nombre de patientes actives" data-en="Number of active patients">Nombre de patientes actives</label>
+              <select name="patients">
+                <option value="STARTER" data-fr="Moins de 150 patientes → STARTER (147€/mois)" data-en="Under 150 patients → STARTER (€147/mo)">Moins de 150 patientes → STARTER (147€/mois)</option>
+                <option value="RETENTION" data-fr="150 à 750 patientes → RETENTION (490€/mois)" data-en="150 to 750 patients → RETENTION (€490/mo)">150 à 750 patientes → RETENTION (490€/mois)</option>
+                <option value="AUTHORITY" data-fr="Plus de 750 patientes → AUTHORITY (1 190€/mois)" data-en="Over 750 patients → AUTHORITY (€1,190/mo)">Plus de 750 patientes → AUTHORITY (1 190€/mois)</option>
+              </select>
+            </div>
+            <div class="input-group"><label data-fr="Vos enjeux (optionnel)" data-en="Your challenges (optional)">Vos enjeux (optionnel)</label><textarea name="challenges" rows="3" placeholder="Suivi post-natal, rééducation périnéale, réactivation..."></textarea></div>
+            <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
+            <p class="form-note" data-fr="15 min · sans engagement · RGPD respecté" data-en="15 min · no commitment · GDPR respected">15 min · sans engagement · RGPD respecté · <a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">WhatsApp</a></p>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
+<!-- =========== FOOTER =========== -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand reveal">
-      <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p>Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
-      <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">LÉGAL</span>
-      <ul class="footer-links">
-        <li><a href="#" onclick="openModal('modal-legales');return false;">Mentions Légales</a></li>
-        <li><a href="#" onclick="openModal('modal-rgpd');return false;">Confidentialité</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">CONTACT</span>
-      <ul class="footer-links">
-        <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
-        <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener">Avis Google</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">RESSOURCES</span>
-      <ul class="footer-links">
-        <li><a href="blog.html">Blog &amp; Ressources</a></li>
-        <li><a href="index.html#pricing">Nos plans</a></li>
-        <li><a href="benchmarks.html">Benchmarks</a></li>
-        <li><a href="about.html">À propos</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">DISPONIBILITÉ</span>
-      <div class="world-clocks">
-        <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand reveal">
+        <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+        <p data-fr="Solution de rétention client et d'IA WhatsApp pour les PME et les professionnels de santé." data-en="Client retention and WhatsApp AI solution for SMEs and healthcare professionals.">Solution de rétention client et d'IA WhatsApp pour les PME et les professionnels de santé.</p>
+        <small>SIRET : 940 394 026 000 14</small>
       </div>
-      <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;">Heures de bureau : 9h–19h (heure locale)</p>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Légal" data-en="Legal">Légal</span>
+        <ul class="footer-links">
+          <li><a href="#" class="js-modal-link" data-modal="modal-legales" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
+          <li><a href="#" class="js-modal-link" data-modal="modal-rgpd" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Contact" data-en="Contact">Contact</span>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
+          <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Ressources" data-en="Resources">Ressources</span>
+        <ul class="footer-links">
+          <li><a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a></li>
+          <li><a href="index.html#pricing" data-fr="Tarifs" data-en="Pricing">Tarifs</a></li>
+          <li><a href="index.html#roi" data-fr="Simulateur ROI" data-en="ROI Simulator">Simulateur ROI</a></li>
+          <li><a href="about.html" data-fr="À propos" data-en="About">À propos</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Disponibilité" data-en="Availability">Disponibilité</span>
+        <div class="world-clocks">
+          <div class="clock-item"><span>🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
+          <div class="clock-item"><span>🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+          <div class="clock-item"><span>🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+          <div class="clock-item"><span>🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom reveal">
+      <p data-fr="FLUXAIRUM AUTOMATION © 2026. Tous droits réservés." data-en="FLUXAIRUM AUTOMATION © 2026. All rights reserved.">FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+      <p data-fr="Conçu en France · Opéré dans le monde" data-en="Crafted in France · Operated worldwide">Conçu en France · Opéré dans le monde</p>
     </div>
   </div>
-  <div class="footer-bottom reveal">
-    <p>FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+
+  <!-- MODALS -->
+  <div id="modal-legales" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-legales">&times;</button>
+      <div class="modal-body">
+        <h3>MENTIONS LÉGALES</h3>
+        <h4>1. Éditeur du site</h4>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : contact@fluxairum.com. Téléphone : +33 6 49 45 45 32</p>
+        <h4>2. Hébergement</h4>
+        <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
+        <h4>3. Propriété intellectuelle</h4>
+        <p>L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur.</p>
+      </div>
+    </div>
   </div>
-  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button><div class="modal-body"><h3>MENTIONS LÉGALES</h3><h4>Éditeur</h4><p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. contact@fluxairum.com · +33 6 49 45 45 32</p><h4>Hébergement</h4><p>Netlify, Inc., San Francisco, CA, États-Unis.</p></div></div></div>
-  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button><div class="modal-body"><h3>POLITIQUE DE CONFIDENTIALITÉ</h3><h4>Collecte</h4><p>Les données du formulaire sont utilisées uniquement pour la gestion commerciale. Jamais revendues.</p><h4>Vos droits</h4><p>Accès, rectification, suppression : contact@fluxairum.com</p></div></div></div>
+  <div id="modal-rgpd" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-rgpd">&times;</button>
+      <div class="modal-body">
+        <h3>POLITIQUE DE CONFIDENTIALITÉ (RGPD)</h3>
+        <h4>1. Collecte des données</h4>
+        <p>Les informations recueillies via notre formulaire sont enregistrées par Fluxairum pour la gestion de la clientèle et la prise de contact. Aucune donnée médicale n'est jamais transmise par WhatsApp.</p>
+        <h4>2. Conservation et Sécurité</h4>
+        <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
+        <h4>3. Vos droits</h4>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : contact@fluxairum.com</p>
+      </div>
+    </div>
+  </div>
 </footer>
-<script>
-const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-let lang='fr';
-document.getElementById('lang-btn').addEventListener('click',function(){
-  lang=lang==='fr'?'en':'fr';
-  this.textContent=lang==='fr'?'FR / EN':'EN / FR';
-  document.querySelectorAll('[data-fr]').forEach(el=>{
-    const val=lang==='fr'?el.dataset.fr:el.dataset.en;
-    if(val) el.innerHTML=val;
-  });
-});
+<script src="/js/shared.js" defer></script>
 
-// ─── WORLD CLOCKS ─────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
-updateClocks();setInterval(updateClocks,30000);
-// ─── MODALS ───────────────────────────────────────────────────────────────
-function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
-function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
-function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
-</script>
 </body>
 </html>

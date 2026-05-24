@@ -1,394 +1,302 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Automatisation WhatsApp pour Ostéopathes | Réactivation Patients | Fluxairum</title>
-<meta name="description" content="Fluxairum réactive automatiquement vos patients ostéopathes dormants via WhatsApp. Rappels de suivi, avis Google, relances saisonnières. Résultats en 7 jours. Garantie 60 jours.">
-<meta property="og:title" content="Réactivez vos patients ostéopathes par WhatsApp | Fluxairum">
-<meta property="og:description" content="70% des patients consultés une fois ne reviennent jamais. WhatsApp change tout. 98% d'ouverture, campagnes saisonnières, conformité RGPD.">
-<meta property="og:url" content="https://www.fluxairum.com/osteopathes.html">
-<meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.fluxairum.com/osteopathes.html">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"Automatisation WhatsApp pour Ostéopathes","provider":{"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com"},"serviceType":"Réactivation patients ostéopathes par WhatsApp","areaServed":["FR","BE","CH"],"description":"Automatisation WhatsApp pour réactiver les patients ostéopathes dormants. Rappels de suivi préventif, campagnes saisonnières, avis Google automatiques. RGPD conforme.","offers":{"@type":"AggregateOffer","lowPrice":"147","highPrice":"1190","priceCurrency":"EUR"}}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA WhatsApp pour ostéopathes · Fluxairum</title>
+  <meta name="description" content="Fluxairum réactive automatiquement vos patients ostéopathes dormants via WhatsApp. Rappels de suivi préventif, campagnes saisonnières, avis Google. Résultats en 7 jours, garantie 60 jours.">
+  <meta property="og:title" content="IA WhatsApp pour ostéopathes · Fluxairum">
+  <meta property="og:description" content="70% des patients consultés une fois ne reviennent jamais. WhatsApp change tout : 98% d'ouverture, campagnes saisonnières, conformité RGPD.">
+  <meta property="og:url" content="https://www.fluxairum.com/osteopathes.html">
+  <meta property="og:image" content="https://www.fluxairum.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.fluxairum.com/osteopathes.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Service","name":"Automatisation WhatsApp pour Ostéopathes","provider":{"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com"},"serviceType":"Réactivation patients ostéopathes par WhatsApp","areaServed":["FR","BE","CH"],"description":"Automatisation WhatsApp pour réactiver les patients ostéopathes dormants. Rappels de suivi préventif, campagnes saisonnières, avis Google automatiques. RGPD conforme.","offers":{"@type":"AggregateOffer","lowPrice":"147","highPrice":"1190","priceCurrency":"EUR"}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/shared.css">
 <style>
-:root{--bg:#0c0c0e;--surface:#161618;--text:#f5f5f7;--text-muted:#a8a8ad;--accent:#25D366;--accent-glow:rgba(37,211,102,.15);--border:#2a2a2e;--font-display:'Syncopate',sans-serif;--font-mono:'Inter',sans-serif;--font-body:'Inter',sans-serif;--nav-h:68px;}
-*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
-.bg-grid{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.08;pointer-events:none;}
-.bg-glow{position:fixed;top:-15vh;left:-10vw;width:50vw;height:50vw;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);z-index:-1;filter:blur(80px);pointer-events:none;}
-.container{max-width:1180px;margin:0 auto;padding:0 32px;}
-.section{padding:80px 0;border-bottom:1px solid var(--border);}
-.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);background:rgba(3,3,3,.97);height:var(--nav-h);}
-.nav-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;height:100%;align-items:center;padding:0 32px;}
-.logo{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:-1px;}
-.logo span{color:var(--accent);}
-.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:12px 24px;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;border-radius:8px;border:1px solid var(--accent);transition:all .25s;letter-spacing:.8px;position:relative;overflow:hidden;z-index:1;white-space:nowrap;}
-.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:#fff;transition:all .25s;z-index:-1;}
-.btn:hover::before{left:0;}.btn:hover{color:#000;border-color:#fff;}
-.btn-ghost{background:transparent;border-color:#444;color:#fff;}.btn-ghost:hover{color:#000;}
-.tag{font-size:.65rem;color:var(--accent);letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:18px;display:inline-block;padding:7px 14px;border-radius:50px;border:1px solid var(--accent);}
-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,3.5vw,2.6rem);line-height:1.15;text-transform:uppercase;color:#fff;margin-bottom:24px;text-align:center;letter-spacing:-1px;}
-h2{font-family:var(--font-display);font-size:clamp(1.1rem,3vw,2rem);margin-bottom:16px;text-transform:uppercase;text-align:center;letter-spacing:-.5px;}
-.section-subtitle{font-family:var(--font-body);font-size:.82rem;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;text-align:center;width:100%;display:block;font-weight:700;}
-p{color:var(--text-muted);font-size:1rem;max-width:660px;margin:0 auto 22px;text-align:center;}
-.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav-h);}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:36px;}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:36px;}
-.card{background:var(--surface);padding:2rem 1.6rem;border:1px solid var(--border);text-align:left;border-radius:8px;transition:all .35s;}
-.card:hover{border-color:rgba(37,211,102,.4);transform:translateY(-3px);}
-.card h3{font-family:var(--font-body);font-weight:700;color:#fff;margin-bottom:10px;font-size:.95rem;}
-.card p{text-align:left;margin:0;font-size:.9rem;max-width:none;}
-.stat-block{text-align:center;padding:24px 20px;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
-.stat-big{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);color:var(--accent);line-height:1;}
-.stat-label{font-size:.82rem;color:#888;margin-top:8px;line-height:1.4;}
-.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:36px;}
-.season-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 16px;text-align:center;}
-.season-card:hover{border-color:rgba(37,211,102,.3);}
-.season-icon{font-size:1.8rem;margin-bottom:10px;}
-.season-name{font-family:var(--font-body);font-size:.72rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
-.season-desc{font-size:.82rem;color:#888;text-align:center;margin:0;max-width:none;}
-.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
-.clean-form{background:#050505;border:1px solid var(--border);padding:32px;border-radius:8px;text-align:left;}
-.input-group{margin-bottom:16px;}
-.input-group label{display:block;margin-bottom:6px;color:#ccc;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
-.input-group input,.input-group select{width:100%;padding:12px;background:#000;border:1px solid var(--border);color:#fff;font-family:var(--font-body);font-size:.9rem;border-radius:8px;transition:.3s;}
-.input-group input:focus,.input-group select:focus{border-color:var(--accent);outline:none;}
-.input-group select{appearance:none;cursor:pointer;}
-.back-link{font-family:var(--font-body);font-size:.7rem;color:#555;text-decoration:none;transition:.2s;}
-.back-link:hover{color:var(--accent);}
-footer{padding:40px 0;background:#000;border-top:1px solid var(--border);text-align:center;}
-footer p{font-size:.78rem;color:#444;margin:0;}
-/* ─── FOOTER ─── */
-.footer-top{max-width:1180px;margin:0 auto 48px;padding:0 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;text-align:left;}.footer-brand p{color:#888;font-size:.85rem;margin-top:10px;max-width:240px;text-align:left;}.footer-title{color:#fff;font-family:var(--font-body);font-size:.8rem;margin-bottom:14px;display:block;font-weight:700;}.footer-links{list-style:none;padding:0;margin:0;}.footer-links li{margin-bottom:8px;}.footer-links a{color:#999;text-decoration:none;font-size:.85rem;transition:.3s;}.footer-links a:hover{color:var(--accent);}.footer-bottom{border-top:1px solid #111;padding-top:22px;max-width:1180px;margin:0 auto;padding-left:36px;padding-right:36px;display:flex;justify-content:space-between;align-items:center;}.footer-bottom p{margin:0;color:#444;font-size:.75rem;}.world-clocks{display:flex;gap:14px;flex-wrap:wrap;}.clock-item{display:flex;flex-direction:column;gap:2px;}.clock-country{font-family:var(--font-body);font-size:.6rem;color:#444;text-transform:uppercase;letter-spacing:1px;}.clock-time{font-family:var(--font-body);font-size:.82rem;color:#666;font-weight:700;}.clock-time.active-hours{color:var(--accent);}
-/* ─── MODALS ─── */
-.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.88);backdrop-filter:blur(5px);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:all .3s;}.modal-overlay.active{opacity:1;visibility:visible;}.modal-content{background:#0a0a0a;border:1px solid var(--accent);border-radius:8px;width:90%;max-width:560px;max-height:80vh;overflow-y:auto;padding:30px;position:relative;transform:translateY(20px);transition:all .3s;}.modal-overlay.active .modal-content{transform:translateY(0);}.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}.modal-close:hover{color:var(--accent);}.modal-body h3{font-family:var(--font-display);font-size:.95rem;color:var(--accent);margin-bottom:14px;}.modal-body h4{font-size:.88rem;color:#fff;margin:14px 0 6px;}.modal-body p{color:#aaa;font-size:.84rem;text-align:left;margin-bottom:8px;}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-/* ===== RESPONSIVE ===== */
-
-@media(max-width:1024px){
-  .container{padding:0 28px;}
-  .nav-inner{padding:0 28px;}
-  .grid-3,.grid-2{grid-template-columns:repeat(2,1fr);gap:12px;}
-  .footer-top{grid-template-columns:1fr 1fr 1fr!important;padding:0 28px!important;}
-  .footer-bottom{padding-left:28px!important;padding-right:28px!important;}
-}
-@media(max-width:768px){
-  .bg-grid,.bg-glow{display:none;}
-  .section{padding:48px 0;}
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .navbar{height:64px;}
-  h1{font-size:clamp(1.1rem,5.5vw,1.75rem)!important;}
-  h2{font-size:clamp(1rem,4.5vw,1.35rem)!important;}
-  .hero{padding:calc(var(--nav-h) + 40px) 0 52px!important;min-height:auto!important;}
-  .grid-3,.grid-2{grid-template-columns:1fr!important;gap:10px;}
-  .season-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px;}
-  .contact-split{grid-template-columns:1fr!important;gap:20px;}
-  .clean-form{padding:20px 14px;}
-  .btn-wrapper{flex-direction:column;align-items:stretch;}
-  .btn-wrapper .btn{width:100%;text-align:center;}
-  .timeline-item{grid-template-columns:56px 1fr!important;gap:10px;}
-  .stat-big{font-size:2.2rem;}
-  .stats-row{grid-template-columns:repeat(2,1fr)!important;gap:10px;}
-  .rgpd-note{padding:14px;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:18px!important;padding:0 16px!important;margin-bottom:28px!important;}
-  .footer-bottom{flex-direction:column-reverse!important;gap:10px!important;align-items:flex-start!important;padding-left:16px!important;padding-right:16px!important;}
-}
-@media(max-width:480px){
-  .container{padding:0 16px!important;}
-  .nav-inner{padding:0 14px!important;}
-  .navbar{height:58px;}
-  h1{font-size:clamp(.95rem,6vw,1.3rem)!important;}
-  h2{font-size:clamp(.9rem,5.5vw,1.1rem)!important;}
-  .section{padding:40px 0;}
-  .hero{padding:calc(var(--nav-h) + 28px) 0 40px!important;}
-  .stat-big{font-size:1.8rem;}
-  .stats-row{grid-template-columns:1fr 1fr!important;}
-  .season-grid{grid-template-columns:1fr!important;}
-  .timeline-item{grid-template-columns:1fr!important;gap:4px;}
-  .timeline-day{display:inline-block;margin-bottom:4px;}
-  .clean-form{padding:18px 16px;}
-  .footer-top{grid-template-columns:1fr!important;padding:0 16px!important;}
-  .footer-bottom{padding-left:16px!important;padding-right:16px!important;}
-}
-
-/* === RESPONSIVE HELPER (unifié 2026) === */
-html,body{overflow-x:hidden;max-width:100vw;}
-img,iframe,video{max-width:100%;height:auto;}
-table{max-width:100%;display:block;overflow-x:auto;}
-pre,code{overflow-x:auto;max-width:100%;word-break:break-word;}
-@media(max-width:1024px){
-  .container,.nav-inner{padding-left:24px!important;padding-right:24px!important;}
-  .grid-3,.grid-2,.testi-grid{grid-template-columns:repeat(2,1fr)!important;gap:1.2rem!important;}
-  .plans-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .contact-split,.enterprise-inner,.roi-grid,.split,.story-grid,.about-grid,.value-grid{grid-template-columns:1fr!important;gap:24px!important;}
-  .footer-top{grid-template-columns:repeat(3,1fr)!important;gap:24px!important;}
-}
-@media(max-width:768px){
-  .container,.nav-inner{padding-left:16px!important;padding-right:16px!important;}
-  .section{padding:48px 0!important;}
-  .grid-3,.grid-2,.testi-grid,.plans-grid,.contact-split,.enterprise-inner,.roi-grid,.faq-list,.split,.story-grid,.about-grid,.value-grid,.cards-grid{grid-template-columns:1fr!important;gap:14px!important;}
-  .nav-link-item{display:none!important;}
-  .lang-switch,.nav-cta{font-size:.7rem!important;padding:6px 10px!important;}
-  .logo{font-size:.92rem!important;}
-  .hero{min-height:auto!important;padding:calc(var(--nav-h) + 32px) 0 48px!important;}
-  h1{font-size:clamp(1.1rem,6vw,1.7rem)!important;letter-spacing:-.5px!important;line-height:1.2!important;}
-  h2{font-size:clamp(1rem,5vw,1.4rem)!important;line-height:1.25!important;}
-  h3{font-size:clamp(.95rem,4.5vw,1.15rem)!important;}
-  p{font-size:.95rem!important;}
-  .btn{font-size:.78rem!important;padding:11px 18px!important;letter-spacing:.5px!important;}
-  .btn-full,.btn-block{width:100%!important;text-align:center!important;}
-  .hero-buttons,.btn-wrapper,.btn-row{flex-direction:column!important;align-items:stretch!important;width:100%!important;}
-  .hero-buttons .btn,.btn-wrapper .btn,.btn-row .btn{width:100%!important;text-align:center!important;}
-  article{padding:calc(var(--nav-h) + 28px) 16px 48px!important;max-width:100%!important;}
-  article h1{font-size:clamp(1.15rem,6vw,1.7rem)!important;}
-  article h2{font-size:clamp(1rem,5vw,1.35rem)!important;margin:32px 0 14px!important;}
-  article h3{font-size:clamp(.95rem,4.5vw,1.1rem)!important;}
-  article p,article ul,article ol{font-size:.97rem!important;line-height:1.75!important;}
-  article ul,article ol{margin-left:18px!important;}
-  article blockquote{padding:14px 18px!important;margin:22px 0!important;}
-  .cta-box{padding:22px 16px!important;margin:36px 0!important;}
-  .cta-box h3{font-size:1.05rem!important;}
-  .card-dark,.card,.plan-card{padding:1.6rem 1.2rem!important;}
-  .plan-name{font-size:1.15rem!important;}
-  .plan-price{font-size:1.85rem!important;}
-  .clean-form,.contact-form,.form-card{padding:20px 14px!important;}
-  .footer-top{grid-template-columns:1fr 1fr!important;gap:20px!important;padding-left:16px!important;padding-right:16px!important;}
-  .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-left:16px!important;padding-right:16px!important;}
-  .commit-banner{flex-direction:column!important;text-align:center!important;gap:6px!important;}
-  .scroll-arrow{display:none!important;}
-  .currency-toggle{margin:0 auto 14px!important;}
-  .modal-content{width:94%!important;padding:22px 16px!important;}
-}
-@media(max-width:480px){
-  .container,.nav-inner{padding-left:12px!important;padding-right:12px!important;}
-  .section{padding:36px 0!important;}
-  .logo{font-size:.82rem!important;}
-  h1{font-size:clamp(1rem,7vw,1.4rem)!important;}
-  h2{font-size:clamp(.95rem,5.5vw,1.2rem)!important;}
-  .btn{font-size:.74rem!important;padding:11px 16px!important;}
-  .footer-top{grid-template-columns:1fr!important;}
-  article{padding:calc(var(--nav-h) + 22px) 12px 36px!important;}
-  article h1{font-size:clamp(1.05rem,6.5vw,1.5rem)!important;}
-  .cta-box{padding:18px 14px!important;margin:28px 0!important;}
-  .plan-card{padding:18px 14px!important;}
-  .plan-price{font-size:1.65rem!important;}
-}
-/* === FIN RESPONSIVE HELPER === */
+/* Page-specific seasonal cards & campaign quote cards */
+.season-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;transition:.2s;}
+.season-card:hover{background:var(--surface-2);border-color:rgba(37,211,102,.3);transform:translateY(-2px);}
+.season-icon{font-size:1.9rem;line-height:1;}
+.season-name{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;}
+.season-title{font-family:var(--font-body);font-size:1rem;color:var(--text);font-weight:600;}
+.season-desc{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.campaign-card{background:var(--surface);padding:28px 26px;border:1px solid var(--border);border-top:2px solid var(--accent);border-radius:10px;display:flex;flex-direction:column;gap:14px;transition:.2s;}
+.campaign-card:hover{background:var(--surface-2);}
+.campaign-tag{font-family:var(--font-mono);font-size:.62rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;}
+.campaign-title{font-family:var(--font-body);font-size:1rem;color:var(--text);font-weight:600;}
+.campaign-quote{font-size:.9rem;color:var(--muted);line-height:1.65;font-style:italic;border-left:2px solid var(--border);padding-left:14px;}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--text);list-style:none;}
+.checklist li svg{flex-shrink:0;margin-top:3px;}
 </style>
 </head>
 <body>
-<div class="bg-grid"></div><div class="bg-glow"></div>
-<nav class="navbar">
+
+<div class="bg-noise"></div>
+<div class="bg-glow"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <a href="index.html" class="back-link">← <span data-fr="Accueil" data-en="Home">Accueil</span></a>
-      <button id="lang-btn" style="background:none;border:1px solid #222;color:#fff;padding:6px 10px;font-family:'Inter',sans-serif;font-size:.7rem;cursor:pointer;border-radius:4px;transition:.2s;" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366'" onmouseout="this.style.borderColor='#222';this.style.color='#fff'">FR / EN</button>
-      <a href="#contact" class="btn" style="padding:9px 16px;font-size:.72rem;" data-fr="AUDIT GRATUIT" data-en="FREE AUDIT">AUDIT GRATUIT</a>
+    <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link" data-fr="À propos" data-en="About">À propos</a>
+      <a href="blog.html" class="nav-link" data-fr="Blog" data-en="Blog">Blog</a>
+      <a href="benchmarks.html" class="nav-link" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+      <button id="lang-btn" class="lang-switch">FR / EN</button>
+      <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+  <a href="about.html" data-fr="À propos" data-en="About">À propos</a>
+  <a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a>
+  <a href="benchmarks.html" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+  <button id="lang-btn-mobile" class="lang-switch">FR / EN</button>
+  <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
+</div>
 
-<header class="hero container " style="text-align:center;">
-  <div>
-    <span class="tag">🙌 <span data-fr="POUR LES OSTÉOPATHES" data-en="FOR OSTEOPATHS">POUR LES OSTÉOPATHES</span></span>
-    <h1 data-fr="Vos patients reviennent avant que la douleur revienne." data-en="Your patients return before the pain returns.">Vos patients reviennent avant que la douleur revienne.</h1>
-    <p style="font-size:clamp(.95rem,2vw,1.1rem);color:#ddd;max-width:min(700px,100%);" data-fr="La majorité de vos patients consultent en urgence ou en douleur aiguë — puis disparaissent. Un message WhatsApp au bon moment les ramène en prévention. Avant qu'ils aillent chez un concurrent." data-en="Most of your patients come in for acute pain — then disappear. A WhatsApp message at the right time brings them back for prevention. Before they go to a competitor.">La majorité de vos patients consultent en urgence ou en douleur aiguë — puis disparaissent. Un message WhatsApp au bon moment les ramène en prévention.</p>
-    <div class="btn-wrapper" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-      <a href="#contact" class="btn" data-fr="Calculer mes patients perdus →" data-en="Calculate my lost patients →">Calculer mes patients perdus →</a>
-      <a href="#sequences" class="btn btn-ghost" data-fr="Voir les campagnes type" data-en="See example campaigns">Voir les campagnes type</a>
-    </div>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
-      <div style="font-family:var(--font-body);font-size:.7rem;color:#666;" data-fr="✓ RGPD conforme" data-en="✓ GDPR compliant">✓ RGPD conforme</div>
-      <div style="font-family:var(--font-body);font-size:.7rem;color:#666;" data-fr="✓ Résultats en 7 jours" data-en="✓ Results in 7 days">✓ Résultats en 7 jours</div>
-      <div style="font-family:var(--font-body);font-size:.7rem;color:#666;" data-fr="✓ Garantie 60 jours" data-en="✓ 60-day guarantee">✓ Garantie 60 jours</div>
+<main>
+<!-- ═══ HERO ═══ -->
+<header class="page-hero">
+  <div class="wrap">
+    <span class="page-hero-tag" data-fr="Pour les ostéopathes" data-en="For osteopaths">Pour les ostéopathes</span>
+    <h1 data-fr="Vos patients reviennent<br>avant que la <span class='accent'>douleur</span> revienne." data-en="Your patients return<br>before the <span class='accent'>pain</span> does.">Vos patients reviennent<br>avant que la <span class="accent">douleur</span> revienne.</h1>
+    <p class="page-hero-sub" data-fr="La majorité de vos patients consultent en <strong>urgence ou en douleur aiguë</strong> — puis disparaissent. Un message WhatsApp au bon moment les ramène en prévention. Avant qu'ils n'aillent chez un concurrent." data-en="Most of your patients come in for <strong>acute pain</strong> — then disappear. A WhatsApp message at the right moment brings them back for prevention. Before they go to a competitor.">La majorité de vos patients consultent en <strong>urgence ou en douleur aiguë</strong> — puis disparaissent. Un message WhatsApp au bon moment les ramène en prévention. Avant qu'ils n'aillent chez un concurrent.</p>
+    <a href="#contact" class="btn-primary" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</a>
+    <div class="page-hero-meta">
+      <span data-fr="✓ RGPD conforme" data-en="✓ GDPR compliant">✓ RGPD conforme</span>
+      <span data-fr="✓ Résultats en 7 jours" data-en="✓ Results in 7 days">✓ Résultats en 7 jours</span>
+      <span data-fr="✓ Garantie 60 jours" data-en="✓ 60-day guarantee">✓ Garantie 60 jours</span>
+      <span data-fr="✓ Doctolib & Planity" data-en="✓ Doctolib & Planity">✓ Doctolib & Planity</span>
     </div>
   </div>
 </header>
 
-<!-- CHIFFRES -->
-<section class="section container">
-  <span class="section-subtitle reveal" data-fr="LA RÉALITÉ DU CABINET OSTÉO" data-en="THE REALITY OF AN OSTEO PRACTICE">LA RÉALITÉ DU CABINET OSTÉO</span>
-  <h2 class="reveal" data-fr="CHAQUE PATIENT QUI DISPARAÎT COÛTE CHER" data-en="EVERY PATIENT WHO DISAPPEARS HAS A COST">CHAQUE PATIENT QUI DISPARAÎT COÛTE CHER</h2>
-  <div class="grid-3">
-    <div class="stat-block reveal">
-      <div class="stat-big">70%</div>
-      <div class="stat-label" data-fr="des patients consultés une fois ne reviennent jamais spontanément" data-en="of one-time patients never return spontaneously">des patients consultés une fois ne reviennent jamais spontanément</div>
-    </div>
-    <div class="stat-block reveal">
-      <div class="stat-big">75€</div>
-      <div class="stat-label" data-fr="valeur moyenne d'une séance d'ostéopathie en cabinet libéral" data-en="average value of an osteopathy session in private practice">valeur moyenne d'une séance d'ostéopathie en cabinet libéral</div>
-    </div>
-    <div class="stat-block reveal">
-      <div class="stat-big">3×</div>
-      <div class="stat-label" data-fr="plus de conversions avec WhatsApp vs email ou SMS classique" data-en="more conversions with WhatsApp vs email or classic SMS">plus de conversions avec WhatsApp vs email ou SMS classique</div>
-    </div>
-  </div>
-</section>
-
-<!-- SAISONNALITÉ -->
-<section class="section container">
-  <span class="section-subtitle reveal" data-fr="CAMPAGNES SAISONNIÈRES" data-en="SEASONAL SEQUENCES">CAMPAGNES SAISONNIÈRES</span>
-  <h2 class="reveal" data-fr="LA DOULEUR A DES SAISONS. VOS RELANCES AUSSI." data-en="PAIN HAS SEASONS. YOUR FOLLOW-UPS TOO.">LA DOULEUR A DES SAISONS. VOS RELANCES AUSSI.</h2>
-  <p class="reveal" data-fr="Un ostéopathe qui relance au bon moment — avant le ski en décembre, avant le jardinage en avril — triple son taux de réponse. Fluxairum programme ces messages automatiquement." data-en="An osteopath who follows up at the right moment — before skiing in December, before gardening in April — triples their response rate. Fluxairum schedules these messages automatically.">Un ostéopathe qui relance au bon moment — avant le ski en décembre, avant le jardinage en avril — triple son taux de réponse. Fluxairum programme ces messages automatiquement.</p>
-  <div class="season-grid reveal">
-    <div class="season-card">
-      <div class="season-icon">🌸</div>
-      <div class="season-name" data-fr="Printemps" data-en="Spring">Printemps</div>
-      <p class="season-desc" data-fr="Jardinage, reprise sportive, allergies. Relance en mars-avril sur douleurs dorsales et cervicales." data-en="Gardening, sport resumption, allergies. March-April follow-up on back and neck pain.">Jardinage, reprise sportive, allergies. Relance en mars-avril sur douleurs dorsales.</div>
-    </div>
-    <div class="season-card">
-      <div class="season-icon">☀️</div>
-      <div class="season-name" data-fr="Été" data-en="Summer">Été</div>
-      <p class="season-desc" data-fr="Déménagements, voyages longs, sport intensif. Messages sur prévention lombaire et fatigue." data-en="Moving, long trips, intense sport. Messages on lumbar prevention and fatigue.">Déménagements, voyages longs, sport intensif. Prévention lombaire et fatigue.</p>
-    </div>
-    <div class="season-card">
-      <div class="season-icon">🍂</div>
-      <div class="season-name" data-fr="Automne" data-en="Autumn">Automne</div>
-      <p class="season-desc" data-fr="Rentrée scolaire, reprise sédentarité. Bilan ostéo de rentrée — enfants et adultes." data-en="Back to school, return to sedentary lifestyle. Back-to-school osteo check — children and adults.">Rentrée scolaire, reprise sédentarité. Bilan ostéo de rentrée.</p>
-    </div>
-    <div class="season-card">
-      <div class="season-icon">❄️</div>
-      <div class="season-name" data-fr="Hiver" data-en="Winter">Hiver</div>
-      <p class="season-desc" data-fr="Ski, froid, stress de fin d'année. Relance préventive avant les sports d'hiver." data-en="Skiing, cold, year-end stress. Preventive follow-up before winter sports.">Ski, froid, stress de fin d'année. Relance préventive avant les sports d'hiver.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CAMPAGNES -->
-<section id="sequences" class="section container">
-  <span class="section-subtitle reveal" data-fr="CAMPAGNES TYPE OSTÉO" data-en="EXAMPLE OSTEO SEQUENCES">CAMPAGNES TYPE OSTÉO</span>
-  <h2 class="reveal" data-fr="CE QUE REÇOIVENT VOS PATIENTS" data-en="WHAT YOUR PATIENTS RECEIVE">CE QUE REÇOIVENT VOS PATIENTS</h2>
-  <p class="reveal" data-fr="Chaque message est rédigé sur-mesure pour votre cabinet — avec votre prénom, votre ton, votre charte." data-en="Every message is written custom for your practice — with your name, your tone, your brand.">Chaque message est rédigé sur-mesure pour votre cabinet — avec votre prénom, votre ton, votre charte.</p>
-  <div class="grid-3">
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="J+1 — AVIS GOOGLE" data-en="D+1 — GOOGLE REVIEW">J+1 — AVIS GOOGLE</h3>
-      <p data-fr='"Bonjour [Prénom], j'espère que vous allez mieux. Si vous êtes satisfait(e), 30 secondes pour un avis Google m'aideraient beaucoup →"' data-en='"Hi [First name], I hope you're feeling better. If you were happy with your session, 30 seconds for a Google review would mean a lot →"'>"Bonjour [Prénom], j'espère que vous allez mieux après votre séance. Si vous êtes satisfait(e), 30 secondes pour un avis Google m'aideraient beaucoup →"</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="M+3 — SUIVI PRÉVENTIF" data-en="M+3 — PREVENTIVE FOLLOW-UP">M+3 — SUIVI PRÉVENTIF</h3>
-      <p data-fr='"Bonjour [Prénom], 3 mois se sont écoulés depuis votre consultation. Souhaitez-vous planifier une séance de maintenance avant que les tensions ne reviennent ?"' data-en='"Hi [First name], 3 months have passed since your consultation. Would you like to book a maintenance session before the tension returns?"'>"Bonjour [Prénom], 3 mois se sont écoulés depuis votre consultation. Souhaitez-vous planifier une séance préventive avant que les tensions ne reviennent ?"</p>
-    </div>
-    <div class="card reveal" style="border-top:3px solid var(--accent);">
-      <h3 data-fr="M+12 — BILAN ANNUEL" data-en="M+12 — ANNUAL REVIEW">M+12 — BILAN ANNUEL</h3>
-      <p data-fr='"Bonjour [Prénom], votre bilan annuel est arrivé. Une séance préventive par an maintient votre équilibre postural. Je vous réserve un créneau cette semaine →"' data-en='"Hi [First name], your annual review is due. One preventive session per year maintains your postural balance. I\'ll reserve a slot for you this week →"'>"Bonjour [Prénom], votre bilan annuel est arrivé. Une séance préventive par an maintient votre équilibre postural. Je vous réserve un créneau →"</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="section container">
-  <div class="contact-split">
-    <div class="reveal">
-      <span class="section-subtitle" style="text-align:left;" data-fr="DÉMARRER" data-en="GET STARTED">DÉMARRER</span>
-      <h2 style="text-align:left;" data-fr="AUDIT GRATUIT POUR VOTRE CABINET OSTÉO" data-en="FREE AUDIT FOR YOUR OSTEO PRACTICE">AUDIT GRATUIT POUR VOTRE CABINET OSTÉO</h2>
-      <p style="text-align:left;max-width:none;" data-fr="15 minutes d'appel pour estimer votre potentiel de réactivation et votre ROI. Sans engagement." data-en="15 minutes on a call to estimate your reactivation potential and ROI. No commitment.">15 minutes d'appel pour estimer votre potentiel de réactivation et votre ROI. Sans engagement.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
-        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Campagnes rédigées avec le vocabulaire ostéo" data-en="Campaigns written in osteo vocabulary">Campagnes rédigées avec le vocabulaire ostéo</span></div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Compatible Doctolib, Planity et tous vos outils" data-en="Compatible with Doctolib, Planity and all your tools">Compatible Doctolib, Planity et tous vos outils</span></div>
-        <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;color:#ddd;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Garantie résultat 60 jours" data-en="60-day results guarantee">Garantie résultat 60 jours</span></div>
+<!-- ═══ STATS ═══ -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="La réalité du cabinet ostéo" data-en="The reality of an osteo practice">La réalité du cabinet ostéo</span>
+    <h2 class="section-title reveal" data-fr="Chaque patient qui disparaît<br><span class='accent'>coûte cher.</span>" data-en="Every patient who disappears<br><span class='accent'>has a cost.</span>">Chaque patient qui disparaît<br><span class="accent">coûte cher.</span></h2>
+    <div class="stats-band reveal" style="grid-template-columns:repeat(3,1fr);margin-top:36px;">
+      <div class="stat-item">
+        <div class="stat-num">70%</div>
+        <div class="stat-label" data-fr="des patients consultés une fois ne reviennent jamais spontanément" data-en="of one-time patients never return spontaneously">des patients consultés une fois ne reviennent jamais spontanément</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">75€</div>
+        <div class="stat-label" data-fr="valeur moyenne d'une séance d'ostéopathie en cabinet libéral" data-en="average value of an osteopathy session in private practice">valeur moyenne d'une séance d'ostéopathie en cabinet libéral</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3×</div>
+        <div class="stat-label" data-fr="plus de conversions avec WhatsApp vs email ou SMS classique" data-en="more conversions with WhatsApp vs email or classic SMS">plus de conversions avec WhatsApp vs email ou SMS classique</div>
       </div>
     </div>
-    <div class="clean-form reveal">
-      <form name="fluxairum-osteopathes" method="POST" data-netlify="true">
-        <div class="input-group"><label data-fr="NOM DU CABINET" data-en="PRACTICE NAME">NOM DU CABINET</label><input type="text" name="cabinet" placeholder="Cabinet Dupont Ostéopathie..." required></div>
-        <div class="input-group"><label data-fr="EMAIL PROFESSIONNEL" data-en="PROFESSIONAL EMAIL">EMAIL PROFESSIONNEL</label><input type="email" name="email" required></div>
-        <div class="input-group"><label data-fr="TÉLÉPHONE (OPTIONNEL)" data-en="PHONE (OPTIONAL)">TÉLÉPHONE (OPTIONNEL)</label><input type="tel" name="phone" placeholder="..."></div>
-        <div class="input-group"><label data-fr="NOMBRE DE PATIENTS ACTIFS" data-en="NUMBER OF ACTIVE PATIENTS">NOMBRE DE PATIENTS ACTIFS</label>
-          <select name="patients">
-            <option value="STARTER" data-fr="Moins de 150 patients → Plan STARTER (147€/mois)" data-en="Under 150 → STARTER Plan (€147/mo)">Moins de 150 patients → Plan STARTER (147€/mois)</option>
-            <option value="RETENTION" data-fr="150 à 750 patients → Plan RETENTION (490€/mois)" data-en="150 to 750 → RETENTION Plan (€490/mo)">150 à 750 patients → Plan RETENTION (490€/mois)</option>
-            <option value="AUTHORITY" data-fr="Plus de 750 patients → Plan AUTHORITY (1 190€/mois)" data-en="Over 750 → AUTHORITY Plan (€1,190/mo)">Plus de 750 patients → Plan AUTHORITY (1 190€/mois)</option>
-          </select>
+  </div>
+</section>
+
+<!-- ═══ SAISONNALITÉ ═══ -->
+<section class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Campagnes saisonnières" data-en="Seasonal campaigns">Campagnes saisonnières</span>
+    <h2 class="section-title reveal" data-fr="La douleur a des saisons.<br>Vos <span class='accent'>relances</span> aussi." data-en="Pain has seasons.<br>Your <span class='accent'>follow-ups</span> too.">La douleur a des saisons.<br>Vos <span class="accent">relances</span> aussi.</h2>
+    <p class="section-sub reveal" data-fr="Un ostéopathe qui relance au bon moment — avant le ski en décembre, avant le jardinage en avril — <strong>triple son taux de réponse</strong>. Fluxairum programme ces messages automatiquement." data-en="An osteopath who follows up at the right moment — before skiing in December, before gardening in April — <strong>triples their response rate</strong>. Fluxairum schedules these messages automatically.">Un ostéopathe qui relance au bon moment — avant le ski en décembre, avant le jardinage en avril — <strong>triple son taux de réponse</strong>. Fluxairum programme ces messages automatiquement.</p>
+    <div class="grid-2" style="margin-top:36px;">
+      <div class="season-card reveal">
+        <div class="season-icon">🌸</div>
+        <div class="season-name" data-fr="Printemps" data-en="Spring">Printemps</div>
+        <div class="season-title" data-fr="Rappel post-hiver" data-en="Post-winter reminder">Rappel post-hiver</div>
+        <div class="season-desc" data-fr="Jardinage, reprise sportive, allergies. Relance en mars-avril sur douleurs dorsales et cervicales accumulées pendant la sédentarité hivernale." data-en="Gardening, sport resumption, allergies. March-April follow-up on back and neck pain built up during winter sedentary lifestyle.">Jardinage, reprise sportive, allergies. Relance en mars-avril sur douleurs dorsales et cervicales accumulées pendant la sédentarité hivernale.</div>
+      </div>
+      <div class="season-card reveal reveal-d1">
+        <div class="season-icon">☀️</div>
+        <div class="season-name" data-fr="Été" data-en="Summer">Été</div>
+        <div class="season-title" data-fr="Sport & vacances" data-en="Sport & holidays">Sport & vacances</div>
+        <div class="season-desc" data-fr="Déménagements, voyages longs, sport intensif. Messages sur prévention lombaire et fatigue avant les départs en vacances." data-en="Moving, long trips, intense sport. Messages on lumbar prevention and fatigue before holiday departures.">Déménagements, voyages longs, sport intensif. Messages sur prévention lombaire et fatigue avant les départs en vacances.</div>
+      </div>
+      <div class="season-card reveal reveal-d2">
+        <div class="season-icon">🍂</div>
+        <div class="season-name" data-fr="Automne" data-en="Autumn">Automne</div>
+        <div class="season-title" data-fr="Rentrée scolaire & dos" data-en="Back to school & back pain">Rentrée scolaire & dos</div>
+        <div class="season-desc" data-fr="Rentrée scolaire, reprise sédentarité, cartables lourds. Bilan ostéo de rentrée — pour les enfants comme pour les adultes au bureau." data-en="Back to school, return to sedentary life, heavy school bags. Back-to-school osteo check — for children and adults at the office alike.">Rentrée scolaire, reprise sédentarité, cartables lourds. Bilan ostéo de rentrée — pour les enfants comme pour les adultes au bureau.</div>
+      </div>
+      <div class="season-card reveal reveal-d2">
+        <div class="season-icon">❄️</div>
+        <div class="season-name" data-fr="Hiver" data-en="Winter">Hiver</div>
+        <div class="season-title" data-fr="Douleurs cervicales" data-en="Cervical pain">Douleurs cervicales</div>
+        <div class="season-desc" data-fr="Ski, froid, stress de fin d'année, tensions cervicales. Relance préventive avant les sports d'hiver et après les fêtes." data-en="Skiing, cold, year-end stress, neck tension. Preventive follow-up before winter sports and after the holidays.">Ski, froid, stress de fin d'année, tensions cervicales. Relance préventive avant les sports d'hiver et après les fêtes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAMPAGNES TYPE ═══ -->
+<section id="sequences" class="section">
+  <div class="wrap">
+    <span class="section-tag reveal" data-fr="Campagnes type ostéo" data-en="Example osteo sequences">Campagnes type ostéo</span>
+    <h2 class="section-title reveal" data-fr="Ce que reçoivent<br>vos <span class='accent'>patients.</span>" data-en="What your<br><span class='accent'>patients</span> receive.">Ce que reçoivent<br>vos <span class="accent">patients.</span></h2>
+    <p class="section-sub reveal" data-fr="Chaque message est rédigé sur-mesure pour votre cabinet — avec votre prénom, votre ton, votre charte. Le vocabulaire ostéo, pas du marketing générique." data-en="Every message is written custom for your practice — with your name, your tone, your brand. Osteo vocabulary, not generic marketing.">Chaque message est rédigé sur-mesure pour votre cabinet — avec votre prénom, votre ton, votre charte. Le vocabulaire ostéo, pas du marketing générique.</p>
+    <div class="grid-3" style="margin-top:36px;">
+      <div class="campaign-card reveal">
+        <div class="campaign-tag" data-fr="J+1 — Avis Google" data-en="D+1 — Google review">J+1 — Avis Google</div>
+        <div class="campaign-title" data-fr="Après la séance" data-en="After the session">Après la séance</div>
+        <div class="campaign-quote" data-fr="« Bonjour [Prénom], j'espère que vous allez mieux après votre séance. Si vous êtes satisfait(e), 30 secondes pour un avis Google m'aideraient beaucoup → »" data-en="“Hi [First name], I hope you're feeling better after your session. If you were happy, 30 seconds for a Google review would mean a lot →”">« Bonjour [Prénom], j'espère que vous allez mieux après votre séance. Si vous êtes satisfait(e), 30 secondes pour un avis Google m'aideraient beaucoup → »</div>
+      </div>
+      <div class="campaign-card reveal reveal-d1">
+        <div class="campaign-tag" data-fr="M+3 — Suivi préventif" data-en="M+3 — Preventive follow-up">M+3 — Suivi préventif</div>
+        <div class="campaign-title" data-fr="Avant que les tensions reviennent" data-en="Before tension returns">Avant que les tensions reviennent</div>
+        <div class="campaign-quote" data-fr="« Bonjour [Prénom], 3 mois se sont écoulés depuis votre consultation. Souhaitez-vous planifier une séance préventive avant que les tensions ne reviennent ? »" data-en="“Hi [First name], 3 months have passed since your consultation. Would you like to book a preventive session before tension returns?”">« Bonjour [Prénom], 3 mois se sont écoulés depuis votre consultation. Souhaitez-vous planifier une séance préventive avant que les tensions ne reviennent ? »</div>
+      </div>
+      <div class="campaign-card reveal reveal-d2">
+        <div class="campaign-tag" data-fr="M+12 — Bilan annuel" data-en="M+12 — Annual review">M+12 — Bilan annuel</div>
+        <div class="campaign-title" data-fr="Le check-up postural" data-en="The postural check-up">Le check-up postural</div>
+        <div class="campaign-quote" data-fr="« Bonjour [Prénom], votre bilan annuel est arrivé. Une séance préventive par an maintient votre équilibre postural. Je vous réserve un créneau cette semaine → »" data-en="“Hi [First name], your annual review is due. One preventive session per year maintains your postural balance. I'll reserve a slot for you this week →”">« Bonjour [Prénom], votre bilan annuel est arrivé. Une séance préventive par an maintient votre équilibre postural. Je vous réserve un créneau cette semaine → »</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="contact-split">
+      <div class="reveal">
+        <span class="section-tag" data-fr="Démarrer" data-en="Get started">Démarrer</span>
+        <h2 class="section-title" data-fr="Audit gratuit pour<br>votre <span class='accent'>cabinet ostéo.</span>" data-en="Free audit for<br>your <span class='accent'>osteo practice.</span>">Audit gratuit pour<br>votre <span class="accent">cabinet ostéo.</span></h2>
+        <p class="section-sub" data-fr="15 minutes d'appel pour estimer votre potentiel de réactivation et votre ROI. <strong>Sans engagement.</strong>" data-en="15 minutes on a call to estimate your reactivation potential and ROI. <strong>No commitment.</strong>">15 minutes d'appel pour estimer votre potentiel de réactivation et votre ROI. <strong>Sans engagement.</strong></p>
+        <ul class="checklist">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Campagnes rédigées avec le vocabulaire ostéo" data-en="Campaigns written in osteo vocabulary">Campagnes rédigées avec le vocabulaire ostéo</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Compatible Doctolib, Planity et tous vos outils" data-en="Compatible with Doctolib, Planity and all your tools">Compatible Doctolib, Planity et tous vos outils</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Garantie résultat 60 jours" data-en="60-day results guarantee">Garantie résultat 60 jours</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="RGPD conforme · API Meta officielle" data-en="GDPR compliant · official Meta API">RGPD conforme · API Meta officielle</span></li>
+        </ul>
+        <div class="contact-mathys">
+          <div class="contact-mathys-avatar">MD</div>
+          <div>
+            <div class="contact-mathys-name">Mathys Dumillier</div>
+            <div class="contact-mathys-role" data-fr="Expert Fluxairum · Répond sous 2h" data-en="Fluxairum Expert · Replies in 2h">Expert Fluxairum · Répond sous 2h</div>
+          </div>
+          <a href="https://wa.me/33649454532" target="_blank" rel="noopener" class="wa-contact-btn" aria-label="WhatsApp" style="margin-left:auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:8px;text-decoration:none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
         </div>
-        <button type="submit" class="btn" style="width:100%;text-align:center;" data-fr="RÉSERVER MON AUDIT GRATUIT →" data-en="BOOK MY FREE AUDIT →">RÉSERVER MON AUDIT GRATUIT →</button>
-        <p style="font-size:.68rem;color:#444;text-align:center;margin-top:10px;margin-bottom:0;" data-fr="15 min · Sans engagement · WhatsApp direct" data-en="15 min · No commitment · Direct WhatsApp">15 min · Sans engagement · <a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">WhatsApp direct</a></p>
-      </form>
+      </div>
+      <div class="reveal">
+        <div class="contact-form-wrap">
+          <form name="fluxairum-osteopathes" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="fluxairum-osteopathes">
+            <p style="display:none;"><label>Ne pas remplir : <input name="bot-field"></label></p>
+            <div class="input-group"><label data-fr="Nom du cabinet" data-en="Practice name">Nom du cabinet</label><input type="text" name="company" placeholder="Cabinet Dupont Ostéopathie..." required></div>
+            <div class="input-group"><label data-fr="Email professionnel" data-en="Professional email">Email professionnel</label><input type="email" name="email" required></div>
+            <div class="input-group"><label data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label><input type="tel" name="phone" placeholder="+33..."></div>
+            <div class="input-group">
+              <label data-fr="Nombre de patients actifs" data-en="Number of active patients">Nombre de patients actifs</label>
+              <select name="plan_selected">
+                <option value="STARTER" data-fr="Moins de 150 patients → Plan STARTER (147€/mois)" data-en="Under 150 patients → STARTER Plan (€147/mo)">Moins de 150 patients → Plan STARTER (147€/mois)</option>
+                <option value="RETENTION" data-fr="150 à 750 patients → Plan RETENTION (490€/mois)" data-en="150 to 750 patients → RETENTION Plan (€490/mo)">150 à 750 patients → Plan RETENTION (490€/mois)</option>
+                <option value="AUTHORITY" data-fr="Plus de 750 patients → Plan AUTHORITY (1 190€/mois)" data-en="Over 750 patients → AUTHORITY Plan (€1,190/mo)">Plus de 750 patients → Plan AUTHORITY (1 190€/mois)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
+            <p class="form-note">15 min · Sans engagement · <a href="https://wa.me/33649454532" style="color:var(--accent);text-decoration:none;">WhatsApp direct</a></p>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
+<!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand reveal">
-      <a href="index.html" class="logo">FLUX<span>AIRUM</span></a>
-      <p>Solution de rétention client et d'automatisation WhatsApp pour les PME.</p>
-      <p style="font-size:.72rem;color:#333;margin-top:6px;">SIRET : 940 394 026 000 14</p>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">LÉGAL</span>
-      <ul class="footer-links">
-        <li><a href="#" onclick="openModal('modal-legales');return false;">Mentions Légales</a></li>
-        <li><a href="#" onclick="openModal('modal-rgpd');return false;">Confidentialité</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">CONTACT</span>
-      <ul class="footer-links">
-        <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
-        <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://maps.app.goo.gl/Uc7zM8LRTMTrU7AV9" target="_blank" rel="noopener">Avis Google</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">RESSOURCES</span>
-      <ul class="footer-links">
-        <li><a href="blog.html">Blog &amp; Ressources</a></li>
-        <li><a href="index.html#pricing">Nos plans</a></li>
-        <li><a href="benchmarks.html">Benchmarks</a></li>
-        <li><a href="about.html">À propos</a></li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <span class="footer-title">DISPONIBILITÉ</span>
-      <div class="world-clocks">
-        <div class="clock-item"><span class="clock-country">🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
-        <div class="clock-item" style="margin-top:6px;"><span class="clock-country">🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand reveal">
+        <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+        <p data-fr="Solution de rétention client et d'IA WhatsApp pour les PME et les réseaux." data-en="Client retention and WhatsApp AI solution for SMEs and networks.">Solution de rétention client et d'IA WhatsApp pour les PME et les réseaux.</p>
+        <small>SIRET : 940 394 026 000 14</small>
       </div>
-      <p style="font-size:.72rem;color:#333;margin-top:10px;text-align:left;">Heures de bureau : 9h–19h (heure locale)</p>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Légal" data-en="Legal">Légal</span>
+        <ul class="footer-links">
+          <li><a href="#" class="js-modal-link" data-modal="modal-legales" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a></li>
+          <li><a href="#" class="js-modal-link" data-modal="modal-rgpd" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Contact" data-en="Contact">Contact</span>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></li>
+          <li><a href="https://www.linkedin.com/company/fluxairum" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com/fluxairum" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Ressources" data-en="Resources">Ressources</span>
+        <ul class="footer-links">
+          <li><a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a></li>
+          <li><a href="index.html#pricing" data-fr="Tarifs" data-en="Pricing">Tarifs</a></li>
+          <li><a href="index.html#roi" data-fr="Simulateur ROI" data-en="ROI Simulator">Simulateur ROI</a></li>
+          <li><a href="about.html" data-fr="À propos" data-en="About">À propos</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="footer-title" data-fr="Disponibilité" data-en="Availability">Disponibilité</span>
+        <div class="world-clocks">
+          <div class="clock-item"><span>🇫🇷 France</span><span class="clock-time" id="clock-fr">--:--</span></div>
+          <div class="clock-item"><span>🇦🇺 Australie</span><span class="clock-time" id="clock-au">--:--</span></div>
+          <div class="clock-item"><span>🇨🇭 Suisse</span><span class="clock-time" id="clock-ch">--:--</span></div>
+          <div class="clock-item"><span>🇦🇪 Dubaï</span><span class="clock-time" id="clock-ae">--:--</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom reveal">
+      <p data-fr="FLUXAIRUM AUTOMATION © 2026. Tous droits réservés." data-en="FLUXAIRUM AUTOMATION © 2026. All rights reserved.">FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+      <p data-fr="Conçu en France · Opéré dans le monde" data-en="Crafted in France · Operated worldwide">Conçu en France · Opéré dans le monde</p>
     </div>
   </div>
-  <div class="footer-bottom reveal">
-    <p>FLUXAIRUM AUTOMATION © 2026. Tous droits réservés.</p>
+
+  <!-- MODALS -->
+  <div id="modal-legales" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-legales">&times;</button>
+      <div class="modal-body">
+        <h3>MENTIONS LÉGALES</h3>
+        <h4>1. Éditeur du site</h4>
+        <p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. Email : contact@fluxairum.com. Téléphone : +33 6 49 45 45 32</p>
+        <h4>2. Hébergement</h4>
+        <p>Le site est hébergé par Netlify, Inc., San Francisco, CA, États-Unis.</p>
+        <h4>3. Propriété intellectuelle</h4>
+        <p>L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur.</p>
+      </div>
+    </div>
   </div>
-  <div id="modal-legales" class="modal-overlay" onclick="closeModal(event,'modal-legales')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-legales')">&times;</button><div class="modal-body"><h3>MENTIONS LÉGALES</h3><h4>Éditeur</h4><p>Fluxairum, auto-entrepreneur. SIRET : 940 394 026 000 14. contact@fluxairum.com · +33 6 49 45 45 32</p><h4>Hébergement</h4><p>Netlify, Inc., San Francisco, CA, États-Unis.</p></div></div></div>
-  <div id="modal-rgpd" class="modal-overlay" onclick="closeModal(event,'modal-rgpd')"><div class="modal-content"><button class="modal-close" onclick="closeModalForce('modal-rgpd')">&times;</button><div class="modal-body"><h3>POLITIQUE DE CONFIDENTIALITÉ</h3><h4>Collecte</h4><p>Les données du formulaire sont utilisées uniquement pour la gestion commerciale. Jamais revendues.</p><h4>Vos droits</h4><p>Accès, rectification, suppression : contact@fluxairum.com</p></div></div></div>
+  <div id="modal-rgpd" class="modal-overlay">
+    <div class="modal-content"><button class="modal-close js-modal-close" data-modal="modal-rgpd">&times;</button>
+      <div class="modal-body">
+        <h3>POLITIQUE DE CONFIDENTIALITÉ (RGPD)</h3>
+        <h4>1. Collecte des données</h4>
+        <p>Les informations recueillies via notre formulaire sont enregistrées par Fluxairum pour la gestion de la clientèle et la prise de contact.</p>
+        <h4>2. Conservation et Sécurité</h4>
+        <p>Vos données sont conservées le temps nécessaire à la relation commerciale. Fluxairum s'engage à ne jamais céder ou revendre vos données à des tiers.</p>
+        <h4>3. Vos droits</h4>
+        <p>Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression en contactant : contact@fluxairum.com</p>
+      </div>
+    </div>
+  </div>
 </footer>
-<script>
-const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-let lang='fr';
-document.getElementById('lang-btn').addEventListener('click',function(){
-  lang=lang==='fr'?'en':'fr';
-  this.textContent=lang==='fr'?'FR / EN':'EN / FR';
-  document.querySelectorAll('[data-fr]').forEach(el=>{
-    const val=lang==='fr'?el.dataset.fr:el.dataset.en;
-    if(val) el.innerHTML=val;
-  });
-});
+<script src="/js/shared.js" defer></script>
 
-// ─── WORLD CLOCKS ─────────────────────────────────────────────────────────
-function updateClocks(){const now=new Date();const zones=[{id:'clock-fr',tz:'Europe/Paris'},{id:'clock-au',tz:'Australia/Sydney'},{id:'clock-ch',tz:'Europe/Zurich'},{id:'clock-ae',tz:'Asia/Dubai'}];zones.forEach(({id,tz})=>{try{const d=new Date(now.toLocaleString('en-US',{timeZone:tz}));const el=document.getElementById(id);if(!el)return;const h=d.getHours(),m=d.getMinutes();el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');el.classList.toggle('active-hours',h>=9&&h<19);}catch(e){}});}
-updateClocks();setInterval(updateClocks,30000);
-// ─── MODALS ───────────────────────────────────────────────────────────────
-function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
-function closeModal(ev,id){if(ev.target===ev.currentTarget){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
-function closeModalForce(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
-</script>
 </body>
 </html>
