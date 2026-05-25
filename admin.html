@@ -759,7 +759,7 @@ async function loadLeads() {
   const { data, error } = await _sb.from('leads')
     .select('*')
     .order('google_reviews', { ascending: false })
-    .limit(1000);
+    .limit(5000);
   if (error) { console.error(error); return; }
   allLeads = data || [];
   document.getElementById('leads-count').textContent = allLeads.length;
@@ -773,7 +773,7 @@ function renderLeads() {
     const matchFilter =
       activeLeadFilter === 'all' ? true :
       ['pisciniste', 'paysagiste'].includes(activeLeadFilter) ? l.secteur === activeLeadFilter :
-      activeLeadFilter.startsWith('pays_') ? l.pays === activeLeadFilter.replace('pays_','') :
+      activeLeadFilter.startsWith('pays_') ? (l.pays === activeLeadFilter.replace('pays_','') || (activeLeadFilter === 'pays_France' && (!l.pays || l.region?.includes('Auvergne') || l.region?.includes('France') || l.source === 'google_maps' || l.source === 'apify_auto'))) :
       l.statut === activeLeadFilter;
     return matchSearch && matchFilter;
   });
@@ -820,12 +820,13 @@ function renderLeads() {
     const sl = STATUT_LABEL[l.statut] || 'Nouveau';
 
     const paysFlags = {'France':'🇫🇷','Australie':'🇦🇺','UAE':'🇦🇪','Suisse':'🇨🇭'};
+    if(!l.pays && (l.source==='google_maps'||l.source==='apify_auto')) l.pays='France';
     const paysFlag = paysFlags[l.pays] || '🌍';
     const emailCell = l.email ? `<a href="mailto:${escapeHTML(l.email)}" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">${escapeHTML(l.email)}</a>` : '—';
     return `<tr>
       <td><div class="client-name">${escapeHTML(l.name || '—')}</div></td>
       <td><span style="font-size:.75rem;">${secteurIcon} ${escapeHTML(l.secteur || '—')}</span></td>
-      <td style="font-size:.8rem;">${paysFlag} <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${escapeHTML(l.pays || l.region || '—')}</span></td>
+      <td style="font-size:.8rem;">${paysFlag} <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${escapeHTML(l.pays || (l.source==='google_maps'||l.source==='apify_auto'?'France':l.region||'—'))}</span></td>
       <td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">${escapeHTML(l.ville || '—')}</td>
       <td>${tel !== '—'
         ? `<a href="tel:${escapeHTML(tel)}" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">${escapeHTML(tel)}</a>`
