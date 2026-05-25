@@ -761,7 +761,7 @@ async function loadLeads() {
   while (true) {
     const { data, error } = await _sb.from('leads')
       .select('*')
-      .order('google_reviews', { ascending: false })
+      .order('id', { ascending: true })
       .range(from, from + batchSize - 1);
     if (error) { console.error(error); break; }
     if (!data || data.length === 0) break;
@@ -769,6 +769,8 @@ async function loadLeads() {
     if (data.length < batchSize) break;
     from += batchSize;
   }
+  // Trier par google_reviews décroissant après récupération complète
+  all.sort((a, b) => (b.google_reviews || 0) - (a.google_reviews || 0));
   allLeads = all;
   document.getElementById('leads-count').textContent = allLeads.length;
   renderLeads();
