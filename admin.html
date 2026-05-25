@@ -128,7 +128,7 @@ tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
 tbody tr:last-child{border-bottom:none;}
 tbody tr:hover{background:var(--surface-2);}
 td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
-.client-name{font-weight:600;color:var(--text);white-space:nowrap;}
+.client-name{font-weight:600;color:var(--text);}
 .client-sub{font-family:var(--font-m);font-size:.62rem;color:var(--muted);margin-top:2px;}
 .table-empty{padding:48px;text-align:center;font-family:var(--font-m);font-size:.62rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
 
@@ -182,7 +182,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 .drawer-overlay{position:fixed;inset:0;z-index:2900;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:420px;
   background:var(--surface);border-left:1px solid var(--border);
-  z-index:3200;transform:translateX(100%);
+  z-index:3000;transform:translateX(100%);
   transition:transform .28s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.7);}
 .drawer.open{transform:translateX(0);}
@@ -417,7 +417,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th>Entreprise</th><th>Secteur</th><th>Ville</th><th>Téléphone</th><th>Site</th><th>Google</th><th>Statut</th><th>Changer</th></tr>
+            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Ville</th><th>Téléphone</th><th>Site</th><th>Google</th><th>Statut</th><th>Changer</th></tr>
           </thead>
           <tbody id="leadsBody">
             <tr><td colspan="8"><div class="table-empty">Chargement des leads...</div></td></tr>
