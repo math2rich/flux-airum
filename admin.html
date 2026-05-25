@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-:root{--bg:#0c0c0e;--surface:#161618;--surface-2:#1c1c1f;--surface-3:#141414;--border:#2a2a2e;--border-hi:#3a3a3e;--accent:#25D366;--accent-glow:rgba(37,211,102,.15);--accent-dim:rgba(37,211,102,.08);--red:#ff4d4d;--red-dim:rgba(255,77,77,.08);--amber:#f59e0b;--amber-dim:rgba(245,158,11,.08);--text:#f5f5f7;--muted:#555;--sub:#2a2a2a;--font-d:'Syncopate',sans-serif;--font-m:'JetBrains Mono',monospace;--font-b:'Inter',sans-serif;--r:4px;--nav-h:52px;}
+:root{--bg:#0c0c0e;--surface:#161618;--surface-2:#1c1c1f;--surface-3:#141414;--border:#1e1e1e;--border-hi:#2a2a2a;--accent:#25D366;--accent-glow:rgba(37,211,102,.15);--accent-dim:rgba(37,211,102,.08);--red:#ff4d4d;--red-dim:rgba(255,77,77,.08);--amber:#f59e0b;--amber-dim:rgba(245,158,11,.08);--text:#f5f5f7;--muted:#555;--sub:#2a2a2a;--font-d:'Syncopate',sans-serif;--font-m:'JetBrains Mono',monospace;--font-b:'Inter',sans-serif;--r:4px;--nav-h:52px;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html,body{height:100%;}
 body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
 .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.08;}
@@ -174,6 +174,11 @@ td{padding:11px 14px;font-size:.82rem;vertical-align:middle;}
 </div>
 
 <div class="page">
+
+  <div class="tab-btns fade-up">
+    <button class="tab-btn active" onclick="switchTab('clients',this)">👥 Clients</button>
+    <button class="tab-btn" onclick="switchTab('leads',this)">🎯 Leads <span id="leads-count" style="background:var(--accent);color:#000;border-radius:10px;padding:1px 6px;font-size:.55rem;margin-left:4px;">248</span></button>
+  </div>
   <div class="section-head fade-up">
     <div class="section-title">Vue globale</div>
     <span style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);" id="lastRefresh"></span>
@@ -185,6 +190,7 @@ td{padding:11px 14px;font-size:.82rem;vertical-align:middle;}
     <div class="stat-cell"><div class="stat-val" id="g-messages">—</div><div class="stat-lbl">Messages ce mois</div><div class="stat-sub" id="g-messages-sub"></div></div>
     <div class="stat-cell"><div class="stat-val" id="g-response">—</div><div class="stat-lbl">Taux de réponse</div><div class="stat-sub">tous clients confondus</div></div>
   </div>
+  <div id="tab-clients" class="tab-section active">
   <div class="section-head fade-up" style="animation-delay:.1s"><div class="section-title">Clients</div></div>
   <div class="table-wrap fade-up" style="animation-delay:.15s">
     <div class="table-toolbar">
@@ -212,7 +218,35 @@ td{padding:11px 14px;font-size:.82rem;vertical-align:middle;}
       </table>
     </div>
   </div>
-</div>
+</div><!-- end tab-clients -->
+
+<!-- LEADS TAB -->
+<div id="tab-leads" class="tab-section">
+  <div class="section-head fade-up"><div class="section-title">Prospects — Auvergne-Rhône-Alpes</div></div>
+  <div class="table-wrap fade-up">
+    <div class="table-toolbar">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input type="text" class="search-bar" id="leadsSearch" placeholder="🔍 Rechercher..." oninput="filterLeads()">
+        <div class="filter-pills">
+          <button class="pill active" data-lf="all" onclick="setLeadFilter('all',this)">Tous</button>
+          <button class="pill" data-lf="pisciniste" onclick="setLeadFilter('pisciniste',this)">🏊 Piscinistes</button>
+          <button class="pill" data-lf="paysagiste" onclick="setLeadFilter('paysagiste',this)">🌿 Paysagistes</button>
+          <button class="pill" data-lf="nouveau" onclick="setLeadFilter('nouveau',this)">⬜ Nouveau</button>
+          <button class="pill" data-lf="contacte" onclick="setLeadFilter('contacte',this)">📞 Contacté</button>
+          <button class="pill" data-lf="interesse" onclick="setLeadFilter('interesse',this)">🔥 Intéressé</button>
+          <button class="pill" data-lf="signe" onclick="setLeadFilter('signe',this)">✅ Signé</button>
+        </div>
+      </div>
+      <div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);" id="leads-stats-bar">—</div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Entreprise</th><th>Secteur</th><th>Ville</th><th>Téléphone</th><th>Site web</th><th>Note Google</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody id="leadsBody"><tr><td colspan="8"><div class="table-empty">Chargement...</div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div><!-- end tab-leads -->
 
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
@@ -414,6 +448,124 @@ async function saveStripeId(clientId){
 
 function updateRefreshTime(){document.getElementById('lastRefresh').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
 async function handleLogout(){await _sb.auth.signOut();window.location.href='/login.html';}
+
+/* ── LEADS ──────────────────────────────────────────────────────────────── */
+let allLeads = [], activeLeadFilter = 'all';
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+  if (tab === 'leads' && !allLeads.length) loadLeads();
+}
+
+async function loadLeads() {
+  const { data, error } = await _sb.from('leads')
+    .select('*')
+    .order('google_reviews', { ascending: false })
+    .limit(500);
+  if (error) { console.error(error); return; }
+  allLeads = data || [];
+  document.getElementById('leads-count').textContent = allLeads.length;
+  renderLeads();
+}
+
+function renderLeads() {
+  const term = document.getElementById('leadsSearch').value.toLowerCase();
+  const filtered = allLeads.filter(l => {
+    const matchSearch = !term || [l.name, l.ville, l.telephone, l.website].some(v => v?.toLowerCase().includes(term));
+    const matchFilter = activeLeadFilter === 'all' ? true :
+      ['pisciniste','paysagiste'].includes(activeLeadFilter) ? l.secteur === activeLeadFilter :
+      l.statut === activeLeadFilter;
+    return matchSearch && matchFilter;
+  });
+
+  // Stats bar
+  const nouveau = filtered.filter(l => l.statut === 'nouveau').length;
+  const contacte = filtered.filter(l => l.statut === 'contacte').length;
+  const interesse = filtered.filter(l => l.statut === 'interesse').length;
+  const signe = filtered.filter(l => l.statut === 'signe').length;
+  document.getElementById('leads-stats-bar').textContent =
+    `${filtered.length} leads · ${nouveau} nouveaux · ${contacte} contactés · ${interesse} intéressés · ${signe} signés`;
+
+  if (!filtered.length) {
+    document.getElementById('leadsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun lead trouvé</div></td></tr>';
+    return;
+  }
+
+  const statutColors = {
+    'nouveau': 'lead-statut-nouveau',
+    'contacte': 'lead-statut-contacte',
+    'interesse': 'lead-statut-interesse',
+    'signe': 'lead-statut-signe',
+    'pas-interesse': 'lead-statut-pas-interesse',
+  };
+  const statutLabels = {
+    'nouveau': 'Nouveau',
+    'contacte': 'Contacté',
+    'interesse': '🔥 Intéressé',
+    'signe': '✅ Signé',
+    'pas-interesse': '❌ Pas intéressé',
+  };
+
+  document.getElementById('leadsBody').innerHTML = filtered.map(l => {
+    const stars = l.google_rating ? '★'.repeat(Math.round(l.google_rating)) + ` ${l.google_rating}` : '—';
+    const reviews = l.google_reviews ? `(${l.google_reviews})` : '';
+    const statutClass = statutColors[l.statut] || 'lead-statut-nouveau';
+    const statutLabel = statutLabels[l.statut] || 'Nouveau';
+    const secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
+    const tel = l.telephone || '—';
+    const site = l.website ? `<a href="${escapeHTML(l.website)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:.65rem;text-decoration:none;">Voir →</a>` : '—';
+
+    return `<tr>
+      <td><div class="client-name">${escapeHTML(l.name || '—')}</div></td>
+      <td><span style="font-size:.75rem;">${secteurIcon} ${escapeHTML(l.secteur || '—')}</span></td>
+      <td style="font-size:.78rem;color:var(--muted);">${escapeHTML(l.ville || '—')}</td>
+      <td>
+        ${tel !== '—' ? `<a href="tel:${escapeHTML(tel)}" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">${escapeHTML(tel)}</a>` : '—'}
+      </td>
+      <td>${site}</td>
+      <td><span class="rating-stars">${stars}</span> <span style="font-size:.65rem;color:var(--muted);">${reviews}</span></td>
+      <td><span class="pill-status ${statutClass}" style="padding:3px 8px;border-radius:20px;font-family:var(--font-m);font-size:.58rem;font-weight:700;">${statutLabel}</span></td>
+      <td>
+        <div class="action-btns">
+          <select onchange="updateLeadStatut('${l.id}', this.value)" class="field-select" style="padding:4px 8px;font-size:.6rem;width:auto;">
+            <option value="nouveau" ${l.statut==='nouveau'?'selected':''}>Nouveau</option>
+            <option value="contacte" ${l.statut==='contacte'?'selected':''}>Contacté</option>
+            <option value="interesse" ${l.statut==='interesse'?'selected':''}>Intéressé</option>
+            <option value="signe" ${l.statut==='signe'?'selected':''}>Signé</option>
+            <option value="pas-interesse" ${l.statut==='pas-interesse'?'selected':''}>Pas intéressé</option>
+          </select>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterLeads() { renderLeads(); }
+
+function setLeadFilter(f, btn) {
+  activeLeadFilter = f;
+  document.querySelectorAll('.pill[data-lf]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLeads();
+}
+
+async function updateLeadStatut(leadId, statut) {
+  const { error } = await _sb.from('leads')
+    .update({ statut, contacted_at: statut !== 'nouveau' ? new Date().toISOString() : null })
+    .eq('id', leadId);
+  if (!error) {
+    const lead = allLeads.find(l => l.id == leadId);
+    if (lead) lead.statut = statut;
+    renderLeads();
+    showToast('Statut mis à jour', '✅');
+  } else {
+    showToast('Erreur mise à jour', '❌');
+  }
+}
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeConfirmModal();closeCreateModal();}});
 document.addEventListener('DOMContentLoaded',init);
 </script>
