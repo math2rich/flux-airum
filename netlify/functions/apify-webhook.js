@@ -51,7 +51,7 @@ exports.handler = async (event) => {
           searchStringsArray: searchQueries,
           maxCrawledPlacesPerSearch: 20,
           language: 'fr',
-          countryCode: 'FR',
+          countryCode: 'fr',
           webhooks: [{
             eventTypes: ['ACTOR.RUN.SUCCEEDED'],
             requestUrl: `${process.env.SITE_URL || 'https://www.fluxairum.com'}/.netlify/functions/apify-webhook`,
