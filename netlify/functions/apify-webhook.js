@@ -52,6 +52,11 @@ exports.handler = async (event) => {
           maxCrawledPlacesPerSearch: 20,
           language: 'fr',
           countryCode: 'FR',
+          webhooks: [{
+            eventTypes: ['ACTOR.RUN.SUCCEEDED'],
+            requestUrl: `${process.env.SITE_URL || 'https://www.fluxairum.com'}/.netlify/functions/apify-webhook`,
+            payloadTemplate: `{"runId":"{{runId}}","datasetId":"{{defaultDatasetId}}","region":"${region}"}`,
+          }],
         },
         {
           headers: {
@@ -60,15 +65,6 @@ exports.handler = async (event) => {
           },
           params: {
             token: process.env.APIFY_API_TOKEN,
-            webhooks: JSON.stringify([{
-              eventTypes: ['ACTOR.RUN.SUCCEEDED'],
-              requestUrl: `${process.env.SITE_URL || 'https://www.fluxairum.com'}/.netlify/functions/apify-webhook`,
-              payloadTemplate: JSON.stringify({
-                runId: '{{runId}}',
-                datasetId: '{{defaultDatasetId}}',
-                region,
-              }),
-            }]),
           },
         }
       );
