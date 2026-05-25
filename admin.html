@@ -417,7 +417,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Ville</th><th>Téléphone</th><th>Site</th><th>Google</th><th>Statut</th><th>Changer</th></tr>
+            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Changer</th></tr>
           </thead>
           <tbody id="leadsBody">
             <tr><td colspan="8"><div class="table-empty">Chargement des leads...</div></td></tr>
@@ -773,6 +773,7 @@ function renderLeads() {
     const matchFilter =
       activeLeadFilter === 'all' ? true :
       ['pisciniste', 'paysagiste'].includes(activeLeadFilter) ? l.secteur === activeLeadFilter :
+      activeLeadFilter.startsWith('pays_') ? l.pays === activeLeadFilter.replace('pays_','') :
       l.statut === activeLeadFilter;
     return matchSearch && matchFilter;
   });
@@ -818,13 +819,18 @@ function renderLeads() {
     const sc = STATUT_CLASS[l.statut] || 'badge-gray';
     const sl = STATUT_LABEL[l.statut] || 'Nouveau';
 
+    const paysFlags = {'France':'🇫🇷','Australie':'🇦🇺','UAE':'🇦🇪','Suisse':'🇨🇭'};
+    const paysFlag = paysFlags[l.pays] || '🌍';
+    const emailCell = l.email ? `<a href="mailto:${escapeHTML(l.email)}" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">${escapeHTML(l.email)}</a>` : '—';
     return `<tr>
       <td><div class="client-name">${escapeHTML(l.name || '—')}</div></td>
       <td><span style="font-size:.75rem;">${secteurIcon} ${escapeHTML(l.secteur || '—')}</span></td>
+      <td style="font-size:.8rem;">${paysFlag} <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${escapeHTML(l.pays || l.region || '—')}</span></td>
       <td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">${escapeHTML(l.ville || '—')}</td>
       <td>${tel !== '—'
         ? `<a href="tel:${escapeHTML(tel)}" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">${escapeHTML(tel)}</a>`
         : '—'}</td>
+      <td>${emailCell}</td>
       <td>${site}</td>
       <td>${stars}</td>
       <td><span class="badge ${sc}">${sl}</span></td>
