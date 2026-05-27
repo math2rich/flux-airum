@@ -602,8 +602,6 @@ async function init() {
     alert('Accès refusé.'); return window.location.href = '/dashboard.html';
   }
   document.getElementById('adminEmail').textContent = user.email;
-  // Charger les agents pour les selects dans leads
-  loadAgents().catch(() => {});
   await Promise.all([loadClients(), loadGlobalStats()]);
   updateRefreshTime();
 }
@@ -881,6 +879,11 @@ function switchTab(tab, btn) {
   document.getElementById('tab-' + tab).classList.add('active');
   btn.classList.add('active');
   if (tab === 'leads' && !allLeads.length) loadLeads();
+  if (tab === 'agents') {
+    loadAgents();
+    loadAgentProspects();
+    loadAgentClients();
+  }
 }
 
 async function loadLeads() {
@@ -968,7 +971,7 @@ function renderLeads() {
       <td>
         <select onchange="assignLeadToAgent('${l.id}', this.value)" class="agent-assign-select">
           <option value="">— Aucun</option>
-          ${allAgents.map(ag => `<option value="${ag.id}" ${l.agent_id == ag.id ? 'selected' : ''}>${escapeHTML(ag.name)}</option>`).join('')}
+          ${buildAgentOptions(l.agent_id)}
         </select>
       </td>
       <td>
@@ -1259,7 +1262,14 @@ async function updateProspectStatus(prospectId, status) {
 }
 
 /* ── ASSIGNATION LEAD À UN AGENT ── */
-async function assignLeadToAgent(leadId, agentId) {
+async 
+function buildAgentOptions(selectedId) {
+  return allAgents.map(ag =>
+    '<option value="' + ag.id + '"' + (ag.id == selectedId ? ' selected' : '') + '>' + escapeHTML(ag.name) + '</option>'
+  ).join('');
+}
+
+function assignLeadToAgent(leadId, agentId) {
   const { error } = await _sb.from('leads').update({ agent_id: agentId || null }).eq('id', leadId);
   if (!error) {
     const lead = allLeads.find(l => l.id == leadId);
@@ -1268,20 +1278,7 @@ async function assignLeadToAgent(leadId, agentId) {
   } else showToast('Erreur assignation', '❌');
 }
 
-/* ── OVERRIDE switchTab pour charger agents ── */
-const _originalSwitchTab = switchTab;
-function switchTab(tab, btn) {
-  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  btn.classList.add('active');
-  if (tab === 'leads' && !allLeads.length) loadLeads();
-  if (tab === 'agents') {
-    loadAgents();
-    loadAgentProspects();
-    loadAgentClients();
-  }
-}
+
 
 
 document.addEventListener('keydown', e => {
