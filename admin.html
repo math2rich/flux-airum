@@ -258,6 +258,29 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
   box-shadow:0 8px 32px rgba(0,0,0,.6);max-width:300px;}
 .toast.show{opacity:1;transform:translateY(0);}
 
+
+/* ── AGENTS ──────────────────────────────── */
+.agent-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;display:flex;flex-direction:column;gap:12px;transition:background .2s;}
+.agent-card:hover{background:var(--surface-2);}
+.agent-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.agent-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),#1aa854);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-size:.9rem;color:#000;font-weight:700;}
+.agent-name{font-size:.9rem;font-weight:600;color:var(--text);}
+.agent-market{font-family:var(--font-m);font-size:.62rem;color:var(--muted);}
+.agent-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.agent-stat{background:var(--surface-3);border-radius:4px;padding:8px 10px;text-align:center;}
+.agent-stat-val{font-family:var(--font-d);font-size:1.1rem;color:var(--accent);line-height:1;}
+.agent-stat-lbl{font-family:var(--font-m);font-size:.52rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-top:3px;}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:24px;}
+.comm-due{background:var(--amber-dim);border:1px solid rgba(245,158,11,.2);border-radius:4px;
+  padding:6px 10px;font-family:var(--font-m);font-size:.65rem;color:var(--amber);}
+.agent-assign-select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);
+  color:var(--text);padding:3px 6px;font-family:var(--font-m);font-size:.58rem;
+  outline:none;cursor:pointer;max-width:120px;}
+.agent-assign-select:focus{border-color:var(--accent);}
 /* ── STRIPE INPUT ────────────────────────── */
 .stripe-row{display:flex;gap:6px;margin-top:10px;}
 .stripe-row input{flex:1;padding:6px 10px;font-size:.72rem;}
@@ -355,6 +378,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
   <div class="tabs fade-up" style="animation-delay:.1s">
     <button class="tab-btn active" onclick="switchTab('clients',this)">👥 Clients</button>
     <button class="tab-btn" onclick="switchTab('leads',this)">🎯 Leads <span class="tab-count" id="leads-count">—</span></button>
+    <button class="tab-btn" onclick="switchTab('agents',this)">👤 Agents <span class="tab-count" id="agents-count">—</span></button>
   </div>
 
   <!-- ═══ TAB CLIENTS ═══ -->
@@ -417,7 +441,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Changer</th></tr>
+            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Agent</th><th>Changer</th></tr>
           </thead>
           <tbody id="leadsBody">
             <tr><td colspan="8"><div class="table-empty">Chargement des leads...</div></td></tr>
@@ -427,8 +451,110 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     </div>
   </div>
 
+
+  <!-- ═══ TAB AGENTS ═══ -->
+  <div id="tab-agents" class="tab-section">
+    <div class="section-head fade-up">
+      <div class="section-title">Agents commerciaux</div>
+      <button class="btn-add" onclick="openAgentModal()">+ Nouvel agent</button>
+    </div>
+
+    <!-- Cards agents -->
+    <div class="agents-grid" id="agentsGrid">
+      <div style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);padding:20px;">Chargement...</div>
+    </div>
+
+    <!-- Prospects soumis par les agents -->
+    <div class="section-head">
+      <div class="section-title">Prospects soumis par les agents</div>
+    </div>
+    <div class="table-wrap">
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Entreprise</th><th>Contact</th><th>Téléphone</th><th>Secteur</th><th>Agent</th><th>Soumis le</th><th>Statut</th><th>Action</th></tr></thead>
+          <tbody id="prospectsBody">
+            <tr><td colspan="8"><div class="table-empty">Aucun prospect soumis</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Clients signés par agents -->
+    <div class="section-head">
+      <div class="section-title">Clients signés — suivi commissions</div>
+      <button class="btn-add" onclick="openAgentClientModal()">+ Ajouter client signé</button>
+    </div>
+    <div class="table-wrap">
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Client</th><th>Plan</th><th>Agent</th><th>Signé le</th><th>Comm. M1</th><th>Récurrent/mois</th><th>Statut</th><th>Action</th></tr></thead>
+          <tbody id="agentClientsBody">
+            <tr><td colspan="8"><div class="table-empty">Aucun client signé via agent</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div><!-- end .page -->
 
+
+<!-- MODAL : Nouvel agent -->
+<div class="modal-overlay" id="agentModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">+ Nouvel agent</span><button onclick="closeAgentModal()" class="modal-close">×</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Nom complet *</label><input type="text" id="ag-name" class="field-input" placeholder="Sophie Martin"></div>
+      <div><label class="field-label">Email *</label><input type="email" id="ag-email" class="field-input" placeholder="sophie@email.com"></div>
+      <div><label class="field-label">Marché assigné</label>
+        <select id="ag-market" class="field-select">
+          <option value="France">🇫🇷 France</option>
+          <option value="Australie">🇦🇺 Australie</option>
+          <option value="UAE">🇦🇪 UAE</option>
+          <option value="Suisse">🇨🇭 Suisse</option>
+        </select>
+      </div>
+      <div><label class="field-label">Secteur</label>
+        <select id="ag-sector" class="field-select">
+          <option value="all">Tous secteurs</option>
+          <option value="pisciniste">🏊 Piscinistes</option>
+          <option value="paysagiste">🌿 Paysagistes</option>
+        </select>
+      </div>
+      <div><label class="field-label">Région (pour assignation leads)</label><input type="text" id="ag-region" class="field-input" placeholder="Auvergne-Rhône-Alpes"></div>
+      <div><label class="field-label">Taux commission M1 (%)</label><input type="number" id="ag-comm-m1" class="field-input" value="30" min="0" max="100"></div>
+      <div><label class="field-label">Taux commission récurrent (%)</label><input type="number" id="ag-comm-rec" class="field-input" value="10" min="0" max="100"></div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeAgentModal()" class="btn-ghost">Annuler</button>
+      <button onclick="createAgent()" id="agentBtn" class="btn-primary">Créer l'agent</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL : Client signé par agent -->
+<div class="modal-overlay" id="agentClientModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">+ Client signé via agent</span><button onclick="closeAgentClientModal()" class="modal-close">×</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Agent *</label>
+        <select id="ac-agent" class="field-select"></select>
+      </div>
+      <div><label class="field-label">Nom du client *</label><input type="text" id="ac-client" class="field-input" placeholder="Cabinet Dupont"></div>
+      <div><label class="field-label">Email client</label><input type="email" id="ac-email" class="field-input" placeholder="contact@..."></div>
+      <div><label class="field-label">Plan *</label>
+        <select id="ac-plan" class="field-select">
+          <option value="starter">STARTER — 169€/mois</option>
+          <option value="business" selected>BUSINESS — 299€/mois</option>
+          <option value="enterprise">ENTERPRISE — 549€/mois</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeAgentClientModal()" class="btn-ghost">Annuler</button>
+      <button onclick="createAgentClient()" id="agentClientBtn" class="btn-primary">Enregistrer</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
@@ -476,6 +602,8 @@ async function init() {
     alert('Accès refusé.'); return window.location.href = '/dashboard.html';
   }
   document.getElementById('adminEmail').textContent = user.email;
+  // Charger les agents pour les selects dans leads
+  loadAgents().catch(() => {});
   await Promise.all([loadClients(), loadGlobalStats()]);
   updateRefreshTime();
 }
@@ -790,7 +918,7 @@ function renderLeads() {
      <strong style="color:#fff">${counts.signe}</strong> signés`;
 
   if (!filtered.length) {
-    document.getElementById('leadsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun lead</div></td></tr>';
+    document.getElementById('leadsBody').innerHTML = '<tr><td colspan="11"><div class="table-empty">Aucun lead</div></td></tr>';
     return;
   }
 
@@ -838,6 +966,12 @@ function renderLeads() {
       <td>${stars}</td>
       <td><span class="badge ${sc}">${sl}</span></td>
       <td>
+        <select onchange="assignLeadToAgent('${l.id}', this.value)" class="agent-assign-select">
+          <option value="">— Aucun</option>
+          ${allAgents.map(ag => `<option value="${ag.id}" ${l.agent_id == ag.id ? 'selected' : ''}>${escapeHTML(ag.name)}</option>`).join('')}
+        </select>
+      </td>
+      <td>
         <select onchange="updateLeadStatut('${l.id}', this.value)" class="statut-select">
           <option value="nouveau" ${l.statut === 'nouveau' ? 'selected' : ''}>Nouveau</option>
           <option value="contacte" ${l.statut === 'contacte' ? 'selected' : ''}>Contacté</option>
@@ -881,6 +1015,274 @@ function updateRefreshTime() {
 async function handleLogout() {
   await _sb.auth.signOut(); window.location.href = '/login.html';
 }
+
+
+/* ═══ AGENTS ════════════════════════════════════════════════════════════════ */
+const COMM_M1_DEFAULT = 0.30;
+const COMM_REC_DEFAULT = 0.10;
+let allAgents = [], agentProspects = [], agentClients = [];
+
+async function loadAgents() {
+  const { data } = await _sb.from('agents').select('*').order('created_at', { ascending: false });
+  allAgents = data || [];
+  document.getElementById('agents-count').textContent = allAgents.length;
+  renderAgents();
+  populateAgentSelects();
+}
+
+async function loadAgentProspects() {
+  const { data } = await _sb.from('agent_prospects').select('*').order('created_at', { ascending: false });
+  agentProspects = data || [];
+  renderProspects();
+}
+
+async function loadAgentClients() {
+  const { data } = await _sb.from('agent_clients').select('*').order('created_at', { ascending: false });
+  agentClients = data || [];
+  renderAgentClients();
+}
+
+function renderAgents() {
+  if (!allAgents.length) {
+    document.getElementById('agentsGrid').innerHTML = '<div style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);padding:20px;">Aucun agent — créez le premier.</div>';
+    return;
+  }
+
+  document.getElementById('agentsGrid').innerHTML = allAgents.map(ag => {
+    const initials = ag.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+    const myLeads = allLeads.filter(l => l.agent_id == ag.id);
+    const myClients_ag = agentClients.filter(c => c.agent_id == ag.id);
+    const commM1Rate = ag.comm_m1 || COMM_M1_DEFAULT * 100;
+    const commRecRate = ag.comm_rec || COMM_REC_DEFAULT * 100;
+    const totalCommRecurrent = myClients_ag.filter(c => c.is_active !== false).reduce((s, c) => {
+      const price = PLANS_PRICE[c.plan?.toLowerCase()] || 299;
+      return s + price * (commRecRate / 100);
+    }, 0);
+
+    return `<div class="agent-card">
+      <div class="agent-card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="agent-avatar">${initials}</div>
+          <div>
+            <div class="agent-name">${escapeHTML(ag.name)}</div>
+            <div class="agent-market">${ag.market || '—'} · ${ag.sector || 'Tous'} · ${ag.region || '—'}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <span class="badge ${ag.is_active !== false ? 'badge-green' : 'badge-red'}">${ag.is_active !== false ? 'Actif' : 'Inactif'}</span>
+          <button class="btn-sm danger" onclick="toggleAgent('${ag.id}',${ag.is_active !== false ? 'false' : 'true'})">${ag.is_active !== false ? 'Désact.' : 'Activer'}</button>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="agent-stat">
+          <div class="agent-stat-val">${myLeads.length}</div>
+          <div class="agent-stat-lbl">Leads assignés</div>
+        </div>
+        <div class="agent-stat">
+          <div class="agent-stat-val">${myClients_ag.length}</div>
+          <div class="agent-stat-lbl">Clients signés</div>
+        </div>
+        <div class="agent-stat">
+          <div class="agent-stat-val">${totalCommRecurrent.toFixed(0)}€</div>
+          <div class="agent-stat-lbl">Récurrent/mois</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Commission :</span>
+        <span class="badge badge-green">${commM1Rate}% M1</span>
+        <span class="badge badge-amber">${commRecRate}% récurrent</span>
+      </div>
+      <div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">${escapeHTML(ag.email || '')}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderProspects() {
+  if (!agentProspects.length) {
+    document.getElementById('prospectsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun prospect soumis</div></td></tr>';
+    return;
+  }
+  const STATUT = {
+    pending: { label: '⏳ En attente', cls: 'badge-amber' },
+    demo_scheduled: { label: '📅 Démo planifiée', cls: 'badge-blue' },
+    signed: { label: '✅ Signé', cls: 'badge-green' },
+    lost: { label: '❌ Perdu', cls: 'badge-red' },
+  };
+  document.getElementById('prospectsBody').innerHTML = agentProspects.map(p => {
+    const s = STATUT[p.status] || { label: '⏳ En attente', cls: 'badge-amber' };
+    return `<tr>
+      <td><div class="client-name">${escapeHTML(p.company_name || '—')}</div></td>
+      <td style="font-family:var(--font-m);font-size:.7rem;">${escapeHTML(p.contact_name || '—')}</td>
+      <td>${p.phone ? `<a href="tel:${escapeHTML(p.phone)}" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">${escapeHTML(p.phone)}</a>` : '—'}</td>
+      <td style="font-size:.78rem;">${escapeHTML(p.sector || '—')}</td>
+      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);">${escapeHTML(p.agent_name || '—')}</td>
+      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${fmtDate(p.created_at)}</td>
+      <td><span class="badge ${s.cls}">${s.label}</span></td>
+      <td>
+        <select onchange="updateProspectStatus('${p.id}', this.value)" class="statut-select">
+          <option value="pending" ${p.status==='pending'?'selected':''}>En attente</option>
+          <option value="demo_scheduled" ${p.status==='demo_scheduled'?'selected':''}>Démo planifiée</option>
+          <option value="signed" ${p.status==='signed'?'selected':''}>Signé</option>
+          <option value="lost" ${p.status==='lost'?'selected':''}>Perdu</option>
+        </select>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderAgentClients() {
+  if (!agentClients.length) {
+    document.getElementById('agentClientsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun client signé via agent</div></td></tr>';
+    return;
+  }
+  document.getElementById('agentClientsBody').innerHTML = agentClients.map(c => {
+    const ag = allAgents.find(a => a.id == c.agent_id);
+    const plan = c.plan?.toLowerCase() || 'business';
+    const price = PLANS_PRICE[plan] || 299;
+    const commM1Rate = ag?.comm_m1 || 30;
+    const commRecRate = ag?.comm_rec || 10;
+    const commM1 = price * commM1Rate / 100;
+    const commRec = price * commRecRate / 100;
+    const isActive = c.is_active !== false;
+    const planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber' };
+    return `<tr>
+      <td>
+        <div class="client-name">${escapeHTML(c.client_name || '—')}</div>
+        <div class="client-sub">${escapeHTML(c.client_email || '')}</div>
+      </td>
+      <td><span class="badge ${planColors[plan] || 'badge-gray'}">${plan.toUpperCase()}</span></td>
+      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);">${escapeHTML(ag?.name || '—')}</td>
+      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${fmtDate(c.created_at)}</td>
+      <td style="font-family:var(--font-m);font-size:.75rem;color:var(--accent);">${commM1.toFixed(2)}€</td>
+      <td style="font-family:var(--font-m);font-size:.75rem;color:var(--amber);">${commRec.toFixed(2)}€/mois</td>
+      <td><span class="badge ${isActive ? 'badge-green' : 'badge-red'}">${isActive ? 'Actif' : 'Inactif'}</span></td>
+      <td>
+        <button class="btn-sm ${isActive ? 'danger' : 'success'}" onclick="toggleAgentClient('${c.id}',${isActive ? 'false' : 'true'})">
+          ${isActive ? 'Désact.' : 'Réactiver'}
+        </button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function populateAgentSelects() {
+  // Select dans modal client signé
+  const sel = document.getElementById('ac-agent');
+  if (sel) {
+    sel.innerHTML = allAgents.map(ag => `<option value="${ag.id}">${escapeHTML(ag.name)} — ${ag.market || '—'}</option>`).join('');
+  }
+  // Select assignation dans tab leads
+  renderLeadAgentSelects();
+}
+
+function renderLeadAgentSelects() {
+  // Ajouter colonne Agent dans le thead leads si pas déjà là
+  const thead = document.querySelector('#tab-leads thead tr');
+  if (thead && !document.getElementById('th-agent')) {
+    const th = document.createElement('th');
+    th.id = 'th-agent';
+    th.textContent = 'Agent';
+    thead.insertBefore(th, thead.lastElementChild);
+  }
+}
+
+/* ── CRUD AGENTS ── */
+function openAgentModal() { document.getElementById('agentModal').classList.add('show'); }
+function closeAgentModal() { document.getElementById('agentModal').classList.remove('show'); }
+
+async function createAgent() {
+  const name = document.getElementById('ag-name').value.trim();
+  const email = document.getElementById('ag-email').value.trim();
+  const market = document.getElementById('ag-market').value;
+  const sector = document.getElementById('ag-sector').value;
+  const region = document.getElementById('ag-region').value.trim();
+  const commM1 = parseInt(document.getElementById('ag-comm-m1').value) || 30;
+  const commRec = parseInt(document.getElementById('ag-comm-rec').value) || 10;
+  if (!name || !email) { showToast('Nom et email obligatoires', '⚠️'); return; }
+  const btn = document.getElementById('agentBtn'); btn.disabled = true; btn.textContent = 'Création...';
+  const { error } = await _sb.from('agents').insert([{ name, email, market, sector, region, comm_m1: commM1, comm_rec: commRec, is_active: true }]);
+  if (!error) { showToast('Agent créé ✓', '✅'); closeAgentModal(); await loadAgents(); }
+  else showToast('Erreur: ' + error.message, '❌');
+  btn.disabled = false; btn.textContent = 'Créer l'agent';
+}
+
+async function toggleAgent(agentId, activate) {
+  const { error } = await _sb.from('agents').update({ is_active: activate === 'true' || activate === true }).eq('id', agentId);
+  if (!error) { showToast(activate ? 'Agent activé' : 'Agent désactivé', '✅'); await loadAgents(); }
+  else showToast('Erreur', '❌');
+}
+
+/* ── CLIENT SIGNÉ PAR AGENT ── */
+function openAgentClientModal() {
+  populateAgentSelects();
+  document.getElementById('agentClientModal').classList.add('show');
+}
+function closeAgentClientModal() { document.getElementById('agentClientModal').classList.remove('show'); }
+
+async function createAgentClient() {
+  const agentId = document.getElementById('ac-agent').value;
+  const clientName = document.getElementById('ac-client').value.trim();
+  const clientEmail = document.getElementById('ac-email').value.trim();
+  const plan = document.getElementById('ac-plan').value;
+  if (!agentId || !clientName) { showToast('Agent et nom client obligatoires', '⚠️'); return; }
+  const btn = document.getElementById('agentClientBtn'); btn.disabled = true; btn.textContent = 'Enregistrement...';
+  const ag = allAgents.find(a => a.id == agentId);
+  const { error } = await _sb.from('agent_clients').insert([{
+    agent_id: agentId, agent_name: ag?.name || '',
+    client_name: clientName, client_email: clientEmail,
+    plan, is_active: true, months_active: 1,
+  }]);
+  if (!error) {
+    showToast('Client signé enregistré ✓', '✅');
+    closeAgentClientModal();
+    await loadAgentClients();
+    await loadAgents();
+  } else showToast('Erreur: ' + error.message, '❌');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+async function toggleAgentClient(clientId, activate) {
+  const { error } = await _sb.from('agent_clients').update({ is_active: activate === 'true' || activate === true }).eq('id', clientId);
+  if (!error) { showToast(activate ? 'Client réactivé' : 'Client désactivé', '✅'); await loadAgentClients(); await loadAgents(); }
+  else showToast('Erreur', '❌');
+}
+
+/* ── PROSPECT STATUS ── */
+async function updateProspectStatus(prospectId, status) {
+  const { error } = await _sb.from('agent_prospects').update({ status }).eq('id', prospectId);
+  if (!error) {
+    const p = agentProspects.find(x => x.id == prospectId);
+    if (p) p.status = status;
+    renderProspects();
+    showToast('Statut mis à jour', '✅');
+  } else showToast('Erreur', '❌');
+}
+
+/* ── ASSIGNATION LEAD À UN AGENT ── */
+async function assignLeadToAgent(leadId, agentId) {
+  const { error } = await _sb.from('leads').update({ agent_id: agentId || null }).eq('id', leadId);
+  if (!error) {
+    const lead = allLeads.find(l => l.id == leadId);
+    if (lead) lead.agent_id = agentId;
+    showToast('Lead assigné', '✅');
+  } else showToast('Erreur assignation', '❌');
+}
+
+/* ── OVERRIDE switchTab pour charger agents ── */
+const _originalSwitchTab = switchTab;
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+  if (tab === 'leads' && !allLeads.length) loadLeads();
+  if (tab === 'agents') {
+    loadAgents();
+    loadAgentProspects();
+    loadAgentClients();
+  }
+}
+
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); }
