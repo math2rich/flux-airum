@@ -559,46 +559,49 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 <script>
-/* ═══ CONFIG ═══════════════════════════════════════════════════════════════ */
+/* CONFIG */
 const SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
 const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
-const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
+const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com', 'matdedu@gmail.COM'];
 const PLANS_PRICE = { starter: 169, business: 299, enterprise: 549, retention: 490, authority: 1190 };
 
 let allClients = [], clientStats = {}, activeFilter = 'all', pendingAction = null;
 let allLeads = [], activeLeadFilter = 'all';
+let allAgents = [], agentProspects = [], agentClients = [];
 
-/* ═══ UTILS ════════════════════════════════════════════════════════════════ */
-function showToast(msg, icon = '✓', color = '') {
-  const el = document.getElementById('toast');
-  el.innerHTML = `<span>${icon}</span><span style="${color?'color:'+color:''}">${msg}</span>`;
+/* UTILS */
+function showToast(msg, icon) {
+  icon = icon || 'OK';
+  var el = document.getElementById('toast');
+  el.innerHTML = '<span>' + icon + '</span><span>' + msg + '</span>';
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3000);
+  setTimeout(function(){ el.classList.remove('show'); }, 3000);
 }
 function fmtDate(d) {
   if (!d) return '—';
   return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' });
 }
 function escapeHTML(s) {
-  const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML;
+  var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML;
 }
 function copyText(text, label) {
   if (!text) return;
-  navigator.clipboard.writeText(text).then(() => showToast(`${label} copié`, '📋'));
+  navigator.clipboard.writeText(text).then(function(){ showToast(label + ' copié', '📋'); });
 }
 function genPassword() {
-  const chars = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$';
-  let pwd = '';
-  for (let i = 0; i < 12; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+  var chars = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$';
+  var pwd = '';
+  for (var i = 0; i < 12; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
   document.getElementById('newPassword').value = pwd;
 }
 
-/* ═══ INIT ═════════════════════════════════════════════════════════════════ */
+/* INIT */
 async function init() {
-  const { data: { user } } = await _sb.auth.getUser();
+  var r = await _sb.auth.getUser();
+  var user = r.data.user;
   if (!user) return window.location.href = '/login.html';
-  if (!ADMIN_EMAILS.includes(user.email)) {
+  if (!ADMIN_EMAILS.includes(user.email.toLowerCase())) {
     alert('Accès refusé.'); return window.location.href = '/dashboard.html';
   }
   document.getElementById('adminEmail').textContent = user.email;
@@ -606,233 +609,191 @@ async function init() {
   updateRefreshTime();
 }
 
-/* ═══ CLIENTS ══════════════════════════════════════════════════════════════ */
+/* CLIENTS */
 async function loadClients() {
-  const { data } = await _sb.from('clients').select('*').order('connected_at', { ascending: false });
-  allClients = data || [];
+  var r = await _sb.from('clients').select('*').order('connected_at', { ascending: false });
+  allClients = r.data || [];
   await loadClientStats();
   renderClients();
 }
 
 async function loadClientStats() {
-  const cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
-  for (const client of allClients) {
-    const { data: msgs } = await _sb.from('messages')
-      .select('direction,customer_phone,created_at')
-      .eq('client_id', client.id).gte('created_at', cutoff);
-    const messages = msgs || [];
-    const sent = messages.filter(m => m.direction === 'outbound').length;
-    const recv = messages.filter(m => m.direction === 'inbound').length;
-    const contacted = new Set(messages.filter(m => m.direction === 'outbound').map(m => m.customer_phone));
-    const replied = new Set(messages.filter(m => m.direction === 'inbound').map(m => m.customer_phone));
-    const rate = contacted.size > 0 ? Math.round((replied.size / contacted.size) * 100) : 0;
-    const w7 = new Date(Date.now() - 7 * 86400000).toISOString();
-    const conv7 = new Set(messages.filter(m => m.created_at >= w7).map(m => m.customer_phone)).size;
-    clientStats[client.id] = { sent, recv, rate, total: sent + recv, conv7 };
+  var cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
+  for (var i = 0; i < allClients.length; i++) {
+    var client = allClients[i];
+    var r = await _sb.from('messages').select('direction,customer_phone,created_at').eq('client_id', client.id).gte('created_at', cutoff);
+    var messages = r.data || [];
+    var sent = messages.filter(function(m){ return m.direction === 'outbound'; }).length;
+    var recv = messages.filter(function(m){ return m.direction === 'inbound'; }).length;
+    var contacted = new Set(messages.filter(function(m){ return m.direction === 'outbound'; }).map(function(m){ return m.customer_phone; }));
+    var replied = new Set(messages.filter(function(m){ return m.direction === 'inbound'; }).map(function(m){ return m.customer_phone; }));
+    var rate = contacted.size > 0 ? Math.round((replied.size / contacted.size) * 100) : 0;
+    var w7 = new Date(Date.now() - 7 * 86400000).toISOString();
+    var conv7 = new Set(messages.filter(function(m){ return m.created_at >= w7; }).map(function(m){ return m.customer_phone; })).size;
+    clientStats[client.id] = { sent: sent, recv: recv, rate: rate, total: sent + recv, conv7: conv7 };
   }
 }
 
 async function loadGlobalStats() {
-  const { data: clients } = await _sb.from('clients').select('id,is_active,plan,waba_id,phone_number_id,stripe_customer_id');
-  const total = clients?.length || 0;
-  const active = clients?.filter(c => c.is_active !== false).length || 0;
-  const waConnected = clients?.filter(c => c.waba_id && c.phone_number_id).length || 0;
-  const mrr = (clients || []).reduce((s, c) => s + (PLANS_PRICE[c.plan?.toLowerCase()] || 0), 0);
-  const cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
-  const { data: msgs } = await _sb.from('messages').select('direction,customer_phone').gte('created_at', cutoff);
-  const messages = msgs || [];
-  const sent = messages.filter(m => m.direction === 'outbound').length;
-  const recv = messages.filter(m => m.direction === 'inbound').length;
-  const contacted = new Set(messages.filter(m => m.direction === 'outbound').map(m => m.customer_phone));
-  const replied = new Set(messages.filter(m => m.direction === 'inbound').map(m => m.customer_phone));
-  const rate = contacted.size > 0 ? Math.round((replied.size / contacted.size) * 100) : 0;
-
+  var r = await _sb.from('clients').select('id,is_active,plan,waba_id,phone_number_id,stripe_customer_id');
+  var clients = r.data || [];
+  var total = clients.length;
+  var active = clients.filter(function(c){ return c.is_active !== false; }).length;
+  var waConnected = clients.filter(function(c){ return c.waba_id && c.phone_number_id; }).length;
+  var mrr = clients.reduce(function(s, c){ return s + (PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 0); }, 0);
+  var cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
+  var r2 = await _sb.from('messages').select('direction,customer_phone').gte('created_at', cutoff);
+  var messages = r2.data || [];
+  var sent = messages.filter(function(m){ return m.direction === 'outbound'; }).length;
+  var recv = messages.filter(function(m){ return m.direction === 'inbound'; }).length;
+  var contacted = new Set(messages.filter(function(m){ return m.direction === 'outbound'; }).map(function(m){ return m.customer_phone; }));
+  var replied = new Set(messages.filter(function(m){ return m.direction === 'inbound'; }).map(function(m){ return m.customer_phone; }));
+  var rate = contacted.size > 0 ? Math.round((replied.size / contacted.size) * 100) : 0;
   document.getElementById('g-clients').textContent = active;
-  document.getElementById('g-clients-sub').textContent = `sur ${total} comptes`;
+  document.getElementById('g-clients-sub').textContent = 'sur ' + total + ' comptes';
   document.getElementById('g-waba').textContent = waConnected;
-  document.getElementById('g-mrr').textContent = mrr > 0 ? `${mrr}€` : '—';
-  document.getElementById('g-mrr-sub').textContent = mrr > 0 ? `${(mrr * 12).toLocaleString('fr-FR')}€/an` : 'aucun plan';
+  document.getElementById('g-mrr').textContent = mrr > 0 ? mrr + '€' : '—';
+  document.getElementById('g-mrr-sub').textContent = mrr > 0 ? (mrr * 12).toLocaleString('fr-FR') + '€/an' : 'aucun plan';
   document.getElementById('g-messages').textContent = (sent + recv).toLocaleString('fr-FR');
-  document.getElementById('g-messages-sub').textContent = `${sent} env · ${recv} reçus`;
+  document.getElementById('g-messages-sub').textContent = sent + ' env · ' + recv + ' reçus';
   document.getElementById('g-response').textContent = rate + '%';
 }
 
 function renderClients() {
-  const term = document.getElementById('clientSearch').value.toLowerCase();
-  const filtered = allClients.filter(c => {
-    const matchSearch = !term || [c.business_name, c.email, c.phone_number].some(v => v?.toLowerCase().includes(term));
-    const waOk = c.waba_id && c.phone_number_id;
-    const matchFilter =
-      activeFilter === 'all' ? true :
+  var term = document.getElementById('clientSearch').value.toLowerCase();
+  var filtered = allClients.filter(function(c) {
+    var matchSearch = !term || [c.business_name, c.email, c.phone_number].some(function(v){ return v && v.toLowerCase().includes(term); });
+    var waOk = c.waba_id && c.phone_number_id;
+    var matchFilter = activeFilter === 'all' ? true :
       activeFilter === 'connected' ? waOk :
       activeFilter === 'pending' ? !waOk :
       activeFilter === 'stripe' ? !!c.stripe_customer_id :
       activeFilter === 'nostripe' ? !c.stripe_customer_id : true;
     return matchSearch && matchFilter;
   });
-
-  document.getElementById('clients-count').textContent = `${filtered.length} client${filtered.length > 1 ? 's' : ''}`;
-
+  document.getElementById('clients-count').textContent = filtered.length + ' client' + (filtered.length > 1 ? 's' : '');
   if (!filtered.length) {
     document.getElementById('clientsBody').innerHTML = '<tr><td colspan="9"><div class="table-empty">Aucun client</div></td></tr>';
     return;
   }
-
-  const maxMsgs = Math.max(...filtered.map(c => clientStats[c.id]?.total || 0), 1);
-
-  document.getElementById('clientsBody').innerHTML = filtered.map(c => {
-    const stats = clientStats[c.id] || {};
-    const isActive = c.is_active !== false;
-    const waOk = c.waba_id && c.phone_number_id;
-    const plan = c.plan?.toLowerCase() || '';
-    const pct = Math.round(((stats.total || 0) / maxMsgs) * 100);
-
-    const waBadge = waOk
-      ? `<span class="badge badge-green"><span class="badge-dot"></span>${escapeHTML(c.phone_number || 'Connecté')}</span>`
-      : `<span class="badge badge-gray">Non connecté</span>`;
-
-    const planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber', retention: 'badge-green', authority: 'badge-amber' };
-    const planBadge = plan
-      ? `<span class="badge ${planColors[plan] || 'badge-gray'}">${plan.toUpperCase()}</span>`
-      : `<span class="badge badge-gray">—</span>`;
-
-    const stripeBadge = c.stripe_customer_id
-      ? `<span class="badge badge-blue"><span class="badge-dot"></span>Stripe</span>`
-      : `<span class="badge badge-gray" onclick="openDrawer('${c.id}')" style="cursor:pointer;">+ Ajouter</span>`;
-
-    const statusBadge = isActive
-      ? `<span class="badge badge-green"><span class="badge-dot"></span>Actif</span>`
-      : `<span class="badge badge-red"><span class="badge-dot"></span>Inactif</span>`;
-
-    return `<tr>
-      <td>
-        <div class="client-name">${escapeHTML(c.business_name || '—')}</div>
-        <div class="client-sub">${escapeHTML(c.email || '')}</div>
-      </td>
-      <td>${waBadge}</td>
-      <td>${planBadge}</td>
-      <td>${stripeBadge}</td>
-      <td>${statusBadge}</td>
-      <td>
-        <span style="font-family:var(--font-m);font-size:.78rem;color:var(--text);">${stats.total || 0}</span>
-        <div class="client-sub">${stats.sent || 0} env · ${stats.recv || 0} reçus</div>
-      </td>
-      <td>
-        <div class="activity-bar"><div class="activity-fill" style="width:${pct}%"></div></div>
-        <div class="client-sub">${stats.conv7 || 0} conv/7j</div>
-      </td>
-      <td style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);">${fmtDate(c.connected_at || c.created_at)}</td>
-      <td>
-        <div class="action-btns">
-          <button class="btn-sm" onclick="openDrawer('${c.id}')">Voir →</button>
-          ${isActive
-            ? `<button class="btn-sm danger" onclick="confirmToggle('${c.id}',false)">Désactiver</button>`
-            : `<button class="btn-sm success" onclick="confirmToggle('${c.id}',true)">Activer</button>`}
-        </div>
-      </td>
-    </tr>`;
+  var maxMsgs = Math.max.apply(null, filtered.map(function(c){ return clientStats[c.id] ? clientStats[c.id].total : 0; }).concat([1]));
+  document.getElementById('clientsBody').innerHTML = filtered.map(function(c) {
+    var stats = clientStats[c.id] || {};
+    var isActive = c.is_active !== false;
+    var waOk = c.waba_id && c.phone_number_id;
+    var plan = c.plan ? c.plan.toLowerCase() : '';
+    var pct = Math.round(((stats.total || 0) / maxMsgs) * 100);
+    var waBadge = waOk
+      ? '<span class="badge badge-green"><span class="badge-dot"></span>' + escapeHTML(c.phone_number || 'Connecté') + '</span>'
+      : '<span class="badge badge-gray">Non connecté</span>';
+    var planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber', retention: 'badge-green', authority: 'badge-amber' };
+    var planBadge = plan ? '<span class="badge ' + (planColors[plan] || 'badge-gray') + '">' + plan.toUpperCase() + '</span>' : '<span class="badge badge-gray">—</span>';
+    var stripeBadge = c.stripe_customer_id
+      ? '<span class="badge badge-blue"><span class="badge-dot"></span>Stripe</span>'
+      : '<span class="badge badge-gray" onclick="openDrawer(' + "'" + c.id + "'" + ')" style="cursor:pointer;">+ Ajouter</span>';
+    var statusBadge = isActive
+      ? '<span class="badge badge-green"><span class="badge-dot"></span>Actif</span>'
+      : '<span class="badge badge-red"><span class="badge-dot"></span>Inactif</span>';
+    return '<tr><td><div class="client-name">' + escapeHTML(c.business_name || '—') + '</div><div class="client-sub">' + escapeHTML(c.email || '') + '</div></td>'
+      + '<td>' + waBadge + '</td><td>' + planBadge + '</td><td>' + stripeBadge + '</td><td>' + statusBadge + '</td>'
+      + '<td><span style="font-family:var(--font-m);font-size:.78rem;">' + (stats.total || 0) + '</span><div class="client-sub">' + (stats.sent || 0) + ' env · ' + (stats.recv || 0) + ' reçus</div></td>'
+      + '<td><div class="activity-bar"><div class="activity-fill" style="width:' + pct + '%"></div></div><div class="client-sub">' + (stats.conv7 || 0) + ' conv/7j</div></td>'
+      + '<td style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);">' + fmtDate(c.connected_at || c.created_at) + '</td>'
+      + '<td><div class="action-btns"><button class="btn-sm" onclick="openDrawer(' + "'" + c.id + "'" + ')">Voir →</button>'
+      + (isActive
+        ? '<button class="btn-sm danger" onclick="confirmToggle(' + "'" + c.id + "'" + ',false)">Désactiver</button>'
+        : '<button class="btn-sm success" onclick="confirmToggle(' + "'" + c.id + "'" + ',true)">Activer</button>')
+      + '</div></td></tr>';
   }).join('');
 }
 
 function filterClients() { renderClients(); }
 function setFilter(f, btn) {
   activeFilter = f;
-  document.querySelectorAll('.pill[data-f]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.pill[data-f]').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
   renderClients();
 }
 
-/* ═══ DRAWER CLIENT ════════════════════════════════════════════════════════ */
+/* DRAWER */
 function openDrawer(clientId) {
-  const c = allClients.find(x => x.id === clientId); if (!c) return;
-  const stats = clientStats[clientId] || {};
-  const waOk = c.waba_id && c.phone_number_id;
-  const plan = c.plan?.toLowerCase() || '';
-
+  var c = allClients.find(function(x){ return x.id === clientId; });
+  if (!c) return;
+  var stats = clientStats[clientId] || {};
+  var waOk = c.waba_id && c.phone_number_id;
+  var plan = c.plan ? c.plan.toLowerCase() : '';
   document.getElementById('drawerTitle').textContent = c.business_name || c.email || 'Client';
-
-  document.getElementById('drawerBody').innerHTML = `
-    <div class="detail-block">
-      <div class="detail-block-title">Informations</div>
-      <div class="detail-row"><span class="detail-key">Entreprise</span><span class="detail-val">${escapeHTML(c.business_name || '—')}</span></div>
-      <div class="detail-row"><span class="detail-key">Email</span><span class="detail-val copy" onclick="copyText('${c.email || ''}','Email')">${escapeHTML(c.email || '—')}</span></div>
-      <div class="detail-row"><span class="detail-key">Statut</span><span class="detail-val ${c.is_active !== false ? 'green' : 'red'}">${c.is_active !== false ? 'Actif' : 'Inactif'}</span></div>
-      <div class="detail-row"><span class="detail-key">Plan</span><span class="detail-val ${plan === 'business' || plan === 'retention' ? 'green' : plan === 'enterprise' || plan === 'authority' ? 'amber' : ''}">${plan.toUpperCase() || '—'}</span></div>
-      <div class="detail-row"><span class="detail-key">Créé le</span><span class="detail-val">${fmtDate(c.created_at)}</span></div>
-      <div class="detail-row"><span class="detail-key">Connecté le</span><span class="detail-val">${fmtDate(c.connected_at)}</span></div>
-    </div>
-    <div class="detail-block">
-      <div class="detail-block-title">WhatsApp Business</div>
-      <div class="detail-row"><span class="detail-key">Statut</span><span class="detail-val ${waOk ? 'green' : 'red'}">${waOk ? '✓ Connecté' : '✗ Non connecté'}</span></div>
-      <div class="detail-row"><span class="detail-key">Numéro</span><span class="detail-val green copy" onclick="copyText('${c.phone_number || ''}','Numéro')">${escapeHTML(c.phone_number || '—')}</span></div>
-      <div class="detail-row"><span class="detail-key">WABA ID</span><span class="detail-val copy" onclick="copyText('${c.waba_id || ''}','WABA ID')">${escapeHTML(c.waba_id || '—')}</span></div>
-      <div class="detail-row"><span class="detail-key">Phone Number ID</span><span class="detail-val copy" onclick="copyText('${c.phone_number_id || ''}','Phone ID')">${escapeHTML(c.phone_number_id || '—')}</span></div>
-      <div class="detail-row"><span class="detail-key">Access Token</span><span class="detail-val copy" onclick="copyText(allClients.find(x=>x.id==='${c.id}')?.access_token||'','Token')">${c.access_token ? c.access_token.slice(0, 18) + '…' : '—'}</span></div>
-    </div>
-    <div class="detail-block">
-      <div class="detail-block-title">Stripe & Abonnement</div>
-      <div class="detail-row"><span class="detail-key">Customer ID</span><span class="detail-val copy" onclick="copyText('${c.stripe_customer_id || ''}','Stripe ID')">${escapeHTML(c.stripe_customer_id || '—')}</span></div>
-      <div class="detail-row"><span class="detail-key">Statut abo.</span><span class="detail-val ${c.subscription_status === 'active' ? 'green' : c.subscription_status ? 'amber' : ''}">${c.subscription_status || '—'}</span></div>
-      <div class="detail-row"><span class="detail-key">Montant</span><span class="detail-val">${c.plan_amount ? (c.plan_amount / 100).toLocaleString('fr-FR') + '€' : '—'}</span></div>
-      <div class="detail-row"><span class="detail-key">Prochaine facture</span><span class="detail-val">${fmtDate(c.next_invoice_date)}</span></div>
-      <div class="stripe-row">
-        <input type="text" id="stripeInput_${c.id}" class="field-input" placeholder="cus_xxxx..." value="${escapeHTML(c.stripe_customer_id || '')}">
-        <button onclick="saveStripeId('${c.id}')" class="btn-sm success" style="white-space:nowrap;padding:6px 12px;">Enregistrer</button>
-      </div>
-      ${c.stripe_customer_id ? `<a href="https://dashboard.stripe.com/customers/${c.stripe_customer_id}" target="_blank" class="btn-ghost" style="margin-top:4px;text-decoration:none;text-align:center;display:block;font-size:.6rem;">Voir dans Stripe →</a>` : ''}
-    </div>
-    <div class="detail-block">
-      <div class="detail-block-title">Activité — 30 jours</div>
-      <div class="detail-row"><span class="detail-key">Messages envoyés</span><span class="detail-val green">${stats.sent || 0}</span></div>
-      <div class="detail-row"><span class="detail-key">Messages reçus</span><span class="detail-val">${stats.recv || 0}</span></div>
-      <div class="detail-row"><span class="detail-key">Taux de réponse</span><span class="detail-val ${(stats.rate || 0) > 20 ? 'green' : ''}">${stats.rate || 0}%</span></div>
-    </div>`;
-
-  document.getElementById('drawerFooter').innerHTML = `
-    <button class="btn-primary" onclick="viewClientMessages('${c.id}')">Voir ses conversations →</button>
-    ${c.is_active !== false
-      ? `<button class="btn-ghost" style="color:var(--red);border-color:rgba(255,77,77,.2);" onclick="closeDrawer();confirmToggle('${c.id}',false)">Désactiver ce compte</button>`
-      : `<button class="btn-ghost" style="color:var(--accent);border-color:rgba(37,211,102,.2);" onclick="closeDrawer();confirmToggle('${c.id}',true)">Activer ce compte</button>`}`;
-
+  var planColor = (plan === 'business' || plan === 'retention') ? 'green' : (plan === 'enterprise' || plan === 'authority') ? 'amber' : '';
+  document.getElementById('drawerBody').innerHTML =
+    '<div class="detail-block"><div class="detail-block-title">Informations</div>'
+    + '<div class="detail-row"><span class="detail-key">Entreprise</span><span class="detail-val">' + escapeHTML(c.business_name || '—') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Email</span><span class="detail-val copy" onclick="copyText(' + "'" + (c.email || '') + "'" + ',' + "'" + 'Email' + "'" + ')">' + escapeHTML(c.email || '—') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Statut</span><span class="detail-val ' + (c.is_active !== false ? 'green' : 'red') + '">' + (c.is_active !== false ? 'Actif' : 'Inactif') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Plan</span><span class="detail-val ' + planColor + '">' + plan.toUpperCase() + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Créé le</span><span class="detail-val">' + fmtDate(c.created_at) + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Connecté le</span><span class="detail-val">' + fmtDate(c.connected_at) + '</span></div></div>'
+    + '<div class="detail-block"><div class="detail-block-title">WhatsApp Business</div>'
+    + '<div class="detail-row"><span class="detail-key">Statut</span><span class="detail-val ' + (waOk ? 'green' : 'red') + '">' + (waOk ? '✓ Connecté' : '✗ Non connecté') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Numéro</span><span class="detail-val green">' + escapeHTML(c.phone_number || '—') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">WABA ID</span><span class="detail-val copy" onclick="copyText(' + "'" + (c.waba_id || '') + "'" + ',' + "'" + 'WABA ID' + "'" + ')">' + escapeHTML(c.waba_id || '—') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Phone ID</span><span class="detail-val copy" onclick="copyText(' + "'" + (c.phone_number_id || '') + "'" + ',' + "'" + 'Phone ID' + "'" + ')">' + escapeHTML(c.phone_number_id || '—') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Token</span><span class="detail-val copy" onclick="copyTextToken(' + "'" + clientId + "'" + ')">' + (c.access_token ? c.access_token.slice(0,16) + '…' : '—') + '</span></div></div>'
+    + '<div class="detail-block"><div class="detail-block-title">Stripe & Abonnement</div>'
+    + '<div class="detail-row"><span class="detail-key">Customer ID</span><span class="detail-val">' + escapeHTML(c.stripe_customer_id || '—') + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Statut abo.</span><span class="detail-val ' + (c.subscription_status === 'active' ? 'green' : '') + '">' + (c.subscription_status || '—') + '</span></div>'
+    + '<div class="stripe-row"><input type="text" id="stripeInput_' + c.id + '" class="field-input" placeholder="cus_xxxx..." value="' + escapeHTML(c.stripe_customer_id || '') + '"><button onclick="saveStripeId(' + "'" + c.id + "'" + ')" class="btn-sm success" style="white-space:nowrap;padding:6px 12px;">Enregistrer</button></div>'
+    + (c.stripe_customer_id ? '<a href="https://dashboard.stripe.com/customers/' + c.stripe_customer_id + '" target="_blank" class="btn-ghost" style="margin-top:4px;text-decoration:none;text-align:center;display:block;font-size:.6rem;">Voir dans Stripe →</a>' : '')
+    + '</div>'
+    + '<div class="detail-block"><div class="detail-block-title">Activité 30 jours</div>'
+    + '<div class="detail-row"><span class="detail-key">Envoyés</span><span class="detail-val green">' + (stats.sent || 0) + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Reçus</span><span class="detail-val">' + (stats.recv || 0) + '</span></div>'
+    + '<div class="detail-row"><span class="detail-key">Taux réponse</span><span class="detail-val ' + ((stats.rate || 0) > 20 ? 'green' : '') + '">' + (stats.rate || 0) + '%</span></div></div>';
+  document.getElementById('drawerFooter').innerHTML =
+    '<button class="btn-primary" onclick="viewClientMessages(' + "'" + c.id + "'" + ')">Voir ses conversations →</button>'
+    + (c.is_active !== false
+      ? '<button class="btn-ghost" style="color:var(--red);border-color:rgba(255,77,77,.2);" onclick="closeDrawer();confirmToggle(' + "'" + c.id + "'" + ',false)">Désactiver ce compte</button>'
+      : '<button class="btn-ghost" style="color:var(--accent);border-color:rgba(37,211,102,.2);" onclick="closeDrawer();confirmToggle(' + "'" + c.id + "'" + ',true)">Activer ce compte</button>');
   document.getElementById('drawer').classList.add('open');
   document.getElementById('drawerOverlay').style.display = 'block';
 }
-
+function copyTextToken(clientId) {
+  var c = allClients.find(function(x){ return x.id === clientId; });
+  if (c && c.access_token) copyText(c.access_token, 'Token');
+}
 function closeDrawer() {
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('drawerOverlay').style.display = 'none';
 }
-
 function viewClientMessages(clientId) {
-  const client = allClients.find(c => c.id === clientId); if (!client) return;
+  var client = allClients.find(function(c){ return c.id === clientId; });
+  if (!client) return;
   localStorage.setItem('fx-admin-client', JSON.stringify(client));
   window.location.href = '/dashboard.html';
 }
-
 async function saveStripeId(clientId) {
-  const input = document.getElementById('stripeInput_' + clientId);
+  var input = document.getElementById('stripeInput_' + clientId);
   if (!input) return;
-  const val = input.value.trim();
+  var val = input.value.trim();
   if (!val) { showToast('Entrez un Stripe Customer ID', '⚠️'); return; }
-  if (!val.startsWith('cus_')) { showToast('Format invalide — doit commencer par cus_', '⚠️'); return; }
-  const { error } = await _sb.from('clients').update({ stripe_customer_id: val }).eq('id', clientId);
-  if (!error) { showToast('Stripe ID enregistré', '✅'); await loadClients(); closeDrawer(); }
-  else showToast('Erreur enregistrement', '❌');
+  if (!val.startsWith('cus_')) { showToast('Format invalide', '⚠️'); return; }
+  var r = await _sb.from('clients').update({ stripe_customer_id: val }).eq('id', clientId);
+  if (!r.error) { showToast('Stripe ID enregistré', '✅'); await loadClients(); closeDrawer(); }
+  else showToast('Erreur', '❌');
 }
 
-/* ═══ TOGGLE / CONFIRM ═════════════════════════════════════════════════════ */
+/* CONFIRM / TOGGLE */
 function confirmToggle(clientId, activate) {
-  const c = allClients.find(x => x.id === clientId);
-  const name = c?.business_name || c?.email || 'ce client';
-  pendingAction = async () => {
-    const { error } = await _sb.from('clients').update({ is_active: activate }).eq('id', clientId);
-    if (!error) { showToast(activate ? `${name} activé` : `${name} désactivé`, activate ? '✅' : '🔒'); await loadClients(); }
+  var c = allClients.find(function(x){ return x.id === clientId; });
+  var name = (c && (c.business_name || c.email)) || 'ce client';
+  pendingAction = async function() {
+    var r = await _sb.from('clients').update({ is_active: activate }).eq('id', clientId);
+    if (!r.error) { showToast(activate ? name + ' activé' : name + ' désactivé', activate ? '✅' : '🔒'); await loadClients(); }
     else showToast('Erreur', '❌');
     closeConfirmModal();
   };
   document.getElementById('confirmTitle').textContent = activate ? 'Activer le compte' : 'Désactiver le compte';
-  document.getElementById('confirmText').textContent = `${activate ? 'Activer' : 'Désactiver'} le compte de ${name} ?`;
-  const btn = document.getElementById('confirmBtn');
+  document.getElementById('confirmText').textContent = (activate ? 'Activer' : 'Désactiver') + ' le compte de ' + name + ' ?';
+  var btn = document.getElementById('confirmBtn');
   btn.style.background = activate ? 'var(--accent)' : 'var(--red)';
   btn.style.borderColor = activate ? 'var(--accent)' : 'var(--red)';
   btn.style.color = activate ? '#000' : '#fff';
@@ -841,207 +802,165 @@ function confirmToggle(clientId, activate) {
 function confirmAction() { if (pendingAction) pendingAction(); }
 function closeConfirmModal() { document.getElementById('confirmModal').classList.remove('show'); pendingAction = null; }
 
-/* ═══ CREATE CLIENT ════════════════════════════════════════════════════════ */
+/* CREATE CLIENT */
 function openCreateModal() {
-  ['newName', 'newEmail', 'newPassword', 'newPhoneId', 'newWabaId', 'newToken'].forEach(id => document.getElementById(id).value = '');
+  ['newName','newEmail','newPassword','newPhoneId','newWabaId','newToken'].forEach(function(id){ document.getElementById(id).value = ''; });
   document.getElementById('newPlan').value = '';
   genPassword();
   document.getElementById('createModal').classList.add('show');
 }
 function closeCreateModal() { document.getElementById('createModal').classList.remove('show'); }
-
 async function createClient() {
-  const name = document.getElementById('newName').value.trim();
-  const email = document.getElementById('newEmail').value.trim();
-  const password = document.getElementById('newPassword').value.trim();
-  const plan = document.getElementById('newPlan').value;
-  const phoneId = document.getElementById('newPhoneId').value.trim();
-  const wabaId = document.getElementById('newWabaId').value.trim();
-  const token = document.getElementById('newToken').value.trim();
+  var name = document.getElementById('newName').value.trim();
+  var email = document.getElementById('newEmail').value.trim();
+  var password = document.getElementById('newPassword').value.trim();
+  var plan = document.getElementById('newPlan').value;
+  var phoneId = document.getElementById('newPhoneId').value.trim();
+  var wabaId = document.getElementById('newWabaId').value.trim();
+  var token = document.getElementById('newToken').value.trim();
   if (!name || !email || !password) { showToast('Nom, email et mot de passe obligatoires', '⚠️'); return; }
-  const btn = document.getElementById('createBtn'); btn.disabled = true; btn.textContent = 'Création…';
+  var btn = document.getElementById('createBtn'); btn.disabled = true; btn.textContent = 'Création…';
   try {
-    const res = await fetch('/.netlify/functions/admin-create-client', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password, plan, phoneId, wabaId, token })
-    });
-    const json = await res.json();
+    var res = await fetch('/.netlify/functions/admin-create-client', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, password: password, plan: plan, phoneId: phoneId, wabaId: wabaId, token: token }) });
+    var json = await res.json();
     if (!res.ok) throw new Error(json.error || 'Erreur serveur');
-    showToast(`Compte créé : ${email}`, '✅'); closeCreateModal(); await loadClients();
-  } catch (err) { showToast(err.message, '❌'); }
-  finally { btn.disabled = false; btn.textContent = 'Créer le compte'; }
+    showToast('Compte créé : ' + email, '✅'); closeCreateModal(); await loadClients();
+  } catch(err) { showToast(err.message, '❌'); }
+  btn.disabled = false; btn.textContent = 'Créer le compte';
 }
 
-/* ═══ LEADS ════════════════════════════════════════════════════════════════ */
+/* TABS */
 function switchTab(tab, btn) {
-  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   document.getElementById('tab-' + tab).classList.add('active');
   btn.classList.add('active');
   if (tab === 'leads' && !allLeads.length) loadLeads();
-  if (tab === 'agents') {
-    loadAgents();
-    loadAgentProspects();
-    loadAgentClients();
-  }
+  if (tab === 'agents') { loadAgents(); loadAgentProspects(); loadAgentClients(); }
 }
 
+/* LEADS */
 async function loadLeads() {
   try {
-    const res = await fetch('/.netlify/functions/get-leads');
-    const data = await res.json();
-    data.sort((a, b) => (b.google_reviews || 0) - (a.google_reviews || 0));
+    var res = await fetch('/.netlify/functions/get-leads');
+    var data = await res.json();
+    data.sort(function(a, b){ return (b.google_reviews || 0) - (a.google_reviews || 0); });
     allLeads = data;
     document.getElementById('leads-count').textContent = allLeads.length;
     renderLeads();
-  } catch(e) {
-    console.error('loadLeads error:', e);
-  }
+  } catch(e) { console.error('loadLeads:', e); }
+}
+
+function buildAgentOptions(selectedId) {
+  var opts = '<option value="">— Aucun</option>';
+  allAgents.forEach(function(ag) {
+    opts += '<option value="' + ag.id + '"' + (ag.id == selectedId ? ' selected' : '') + '>' + escapeHTML(ag.name) + '</option>';
+  });
+  return opts;
 }
 
 function renderLeads() {
-  const term = document.getElementById('leadsSearch').value.toLowerCase();
-  const filtered = allLeads.filter(l => {
-    const matchSearch = !term || [l.name, l.ville, l.telephone, l.website].some(v => v?.toLowerCase().includes(term));
-    const matchFilter =
-      activeLeadFilter === 'all' ? true :
-      ['pisciniste', 'paysagiste'].includes(activeLeadFilter) ? l.secteur === activeLeadFilter :
-      activeLeadFilter.startsWith('pays_') ? (l.pays === activeLeadFilter.replace('pays_','') || (activeLeadFilter === 'pays_France' && (!l.pays || l.region?.includes('Auvergne') || l.region?.includes('France') || l.source === 'google_maps' || l.source === 'apify_auto'))) :
-      l.statut === activeLeadFilter;
+  var term = document.getElementById('leadsSearch').value.toLowerCase();
+  var filtered = allLeads.filter(function(l) {
+    var matchSearch = !term || [l.name, l.ville, l.telephone, l.website].some(function(v){ return v && v.toLowerCase().includes(term); });
+    var matchFilter = activeLeadFilter === 'all' ? true :
+      (l.secteur === activeLeadFilter) ||
+      (activeLeadFilter.startsWith('pays_') ? (l.pays === activeLeadFilter.replace('pays_','') || (activeLeadFilter === 'pays_France' && (!l.pays || l.source === 'google_maps' || l.source === 'apify_auto'))) : false) ||
+      (l.statut === activeLeadFilter);
+    if (activeLeadFilter === 'all') matchFilter = true;
+    else if (activeLeadFilter === 'pisciniste' || activeLeadFilter === 'paysagiste') matchFilter = l.secteur === activeLeadFilter;
+    else if (activeLeadFilter.startsWith('pays_')) matchFilter = (l.pays === activeLeadFilter.replace('pays_','')) || (activeLeadFilter === 'pays_France' && (!l.pays || l.source === 'google_maps' || l.source === 'apify_auto'));
+    else matchFilter = l.statut === activeLeadFilter;
     return matchSearch && matchFilter;
   });
-
-  const counts = { nouveau: 0, contacte: 0, interesse: 0, signe: 0 };
-  filtered.forEach(l => { if (counts[l.statut] !== undefined) counts[l.statut]++; });
+  var counts = { nouveau: 0, contacte: 0, interesse: 0, signe: 0 };
+  filtered.forEach(function(l){ if (counts[l.statut] !== undefined) counts[l.statut]++; });
   document.getElementById('leads-stats-bar').innerHTML =
-    `<strong>${filtered.length}</strong> leads <span class="sep">·</span>
-     <strong style="color:var(--muted)">${counts.nouveau}</strong> nouveaux <span class="sep">·</span>
-     <strong style="color:var(--amber)">${counts.contacte}</strong> contactés <span class="sep">·</span>
-     <strong style="color:var(--accent)">${counts.interesse}</strong> intéressés <span class="sep">·</span>
-     <strong style="color:#fff">${counts.signe}</strong> signés`;
-
+    '<strong>' + filtered.length + '</strong> leads <span class="sep">·</span> '
+    + '<strong style="color:var(--muted)">' + counts.nouveau + '</strong> nouveaux <span class="sep">·</span> '
+    + '<strong style="color:var(--amber)">' + counts.contacte + '</strong> contactés <span class="sep">·</span> '
+    + '<strong style="color:var(--accent)">' + counts.interesse + '</strong> intéressés <span class="sep">·</span> '
+    + '<strong style="color:#fff">' + counts.signe + '</strong> signés';
   if (!filtered.length) {
     document.getElementById('leadsBody').innerHTML = '<tr><td colspan="11"><div class="table-empty">Aucun lead</div></td></tr>';
     return;
   }
-
-  const STATUT_CLASS = {
-    nouveau: 'badge-gray',
-    contacte: 'lead-statut-contacte',
-    interesse: 'lead-statut-interesse',
-    signe: 'lead-statut-signe',
-    'pas-interesse': 'lead-statut-pas-interesse',
-  };
-  const STATUT_LABEL = {
-    nouveau: 'Nouveau',
-    contacte: '📞 Contacté',
-    interesse: '🔥 Intéressé',
-    signe: '✅ Signé',
-    'pas-interesse': '❌ Non intéressé',
-  };
-
-  document.getElementById('leadsBody').innerHTML = filtered.map(l => {
-    const tel = l.telephone || '—';
-    const stars = l.google_rating
-      ? `<span class="rating">${'★'.repeat(Math.round(l.google_rating))}</span> <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${l.google_rating} (${l.google_reviews || 0})</span>`
-      : '—';
-    const site = l.website
-      ? `<a href="${escapeHTML(l.website)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:.65rem;text-decoration:none;font-family:var(--font-m);">↗</a>`
-      : '—';
-    const secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
-    const sc = STATUT_CLASS[l.statut] || 'badge-gray';
-    const sl = STATUT_LABEL[l.statut] || 'Nouveau';
-
-    const paysFlags = {'France':'🇫🇷','Australie':'🇦🇺','UAE':'🇦🇪','Suisse':'🇨🇭'};
-    if(!l.pays && (l.source==='google_maps'||l.source==='apify_auto')) l.pays='France';
-    const paysFlag = paysFlags[l.pays] || '🌍';
-    const emailCell = l.email ? `<a href="mailto:${escapeHTML(l.email)}" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">${escapeHTML(l.email)}</a>` : '—';
-    return `<tr>
-      <td><div class="client-name">${escapeHTML(l.name || '—')}</div></td>
-      <td><span style="font-size:.75rem;">${secteurIcon} ${escapeHTML(l.secteur || '—')}</span></td>
-      <td style="font-size:.8rem;">${paysFlag} <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${escapeHTML(l.pays || (l.source==='google_maps'||l.source==='apify_auto'?'France':l.region||'—'))}</span></td>
-      <td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">${escapeHTML(l.ville || '—')}</td>
-      <td>${tel !== '—'
-        ? `<a href="tel:${escapeHTML(tel)}" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">${escapeHTML(tel)}</a>`
-        : '—'}</td>
-      <td>${emailCell}</td>
-      <td>${site}</td>
-      <td>${stars}</td>
-      <td><span class="badge ${sc}">${sl}</span></td>
-      <td>
-        <select onchange="assignLeadToAgent('${l.id}', this.value)" class="agent-assign-select">
-          <option value="">— Aucun</option>
-          ${buildAgentOptions(l.agent_id)}
-        </select>
-      </td>
-      <td>
-        <select onchange="updateLeadStatut('${l.id}', this.value)" class="statut-select">
-          <option value="nouveau" ${l.statut === 'nouveau' ? 'selected' : ''}>Nouveau</option>
-          <option value="contacte" ${l.statut === 'contacte' ? 'selected' : ''}>Contacté</option>
-          <option value="interesse" ${l.statut === 'interesse' ? 'selected' : ''}>Intéressé</option>
-          <option value="signe" ${l.statut === 'signe' ? 'selected' : ''}>Signé</option>
-          <option value="pas-interesse" ${l.statut === 'pas-interesse' ? 'selected' : ''}>Pas intéressé</option>
-        </select>
-      </td>
-    </tr>`;
+  var STATUT_CLASS = { nouveau: 'badge-gray', contacte: 'lead-statut-contacte', interesse: 'lead-statut-interesse', signe: 'lead-statut-signe', 'pas-interesse': 'lead-statut-pas-interesse' };
+  var STATUT_LABEL = { nouveau: 'Nouveau', contacte: '📞 Contacté', interesse: '🔥 Intéressé', signe: '✅ Signé', 'pas-interesse': '❌ Non int.' };
+  var paysFlags = { France: '🇫🇷', Australie: '🇦🇺', UAE: '🇦🇪', Suisse: '🇨🇭' };
+  document.getElementById('leadsBody').innerHTML = filtered.map(function(l) {
+    if (!l.pays && (l.source === 'google_maps' || l.source === 'apify_auto')) l.pays = 'France';
+    var tel = l.telephone || '—';
+    var stars = l.google_rating ? '<span class="rating">' + '★'.repeat(Math.round(l.google_rating)) + '</span> <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + l.google_rating + ' (' + (l.google_reviews || 0) + ')</span>' : '—';
+    var site = l.website ? '<a href="' + escapeHTML(l.website) + '" target="_blank" rel="noopener" style="color:var(--accent);font-size:.65rem;text-decoration:none;font-family:var(--font-m);">↗</a>' : '—';
+    var secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
+    var sc = STATUT_CLASS[l.statut] || 'badge-gray';
+    var sl = STATUT_LABEL[l.statut] || 'Nouveau';
+    var paysFlag = paysFlags[l.pays] || '🌍';
+    var emailCell = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
+    var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
+    return '<tr>'
+      + '<td><div class="client-name">' + escapeHTML(l.name || '—') + '</div></td>'
+      + '<td><span style="font-size:.75rem;">' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</span></td>'
+      + '<td style="font-size:.8rem;">' + paysFlag + ' <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + escapeHTML(l.pays || l.region || '—') + '</span></td>'
+      + '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>'
+      + '<td>' + telCell + '</td>'
+      + '<td>' + emailCell + '</td>'
+      + '<td>' + site + '</td>'
+      + '<td>' + stars + '</td>'
+      + '<td><span class="badge ' + sc + '">' + sl + '</span></td>'
+      + '<td><select onchange="assignLeadToAgent(' + "'" + l.id + "'" + ', this.value)" class="agent-assign-select">' + buildAgentOptions(l.agent_id) + '</select></td>'
+      + '<td><select onchange="updateLeadStatut(' + "'" + l.id + "'" + ', this.value)" class="statut-select">'
+      + '<option value="nouveau"' + (l.statut === 'nouveau' ? ' selected' : '') + '>Nouveau</option>'
+      + '<option value="contacte"' + (l.statut === 'contacte' ? ' selected' : '') + '>Contacté</option>'
+      + '<option value="interesse"' + (l.statut === 'interesse' ? ' selected' : '') + '>Intéressé</option>'
+      + '<option value="signe"' + (l.statut === 'signe' ? ' selected' : '') + '>Signé</option>'
+      + '<option value="pas-interesse"' + (l.statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
+      + '</select></td>'
+      + '</tr>';
   }).join('');
 }
 
 function filterLeads() { renderLeads(); }
 function setLeadFilter(f, btn) {
   activeLeadFilter = f;
-  document.querySelectorAll('.pill[data-lf]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.pill[data-lf]').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
   renderLeads();
 }
-
 async function updateLeadStatut(leadId, statut) {
-  const { error } = await _sb.from('leads')
-    .update({ statut, contacted_at: statut !== 'nouveau' ? new Date().toISOString() : null })
-    .eq('id', leadId);
-  if (!error) {
-    const lead = allLeads.find(l => l.id == leadId);
+  var r = await _sb.from('leads').update({ statut: statut, contacted_at: statut !== 'nouveau' ? new Date().toISOString() : null }).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return l.id == leadId; });
     if (lead) lead.statut = statut;
     renderLeads();
     showToast('Statut mis à jour', '✅');
-  } else {
-    showToast('Erreur mise à jour', '❌');
-  }
+  } else showToast('Erreur', '❌');
+}
+async function assignLeadToAgent(leadId, agentId) {
+  var r = await _sb.from('leads').update({ agent_id: agentId || null }).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return l.id == leadId; });
+    if (lead) lead.agent_id = agentId;
+    showToast('Lead assigné', '✅');
+  } else showToast('Erreur assignation', '❌');
 }
 
-/* ═══ MISC ══════════════════════════════════════════════════════════════════ */
-function updateRefreshTime() {
-  document.getElementById('lastRefresh').textContent =
-    'màj ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-}
-
-async function handleLogout() {
-  await _sb.auth.signOut(); window.location.href = '/login.html';
-}
-
-
-/* ═══ AGENTS ════════════════════════════════════════════════════════════════ */
-const COMM_M1_DEFAULT = 0.30;
-const COMM_REC_DEFAULT = 0.10;
-let allAgents = [], agentProspects = [], agentClients = [];
-
+/* AGENTS */
 async function loadAgents() {
-  const { data } = await _sb.from('agents').select('*').order('created_at', { ascending: false });
-  allAgents = data || [];
+  var r = await _sb.from('agents').select('*').order('created_at', { ascending: false });
+  allAgents = r.data || [];
   document.getElementById('agents-count').textContent = allAgents.length;
   renderAgents();
-  populateAgentSelects();
 }
-
 async function loadAgentProspects() {
-  const { data } = await _sb.from('agent_prospects').select('*').order('created_at', { ascending: false });
-  agentProspects = data || [];
+  var r = await _sb.from('agent_prospects').select('*').order('created_at', { ascending: false });
+  agentProspects = r.data || [];
   renderProspects();
 }
-
 async function loadAgentClients() {
-  const { data } = await _sb.from('agent_clients').select('*').order('created_at', { ascending: false });
-  agentClients = data || [];
+  var r = await _sb.from('agent_clients').select('*').order('created_at', { ascending: false });
+  agentClients = r.data || [];
   renderAgentClients();
 }
 
@@ -1050,53 +969,35 @@ function renderAgents() {
     document.getElementById('agentsGrid').innerHTML = '<div style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);padding:20px;">Aucun agent — créez le premier.</div>';
     return;
   }
-
-  document.getElementById('agentsGrid').innerHTML = allAgents.map(ag => {
-    const initials = ag.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
-    const myLeads = allLeads.filter(l => l.agent_id == ag.id);
-    const myClients_ag = agentClients.filter(c => c.agent_id == ag.id);
-    const commM1Rate = ag.comm_m1 || COMM_M1_DEFAULT * 100;
-    const commRecRate = ag.comm_rec || COMM_REC_DEFAULT * 100;
-    const totalCommRecurrent = myClients_ag.filter(c => c.is_active !== false).reduce((s, c) => {
-      const price = PLANS_PRICE[c.plan?.toLowerCase()] || 299;
-      return s + price * (commRecRate / 100);
-    }, 0);
-
-    return `<div class="agent-card">
-      <div class="agent-card-header">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="agent-avatar">${initials}</div>
-          <div>
-            <div class="agent-name">${escapeHTML(ag.name)}</div>
-            <div class="agent-market">${ag.market || '—'} · ${ag.sector || 'Tous'} · ${ag.region || '—'}</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:5px;">
-          <span class="badge ${ag.is_active !== false ? 'badge-green' : 'badge-red'}">${ag.is_active !== false ? 'Actif' : 'Inactif'}</span>
-          <button class="btn-sm danger" onclick="toggleAgent('${ag.id}',${ag.is_active !== false ? 'false' : 'true'})">${ag.is_active !== false ? 'Désact.' : 'Activer'}</button>
-        </div>
-      </div>
-      <div class="agent-stats">
-        <div class="agent-stat">
-          <div class="agent-stat-val">${myLeads.length}</div>
-          <div class="agent-stat-lbl">Leads assignés</div>
-        </div>
-        <div class="agent-stat">
-          <div class="agent-stat-val">${myClients_ag.length}</div>
-          <div class="agent-stat-lbl">Clients signés</div>
-        </div>
-        <div class="agent-stat">
-          <div class="agent-stat-val">${totalCommRecurrent.toFixed(0)}€</div>
-          <div class="agent-stat-lbl">Récurrent/mois</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Commission :</span>
-        <span class="badge badge-green">${commM1Rate}% M1</span>
-        <span class="badge badge-amber">${commRecRate}% récurrent</span>
-      </div>
-      <div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">${escapeHTML(ag.email || '')}</div>
-    </div>`;
+  document.getElementById('agentsGrid').innerHTML = allAgents.map(function(ag) {
+    var initials = ag.name.split(' ').map(function(n){ return n[0]; }).join('').slice(0,2).toUpperCase();
+    var myLeads = allLeads.filter(function(l){ return l.agent_id == ag.id; });
+    var myClients_ag = agentClients.filter(function(c){ return c.agent_id == ag.id; });
+    var commM1Rate = ag.comm_m1 || 30;
+    var commRecRate = ag.comm_rec || 10;
+    var totalRec = myClients_ag.filter(function(c){ return c.is_active !== false; }).reduce(function(s,c){ return s + (PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299) * commRecRate / 100; }, 0);
+    return '<div class="agent-card">'
+      + '<div class="agent-card-header">'
+      + '<div style="display:flex;align-items:center;gap:10px;">'
+      + '<div class="agent-avatar">' + initials + '</div>'
+      + '<div><div class="agent-name">' + escapeHTML(ag.name) + '</div>'
+      + '<div class="agent-market">' + escapeHTML(ag.market || '—') + ' · ' + escapeHTML(ag.sector || 'Tous') + ' · ' + escapeHTML(ag.region || '—') + '</div></div></div>'
+      + '<div style="display:flex;gap:5px;">'
+      + '<span class="badge ' + (ag.is_active !== false ? 'badge-green' : 'badge-red') + '">' + (ag.is_active !== false ? 'Actif' : 'Inactif') + '</span>'
+      + '<button class="btn-sm danger" onclick="toggleAgent(' + "'" + ag.id + "'" + ',' + (ag.is_active !== false ? 'false' : 'true') + ')">' + (ag.is_active !== false ? 'Désact.' : 'Activer') + '</button>'
+      + '</div></div>'
+      + '<div class="agent-stats">'
+      + '<div class="agent-stat"><div class="agent-stat-val">' + myLeads.length + '</div><div class="agent-stat-lbl">Leads assignés</div></div>'
+      + '<div class="agent-stat"><div class="agent-stat-val">' + myClients_ag.length + '</div><div class="agent-stat-lbl">Clients signés</div></div>'
+      + '<div class="agent-stat"><div class="agent-stat-val">' + totalRec.toFixed(0) + '€</div><div class="agent-stat-lbl">Récurrent/mois</div></div>'
+      + '</div>'
+      + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">'
+      + '<span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Commission :</span>'
+      + '<span class="badge badge-green">' + commM1Rate + '% M1</span>'
+      + '<span class="badge badge-amber">' + commRecRate + '% récurrent</span>'
+      + '</div>'
+      + '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">' + escapeHTML(ag.email || '') + '</div>'
+      + '</div>';
   }).join('');
 }
 
@@ -1105,31 +1006,23 @@ function renderProspects() {
     document.getElementById('prospectsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun prospect soumis</div></td></tr>';
     return;
   }
-  const STATUT = {
-    pending: { label: '⏳ En attente', cls: 'badge-amber' },
-    demo_scheduled: { label: '📅 Démo planifiée', cls: 'badge-blue' },
-    signed: { label: '✅ Signé', cls: 'badge-green' },
-    lost: { label: '❌ Perdu', cls: 'badge-red' },
-  };
-  document.getElementById('prospectsBody').innerHTML = agentProspects.map(p => {
-    const s = STATUT[p.status] || { label: '⏳ En attente', cls: 'badge-amber' };
-    return `<tr>
-      <td><div class="client-name">${escapeHTML(p.company_name || '—')}</div></td>
-      <td style="font-family:var(--font-m);font-size:.7rem;">${escapeHTML(p.contact_name || '—')}</td>
-      <td>${p.phone ? `<a href="tel:${escapeHTML(p.phone)}" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">${escapeHTML(p.phone)}</a>` : '—'}</td>
-      <td style="font-size:.78rem;">${escapeHTML(p.sector || '—')}</td>
-      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);">${escapeHTML(p.agent_name || '—')}</td>
-      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${fmtDate(p.created_at)}</td>
-      <td><span class="badge ${s.cls}">${s.label}</span></td>
-      <td>
-        <select onchange="updateProspectStatus('${p.id}', this.value)" class="statut-select">
-          <option value="pending" ${p.status==='pending'?'selected':''}>En attente</option>
-          <option value="demo_scheduled" ${p.status==='demo_scheduled'?'selected':''}>Démo planifiée</option>
-          <option value="signed" ${p.status==='signed'?'selected':''}>Signé</option>
-          <option value="lost" ${p.status==='lost'?'selected':''}>Perdu</option>
-        </select>
-      </td>
-    </tr>`;
+  var STATUT = { pending: { label: '⏳ En attente', cls: 'badge-amber' }, demo_scheduled: { label: '📅 Démo planifiée', cls: 'badge-blue' }, signed: { label: '✅ Signé', cls: 'badge-green' }, lost: { label: '❌ Perdu', cls: 'badge-red' } };
+  document.getElementById('prospectsBody').innerHTML = agentProspects.map(function(p) {
+    var s = STATUT[p.status] || { label: '⏳ En attente', cls: 'badge-amber' };
+    return '<tr>'
+      + '<td><div class="client-name">' + escapeHTML(p.company_name || '—') + '</div></td>'
+      + '<td style="font-family:var(--font-m);font-size:.7rem;">' + escapeHTML(p.contact_name || '—') + '</td>'
+      + '<td>' + (p.phone ? '<a href="tel:' + escapeHTML(p.phone) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">' + escapeHTML(p.phone) + '</a>' : '—') + '</td>'
+      + '<td style="font-size:.78rem;">' + escapeHTML(p.sector || '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);">' + escapeHTML(p.agent_name || '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(p.created_at) + '</td>'
+      + '<td><span class="badge ' + s.cls + '">' + s.label + '</span></td>'
+      + '<td><select onchange="updateProspectStatus(' + "'" + p.id + "'" + ', this.value)" class="statut-select">'
+      + '<option value="pending"' + (p.status === 'pending' ? ' selected' : '') + '>En attente</option>'
+      + '<option value="demo_scheduled"' + (p.status === 'demo_scheduled' ? ' selected' : '') + '>Démo planifiée</option>'
+      + '<option value="signed"' + (p.status === 'signed' ? ' selected' : '') + '>Signé</option>'
+      + '<option value="lost"' + (p.status === 'lost' ? ' selected' : '') + '>Perdu</option>'
+      + '</select></td></tr>';
   }).join('');
 }
 
@@ -1138,151 +1031,90 @@ function renderAgentClients() {
     document.getElementById('agentClientsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun client signé via agent</div></td></tr>';
     return;
   }
-  document.getElementById('agentClientsBody').innerHTML = agentClients.map(c => {
-    const ag = allAgents.find(a => a.id == c.agent_id);
-    const plan = c.plan?.toLowerCase() || 'business';
-    const price = PLANS_PRICE[plan] || 299;
-    const commM1Rate = ag?.comm_m1 || 30;
-    const commRecRate = ag?.comm_rec || 10;
-    const commM1 = price * commM1Rate / 100;
-    const commRec = price * commRecRate / 100;
-    const isActive = c.is_active !== false;
-    const planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber' };
-    return `<tr>
-      <td>
-        <div class="client-name">${escapeHTML(c.client_name || '—')}</div>
-        <div class="client-sub">${escapeHTML(c.client_email || '')}</div>
-      </td>
-      <td><span class="badge ${planColors[plan] || 'badge-gray'}">${plan.toUpperCase()}</span></td>
-      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);">${escapeHTML(ag?.name || '—')}</td>
-      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${fmtDate(c.created_at)}</td>
-      <td style="font-family:var(--font-m);font-size:.75rem;color:var(--accent);">${commM1.toFixed(2)}€</td>
-      <td style="font-family:var(--font-m);font-size:.75rem;color:var(--amber);">${commRec.toFixed(2)}€/mois</td>
-      <td><span class="badge ${isActive ? 'badge-green' : 'badge-red'}">${isActive ? 'Actif' : 'Inactif'}</span></td>
-      <td>
-        <button class="btn-sm ${isActive ? 'danger' : 'success'}" onclick="toggleAgentClient('${c.id}',${isActive ? 'false' : 'true'})">
-          ${isActive ? 'Désact.' : 'Réactiver'}
-        </button>
-      </td>
-    </tr>`;
+  document.getElementById('agentClientsBody').innerHTML = agentClients.map(function(c) {
+    var ag = allAgents.find(function(a){ return a.id == c.agent_id; });
+    var plan = c.plan ? c.plan.toLowerCase() : 'business';
+    var price = PLANS_PRICE[plan] || 299;
+    var commM1Rate = ag ? (ag.comm_m1 || 30) : 30;
+    var commRecRate = ag ? (ag.comm_rec || 10) : 10;
+    var commM1 = price * commM1Rate / 100;
+    var commRec = price * commRecRate / 100;
+    var isActive = c.is_active !== false;
+    var planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber' };
+    return '<tr>'
+      + '<td><div class="client-name">' + escapeHTML(c.client_name || '—') + '</div><div class="client-sub">' + escapeHTML(c.client_email || '') + '</div></td>'
+      + '<td><span class="badge ' + (planColors[plan] || 'badge-gray') + '">' + plan.toUpperCase() + '</span></td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);">' + escapeHTML(ag ? ag.name : '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(c.created_at) + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.75rem;color:var(--accent);">' + commM1.toFixed(2) + '€</td>'
+      + '<td style="font-family:var(--font-m);font-size:.75rem;color:var(--amber);">' + commRec.toFixed(2) + '€/mois</td>'
+      + '<td><span class="badge ' + (isActive ? 'badge-green' : 'badge-red') + '">' + (isActive ? 'Actif' : 'Inactif') + '</span></td>'
+      + '<td><button class="btn-sm ' + (isActive ? 'danger' : 'success') + '" onclick="toggleAgentClient(' + "'" + c.id + "'" + ',' + (isActive ? 'false' : 'true') + ')">' + (isActive ? 'Désact.' : 'Réactiver') + '</button></td>'
+      + '</tr>';
   }).join('');
 }
 
-function populateAgentSelects() {
-  // Select dans modal client signé
-  const sel = document.getElementById('ac-agent');
-  if (sel) {
-    sel.innerHTML = allAgents.map(ag => `<option value="${ag.id}">${escapeHTML(ag.name)} — ${ag.market || '—'}</option>`).join('');
-  }
-  // Select assignation dans tab leads
-  renderLeadAgentSelects();
-}
-
-function renderLeadAgentSelects() {
-  // Ajouter colonne Agent dans le thead leads si pas déjà là
-  const thead = document.querySelector('#tab-leads thead tr');
-  if (thead && !document.getElementById('th-agent')) {
-    const th = document.createElement('th');
-    th.id = 'th-agent';
-    th.textContent = 'Agent';
-    thead.insertBefore(th, thead.lastElementChild);
-  }
-}
-
-/* ── CRUD AGENTS ── */
 function openAgentModal() { document.getElementById('agentModal').classList.add('show'); }
 function closeAgentModal() { document.getElementById('agentModal').classList.remove('show'); }
-
 async function createAgent() {
-  const name = document.getElementById('ag-name').value.trim();
-  const email = document.getElementById('ag-email').value.trim();
-  const market = document.getElementById('ag-market').value;
-  const sector = document.getElementById('ag-sector').value;
-  const region = document.getElementById('ag-region').value.trim();
-  const commM1 = parseInt(document.getElementById('ag-comm-m1').value) || 30;
-  const commRec = parseInt(document.getElementById('ag-comm-rec').value) || 10;
+  var name = document.getElementById('ag-name').value.trim();
+  var email = document.getElementById('ag-email').value.trim();
+  var market = document.getElementById('ag-market').value;
+  var sector = document.getElementById('ag-sector').value;
+  var region = document.getElementById('ag-region').value.trim();
+  var commM1 = parseInt(document.getElementById('ag-comm-m1').value) || 30;
+  var commRec = parseInt(document.getElementById('ag-comm-rec').value) || 10;
   if (!name || !email) { showToast('Nom et email obligatoires', '⚠️'); return; }
-  const btn = document.getElementById('agentBtn'); btn.disabled = true; btn.textContent = 'Création...';
-  const { error } = await _sb.from('agents').insert([{ name, email, market, sector, region, comm_m1: commM1, comm_rec: commRec, is_active: true }]);
-  if (!error) { showToast('Agent créé ✓', '✅'); closeAgentModal(); await loadAgents(); }
-  else showToast('Erreur: ' + error.message, '❌');
+  var btn = document.getElementById('agentBtn'); btn.disabled = true; btn.textContent = 'Création...';
+  var r = await _sb.from('agents').insert([{ name: name, email: email, market: market, sector: sector, region: region, comm_m1: commM1, comm_rec: commRec, is_active: true }]);
+  if (!r.error) { showToast('Agent créé ✓', '✅'); closeAgentModal(); await loadAgents(); }
+  else showToast('Erreur: ' + r.error.message, '❌');
   btn.disabled = false; btn.textContent = 'Créer l'agent';
 }
-
 async function toggleAgent(agentId, activate) {
-  const { error } = await _sb.from('agents').update({ is_active: activate === 'true' || activate === true }).eq('id', agentId);
-  if (!error) { showToast(activate ? 'Agent activé' : 'Agent désactivé', '✅'); await loadAgents(); }
+  var r = await _sb.from('agents').update({ is_active: activate === 'true' || activate === true }).eq('id', agentId);
+  if (!r.error) { showToast(activate ? 'Agent activé' : 'Agent désactivé', '✅'); await loadAgents(); }
   else showToast('Erreur', '❌');
 }
 
-/* ── CLIENT SIGNÉ PAR AGENT ── */
 function openAgentClientModal() {
-  populateAgentSelects();
+  var sel = document.getElementById('ac-agent');
+  if (sel) sel.innerHTML = allAgents.map(function(ag){ return '<option value="' + ag.id + '">' + escapeHTML(ag.name) + ' — ' + escapeHTML(ag.market || '—') + '</option>'; }).join('');
   document.getElementById('agentClientModal').classList.add('show');
 }
 function closeAgentClientModal() { document.getElementById('agentClientModal').classList.remove('show'); }
-
 async function createAgentClient() {
-  const agentId = document.getElementById('ac-agent').value;
-  const clientName = document.getElementById('ac-client').value.trim();
-  const clientEmail = document.getElementById('ac-email').value.trim();
-  const plan = document.getElementById('ac-plan').value;
+  var agentId = document.getElementById('ac-agent').value;
+  var clientName = document.getElementById('ac-client').value.trim();
+  var clientEmail = document.getElementById('ac-email').value.trim();
+  var plan = document.getElementById('ac-plan').value;
   if (!agentId || !clientName) { showToast('Agent et nom client obligatoires', '⚠️'); return; }
-  const btn = document.getElementById('agentClientBtn'); btn.disabled = true; btn.textContent = 'Enregistrement...';
-  const ag = allAgents.find(a => a.id == agentId);
-  const { error } = await _sb.from('agent_clients').insert([{
-    agent_id: agentId, agent_name: ag?.name || '',
-    client_name: clientName, client_email: clientEmail,
-    plan, is_active: true, months_active: 1,
-  }]);
-  if (!error) {
-    showToast('Client signé enregistré ✓', '✅');
-    closeAgentClientModal();
-    await loadAgentClients();
-    await loadAgents();
-  } else showToast('Erreur: ' + error.message, '❌');
+  var btn = document.getElementById('agentClientBtn'); btn.disabled = true; btn.textContent = 'Enregistrement...';
+  var ag = allAgents.find(function(a){ return a.id == agentId; });
+  var r = await _sb.from('agent_clients').insert([{ agent_id: agentId, agent_name: ag ? ag.name : '', client_name: clientName, client_email: clientEmail, plan: plan, is_active: true, months_active: 1 }]);
+  if (!r.error) { showToast('Client signé enregistré ✓', '✅'); closeAgentClientModal(); await loadAgentClients(); await loadAgents(); }
+  else showToast('Erreur: ' + r.error.message, '❌');
   btn.disabled = false; btn.textContent = 'Enregistrer';
 }
-
 async function toggleAgentClient(clientId, activate) {
-  const { error } = await _sb.from('agent_clients').update({ is_active: activate === 'true' || activate === true }).eq('id', clientId);
-  if (!error) { showToast(activate ? 'Client réactivé' : 'Client désactivé', '✅'); await loadAgentClients(); await loadAgents(); }
+  var r = await _sb.from('agent_clients').update({ is_active: activate === 'true' || activate === true }).eq('id', clientId);
+  if (!r.error) { showToast(activate ? 'Client réactivé' : 'Client désactivé', '✅'); await loadAgentClients(); await loadAgents(); }
+  else showToast('Erreur', '❌');
+}
+async function updateProspectStatus(prospectId, status) {
+  var r = await _sb.from('agent_prospects').update({ status: status }).eq('id', prospectId);
+  if (!r.error) { var p = agentProspects.find(function(x){ return x.id == prospectId; }); if (p) p.status = status; renderProspects(); showToast('Statut mis à jour', '✅'); }
   else showToast('Erreur', '❌');
 }
 
-/* ── PROSPECT STATUS ── */
-async function updateProspectStatus(prospectId, status) {
-  const { error } = await _sb.from('agent_prospects').update({ status }).eq('id', prospectId);
-  if (!error) {
-    const p = agentProspects.find(x => x.id == prospectId);
-    if (p) p.status = status;
-    renderProspects();
-    showToast('Statut mis à jour', '✅');
-  } else showToast('Erreur', '❌');
+/* MISC */
+function updateRefreshTime() {
+  document.getElementById('lastRefresh').textContent = 'màj ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 }
+async function handleLogout() { await _sb.auth.signOut(); window.location.href = '/login.html'; }
 
-/* ── ASSIGNATION LEAD À UN AGENT ── */
-async 
-function buildAgentOptions(selectedId) {
-  return allAgents.map(ag =>
-    '<option value="' + ag.id + '"' + (ag.id == selectedId ? ' selected' : '') + '>' + escapeHTML(ag.name) + '</option>'
-  ).join('');
-}
-
-function assignLeadToAgent(leadId, agentId) {
-  const { error } = await _sb.from('leads').update({ agent_id: agentId || null }).eq('id', leadId);
-  if (!error) {
-    const lead = allLeads.find(l => l.id == leadId);
-    if (lead) lead.agent_id = agentId;
-    showToast('Lead assigné', '✅');
-  } else showToast('Erreur assignation', '❌');
-}
-
-
-
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); }
 });
 document.addEventListener('DOMContentLoaded', init);
 </script>
