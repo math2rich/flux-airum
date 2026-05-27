@@ -526,7 +526,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     </div>
     <div class="modal-footer">
       <button onclick="closeAgentModal()" class="btn-ghost">Annuler</button>
-      <button onclick="createAgent()" id="agentBtn" class="btn-primary">Créer l'agent</button>
+      <button onclick="createAgent()" id="agentBtn" class="btn-primary">Créer agent</button>
     </div>
   </div>
 </div>
@@ -1069,7 +1069,7 @@ async function createAgent() {
   var r = await _sb.from('agents').insert([{ name: name, email: email, market: market, sector: sector, region: region, comm_m1: commM1, comm_rec: commRec, is_active: true }]);
   if (!r.error) { showToast('Agent créé ✓', '✅'); closeAgentModal(); await loadAgents(); }
   else showToast('Erreur: ' + r.error.message, '❌');
-  btn.disabled = false; btn.textContent = 'Créer l'agent';
+  btn.disabled = false; btn.textContent = 'Créer agent';
 }
 async function toggleAgent(agentId, activate) {
   var r = await _sb.from('agents').update({ is_active: activate === 'true' || activate === true }).eq('id', agentId);
