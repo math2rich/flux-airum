@@ -1317,14 +1317,14 @@ async function bulkChangeStatut() {
 async function bulkDelete() {
   var ids = Array.from(selectedLeads);
   if (!confirm('Supprimer ' + ids.length + ' leads ?')) return;
-  var r = await _sb.from('leads').delete().in('id', ids);
+  var r = await _sb.from('leads').delete().in('id', ids.map(Number));
   if (!r.error) {
     allLeads = allLeads.filter(function(l){ return !ids.includes(String(l.id)); });
     document.getElementById('leads-count').textContent = allLeads.length;
     renderLeads();
     clearSelection();
     showToast(ids.length + ' leads supprimés', '🗑️');
-  } else showToast('Erreur', '❌');
+  } else showToast('Erreur: ' + (r.error.message || ''), '❌');
 }
 
 /* IMPORT */
@@ -1457,11 +1457,11 @@ async function deleteLead(leadId) {
   if (!confirm('Supprimer ce lead ?')) return;
   var r = await _sb.from('leads').delete().eq('id', leadId);
   if (!r.error) {
-    allLeads = allLeads.filter(function(l){ return l.id != leadId; });
+    allLeads = allLeads.filter(function(l){ return String(l.id) !== String(leadId); });
     document.getElementById('leads-count').textContent = allLeads.length;
     renderLeads();
     showToast('Lead supprimé', '🗑️');
-  } else showToast('Erreur suppression', '❌');
+  } else showToast('Erreur suppression: ' + (r.error.message || ''), '❌');
 }
 
 function openAddLeadModal() {
