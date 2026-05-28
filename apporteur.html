@@ -1047,4 +1047,364 @@ async function addProspectLead() {
   </div>
 </div>
 </body>
+</html<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+var SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
+var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
+var _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+var COMM_M1 = 0.30;
+var COMM_RECURRENT = 0.10;
+var PLANS_PRICE = { starter: 169, business: 299, enterprise: 549 };
+var currentAgent = null;
+var allLeads = [], activeFilter = 'all';
+var myProspects = [], myClients = [];
+
+function showToast(msg, icon) {
+  icon = icon || 'OK';
+  var el = document.getElementById('toast');
+  el.innerHTML = '<span>' + icon + '</span><span>' + msg + '</span>';
+  el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); }, 3000);
+}
+function escapeHTML(s) {
+  var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML;
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' });
+}
+function fmtMoney(n) {
+  return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '€';
+}
+
+/* LOGIN */
+async function handleLogin() {
+  var email = document.getElementById('loginEmail').value.trim();
+  var password = document.getElementById('loginPassword').value.trim();
+  if (!email || !password) return;
+  var btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Connexion...';
+  var r = await _sb.auth.signInWithPassword({ email: email, password: password });
+  if (r.error) {
+    document.getElementById('loginError').classList.add('show');
+    btn.disabled = false; btn.textContent = 'Se connecter';
+    return;
+  }
+  var r2 = await _sb.from('agents').select('*').eq('user_id', r.data.user.id).single();
+  if (!r2.data) {
+    document.getElementById('loginError').textContent = 'Acces refuse — compte agent introuvable.';
+    document.getElementById('loginError').classList.add('show');
+    await _sb.auth.signOut();
+    btn.disabled = false; btn.textContent = 'Se connecter';
+    return;
+  }
+  currentAgent = r2.data;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+  await initApp();
+}
+
+async function handleLogout() {
+  await _sb.auth.signOut();
+  location.reload();
+}
+
+/* INIT */
+async function initApp() {
+  if (currentAgent.comm_m1) COMM_M1 = currentAgent.comm_m1 / 100;
+  if (currentAgent.comm_rec) COMM_RECURRENT = currentAgent.comm_rec / 100;
+  document.getElementById('agentName').textContent = currentAgent.name;
+  document.getElementById('welcomeTitle').textContent = 'Bonjour ' + currentAgent.name.split(' ')[0] + ' !';
+  document.getElementById('welcomeSub').textContent = 'Marche : ' + (currentAgent.market || '—') + ' · ' + (currentAgent.sector || 'Tous secteurs');
+  document.getElementById('welcomeDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  await Promise.all([loadLeads(), loadProspects(), loadClients()]);
+  renderCommissions();
+}
+
+/* LEADS */
+async function loadLeads() {
+  var r = await _sb.from('leads').select('*').eq('agent_id', currentAgent.id).order('google_reviews', { ascending: false }).limit(1000);
+  allLeads = r.data || [];
+  var contacte = allLeads.filter(function(l){ return l.statut === 'contacte'; }).length;
+  var interesse = allLeads.filter(function(l){ return l.statut === 'interesse'; }).length;
+  var nouveau = allLeads.filter(function(l){ return l.statut === 'nouveau' || !l.statut; }).length;
+  document.getElementById('s-leads').textContent = allLeads.length;
+  document.getElementById('s-leads-sub').textContent = nouveau + ' nouveaux a contacter';
+  document.getElementById('s-contacte').textContent = contacte;
+  document.getElementById('s-contacte-sub').textContent = Math.round(contacte/Math.max(allLeads.length,1)*100) + '% de la liste';
+  document.getElementById('s-interesse').textContent = interesse;
+  renderLeads();
+}
+
+function renderLeads() {
+  var term = document.getElementById('leadsSearch').value.toLowerCase();
+  var filtered = allLeads.filter(function(l) {
+    var matchSearch = !term || [l.name, l.ville, l.telephone, l.email].some(function(v){ return v && v.toLowerCase().includes(term); });
+    var matchFilter = activeFilter === 'all' ? true : (l.statut || 'nouveau') === activeFilter;
+    return matchSearch && matchFilter;
+  });
+  document.getElementById('leads-count-bar').textContent = filtered.length + ' lead' + (filtered.length > 1 ? 's' : '');
+  if (!filtered.length) {
+    document.getElementById('leadsBody').innerHTML = '<tr><td colspan="9"><div class="table-empty">Aucun lead trouve</div></td></tr>';
+    return;
+  }
+  var STATUT_CLASS = { nouveau: 'badge-gray', contacte: 'badge-amber', interesse: 'badge-green', signe: 'badge-blue', 'pas-interesse': 'badge-red' };
+  var STATUT_LABEL = { nouveau: 'Nouveau', contacte: 'Contacte', interesse: 'Interesse', signe: 'Signe', 'pas-interesse': 'Pas int.' };
+  document.getElementById('leadsBody').innerHTML = filtered.map(function(l) {
+    var statut = l.statut || 'nouveau';
+    var sc = STATUT_CLASS[statut] || 'badge-gray';
+    var sl = STATUT_LABEL[statut] || 'Nouveau';
+    var tel = l.telephone || '—';
+    var stars = l.google_rating ? '<span style="color:var(--amber);">' + '★'.repeat(Math.round(l.google_rating)) + '</span> ' + l.google_rating : '—';
+    var secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
+    var emailCell = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
+    var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
+    var siteCell = l.website ? '<div class="lead-sub"><a href="' + escapeHTML(l.website) + '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">site web</a></div>' : '';
+    var notesCell = l.notes ? '<div class="lead-sub" style="color:var(--amber);font-size:.58rem;">📝 ' + escapeHTML(l.notes.slice(0,40)) + (l.notes.length > 40 ? '...' : '') + '</div>' : '';
+    return '<tr>'
+      + '<td><div class="lead-name">' + escapeHTML(l.name || '—') + '</div>' + siteCell + notesCell + '</td>'
+      + '<td>' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>'
+      + '<td>' + telCell + '</td>'
+      + '<td>' + emailCell + '</td>'
+      + '<td>' + stars + '</td>'
+      + '<td><span class="badge ' + sc + '">' + sl + '</span></td>'
+      + '<td><select onchange="updateLeadStatut(' + "'" + l.id + "'" + ', this.value)" class="statut-select">'
+      + '<option value="nouveau"' + (statut==='nouveau'?' selected':'') + '>Nouveau</option>'
+      + '<option value="contacte"' + (statut==='contacte'?' selected':'') + '>Contacte</option>'
+      + '<option value="interesse"' + (statut==='interesse'?' selected':'') + '>Interesse</option>'
+      + '<option value="pas-interesse"' + (statut==='pas-interesse'?' selected':'') + '>Pas int.</option>'
+      + '</select></td>'
+      + '<td><button class="btn-sm success" onclick="openEditLead(' + "'" + l.id + "'" + ')">✏️</button></td>'
+      + '</tr>';
+  }).join('');
+}
+
+function filterLeads() { renderLeads(); }
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.pill[data-f]').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderLeads();
+}
+
+async function updateLeadStatut(leadId, statut) {
+  var r = await _sb.from('leads').update({ statut: statut, contacted_at: statut !== 'nouveau' ? new Date().toISOString() : null }).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return l.id == leadId; });
+    if (lead) lead.statut = statut;
+    renderLeads();
+    showToast('Statut mis a jour', 'OK');
+  } else showToast('Erreur', 'ERR');
+}
+
+/* EDIT LEAD */
+function openEditLead(leadId) {
+  var lead = allLeads.find(function(l){ return String(l.id) === String(leadId); });
+  if (!lead) return;
+  document.getElementById('edit-lead-id').value = leadId;
+  document.getElementById('edit-name').value = lead.name || '';
+  document.getElementById('edit-phone').value = lead.telephone || '';
+  document.getElementById('edit-email').value = lead.email || '';
+  document.getElementById('edit-ville').value = lead.ville || '';
+  document.getElementById('edit-statut').value = lead.statut || 'nouveau';
+  document.getElementById('edit-notes').value = lead.notes || '';
+  document.getElementById('editLeadModal').classList.add('show');
+}
+
+async function saveLeadEdit() {
+  var leadId = document.getElementById('edit-lead-id').value;
+  var payload = {
+    name: document.getElementById('edit-name').value.trim(),
+    telephone: document.getElementById('edit-phone').value.trim() || null,
+    email: document.getElementById('edit-email').value.trim() || null,
+    ville: document.getElementById('edit-ville').value.trim() || null,
+    statut: document.getElementById('edit-statut').value,
+    notes: document.getElementById('edit-notes').value.trim() || null,
+  };
+  if (!payload.name) { showToast('Nom obligatoire', 'ERR'); return; }
+  var btn = document.getElementById('saveLeadBtn');
+  btn.disabled = true; btn.textContent = 'Enregistrement...';
+  var r = await _sb.from('leads').update(payload).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return String(l.id) === String(leadId); });
+    if (lead) { lead.name = payload.name; lead.telephone = payload.telephone; lead.email = payload.email; lead.ville = payload.ville; lead.statut = payload.statut; lead.notes = payload.notes; }
+    renderLeads();
+    document.getElementById('editLeadModal').classList.remove('show');
+    showToast('Contact mis a jour', 'OK');
+  } else showToast('Erreur: ' + (r.error.message || ''), 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer →';
+}
+
+/* ADD CONTACT */
+function openAddProspectModal() {
+  ['ap-name','ap-phone','ap-email','ap-ville','ap-notes'].forEach(function(id){ document.getElementById(id).value = ''; });
+  document.getElementById('ap-secteur').value = 'pisciniste';
+  document.getElementById('addProspectModal').classList.add('show');
+}
+function closeAddProspectModal() { document.getElementById('addProspectModal').classList.remove('show'); }
+
+async function addProspectLead() {
+  var name = document.getElementById('ap-name').value.trim();
+  if (!name) { showToast('Nom obligatoire', 'ERR'); return; }
+  var btn = document.getElementById('addProspectBtn');
+  btn.disabled = true; btn.textContent = 'Ajout...';
+  var payload = {
+    name: name,
+    telephone: document.getElementById('ap-phone').value.trim() || null,
+    email: document.getElementById('ap-email').value.trim() || null,
+    ville: document.getElementById('ap-ville').value.trim() || null,
+    notes: document.getElementById('ap-notes').value.trim() || null,
+    secteur: document.getElementById('ap-secteur').value,
+    pays: currentAgent.market || 'France',
+    region: currentAgent.region || null,
+    agent_id: currentAgent.id,
+    statut: 'nouveau',
+    source: 'agent_manuel',
+  };
+  var r = await _sb.from('leads').insert([payload]).select();
+  if (!r.error && r.data && r.data.length) {
+    allLeads.unshift(r.data[0]);
+    renderLeads();
+    closeAddProspectModal();
+    showToast('Contact ajoute !', 'OK');
+    document.getElementById('s-leads').textContent = allLeads.length;
+  } else showToast('Erreur: ' + (r.error ? r.error.message : 'inconnu'), 'ERR');
+  btn.disabled = false; btn.textContent = 'Ajouter';
+}
+
+/* PROSPECTS */
+async function loadProspects() {
+  var r = await _sb.from('agent_prospects').select('*').eq('agent_id', currentAgent.id).order('created_at', { ascending: false });
+  myProspects = r.data || [];
+  renderProspects();
+}
+
+function renderProspects() {
+  if (!myProspects.length) {
+    document.getElementById('prospectsBody').innerHTML = '<tr><td colspan="6"><div class="table-empty">Aucun prospect soumis</div></td></tr>';
+    return;
+  }
+  var STATUT = { pending: { label: 'En attente', cls: 'badge-amber' }, demo_scheduled: { label: 'Demo planifiee', cls: 'badge-blue' }, signed: { label: 'Signe', cls: 'badge-green' }, lost: { label: 'Perdu', cls: 'badge-red' } };
+  document.getElementById('prospectsBody').innerHTML = myProspects.map(function(p) {
+    var s = STATUT[p.status] || { label: 'En attente', cls: 'badge-amber' };
+    var telCell = p.phone ? '<a href="tel:' + escapeHTML(p.phone) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(p.phone) + '</a>' : '—';
+    return '<tr>'
+      + '<td><div class="lead-name">' + escapeHTML(p.company_name || '—') + '</div></td>'
+      + '<td style="font-family:var(--font-m);font-size:.72rem;color:var(--muted);">' + escapeHTML(p.contact_name || '—') + '</td>'
+      + '<td>' + telCell + '</td>'
+      + '<td style="font-size:.78rem;">' + escapeHTML(p.sector || '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(p.created_at) + '</td>'
+      + '<td><span class="badge ' + s.cls + '">' + s.label + '</span></td>'
+      + '</tr>';
+  }).join('');
+}
+
+function openSubmitModal() { document.getElementById('submitModal').classList.add('show'); }
+function closeSubmitModal() { document.getElementById('submitModal').classList.remove('show'); }
+
+async function submitProspect() {
+  var company = document.getElementById('p-company').value.trim();
+  var contact = document.getElementById('p-contact').value.trim();
+  var phone = document.getElementById('p-phone').value.trim();
+  var email = document.getElementById('p-email').value.trim();
+  var sector = document.getElementById('p-sector').value;
+  var notes = document.getElementById('p-notes').value.trim();
+  if (!company || !contact || !phone) { showToast('Entreprise, contact et telephone obligatoires', 'ERR'); return; }
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Envoi...';
+  var r = await _sb.from('agent_prospects').insert([{ agent_id: currentAgent.id, agent_name: currentAgent.name, company_name: company, contact_name: contact, phone: phone, email: email, sector: sector, notes: notes, status: 'pending' }]);
+  if (!r.error) {
+    showToast('Prospect soumis !', 'OK');
+    closeSubmitModal();
+    ['p-company','p-contact','p-phone','p-email','p-notes'].forEach(function(id){ document.getElementById(id).value = ''; });
+    await loadProspects();
+  } else showToast('Erreur', 'ERR');
+  btn.disabled = false; btn.textContent = 'Soumettre →';
+}
+
+/* CLIENTS */
+async function loadClients() {
+  var r = await _sb.from('agent_clients').select('*').eq('agent_id', currentAgent.id).order('created_at', { ascending: false });
+  myClients = r.data || [];
+  document.getElementById('signed-count').textContent = myClients.length + ' client' + (myClients.length > 1 ? 's' : '') + ' signe' + (myClients.length > 1 ? 's' : '');
+  renderClients();
+}
+
+function renderClients() {
+  if (!myClients.length) {
+    document.getElementById('signedBody').innerHTML = '<tr><td colspan="6"><div class="table-empty">Aucun client signe pour instant</div></td></tr>';
+    return;
+  }
+  document.getElementById('signedBody').innerHTML = myClients.map(function(c) {
+    var plan = (c.plan ? c.plan.toLowerCase() : '') || 'business';
+    var planPrice = PLANS_PRICE[plan] || 299;
+    var commM1 = planPrice * COMM_M1;
+    var commRec = planPrice * COMM_RECURRENT;
+    var isActive = c.is_active !== false;
+    var planCls = plan === 'business' ? 'badge-green' : plan === 'enterprise' ? 'badge-amber' : 'badge-gray';
+    return '<tr>'
+      + '<td><div class="lead-name">' + escapeHTML(c.client_name || '—') + '</div><div class="lead-sub">' + escapeHTML(c.client_email || '') + '</div></td>'
+      + '<td><span class="badge ' + planCls + '">' + plan.toUpperCase() + '</span></td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(c.created_at) + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.78rem;color:var(--accent);">' + fmtMoney(commM1) + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.78rem;color:var(--amber);">' + fmtMoney(commRec) + '/mois</td>'
+      + '<td><span class="badge ' + (isActive ? 'badge-green' : 'badge-red') + '">' + (isActive ? 'Actif' : 'Inactif') + '</span></td>'
+      + '</tr>';
+  }).join('');
+}
+
+/* COMMISSIONS */
+function renderCommissions() {
+  var now = new Date();
+  var months = [];
+  for (var i = 2; i >= 0; i--) {
+    var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push({ label: d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }), date: d });
+  }
+  var activeClients = myClients.filter(function(c){ return c.is_active !== false; });
+  var recurrentTotal = activeClients.reduce(function(sum, c) {
+    var price = PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299;
+    return sum + price * COMM_RECURRENT;
+  }, 0);
+  var thisMonth = now.getMonth(), thisYear = now.getFullYear();
+  var newThisMonth = myClients.filter(function(c){ var d = new Date(c.created_at); return d.getMonth() === thisMonth && d.getFullYear() === thisYear; });
+  var m1ThisMonth = newThisMonth.reduce(function(sum, c) { return sum + (PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299) * COMM_M1; }, 0);
+  var totalThisMonth = recurrentTotal + m1ThisMonth;
+  var totalAllTime = myClients.reduce(function(sum, c) { var p = PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299; return sum + p * COMM_M1 + p * COMM_RECURRENT * (c.months_active || 1); }, 0);
+  document.getElementById('s-commission').textContent = fmtMoney(totalAllTime);
+  document.getElementById('s-commission-sub').textContent = fmtMoney(recurrentTotal) + '/mois recurrent';
+  document.getElementById('commGrid').innerHTML = months.map(function(m, i) {
+    var isCurrent = i === 2;
+    var isPaid = !isCurrent;
+    var cls = isPaid ? 'paid' : 'pending';
+    var status = isPaid ? 'Versee' : 'En cours';
+    var statusColor = isPaid ? 'color:var(--accent)' : 'color:var(--amber)';
+    var amount = fmtMoney(isCurrent ? totalThisMonth : recurrentTotal);
+    var extra = (isCurrent && m1ThisMonth > 0) ? '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;">dont ' + fmtMoney(m1ThisMonth) + ' M1</div>' : '';
+    return '<div class="comm-cell"><div class="comm-month">' + m.label + '</div><div class="comm-amount ' + cls + '">' + amount + '</div><div class="comm-status" style="' + statusColor + ';font-family:var(--font-m);font-size:.6rem;">' + status + '</div>' + extra + '</div>';
+  }).join('');
+}
+
+/* AUTO-LOGIN */
+async function checkSession() {
+  var r = await _sb.auth.getUser();
+  if (!r.data.user) return;
+  var r2 = await _sb.from('agents').select('*').eq('user_id', r.data.user.id).single();
+  if (r2.data) {
+    currentAgent = r2.data;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    await initApp();
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeSubmitModal(); closeAddProspectModal(); document.getElementById('editLeadModal').classList.remove('show'); }
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') handleLogin();
+});
+
+document.addEventListener('DOMContentLoaded', checkSession);
+</script>
+</body>
 </html>
