@@ -435,13 +435,30 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
             <button class="pill" data-lf="contacte" onclick="setLeadFilter('contacte',this)">📞 Contacté</button>
             <button class="pill" data-lf="interesse" onclick="setLeadFilter('interesse',this)">🔥 Intéressé</button>
             <button class="pill" data-lf="signe" onclick="setLeadFilter('signe',this)">✅ Signé</button>
+            <span style="width:1px;height:16px;background:var(--border);display:inline-block;margin:0 6px;vertical-align:middle;"></span>
+            <button class="pill" data-lf="pays_France" onclick="setLeadFilter('pays_France',this)">🇫🇷 France</button>
+            <button class="pill" data-lf="pays_Australie" onclick="setLeadFilter('pays_Australie',this)">🇦🇺 Australie</button>
+            <button class="pill" data-lf="pays_UAE" onclick="setLeadFilter('pays_UAE',this)">🇦🇪 UAE</button>
+            <button class="pill" data-lf="pays_Suisse" onclick="setLeadFilter('pays_Suisse',this)">🇨🇭 Suisse</button>
+            <span style="width:1px;height:16px;background:var(--border);display:inline-block;margin:0 6px;vertical-align:middle;"></span>
+            <select id="regionFilter" class="statut-select" onchange="setRegionFilter(this.value)" style="max-width:160px;">
+              <option value="">Toutes régions</option>
+              <option value="Auvergne-Rhône-Alpes">AURA</option>
+              <option value="Nouvelle-Aquitaine">Nouvelle-Aquitaine</option>
+              <option value="Ile-de-France">Ile-de-France</option>
+              <option value="Occitanie">Occitanie</option>
+              <option value="Australie">Australie</option>
+              <option value="UAE">UAE</option>
+              <option value="Suisse">Suisse</option>
+            </select>
           </div>
+          <button class="btn-add" onclick="openAddLeadModal()" style="flex-shrink:0;">+ Ajouter lead</button>
         </div>
       </div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Agent</th><th>Changer</th></tr>
+            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Agent</th><th>Changer</th><th></th></tr>
           </thead>
           <tbody id="leadsBody">
             <tr><td colspan="8"><div class="table-empty">Chargement des leads...</div></td></tr>
@@ -552,6 +569,47 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     <div class="modal-footer">
       <button onclick="closeAgentClientModal()" class="btn-ghost">Annuler</button>
       <button onclick="createAgentClient()" id="agentClientBtn" class="btn-primary">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL : Ajouter lead manuellement -->
+<div class="modal-overlay" id="addLeadModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">+ Ajouter un lead</span><button onclick="closeAddLeadModal()" class="modal-close">×</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Nom / Entreprise *</label><input type="text" id="nl-name" class="field-input" placeholder="Piscines Martin..."></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Secteur</label>
+          <select id="nl-secteur" class="field-select">
+            <option value="pisciniste">🏊 Pisciniste</option>
+            <option value="paysagiste">🌿 Paysagiste</option>
+            <option value="autre">🏢 Autre</option>
+          </select>
+        </div>
+        <div><label class="field-label">Pays</label>
+          <select id="nl-pays" class="field-select">
+            <option value="France">🇫🇷 France</option>
+            <option value="Australie">🇦🇺 Australie</option>
+            <option value="UAE">🇦🇪 UAE</option>
+            <option value="Suisse">🇨🇭 Suisse</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Ville</label><input type="text" id="nl-ville" class="field-input" placeholder="Lyon"></div>
+        <div><label class="field-label">Région</label><input type="text" id="nl-region" class="field-input" placeholder="Auvergne-Rhône-Alpes"></div>
+      </div>
+      <div><label class="field-label">Téléphone</label><input type="tel" id="nl-tel" class="field-input" placeholder="+33 6 ..."></div>
+      <div><label class="field-label">Email</label><input type="email" id="nl-email" class="field-input" placeholder="contact@..."></div>
+      <div><label class="field-label">Site web</label><input type="url" id="nl-site" class="field-input" placeholder="https://..."></div>
+      <div><label class="field-label">Agent assigné</label>
+        <select id="nl-agent" class="field-select"></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeAddLeadModal()" class="btn-ghost">Annuler</button>
+      <button onclick="addLeadManual()" id="addLeadBtn" class="btn-primary">Ajouter →</button>
     </div>
   </div>
 </div>
@@ -863,15 +921,13 @@ function renderLeads() {
   var term = document.getElementById('leadsSearch').value.toLowerCase();
   var filtered = allLeads.filter(function(l) {
     var matchSearch = !term || [l.name, l.ville, l.telephone, l.website].some(function(v){ return v && v.toLowerCase().includes(term); });
-    var matchFilter = activeLeadFilter === 'all' ? true :
-      (l.secteur === activeLeadFilter) ||
-      (activeLeadFilter.startsWith('pays_') ? (l.pays === activeLeadFilter.replace('pays_','') || (activeLeadFilter === 'pays_France' && (!l.pays || l.source === 'google_maps' || l.source === 'apify_auto'))) : false) ||
-      (l.statut === activeLeadFilter);
+    var matchFilter;
     if (activeLeadFilter === 'all') matchFilter = true;
     else if (activeLeadFilter === 'pisciniste' || activeLeadFilter === 'paysagiste') matchFilter = l.secteur === activeLeadFilter;
     else if (activeLeadFilter.startsWith('pays_')) matchFilter = (l.pays === activeLeadFilter.replace('pays_','')) || (activeLeadFilter === 'pays_France' && (!l.pays || l.source === 'google_maps' || l.source === 'apify_auto'));
     else matchFilter = l.statut === activeLeadFilter;
-    return matchSearch && matchFilter;
+    var matchRegion = !activeRegionFilter || (l.region && l.region.toLowerCase().includes(activeRegionFilter.toLowerCase()));
+    return matchSearch && matchFilter && matchRegion;
   });
   var counts = { nouveau: 0, contacte: 0, interesse: 0, signe: 0 };
   filtered.forEach(function(l){ if (counts[l.statut] !== undefined) counts[l.statut]++; });
@@ -917,6 +973,7 @@ function renderLeads() {
       + '<option value="signe"' + (l.statut === 'signe' ? ' selected' : '') + '>Signé</option>'
       + '<option value="pas-interesse"' + (l.statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
       + '</select></td>'
+      + '<td><button class="btn-sm danger" onclick="deleteLead(' + "'" + l.id + "'" + ')" title="Supprimer">✕</button></td>'
       + '</tr>';
   }).join('');
 }
@@ -1050,6 +1107,7 @@ function renderAgentClients() {
       + '<td style="font-family:var(--font-m);font-size:.75rem;color:var(--amber);">' + commRec.toFixed(2) + '€/mois</td>'
       + '<td><span class="badge ' + (isActive ? 'badge-green' : 'badge-red') + '">' + (isActive ? 'Actif' : 'Inactif') + '</span></td>'
       + '<td><button class="btn-sm ' + (isActive ? 'danger' : 'success') + '" onclick="toggleAgentClient(' + "'" + c.id + "'" + ',' + (isActive ? 'false' : 'true') + ')">' + (isActive ? 'Désact.' : 'Réactiver') + '</button></td>'
+      + '<td><button class="btn-sm danger" onclick="deleteLead(' + "'" + l.id + "'" + ')" title="Supprimer">✕</button></td>'
       + '</tr>';
   }).join('');
 }
@@ -1107,6 +1165,71 @@ async function updateProspectStatus(prospectId, status) {
   else showToast('Erreur', '❌');
 }
 
+
+/* LEADS EXTRAS */
+var activeRegionFilter = '';
+
+function setRegionFilter(val) {
+  activeRegionFilter = val;
+  renderLeads();
+}
+
+async function deleteLead(leadId) {
+  if (!confirm('Supprimer ce lead ?')) return;
+  var r = await _sb.from('leads').delete().eq('id', leadId);
+  if (!r.error) {
+    allLeads = allLeads.filter(function(l){ return l.id != leadId; });
+    document.getElementById('leads-count').textContent = allLeads.length;
+    renderLeads();
+    showToast('Lead supprimé', '🗑️');
+  } else showToast('Erreur suppression', '❌');
+}
+
+function openAddLeadModal() {
+  ['nl-name','nl-ville','nl-region','nl-tel','nl-email','nl-site'].forEach(function(id){
+    document.getElementById(id).value = '';
+  });
+  var sel = document.getElementById('nl-agent');
+  if (sel) sel.innerHTML = '<option value="">— Aucun</option>' + allAgents.map(function(ag){
+    return '<option value="' + ag.id + '">' + escapeHTML(ag.name) + '</option>';
+  }).join('');
+  document.getElementById('addLeadModal').classList.add('show');
+}
+
+function closeAddLeadModal() {
+  document.getElementById('addLeadModal').classList.remove('show');
+}
+
+async function addLeadManual() {
+  var name = document.getElementById('nl-name').value.trim();
+  if (!name) { showToast('Nom obligatoire', '⚠️'); return; }
+  var btn = document.getElementById('addLeadBtn');
+  btn.disabled = true; btn.textContent = 'Ajout...';
+  var payload = {
+    name: name,
+    secteur: document.getElementById('nl-secteur').value,
+    pays: document.getElementById('nl-pays').value,
+    ville: document.getElementById('nl-ville').value.trim() || null,
+    region: document.getElementById('nl-region').value.trim() || null,
+    telephone: document.getElementById('nl-tel').value.trim() || null,
+    email: document.getElementById('nl-email').value.trim() || null,
+    website: document.getElementById('nl-site').value.trim() || null,
+    statut: 'nouveau',
+    source: 'manuel',
+  };
+  var agentId = document.getElementById('nl-agent').value;
+  if (agentId) payload.agent_id = agentId;
+  var r = await _sb.from('leads').insert([payload]).select();
+  if (!r.error && r.data && r.data.length) {
+    allLeads.unshift(r.data[0]);
+    document.getElementById('leads-count').textContent = allLeads.length;
+    renderLeads();
+    closeAddLeadModal();
+    showToast('Lead ajouté ✓', '✅');
+  } else showToast('Erreur: ' + (r.error ? r.error.message : 'inconnu'), '❌');
+  btn.disabled = false; btn.textContent = 'Ajouter →';
+}
+
 /* MISC */
 function updateRefreshTime() {
   document.getElementById('lastRefresh').textContent = 'màj ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -1114,7 +1237,7 @@ function updateRefreshTime() {
 async function handleLogout() { await _sb.auth.signOut(); window.location.href = '/login.html'; }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); }
+  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); closeAddLeadModal(); }
 });
 document.addEventListener('DOMContentLoaded', init);
 </script>
