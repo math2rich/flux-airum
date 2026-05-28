@@ -368,7 +368,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     </div>
     <div style="overflow-x:auto;">
       <table>
-        <thead><tr><th>Entreprise</th><th>Secteur</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Google</th><th>Statut</th><th>Action</th></tr></thead>
+        <thead><tr><th>Entreprise</th><th>Secteur</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Google</th><th>Statut</th><th>Action</th><th></th></tr></thead>
         <tbody id="leadsBody">
           <tr><td><div class="shimmer-line" style="width:120px"></div></td><td><div class="shimmer-line" style="width:80px"></div></td><td><div class="shimmer-line" style="width:80px"></div></td><td><div class="shimmer-line" style="width:100px"></div></td><td><div class="shimmer-line" style="width:140px"></div></td><td><div class="shimmer-line" style="width:60px"></div></td><td><div class="shimmer-line" style="width:70px"></div></td><td><div class="shimmer-line" style="width:80px"></div></td></tr>
         </tbody>
@@ -450,6 +450,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
           <option value="autre">Autre</option>
         </select>
       </div>
+      <div><label class="field-label">Notes</label><textarea id="ap-notes" class="field-textarea" placeholder="Rappeler lundi matin, interesse par BUSINESS, 200 contacts..." style="min-height:70px;"></textarea></div>
     </div>
     <div class="modal-footer">
       <button onclick="closeAddProspectModal()" class="btn-ghost">Annuler</button>
@@ -459,7 +460,91 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">
+/* MODAL AJOUTER CONTACT */
+function openAddProspectModal() {
+  var sel = document.getElementById('ap-secteur');
+  if (sel) sel.value = 'pisciniste';
+  ['ap-name','ap-phone','ap-email','ap-ville'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('addProspectModal').classList.add('show');
+}
+
+function closeAddProspectModal() {
+  document.getElementById('addProspectModal').classList.remove('show');
+}
+
+async function saveLeadEdit() {
+  var leadId = document.getElementById('edit-lead-id').value;
+  var payload = {
+    name: document.getElementById('edit-name').value.trim(),
+    telephone: document.getElementById('edit-phone').value.trim() || null,
+    email: document.getElementById('edit-email').value.trim() || null,
+    ville: document.getElementById('edit-ville').value.trim() || null,
+    statut: document.getElementById('edit-statut').value,
+    notes: document.getElementById('edit-notes').value.trim() || null,
+  };
+  if (!payload.name) { showToast('Nom obligatoire', '⚠'); return; }
+  var btn = document.getElementById('saveLeadBtn');
+  btn.disabled = true; btn.textContent = 'Enregistrement...';
+  var r = await _sb.from('leads').update(payload).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return String(l.id) === String(leadId); });
+    if (lead) { lead.name = payload.name; lead.telephone = payload.telephone; lead.email = payload.email; lead.ville = payload.ville; lead.statut = payload.statut; lead.notes = payload.notes; }
+    renderLeads();
+    document.getElementById('editLeadModal').classList.remove('show');
+    showToast('Contact mis a jour', 'OK');
+  } else showToast('Erreur: ' + (r.error.message || ''), 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+function openEditLead(leadId) {
+  var lead = allLeads.find(function(l){ return String(l.id) === String(leadId); });
+  if (!lead) return;
+  document.getElementById('edit-lead-id').value = leadId;
+  document.getElementById('edit-name').value = lead.name || '';
+  document.getElementById('edit-phone').value = lead.telephone || '';
+  document.getElementById('edit-email').value = lead.email || '';
+  document.getElementById('edit-ville').value = lead.ville || '';
+  document.getElementById('edit-statut').value = lead.statut || 'nouveau';
+  document.getElementById('edit-notes').value = lead.notes || '';
+  document.getElementById('editLeadModal').classList.add('show');
+}
+
+async function addProspectLead() {
+  var name = document.getElementById('ap-name').value.trim();
+  if (!name) { showToast('Nom obligatoire', '⚠'); return; }
+  var btn = document.getElementById('addProspectBtn');
+  btn.disabled = true; btn.textContent = 'Ajout...';
+  var payload = {
+    name: name,
+    telephone: document.getElementById('ap-phone').value.trim() || null,
+    email: document.getElementById('ap-email').value.trim() || null,
+    ville: document.getElementById('ap-ville').value.trim() || null,
+    secteur: document.getElementById('ap-secteur').value,
+    pays: currentAgent.market || 'France',
+    region: currentAgent.region || null,
+    agent_id: currentAgent.id,
+    statut: 'nouveau',
+    source: 'agent_manuel',
+    notes: document.getElementById('ap-notes').value.trim() || null,
+  };
+  var r = await _sb.from('leads').insert([payload]).select();
+  if (!r.error && r.data && r.data.length) {
+    allLeads.unshift(r.data[0]);
+    renderLeads();
+    closeAddProspectModal();
+    ['ap-name','ap-phone','ap-email','ap-ville','ap-notes'].forEach(function(id){ document.getElementById(id).value = ''; });
+    showToast('Contact ajoute', 'OK');
+    document.getElementById('s-leads').textContent = allLeads.length;
+  } else {
+    showToast('Erreur: ' + (r.error ? r.error.message : 'inconnu'), 'ERR');
+  }
+  btn.disabled = false; btn.textContent = 'Ajouter';
+}
+</script>
 <script>
 /* ═══ CONFIG ═══════════════════════════════════════════════════════════════ */
 const SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
@@ -604,8 +689,9 @@ function renderLeads() {
     var emailCell = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
     var siteCell = l.website ? '<div class="lead-sub"><a href="' + escapeHTML(l.website) + '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">site web</a></div>' : '';
     var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
+    var notesCell = l.notes ? '<div class="lead-sub" style="margin-top:3px;color:var(--amber);font-size:.58rem;" title="' + escapeHTML(l.notes) + '">📝 ' + escapeHTML(l.notes.slice(0, 40)) + (l.notes.length > 40 ? '...' : '') + '</div>' : '';
     return '<tr>'
-      + '<td><div class="lead-name">' + escapeHTML(l.name || '—') + '</div>' + siteCell + '</td>'
+      + '<td><div class="lead-name">' + escapeHTML(l.name || '—') + '</div>' + siteCell + notesCell + '</td>'
       + '<td><span style="font-size:.75rem;">' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</span></td>'
       + '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>'
       + '<td>' + telCell + '</td>'
@@ -618,6 +704,7 @@ function renderLeads() {
       + '<option value="interesse"' + (statut === 'interesse' ? ' selected' : '') + '>Interesse</option>'
       + '<option value="pas-interesse"' + (statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
       + '</select></td>'
+      + '<td><button class="btn-sm" onclick="openEditLead(' + "'" + l.id + "'" + ')" style="font-size:.6rem;padding:4px 8px;">Modifier</button></td>'
       + '</tr>';
   }).join('');
 }
@@ -840,6 +927,90 @@ document.addEventListener('keydown', e => {
 });
 
 document.addEventListener('DOMContentLoaded', checkSession);
+
+/* MODAL AJOUTER CONTACT */
+function openAddProspectModal() {
+  var sel = document.getElementById('ap-secteur');
+  if (sel) sel.value = 'pisciniste';
+  ['ap-name','ap-phone','ap-email','ap-ville'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('addProspectModal').classList.add('show');
+}
+
+function closeAddProspectModal() {
+  document.getElementById('addProspectModal').classList.remove('show');
+}
+
+async function saveLeadEdit() {
+  var leadId = document.getElementById('edit-lead-id').value;
+  var payload = {
+    name: document.getElementById('edit-name').value.trim(),
+    telephone: document.getElementById('edit-phone').value.trim() || null,
+    email: document.getElementById('edit-email').value.trim() || null,
+    ville: document.getElementById('edit-ville').value.trim() || null,
+    statut: document.getElementById('edit-statut').value,
+    notes: document.getElementById('edit-notes').value.trim() || null,
+  };
+  if (!payload.name) { showToast('Nom obligatoire', '⚠'); return; }
+  var btn = document.getElementById('saveLeadBtn');
+  btn.disabled = true; btn.textContent = 'Enregistrement...';
+  var r = await _sb.from('leads').update(payload).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return String(l.id) === String(leadId); });
+    if (lead) { lead.name = payload.name; lead.telephone = payload.telephone; lead.email = payload.email; lead.ville = payload.ville; lead.statut = payload.statut; lead.notes = payload.notes; }
+    renderLeads();
+    document.getElementById('editLeadModal').classList.remove('show');
+    showToast('Contact mis a jour', 'OK');
+  } else showToast('Erreur: ' + (r.error.message || ''), 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+function openEditLead(leadId) {
+  var lead = allLeads.find(function(l){ return String(l.id) === String(leadId); });
+  if (!lead) return;
+  document.getElementById('edit-lead-id').value = leadId;
+  document.getElementById('edit-name').value = lead.name || '';
+  document.getElementById('edit-phone').value = lead.telephone || '';
+  document.getElementById('edit-email').value = lead.email || '';
+  document.getElementById('edit-ville').value = lead.ville || '';
+  document.getElementById('edit-statut').value = lead.statut || 'nouveau';
+  document.getElementById('edit-notes').value = lead.notes || '';
+  document.getElementById('editLeadModal').classList.add('show');
+}
+
+async function addProspectLead() {
+  var name = document.getElementById('ap-name').value.trim();
+  if (!name) { showToast('Nom obligatoire', '⚠'); return; }
+  var btn = document.getElementById('addProspectBtn');
+  btn.disabled = true; btn.textContent = 'Ajout...';
+  var payload = {
+    name: name,
+    telephone: document.getElementById('ap-phone').value.trim() || null,
+    email: document.getElementById('ap-email').value.trim() || null,
+    ville: document.getElementById('ap-ville').value.trim() || null,
+    secteur: document.getElementById('ap-secteur').value,
+    pays: currentAgent.market || 'France',
+    region: currentAgent.region || null,
+    agent_id: currentAgent.id,
+    statut: 'nouveau',
+    source: 'agent_manuel',
+    notes: document.getElementById('ap-notes').value.trim() || null,
+  };
+  var r = await _sb.from('leads').insert([payload]).select();
+  if (!r.error && r.data && r.data.length) {
+    allLeads.unshift(r.data[0]);
+    renderLeads();
+    closeAddProspectModal();
+    ['ap-name','ap-phone','ap-email','ap-ville','ap-notes'].forEach(function(id){ document.getElementById(id).value = ''; });
+    showToast('Contact ajoute', 'OK');
+    document.getElementById('s-leads').textContent = allLeads.length;
+  } else {
+    showToast('Erreur: ' + (r.error ? r.error.message : 'inconnu'), 'ERR');
+  }
+  btn.disabled = false; btn.textContent = 'Ajouter';
+}
 </script>
 </body>
 </html>
