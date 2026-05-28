@@ -421,8 +421,34 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
   <div id="tab-leads" class="tab-section">
     <div class="section-head fade-up">
       <div class="section-title">Prospects Google Maps</div>
-      <div class="leads-stats-bar" id="leads-stats-bar">—</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="leads-stats-bar" id="leads-stats-bar">—</div>
+        <button class="btn-add" onclick="openImportModal()" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);">⬆ Importer</button>
+      </div>
     </div>
+    <!-- Barre sélection groupée -->
+    <div id="bulkBar" style="display:none;background:var(--surface);border:1px solid var(--accent);border-radius:var(--r);padding:10px 16px;margin-bottom:8px;display:none;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span id="bulkCount" style="font-family:var(--font-m);font-size:.65rem;color:var(--accent);font-weight:700;"></span>
+      <span style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);">Assigner à :</span>
+      <select id="bulkAgentSelect" class="statut-select" style="max-width:160px;">
+        <option value="">— Choisir agent —</option>
+      </select>
+      <button class="btn-sm success" onclick="bulkAssignAgent()">Assigner →</button>
+      <span style="color:var(--border-hi);">|</span>
+      <select id="bulkStatutSelect" class="statut-select">
+        <option value="">— Changer statut —</option>
+        <option value="nouveau">Nouveau</option>
+        <option value="contacte">Contacté</option>
+        <option value="interesse">Intéressé</option>
+        <option value="signe">Signé</option>
+        <option value="pas-interesse">Pas intéressé</option>
+      </select>
+      <button class="btn-sm success" onclick="bulkChangeStatut()">Appliquer →</button>
+      <span style="color:var(--border-hi);">|</span>
+      <button class="btn-sm danger" onclick="bulkDelete()">🗑️ Supprimer</button>
+      <button class="btn-sm" onclick="clearSelection()" style="margin-left:auto;">✕ Désélectionner</button>
+    </div>
+
     <div class="table-wrap fade-up">
       <div class="table-toolbar">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -458,7 +484,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Agent</th><th>Changer</th><th></th></tr>
+            <tr><th><input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)" style="cursor:pointer;accent-color:var(--accent);"></th><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Agent</th><th>Changer</th><th></th></tr>
           </thead>
           <tbody id="leadsBody">
             <tr><td colspan="8"><div class="table-empty">Chargement des leads...</div></td></tr>
@@ -613,6 +639,55 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     </div>
   </div>
 </div>
+
+<!-- MODAL : Import leads -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header"><span class="modal-title">⬆ Importer des leads</span><button onclick="closeImportModal()" class="modal-close">×</button></div>
+    <div class="modal-body">
+      <div style="background:var(--surface-2);border:2px dashed var(--border-hi);border-radius:var(--r);padding:24px;text-align:center;cursor:pointer;" onclick="document.getElementById('importFile').click()" id="dropZone">
+        <div style="font-size:2rem;margin-bottom:8px;">📂</div>
+        <div style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);letter-spacing:1px;">Cliquez ou glissez un fichier</div>
+        <div style="font-family:var(--font-m);font-size:.58rem;color:var(--sub);margin-top:4px;">CSV · XLSX · JSON</div>
+        <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" style="display:none;" onchange="handleImportFile(this)">
+      </div>
+      <div id="importPreview" style="display:none;">
+        <div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);letter-spacing:1px;margin-bottom:8px;" id="importSummary"></div>
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:10px;max-height:120px;overflow-y:auto;font-family:var(--font-m);font-size:.6rem;color:var(--muted);" id="importPreviewList"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label class="field-label">Secteur par défaut</label>
+          <select id="imp-secteur" class="field-select">
+            <option value="pisciniste">🏊 Pisciniste</option>
+            <option value="paysagiste">🌿 Paysagiste</option>
+            <option value="autre">🏢 Autre</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Pays par défaut</label>
+          <select id="imp-pays" class="field-select">
+            <option value="France">🇫🇷 France</option>
+            <option value="Australie">🇦🇺 Australie</option>
+            <option value="UAE">🇦🇪 UAE</option>
+            <option value="Suisse">🇨🇭 Suisse</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">Agent assigné (optionnel)</label>
+        <select id="imp-agent" class="field-select">
+          <option value="">— Aucun —</option>
+        </select>
+      </div>
+      <div id="importProgress" style="display:none;font-family:var(--font-m);font-size:.65rem;color:var(--accent);text-align:center;padding:8px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeImportModal()" class="btn-ghost">Annuler</button>
+      <button onclick="startImport()" id="importBtn" class="btn-primary" disabled>Importer →</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
@@ -663,7 +738,7 @@ async function init() {
     alert('Accès refusé.'); return window.location.href = '/dashboard.html';
   }
   document.getElementById('adminEmail').textContent = user.email;
-  await Promise.all([loadClients(), loadGlobalStats()]);
+  await Promise.all([loadClients(), loadGlobalStats(), loadAgents()]);
   updateRefreshTime();
 }
 
@@ -955,7 +1030,8 @@ function renderLeads() {
     var paysFlag = paysFlags[l.pays] || '🌍';
     var emailCell = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
     var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
-    return '<tr>'
+    return '<tr data-lead-id="' + l.id + '">'
+      + '<td><input type="checkbox" class="lead-check" value="' + l.id + '" onchange="updateBulkBar()" style="cursor:pointer;accent-color:var(--accent);"></td>'
       + '<td><div class="client-name">' + escapeHTML(l.name || '—') + '</div></td>'
       + '<td><span style="font-size:.75rem;">' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</span></td>'
       + '<td style="font-size:.8rem;">' + paysFlag + ' <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + escapeHTML(l.pays || l.region || '—') + '</span></td>'
@@ -1166,6 +1242,209 @@ async function updateProspectStatus(prospectId, status) {
 }
 
 
+
+/* BULK SELECTION */
+var selectedLeads = new Set();
+
+function toggleSelectAll(cb) {
+  var checks = document.querySelectorAll('.lead-check');
+  checks.forEach(function(c) {
+    c.checked = cb.checked;
+    if (cb.checked) selectedLeads.add(c.value);
+    else selectedLeads.delete(c.value);
+  });
+  updateBulkBar();
+}
+
+function updateBulkBar() {
+  var checks = document.querySelectorAll('.lead-check:checked');
+  selectedLeads = new Set(Array.from(checks).map(function(c){ return c.value; }));
+  var bar = document.getElementById('bulkBar');
+  var count = document.getElementById('bulkCount');
+  if (selectedLeads.size > 0) {
+    bar.style.display = 'flex';
+    count.textContent = selectedLeads.size + ' lead' + (selectedLeads.size > 1 ? 's' : '') + ' sélectionné' + (selectedLeads.size > 1 ? 's' : '');
+    // Peupler le select agents
+    var sel = document.getElementById('bulkAgentSelect');
+    sel.innerHTML = '<option value="">— Choisir agent —</option>' + allAgents.map(function(ag){
+      return '<option value="' + ag.id + '">' + escapeHTML(ag.name) + '</option>';
+    }).join('');
+  } else {
+    bar.style.display = 'none';
+  }
+}
+
+function clearSelection() {
+  document.querySelectorAll('.lead-check').forEach(function(c){ c.checked = false; });
+  var sa = document.getElementById('selectAll');
+  if (sa) sa.checked = false;
+  selectedLeads = new Set();
+  updateBulkBar();
+}
+
+async function bulkAssignAgent() {
+  var agentId = document.getElementById('bulkAgentSelect').value;
+  if (!agentId) { showToast('Choisissez un agent', '⚠️'); return; }
+  var ids = Array.from(selectedLeads);
+  var r = await _sb.from('leads').update({ agent_id: agentId }).in('id', ids);
+  if (!r.error) {
+    ids.forEach(function(id) {
+      var l = allLeads.find(function(x){ return x.id == id; });
+      if (l) l.agent_id = agentId;
+    });
+    renderLeads();
+    clearSelection();
+    showToast(ids.length + ' leads assignés', '✅');
+  } else showToast('Erreur', '❌');
+}
+
+async function bulkChangeStatut() {
+  var statut = document.getElementById('bulkStatutSelect').value;
+  if (!statut) { showToast('Choisissez un statut', '⚠️'); return; }
+  var ids = Array.from(selectedLeads);
+  var r = await _sb.from('leads').update({ statut: statut }).in('id', ids);
+  if (!r.error) {
+    ids.forEach(function(id) {
+      var l = allLeads.find(function(x){ return x.id == id; });
+      if (l) l.statut = statut;
+    });
+    renderLeads();
+    clearSelection();
+    showToast(ids.length + ' leads mis à jour', '✅');
+  } else showToast('Erreur', '❌');
+}
+
+async function bulkDelete() {
+  var ids = Array.from(selectedLeads);
+  if (!confirm('Supprimer ' + ids.length + ' leads ?')) return;
+  var r = await _sb.from('leads').delete().in('id', ids);
+  if (!r.error) {
+    allLeads = allLeads.filter(function(l){ return !ids.includes(String(l.id)); });
+    document.getElementById('leads-count').textContent = allLeads.length;
+    renderLeads();
+    clearSelection();
+    showToast(ids.length + ' leads supprimés', '🗑️');
+  } else showToast('Erreur', '❌');
+}
+
+/* IMPORT */
+var importData = [];
+
+function openImportModal() {
+  importData = [];
+  document.getElementById('importFile').value = '';
+  document.getElementById('importPreview').style.display = 'none';
+  document.getElementById('importProgress').style.display = 'none';
+  document.getElementById('importBtn').disabled = true;
+  var sel = document.getElementById('imp-agent');
+  if (sel) sel.innerHTML = '<option value="">— Aucun —</option>' + allAgents.map(function(ag){
+    return '<option value="' + ag.id + '">' + escapeHTML(ag.name) + '</option>';
+  }).join('');
+  document.getElementById('importModal').classList.add('show');
+}
+
+function closeImportModal() { document.getElementById('importModal').classList.remove('show'); }
+
+function handleImportFile(input) {
+  var file = input.files[0];
+  if (!file) return;
+  var ext = file.name.split('.').pop().toLowerCase();
+  var reader = new FileReader();
+  if (ext === 'json') {
+    reader.onload = function(e) {
+      try {
+        var data = JSON.parse(e.target.result);
+        if (!Array.isArray(data)) data = [data];
+        importData = data;
+        showImportPreview();
+      } catch(err) { showToast('JSON invalide', '❌'); }
+    };
+    reader.readAsText(file);
+  } else if (ext === 'csv') {
+    reader.onload = function(e) {
+      importData = parseCSV(e.target.result);
+      showImportPreview();
+    };
+    reader.readAsText(file, 'UTF-8');
+  } else if (ext === 'xlsx' || ext === 'xls') {
+    reader.onload = function(e) {
+      try {
+        // Parse XLSX sans librairie externe - lire comme CSV si possible
+        showToast('XLSX : exportez en CSV depuis Excel puis importez', '⚠️');
+      } catch(err) { showToast('Erreur lecture XLSX', '❌'); }
+    };
+    reader.readAsBinaryString(file);
+  }
+}
+
+function parseCSV(text) {
+  var lines = text.split('\n').filter(function(l){ return l.trim(); });
+  if (lines.length < 2) return [];
+  var headers = lines[0].split(',').map(function(h){ return h.trim().replace(/"/g,'').toLowerCase(); });
+  return lines.slice(1).map(function(line) {
+    var vals = line.split(',').map(function(v){ return v.trim().replace(/^"|"$/g,''); });
+    var obj = {};
+    headers.forEach(function(h, i){ obj[h] = vals[i] || ''; });
+    return obj;
+  });
+}
+
+function showImportPreview() {
+  if (!importData.length) { showToast('Aucune donnée trouvée', '⚠️'); return; }
+  document.getElementById('importSummary').textContent = importData.length + ' lignes détectées — aperçu des 3 premières :';
+  var keys = Object.keys(importData[0]).slice(0, 5);
+  var preview = importData.slice(0, 3).map(function(row) {
+    return keys.map(function(k){ return k + ': ' + (row[k] || '—'); }).join(' · ');
+  }).join('\n');
+  document.getElementById('importPreviewList').textContent = preview;
+  document.getElementById('importPreview').style.display = 'block';
+  document.getElementById('importBtn').disabled = false;
+}
+
+// Mapping colonnes communes
+function mapRow(row, secteur, pays, agentId) {
+  var name = row.name || row.nom || row['company name'] || row['company_name'] || row.entreprise || row['full name'] || row['full_name'] || '';
+  var tel = row.telephone || row.phone || row.tel || row['company phone number'] || row['company_phone_number'] || '';
+  var email = row.email || row['email address'] || row['email_address'] || '';
+  var ville = row.ville || row.city || row['lead city'] || row['lead_city'] || '';
+  var region = row.region || row.state || '';
+  var website = row.website || row.site || row['company website'] || row['company_website_full'] || '';
+  if (!name) return null;
+  var obj = {
+    name: name, telephone: tel || null, email: email || null,
+    ville: ville || null, region: region || null, website: website || null,
+    secteur: secteur, pays: pays, statut: 'nouveau', source: 'import_manuel'
+  };
+  if (agentId) obj.agent_id = agentId;
+  return obj;
+}
+
+async function startImport() {
+  if (!importData.length) return;
+  var secteur = document.getElementById('imp-secteur').value;
+  var pays = document.getElementById('imp-pays').value;
+  var agentId = document.getElementById('imp-agent').value || null;
+  var btn = document.getElementById('importBtn');
+  btn.disabled = true; btn.textContent = 'Import...';
+  var prog = document.getElementById('importProgress');
+  prog.style.display = 'block';
+  var rows = importData.map(function(r){ return mapRow(r, secteur, pays, agentId); }).filter(Boolean);
+  var imported = 0, errors = 0;
+  var batchSize = 50;
+  for (var i = 0; i < rows.length; i += batchSize) {
+    var batch = rows.slice(i, i + batchSize);
+    prog.textContent = 'Importation... ' + Math.min(i + batchSize, rows.length) + '/' + rows.length;
+    var r = await _sb.from('leads').insert(batch);
+    if (!r.error) imported += batch.length;
+    else errors += batch.length;
+  }
+  prog.textContent = imported + ' importés' + (errors > 0 ? ', ' + errors + ' erreurs' : '');
+  showToast(imported + ' leads importés ✓', '✅');
+  await loadLeads();
+  setTimeout(function(){ closeImportModal(); }, 1500);
+  btn.disabled = false; btn.textContent = 'Importer →';
+}
+
 /* LEADS EXTRAS */
 var activeRegionFilter = '';
 
@@ -1237,7 +1516,7 @@ function updateRefreshTime() {
 async function handleLogout() { await _sb.auth.signOut(); window.location.href = '/login.html'; }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); closeAddLeadModal(); }
+  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); closeAddLeadModal(); closeImportModal(); clearSelection(); }
 });
 document.addEventListener('DOMContentLoaded', init);
 </script>
