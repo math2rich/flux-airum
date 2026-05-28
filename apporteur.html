@@ -704,7 +704,7 @@ function renderLeads() {
       + '<option value="interesse"' + (statut === 'interesse' ? ' selected' : '') + '>Interesse</option>'
       + '<option value="pas-interesse"' + (statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
       + '</select></td>'
-      + '<td><button onclick="openEditLead(' + "'" + l.id + "'" + ')" style="background:var(--surface-2);border:1px solid var(--border-hi);color:var(--accent);border-radius:var(--r);padding:5px 10px;font-family:var(--font-m);font-size:.55rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:.15s;" onmouseover="this.style.background='var(--accent-dim)'" onmouseout="this.style.background='var(--surface-2)'">✏️ Modifier</button></td>'
+      + '<td><button class="btn-sm success" onclick="openEditLead(' + "'" + l.id + "'" + ')">✏️</button></td>'
       + '</tr>';
   }).join('');
 }
