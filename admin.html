@@ -259,6 +259,46 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 .toast.show{opacity:1;transform:translateY(0);}
 
 
+
+/* ── AGENDA ──────────────────────────────── */
+.cal-wrap{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-bottom:24px;}
+@media(max-width:900px){.cal-wrap{grid-template-columns:1fr;}}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.cal-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:1px;text-transform:uppercase;}
+.cal-nav{display:flex;gap:6px;}
+.cal-nav-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);
+  border-radius:var(--r);padding:5px 12px;cursor:pointer;font-family:var(--font-m);font-size:.65rem;transition:.15s;}
+.cal-nav-btn:hover{color:var(--text);border-color:var(--border-hi);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.cal-day-label{background:var(--surface-2);padding:8px 4px;text-align:center;
+  font-family:var(--font-m);font-size:.55rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.cal-day{background:var(--surface);min-height:80px;padding:6px;cursor:pointer;
+  transition:background .15s;position:relative;vertical-align:top;}
+.cal-day:hover{background:var(--surface-2);}
+.cal-day.other-month{background:var(--surface-3);}
+.cal-day.today{border:1px solid var(--accent);}
+.cal-day.selected{background:var(--accent-dim);}
+.cal-day-num{font-family:var(--font-m);font-size:.65rem;color:var(--muted);margin-bottom:4px;}
+.cal-day.today .cal-day-num{color:var(--accent);font-weight:700;}
+.cal-event-dot{font-family:var(--font-m);font-size:.52rem;padding:2px 5px;border-radius:3px;
+  margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
+.cal-event-rappel{background:var(--amber-dim);color:var(--amber);}
+.cal-event-demo{background:var(--accent-dim);color:var(--accent);}
+.cal-event-relance{background:var(--blue-dim);color:var(--blue);}
+.cal-event-autre{background:var(--surface-2);color:var(--muted);}
+.cal-event-done{opacity:.4;text-decoration:line-through;}
+.cal-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;}
+.cal-sidebar-title{font-family:var(--font-m);font-size:.6rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;}
+.cal-sidebar-title::before{content:'';width:3px;height:10px;background:var(--accent);border-radius:2px;}
+.cal-event-item{padding:10px 12px;border-radius:var(--r);border:1px solid var(--border);
+  margin-bottom:8px;cursor:pointer;transition:background .15s;}
+.cal-event-item:hover{background:var(--surface-2);}
+.cal-event-item-title{font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:3px;}
+.cal-event-item-meta{font-family:var(--font-m);font-size:.58rem;color:var(--muted);}
+.cal-event-item-done{opacity:.5;}
 /* ── AGENTS ──────────────────────────────── */
 .agent-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
   padding:20px;display:flex;flex-direction:column;gap:12px;transition:background .2s;}
@@ -379,6 +419,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     <button class="tab-btn active" onclick="switchTab('clients',this)">👥 Clients</button>
     <button class="tab-btn" onclick="switchTab('leads',this)">🎯 Leads <span class="tab-count" id="leads-count">—</span></button>
     <button class="tab-btn" onclick="switchTab('agents',this)">👤 Agents <span class="tab-count" id="agents-count">—</span></button>
+    <button class="tab-btn" onclick="switchTab('agenda',this)">📅 Agenda <span class="tab-count" id="agenda-count">—</span></button>
   </div>
 
   <!-- ═══ TAB CLIENTS ═══ -->
@@ -538,6 +579,41 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       </div>
     </div>
   </div>
+
+  <!-- ═══ TAB AGENDA ═══ -->
+  <div id="tab-agenda" class="tab-section">
+    <div class="section-head fade-up">
+      <div class="section-title">Agenda</div>
+      <button class="btn-add" onclick="openEventModal()">+ Nouvel événement</button>
+    </div>
+    <div class="cal-wrap fade-up">
+      <div>
+        <div class="cal-header">
+          <div class="cal-title" id="cal-month-title">—</div>
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">← Préc.</button>
+            <button class="cal-nav-btn" onclick="changeMonth(0)">Aujourd'hui</button>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">Suiv. →</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid">
+          <div class="cal-day-label">Lun</div>
+          <div class="cal-day-label">Mar</div>
+          <div class="cal-day-label">Mer</div>
+          <div class="cal-day-label">Jeu</div>
+          <div class="cal-day-label">Ven</div>
+          <div class="cal-day-label">Sam</div>
+          <div class="cal-day-label">Dim</div>
+        </div>
+      </div>
+      <div class="cal-sidebar">
+        <div class="cal-sidebar-title" id="cal-sidebar-title">Événements</div>
+        <div id="cal-sidebar-events">
+          <div class="table-empty" style="padding:20px;font-size:.6rem;">Cliquez sur un jour</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div><!-- end .page -->
 
 
@@ -685,6 +761,41 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     <div class="modal-footer">
       <button onclick="closeImportModal()" class="btn-ghost">Annuler</button>
       <button onclick="startImport()" id="importBtn" class="btn-primary" disabled>Importer →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL : Nouvel événement -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title" id="eventModalTitle">+ Nouvel événement</span><button onclick="closeEventModal()" class="modal-close">×</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Titre *</label><input type="text" id="ev-title" class="field-input" placeholder="Démo paysagiste Martin, Rappel Dupont..."></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Date *</label><input type="date" id="ev-date" class="field-input"></div>
+        <div><label class="field-label">Heure</label><input type="time" id="ev-time" class="field-input"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Type</label>
+          <select id="ev-type" class="field-select">
+            <option value="rappel">📞 Rappel</option>
+            <option value="demo">🎯 Démo</option>
+            <option value="relance">🔄 Relance</option>
+            <option value="autre">📌 Autre</option>
+          </select>
+        </div>
+        <div><label class="field-label">Agent</label>
+          <select id="ev-agent" class="field-select">
+            <option value="">— Aucun —</option>
+          </select>
+        </div>
+      </div>
+      <div><label class="field-label">Notes</label><input type="text" id="ev-desc" class="field-input" placeholder="Détails, numéro à rappeler..."></div>
+      <input type="hidden" id="ev-id">
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeEventModal()" class="btn-ghost">Annuler</button>
+      <button onclick="saveEvent()" id="eventSaveBtn" class="btn-primary">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -970,6 +1081,7 @@ function switchTab(tab, btn) {
   btn.classList.add('active');
   if (tab === 'leads' && !allLeads.length) loadLeads();
   if (tab === 'agents') { loadAgents(); loadAgentProspects(); loadAgentClients(); }
+  if (tab === 'agenda') { loadEvents(); }
 }
 
 /* LEADS */
@@ -1509,6 +1621,182 @@ async function addLeadManual() {
   btn.disabled = false; btn.textContent = 'Ajouter →';
 }
 
+
+/* AGENDA */
+var allEvents = [];
+var calYear = new Date().getFullYear();
+var calMonth = new Date().getMonth();
+var selectedDate = null;
+
+async function loadEvents() {
+  var r = await _sb.from('events').select('*').order('date', { ascending: true });
+  allEvents = r.data || [];
+  document.getElementById('agenda-count').textContent = allEvents.filter(function(e){ return e.status === 'pending'; }).length;
+  renderCalendar();
+}
+
+function changeMonth(dir) {
+  if (dir === 0) { calYear = new Date().getFullYear(); calMonth = new Date().getMonth(); }
+  else { calMonth += dir; if (calMonth > 11) { calMonth = 0; calYear++; } if (calMonth < 0) { calMonth = 11; calYear--; } }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  var monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  document.getElementById('cal-month-title').textContent = monthNames[calMonth] + ' ' + calYear;
+  var firstDay = new Date(calYear, calMonth, 1);
+  var lastDay = new Date(calYear, calMonth + 1, 0);
+  var startDow = (firstDay.getDay() + 6) % 7; // Lundi = 0
+  var today = new Date();
+  var todayStr = today.toISOString().slice(0,10);
+  var grid = document.getElementById('calGrid');
+  // Garder les labels
+  var labels = Array.from(grid.querySelectorAll('.cal-day-label'));
+  grid.innerHTML = '';
+  labels.forEach(function(l){ grid.appendChild(l); });
+  // Jours du mois précédent
+  var prevLast = new Date(calYear, calMonth, 0).getDate();
+  for (var i = startDow - 1; i >= 0; i--) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + (prevLast - i) + '</div>';
+    grid.appendChild(d);
+  }
+  // Jours du mois
+  for (var day = 1; day <= lastDay.getDate(); day++) {
+    var dateStr = calYear + '-' + String(calMonth+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    var dayEvents = allEvents.filter(function(e){ return e.date === dateStr; });
+    var d = document.createElement('div');
+    d.className = 'cal-day' + (dateStr === todayStr ? ' today' : '') + (dateStr === selectedDate ? ' selected' : '');
+    d.setAttribute('data-date', dateStr);
+    d.onclick = (function(ds){ return function(){ selectDay(ds); }; })(dateStr);
+    var html = '<div class="cal-day-num">' + day + '</div>';
+    dayEvents.slice(0,3).forEach(function(ev) {
+      var cls = 'cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
+      html += '<div class="cal-event-dot ' + cls + '" onclick="event.stopPropagation();openEventDetail('' + ev.id + '')">' + escapeHTML(ev.title) + '</div>';
+    });
+    if (dayEvents.length > 3) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length-3) + ' autres</div>';
+    d.innerHTML = html;
+    grid.appendChild(d);
+  }
+  // Compléter la grille
+  var total = startDow + lastDay.getDate();
+  var remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (var i = 1; i <= remaining; i++) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + i + '</div>';
+    grid.appendChild(d);
+  }
+}
+
+function selectDay(dateStr) {
+  selectedDate = dateStr;
+  renderCalendar();
+  var dayEvents = allEvents.filter(function(e){ return e.date === dateStr; });
+  var d = new Date(dateStr + 'T00:00:00');
+  var label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('cal-sidebar-title').textContent = label;
+  if (!dayEvents.length) {
+    document.getElementById('cal-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:12px;">Aucun événement</div><button class="btn-add" onclick="openEventModal('' + dateStr + '')" style="width:100%;margin-top:8px;">+ Ajouter</button>';
+    return;
+  }
+  var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
+  document.getElementById('cal-sidebar-events').innerHTML = dayEvents.map(function(ev) {
+    var ag = allAgents.find(function(a){ return a.id == ev.agent_id; });
+    var isDone = ev.status === 'done';
+    return '<div class="cal-event-item' + (isDone?' cal-event-item-done':'') + '">'
+      + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
+      + '<div class="cal-event-item-meta">'
+      + (ev.time ? ev.time.slice(0,5) + ' · ' : '')
+      + (ag ? ag.name + ' · ' : '')
+      + (ev.description ? escapeHTML(ev.description) : '')
+      + '</div>'
+      + '<div style="display:flex;gap:6px;margin-top:8px;">'
+      + '<button class="btn-sm success" onclick="toggleEventDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩ Rouvrir' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm" onclick="openEventDetail('' + ev.id + '')">Modifier</button>'
+      + '<button class="btn-sm danger" onclick="deleteEvent('' + ev.id + '')">✕</button>'
+      + '</div></div>';
+  }).join('') + '<button class="btn-add" onclick="openEventModal('' + dateStr + '')" style="width:100%;margin-top:8px;">+ Ajouter</button>';
+}
+
+function openEventModal(dateStr) {
+  document.getElementById('ev-id').value = '';
+  document.getElementById('ev-title').value = '';
+  document.getElementById('ev-date').value = dateStr || new Date().toISOString().slice(0,10);
+  document.getElementById('ev-time').value = '';
+  document.getElementById('ev-type').value = 'rappel';
+  document.getElementById('ev-desc').value = '';
+  var sel = document.getElementById('ev-agent');
+  sel.innerHTML = '<option value="">— Aucun —</option>' + allAgents.map(function(ag){ return '<option value="' + ag.id + '">' + escapeHTML(ag.name) + '</option>'; }).join('');
+  document.getElementById('eventModalTitle').textContent = '+ Nouvel événement';
+  document.getElementById('eventModal').classList.add('show');
+}
+
+function openEventDetail(eventId) {
+  var ev = allEvents.find(function(e){ return String(e.id) === String(eventId); });
+  if (!ev) return;
+  document.getElementById('ev-id').value = ev.id;
+  document.getElementById('ev-title').value = ev.title || '';
+  document.getElementById('ev-date').value = ev.date || '';
+  document.getElementById('ev-time').value = ev.time ? ev.time.slice(0,5) : '';
+  document.getElementById('ev-type').value = ev.type || 'rappel';
+  document.getElementById('ev-desc').value = ev.description || '';
+  var sel = document.getElementById('ev-agent');
+  sel.innerHTML = '<option value="">— Aucun —</option>' + allAgents.map(function(ag){ return '<option value="' + ag.id + '"' + (ag.id == ev.agent_id ? ' selected' : '') + '>' + escapeHTML(ag.name) + '</option>'; }).join('');
+  document.getElementById('eventModalTitle').textContent = 'Modifier événement';
+  document.getElementById('eventModal').classList.add('show');
+}
+
+function closeEventModal() { document.getElementById('eventModal').classList.remove('show'); }
+
+async function saveEvent() {
+  var id = document.getElementById('ev-id').value;
+  var title = document.getElementById('ev-title').value.trim();
+  var date = document.getElementById('ev-date').value;
+  if (!title || !date) { showToast('Titre et date obligatoires', '⚠️'); return; }
+  var payload = {
+    title: title,
+    date: date,
+    time: document.getElementById('ev-time').value || null,
+    type: document.getElementById('ev-type').value,
+    description: document.getElementById('ev-desc').value.trim() || null,
+    agent_id: document.getElementById('ev-agent').value || null,
+    status: 'pending',
+  };
+  var btn = document.getElementById('eventSaveBtn'); btn.disabled = true;
+  var r = id ? await _sb.from('events').update(payload).eq('id', id) : await _sb.from('events').insert([payload]);
+  if (!r.error) {
+    showToast(id ? 'Événement mis à jour' : 'Événement créé', '✅');
+    closeEventModal();
+    await loadEvents();
+    if (selectedDate) selectDay(selectedDate);
+  } else showToast('Erreur: ' + r.error.message, '❌');
+  btn.disabled = false;
+}
+
+async function toggleEventDone(eventId, currentStatus) {
+  var newStatus = currentStatus === 'done' ? 'pending' : 'done';
+  var r = await _sb.from('events').update({ status: newStatus }).eq('id', eventId);
+  if (!r.error) {
+    var ev = allEvents.find(function(e){ return String(e.id) === String(eventId); });
+    if (ev) ev.status = newStatus;
+    await loadEvents();
+    if (selectedDate) selectDay(selectedDate);
+  }
+}
+
+async function deleteEvent(eventId) {
+  if (!confirm('Supprimer cet événement ?')) return;
+  var r = await _sb.from('events').delete().eq('id', eventId);
+  if (!r.error) {
+    allEvents = allEvents.filter(function(e){ return String(e.id) !== String(eventId); });
+    renderCalendar();
+    if (selectedDate) selectDay(selectedDate);
+    showToast('Événement supprimé', '🗑️');
+  }
+}
+
 /* MISC */
 function updateRefreshTime() {
   document.getElementById('lastRefresh').textContent = 'màj ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -1516,7 +1804,7 @@ function updateRefreshTime() {
 async function handleLogout() { await _sb.auth.signOut(); window.location.href = '/login.html'; }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); closeAddLeadModal(); closeImportModal(); clearSelection(); }
+  if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); closeAddLeadModal(); closeImportModal(); clearSelection(); closeEventModal(); }
 });
 document.addEventListener('DOMContentLoaded', init);
 </script>
