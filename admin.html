@@ -1673,7 +1673,7 @@ function renderCalendar() {
     var html = '<div class="cal-day-num">' + day + '</div>';
     dayEvents.slice(0,3).forEach(function(ev) {
       var cls = 'cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
-      html += '<div class="cal-event-dot ' + cls + '" onclick="event.stopPropagation();openEventDetail('' + ev.id + '')">' + escapeHTML(ev.title) + '</div>';
+      html += '<div class="cal-event-dot ' + cls + '">' + escapeHTML(ev.title) + '</div>';
     });
     if (dayEvents.length > 3) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length-3) + ' autres</div>';
     d.innerHTML = html;
