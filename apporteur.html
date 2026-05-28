@@ -350,6 +350,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
   <!-- LEADS ASSIGNÉS -->
   <div class="section-head fade-up" style="animation-delay:.16s">
     <div class="section-title">Mes leads assignés</div>
+    <button class="btn-add" onclick="openAddProspectModal()" style="font-size:.58rem;">+ Ajouter un contact</button>
   </div>
   <div class="table-wrap fade-up" style="animation-delay:.18s">
     <div class="table-toolbar">
@@ -428,6 +429,34 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
   </div>
 </div>
 
+
+<!-- MODAL : Ajouter contact -->
+<div class="modal-overlay" id="addProspectModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">+ Ajouter un contact</span>
+      <button onclick="closeAddProspectModal()" class="modal-close">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="info-box">Contact trouve par vos soins — il sera visible dans vos leads assignes.</div>
+      <div><label class="field-label">Nom / Entreprise *</label><input type="text" id="ap-name" class="field-input" placeholder="Piscines Martin..."></div>
+      <div><label class="field-label">Telephone</label><input type="tel" id="ap-phone" class="field-input" placeholder="+33 6 ..."></div>
+      <div><label class="field-label">Email</label><input type="email" id="ap-email" class="field-input" placeholder="contact@..."></div>
+      <div><label class="field-label">Ville</label><input type="text" id="ap-ville" class="field-input" placeholder="Bordeaux"></div>
+      <div><label class="field-label">Secteur</label>
+        <select id="ap-secteur" class="field-select">
+          <option value="pisciniste">Pisciniste</option>
+          <option value="paysagiste">Paysagiste</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeAddProspectModal()" class="btn-ghost">Annuler</button>
+      <button onclick="addProspectLead()" id="addProspectBtn" class="btn-primary">Ajouter</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
@@ -437,9 +466,9 @@ const SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
 const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 
-// Taux de commission
-const COMM_M1 = 0.30;
-const COMM_RECURRENT = 0.10;
+// Taux de commission (mis à jour depuis currentAgent)
+var COMM_M1 = 0.30;
+var COMM_RECURRENT = 0.10;
 const PLANS_PRICE = { starter: 169, business: 299, enterprise: 549 };
 
 let currentAgent = null;
@@ -449,7 +478,7 @@ let myProspects = [], myClients = [];
 /* ═══ UTILS ════════════════════════════════════════════════════════════════ */
 function showToast(msg, icon = '✓') {
   const el = document.getElementById('toast');
-  el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+  el.innerHTML = '<span>' + icon + '</span><span>' + msg + '</span>';
   el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 3000);
 }
@@ -508,32 +537,23 @@ async function handleLogout() {
 async function initApp() {
   // Welcome
   document.getElementById('agentName').textContent = currentAgent.name;
-  document.getElementById('welcomeTitle').textContent = `Bonjour ${currentAgent.name.split(' ')[0]} 👋`;
-  document.getElementById('welcomeSub').textContent = `Marché assigné : ${currentAgent.market || '—'} · ${currentAgent.sector || 'Tous secteurs'}`;
+  document.getElementById('welcomeTitle').textContent = 'Bonjour ' + currentAgent.name.split(' ')[0] + ' 👋';
+  document.getElementById('welcomeSub').textContent = 'Marche assigne : ' + (currentAgent.market || '—') + ' · ' + (currentAgent.sector || 'Tous secteurs');
   document.getElementById('welcomeDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
+  if (currentAgent.comm_m1) COMM_M1 = currentAgent.comm_m1 / 100;
+  if (currentAgent.comm_rec) COMM_RECURRENT = currentAgent.comm_rec / 100;
   await Promise.all([loadLeads(), loadProspects(), loadClients()]);
   renderCommissions();
 }
 
 /* ═══ LEADS ════════════════════════════════════════════════════════════════ */
 async function loadLeads() {
-  // Charger les leads assignés à cet agent
-  let query = _sb.from('leads').select('*').order('google_reviews', { ascending: false });
-
-  // Filtrer par marché/secteur de l'agent
-  if (currentAgent.sector && currentAgent.sector !== 'all') {
-    query = query.eq('secteur', currentAgent.sector);
-  }
-  if (currentAgent.region) {
-    query = query.eq('region', currentAgent.region);
-  }
-  // Leads assignés à cet agent spécifiquement
-  if (currentAgent.assigned_leads) {
-    query = _sb.from('leads').select('*').eq('agent_id', currentAgent.id).order('google_reviews', { ascending: false });
-  }
-
-  const { data } = await query.limit(500);
+  const { data } = await _sb.from('leads')
+    .select('*')
+    .eq('agent_id', currentAgent.id)
+    .order('google_reviews', { ascending: false })
+    .limit(1000);
   allLeads = data || [];
 
   // Stats
@@ -541,9 +561,9 @@ async function loadLeads() {
   const interesse = allLeads.filter(l => l.statut === 'interesse').length;
   const nouveau = allLeads.filter(l => l.statut === 'nouveau' || !l.statut).length;
   document.getElementById('s-leads').textContent = allLeads.length;
-  document.getElementById('s-leads-sub').textContent = `${nouveau} nouveaux à contacter`;
+  document.getElementById('s-leads-sub').textContent = nouveau + ' nouveaux a contacter';
   document.getElementById('s-contacte').textContent = contacte;
-  document.getElementById('s-contacte-sub').textContent = `${Math.round(contacte/Math.max(allLeads.length,1)*100)}% de la liste`;
+  document.getElementById('s-contacte-sub').textContent = Math.round(contacte/Math.max(allLeads.length,1)*100) + '% de la liste';
   document.getElementById('s-interesse').textContent = interesse;
 
   renderLeads();
@@ -558,7 +578,7 @@ function renderLeads() {
   });
 
   document.getElementById('leads-count-bar').textContent =
-    `${filtered.length} lead${filtered.length > 1 ? 's' : ''}`;
+    filtered.length + ' lead' + (filtered.length > 1 ? 's' : '');
 
   if (!filtered.length) {
     document.getElementById('leadsBody').innerHTML = '<tr><td colspan="8"><div class="table-empty">Aucun lead trouvé</div></td></tr>';
@@ -574,35 +594,31 @@ function renderLeads() {
     interesse: '🔥 Intéressé', signe: '✅ Signé', 'pas-interesse': '❌ Non int.',
   };
 
-  document.getElementById('leadsBody').innerHTML = filtered.map(l => {
-    const statut = l.statut || 'nouveau';
-    const sc = STATUT_CLASS[statut] || 'badge-gray';
-    const sl = STATUT_LABEL[statut] || 'Nouveau';
-    const tel = l.telephone || '—';
-    const stars = l.google_rating ? `<span style="color:var(--amber);font-size:.7rem;">${'★'.repeat(Math.round(l.google_rating))}</span> <span style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);">${l.google_rating}</span>` : '—';
-    const secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
-    const emailCell = l.email ? `<a href="mailto:${escapeHTML(l.email)}" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">${escapeHTML(l.email)}</a>` : '—';
-
-    return `<tr>
-      <td>
-        <div class="lead-name">${escapeHTML(l.name || '—')}</div>
-        ${l.website ? `<div class="lead-sub"><a href="${escapeHTML(l.website)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">↗ site web</a></div>` : ''}
-      </td>
-      <td><span style="font-size:.75rem;">${secteurIcon} ${escapeHTML(l.secteur || '—')}</span></td>
-      <td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">${escapeHTML(l.ville || '—')}</td>
-      <td>${tel !== '—' ? `<a href="tel:${escapeHTML(tel)}" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">${escapeHTML(tel)}</a>` : '—'}</td>
-      <td>${emailCell}</td>
-      <td>${stars}</td>
-      <td><span class="badge ${sc}">${sl}</span></td>
-      <td>
-        <select onchange="updateLeadStatut('${l.id}', this.value)" class="statut-select">
-          <option value="nouveau" ${statut==='nouveau'?'selected':''}>Nouveau</option>
-          <option value="contacte" ${statut==='contacte'?'selected':''}>Contacté</option>
-          <option value="interesse" ${statut==='interesse'?'selected':''}>Intéressé</option>
-          <option value="pas-interesse" ${statut==='pas-interesse'?'selected':''}>Pas intéressé</option>
-        </select>
-      </td>
-    </tr>`;
+  document.getElementById('leadsBody').innerHTML = filtered.map(function(l) {
+    var statut = l.statut || 'nouveau';
+    var sc = STATUT_CLASS[statut] || 'badge-gray';
+    var sl = STATUT_LABEL[statut] || 'Nouveau';
+    var tel = l.telephone || '—';
+    var stars = l.google_rating ? '<span style="color:var(--amber);font-size:.7rem;">' + '★'.repeat(Math.round(l.google_rating)) + '</span> <span style="font-family:var(--font-m);font-size:.62rem;color:var(--muted);">' + l.google_rating + '</span>' : '—';
+    var secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
+    var emailCell = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
+    var siteCell = l.website ? '<div class="lead-sub"><a href="' + escapeHTML(l.website) + '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">site web</a></div>' : '';
+    var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
+    return '<tr>'
+      + '<td><div class="lead-name">' + escapeHTML(l.name || '—') + '</div>' + siteCell + '</td>'
+      + '<td><span style="font-size:.75rem;">' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</span></td>'
+      + '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>'
+      + '<td>' + telCell + '</td>'
+      + '<td>' + emailCell + '</td>'
+      + '<td>' + stars + '</td>'
+      + '<td><span class="badge ' + sc + '">' + sl + '</span></td>'
+      + '<td><select onchange="updateLeadStatut(' + "'" + l.id + "'" + ', this.value)" class="statut-select">'
+      + '<option value="nouveau"' + (statut === 'nouveau' ? ' selected' : '') + '>Nouveau</option>'
+      + '<option value="contacte"' + (statut === 'contacte' ? ' selected' : '') + '>Contact</option>'
+      + '<option value="interesse"' + (statut === 'interesse' ? ' selected' : '') + '>Interesse</option>'
+      + '<option value="pas-interesse"' + (statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
+      + '</select></td>'
+      + '</tr>';
   }).join('');
 }
 
@@ -651,16 +667,17 @@ function renderProspects() {
     lost: { label: '❌ Perdu', cls: 'badge-red' },
   };
 
-  document.getElementById('prospectsBody').innerHTML = myProspects.map(p => {
-    const s = STATUT[p.status] || { label: '⏳ En attente', cls: 'badge-amber' };
-    return `<tr>
-      <td><div class="lead-name">${escapeHTML(p.company_name || '—')}</div></td>
-      <td style="font-family:var(--font-m);font-size:.72rem;color:var(--muted);">${escapeHTML(p.contact_name || '—')}</td>
-      <td>${p.phone ? `<a href="tel:${escapeHTML(p.phone)}" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">${escapeHTML(p.phone)}</a>` : '—'}</td>
-      <td style="font-size:.78rem;">${escapeHTML(p.sector || '—')}</td>
-      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${fmtDate(p.created_at)}</td>
-      <td><span class="badge ${s.cls}">${s.label}</span></td>
-    </tr>`;
+  document.getElementById('prospectsBody').innerHTML = myProspects.map(function(p) {
+    var s = STATUT[p.status] || { label: 'En attente', cls: 'badge-amber' };
+    var telCell = p.phone ? '<a href="tel:' + escapeHTML(p.phone) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(p.phone) + '</a>' : '—';
+    return '<tr>'
+      + '<td><div class="lead-name">' + escapeHTML(p.company_name || '—') + '</div></td>'
+      + '<td style="font-family:var(--font-m);font-size:.72rem;color:var(--muted);">' + escapeHTML(p.contact_name || '—') + '</td>'
+      + '<td>' + telCell + '</td>'
+      + '<td style="font-size:.78rem;">' + escapeHTML(p.sector || '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(p.created_at) + '</td>'
+      + '<td><span class="badge ' + s.cls + '">' + s.label + '</span></td>'
+      + '</tr>';
   }).join('');
 }
 
@@ -711,7 +728,7 @@ async function loadClients() {
   myClients = data || [];
 
   document.getElementById('signed-count').textContent =
-    `${myClients.length} client${myClients.length > 1 ? 's' : ''} signé${myClients.length > 1 ? 's' : ''}`;
+    myClients.length + ' client' + (myClients.length > 1 ? 's' : '') + ' signe' + (myClients.length > 1 ? 's' : '');
 
   renderClients();
 }
@@ -723,24 +740,21 @@ function renderClients() {
     return;
   }
 
-  document.getElementById('signedBody').innerHTML = myClients.map(c => {
-    const plan = c.plan?.toLowerCase() || 'business';
-    const planPrice = PLANS_PRICE[plan] || 299;
-    const commM1 = planPrice * COMM_M1;
-    const commRecurrent = planPrice * COMM_RECURRENT;
-    const isActive = c.is_active !== false;
-
-    return `<tr>
-      <td>
-        <div class="lead-name">${escapeHTML(c.client_name || '—')}</div>
-        <div class="lead-sub">${escapeHTML(c.client_email || '')}</div>
-      </td>
-      <td><span class="badge ${plan === 'business' ? 'badge-green' : plan === 'enterprise' ? 'badge-amber' : 'badge-gray'}">${plan.toUpperCase()}</span></td>
-      <td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">${fmtDate(c.created_at)}</td>
-      <td style="font-family:var(--font-m);font-size:.78rem;color:var(--accent);">${fmtMoney(commM1)}</td>
-      <td style="font-family:var(--font-m);font-size:.78rem;color:var(--amber);">${fmtMoney(commRecurrent)}/mois</td>
-      <td><span class="badge ${isActive ? 'badge-green' : 'badge-red'}">${isActive ? '✓ Actif' : '✗ Inactif'}</span></td>
-    </tr>`;
+  document.getElementById('signedBody').innerHTML = myClients.map(function(c) {
+    var plan = (c.plan ? c.plan.toLowerCase() : '') || 'business';
+    var planPrice = PLANS_PRICE[plan] || 299;
+    var commM1 = planPrice * COMM_M1;
+    var commRecurrent = planPrice * COMM_RECURRENT;
+    var isActive = c.is_active !== false;
+    var planCls = plan === 'business' ? 'badge-green' : plan === 'enterprise' ? 'badge-amber' : 'badge-gray';
+    return '<tr>'
+      + '<td><div class="lead-name">' + escapeHTML(c.client_name || '—') + '</div><div class="lead-sub">' + escapeHTML(c.client_email || '') + '</div></td>'
+      + '<td><span class="badge ' + planCls + '">' + plan.toUpperCase() + '</span></td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(c.created_at) + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.78rem;color:var(--accent);">' + fmtMoney(commM1) + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.78rem;color:var(--amber);">' + fmtMoney(commRecurrent) + '/mois</td>'
+      + '<td><span class="badge ' + (isActive ? 'badge-green' : 'badge-red') + '">' + (isActive ? 'Actif' : 'Inactif') + '</span></td>'
+      + '</tr>';
   }).join('');
 }
 
@@ -783,24 +797,23 @@ function renderCommissions() {
 
   // Mettre à jour la stat principale
   document.getElementById('s-commission').textContent = fmtMoney(totalAllTime);
-  document.getElementById('s-commission-sub').textContent = `${fmtMoney(recurrentTotal)}/mois récurrent`;
+  document.getElementById('s-commission-sub').textContent = fmtMoney(recurrentTotal) + '/mois recurrent';
 
   // Afficher les 3 derniers mois
-  document.getElementById('commGrid').innerHTML = months.map((m, i) => {
-    const isCurrent = i === 2;
-    const isPrev = i === 1;
-    const amount = isCurrent ? totalThisMonth : isPrev ? recurrentTotal : recurrentTotal * 0.8;
-    const isPaid = !isCurrent;
-    const cls = isPaid ? 'paid' : 'pending';
-    const status = isPaid ? '✓ Versée' : '⏳ En cours';
-    const statusColor = isPaid ? 'color:var(--accent)' : 'color:var(--amber)';
-
-    return `<div class="comm-cell">
-      <div class="comm-month">${m.label}</div>
-      <div class="comm-amount ${cls}">${fmtMoney(isCurrent ? totalThisMonth : recurrentTotal)}</div>
-      <div class="comm-status" style="${statusColor};font-family:var(--font-m);font-size:.6rem;">${status}</div>
-      ${isCurrent && m1ThisMonth > 0 ? `<div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;">dont ${fmtMoney(m1ThisMonth)} en commission M1</div>` : ''}
-    </div>`;
+  document.getElementById('commGrid').innerHTML = months.map(function(m, i) {
+    var isCurrent = i === 2;
+    var isPaid = !isCurrent;
+    var cls = isPaid ? 'paid' : 'pending';
+    var status = isPaid ? 'Versee' : 'En cours';
+    var statusColor = isPaid ? 'color:var(--accent)' : 'color:var(--amber)';
+    var amount = fmtMoney(isCurrent ? totalThisMonth : recurrentTotal);
+    var extra = (isCurrent && m1ThisMonth > 0) ? '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;">dont ' + fmtMoney(m1ThisMonth) + ' en commission M1</div>' : '';
+    return '<div class="comm-cell">'
+      + '<div class="comm-month">' + m.label + '</div>'
+      + '<div class="comm-amount ' + cls + '">' + amount + '</div>'
+      + '<div class="comm-status" style="' + statusColor + ';font-family:var(--font-m);font-size:.6rem;">' + status + '</div>'
+      + extra
+      + '</div>';
   }).join('');
 }
 
@@ -822,7 +835,7 @@ async function checkSession() {
 
 /* ═══ KEYBOARD ═════════════════════════════════════════════════════════════ */
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeSubmitModal();
+  if (e.key === 'Escape') { closeSubmitModal(); closeAddProspectModal(); }
   if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') handleLogin();
 });
 
