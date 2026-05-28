@@ -1314,7 +1314,8 @@ function agSelectDay(dateStr) {
   document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
   if (!dayEvents.length) {
-    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    var addBtn2 = '<button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div>' + addBtn2;
     return;
   }
   document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
@@ -1984,7 +1985,8 @@ function agSelectDay(dateStr) {
   document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
   if (!dayEvents.length) {
-    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    var addBtn3 = '<button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div>' + addBtn3;
     return;
   }
   document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
