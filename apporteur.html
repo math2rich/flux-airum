@@ -236,6 +236,43 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 .info-box{background:var(--accent-dim);border:1px solid rgba(37,211,102,.2);border-radius:var(--r);
   padding:12px 16px;margin-bottom:20px;
   font-family:var(--font-m);font-size:.62rem;color:var(--accent);line-height:1.6;}
+
+/* AGENDA */
+.cal-wrap{margin-bottom:24px;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.cal-title{font-family:var(--font-d);font-size:1rem;letter-spacing:1px;text-transform:uppercase;}
+.cal-nav{display:flex;gap:6px;}
+.cal-nav-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);
+  border-radius:var(--r);padding:5px 10px;cursor:pointer;font-family:var(--font-m);font-size:.6rem;transition:.15s;}
+.cal-nav-btn:hover{color:var(--text);border-color:var(--border-hi);}
+.cal-grid-wrap{display:grid;grid-template-columns:1fr 280px;gap:16px;}
+@media(max-width:768px){.cal-grid-wrap{grid-template-columns:1fr;}}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.cal-day-label{background:var(--surface-2);padding:6px 4px;text-align:center;
+  font-family:var(--font-m);font-size:.52rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.cal-day{background:var(--surface);min-height:70px;padding:5px;cursor:pointer;transition:background .15s;}
+.cal-day:hover{background:var(--surface-2);}
+.cal-day.other-month{background:var(--surface-3);}
+.cal-day.today{border:1px solid var(--accent);}
+.cal-day.selected{background:var(--accent-dim);}
+.cal-day-num{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-bottom:3px;}
+.cal-day.today .cal-day-num{color:var(--accent);font-weight:700;}
+.cal-event-dot{font-family:var(--font-m);font-size:.5rem;padding:2px 4px;border-radius:3px;
+  margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cal-event-rappel{background:var(--amber-dim);color:var(--amber);}
+.cal-event-demo{background:var(--accent-dim);color:var(--accent);}
+.cal-event-relance{background:var(--blue-dim);color:var(--blue);}
+.cal-event-autre{background:var(--surface-2);color:var(--muted);}
+.cal-event-done{opacity:.4;text-decoration:line-through;}
+.cal-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.cal-sidebar-title{font-family:var(--font-m);font-size:.6rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.cal-event-item{padding:8px 10px;border-radius:var(--r);border:1px solid var(--border);
+  margin-bottom:6px;cursor:pointer;transition:background .15s;}
+.cal-event-item:hover{background:var(--surface-2);}
+.cal-event-item-title{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:2px;}
+.cal-event-item-meta{font-family:var(--font-m);font-size:.56rem;color:var(--muted);}
 </style>
 </head>
 <body>
@@ -391,6 +428,36 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     </div>
   </div>
 
+
+  <!-- AGENDA -->
+  <div class="section-head fade-up" style="margin-top:8px;">
+    <div class="section-title">Mon agenda</div>
+    <button class="btn-add" onclick="openAgentEventModal()">+ Nouvel événement</button>
+  </div>
+  <div class="cal-wrap fade-up">
+    <div class="cal-header">
+      <div class="cal-title" id="ag-cal-title">—</div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="agChangeMonth(-1)">← Préc.</button>
+        <button class="cal-nav-btn" onclick="agChangeMonth(0)">Aujourd'hui</button>
+        <button class="cal-nav-btn" onclick="agChangeMonth(1)">Suiv. →</button>
+      </div>
+    </div>
+    <div class="cal-grid-wrap">
+      <div>
+        <div class="cal-grid" id="agCalGrid">
+          <div class="cal-day-label">Lun</div><div class="cal-day-label">Mar</div>
+          <div class="cal-day-label">Mer</div><div class="cal-day-label">Jeu</div>
+          <div class="cal-day-label">Ven</div><div class="cal-day-label">Sam</div>
+          <div class="cal-day-label">Dim</div>
+        </div>
+      </div>
+      <div class="cal-sidebar">
+        <div class="cal-sidebar-title" id="ag-sidebar-title">Événements</div>
+        <div id="ag-sidebar-events"><div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);">Cliquez sur un jour</div></div>
+      </div>
+    </div>
+  </div>
 </div><!-- end .page -->
 </div><!-- end #appScreen -->
 
@@ -455,6 +522,34 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
     <div class="modal-footer">
       <button onclick="closeAddProspectModal()" class="btn-ghost">Annuler</button>
       <button onclick="addProspectLead()" id="addProspectBtn" class="btn-primary">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL : Nouvel événement agent -->
+<div class="modal-overlay" id="agentEventModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title" id="agEventTitle">+ Nouvel événement</span><button onclick="closeAgentEventModal()" class="modal-close">×</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Titre *</label><input type="text" id="ag-ev-title" class="field-input" placeholder="Rappeler M. Dupont, Démo paysagiste..."></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Date *</label><input type="date" id="ag-ev-date" class="field-input"></div>
+        <div><label class="field-label">Heure</label><input type="time" id="ag-ev-time" class="field-input"></div>
+      </div>
+      <div><label class="field-label">Type</label>
+        <select id="ag-ev-type" class="field-select">
+          <option value="rappel">📞 Rappel</option>
+          <option value="demo">🎯 Démo</option>
+          <option value="relance">🔄 Relance</option>
+          <option value="autre">📌 Autre</option>
+        </select>
+      </div>
+      <div><label class="field-label">Notes</label><input type="text" id="ag-ev-desc" class="field-input" placeholder="Détails..."></div>
+      <input type="hidden" id="ag-ev-id">
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeAgentEventModal()" class="btn-ghost">Annuler</button>
+      <button onclick="saveAgentEvent()" id="agEventSaveBtn" class="btn-primary">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -544,6 +639,144 @@ async function addProspectLead() {
   }
   btn.disabled = false; btn.textContent = 'Ajouter';
 }
+
+/* AGENDA AGENT */
+var agAllEvents = [];
+var agCalYear = new Date().getFullYear();
+var agCalMonth = new Date().getMonth();
+var agSelectedDate = null;
+
+async function loadAgentEvents() {
+  var r = await _sb.from('events').select('*').eq('agent_id', currentAgent.id).order('date', { ascending: true });
+  agAllEvents = r.data || [];
+  renderAgentCalendar();
+}
+
+function agChangeMonth(dir) {
+  if (dir === 0) { agCalYear = new Date().getFullYear(); agCalMonth = new Date().getMonth(); }
+  else { agCalMonth += dir; if (agCalMonth > 11) { agCalMonth = 0; agCalYear++; } if (agCalMonth < 0) { agCalMonth = 11; agCalYear--; } }
+  renderAgentCalendar();
+}
+
+function renderAgentCalendar() {
+  var monthNames = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+  document.getElementById('ag-cal-title').textContent = monthNames[agCalMonth] + ' ' + agCalYear;
+  var firstDay = new Date(agCalYear, agCalMonth, 1);
+  var lastDay = new Date(agCalYear, agCalMonth + 1, 0);
+  var startDow = (firstDay.getDay() + 6) % 7;
+  var todayStr = new Date().toISOString().slice(0,10);
+  var grid = document.getElementById('agCalGrid');
+  var labels = Array.from(grid.querySelectorAll('.cal-day-label'));
+  grid.innerHTML = '';
+  labels.forEach(function(l){ grid.appendChild(l); });
+  var prevLast = new Date(agCalYear, agCalMonth, 0).getDate();
+  for (var i = startDow - 1; i >= 0; i--) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + (prevLast - i) + '</div>';
+    grid.appendChild(d);
+  }
+  for (var day = 1; day <= lastDay.getDate(); day++) {
+    var dateStr = agCalYear + '-' + String(agCalMonth+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+    var d = document.createElement('div');
+    d.className = 'cal-day' + (dateStr === todayStr ? ' today' : '') + (dateStr === agSelectedDate ? ' selected' : '');
+    d.onclick = (function(ds){ return function(){ agSelectDay(ds); }; })(dateStr);
+    var html = '<div class="cal-day-num">' + day + '</div>';
+    dayEvents.slice(0,2).forEach(function(ev) {
+      var cls = 'cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
+      html += '<div class="cal-event-dot ' + cls + '">' + escapeHTML(ev.title) + '</div>';
+    });
+    if (dayEvents.length > 2) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length-2) + '</div>';
+    d.innerHTML = html;
+    grid.appendChild(d);
+  }
+  var total = startDow + lastDay.getDate();
+  var remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (var i = 1; i <= remaining; i++) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + i + '</div>';
+    grid.appendChild(d);
+  }
+}
+
+function agSelectDay(dateStr) {
+  agSelectedDate = dateStr;
+  renderAgentCalendar();
+  var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+  var d = new Date(dateStr + 'T00:00:00');
+  document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
+  if (!dayEvents.length) {
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    return;
+  }
+  document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
+    var isDone = ev.status === 'done';
+    return '<div class="cal-event-item' + (isDone?' cal-event-item-done':'') + '">'
+      + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
+      + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
+      + '<div style="display:flex;gap:5px;margin-top:6px;">'
+      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '</div></div>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+}
+
+function openAgentEventModal(dateStr) {
+  document.getElementById('ag-ev-id').value = '';
+  document.getElementById('ag-ev-title').value = '';
+  document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
+  document.getElementById('ag-ev-time').value = '';
+  document.getElementById('ag-ev-type').value = 'rappel';
+  document.getElementById('ag-ev-desc').value = '';
+  document.getElementById('agEventTitle').textContent = '+ Nouvel evenement';
+  document.getElementById('agentEventModal').classList.add('show');
+}
+function closeAgentEventModal() { document.getElementById('agentEventModal').classList.remove('show'); }
+
+async function saveAgentEvent() {
+  var title = document.getElementById('ag-ev-title').value.trim();
+  var date = document.getElementById('ag-ev-date').value;
+  if (!title || !date) { showToast('Titre et date obligatoires', 'ERR'); return; }
+  var id = document.getElementById('ag-ev-id').value;
+  var payload = {
+    title: title, date: date,
+    time: document.getElementById('ag-ev-time').value || null,
+    type: document.getElementById('ag-ev-type').value,
+    description: document.getElementById('ag-ev-desc').value.trim() || null,
+    agent_id: currentAgent.id,
+    status: 'pending',
+  };
+  var btn = document.getElementById('agEventSaveBtn'); btn.disabled = true;
+  var r = id ? await _sb.from('events').update(payload).eq('id', id) : await _sb.from('events').insert([payload]);
+  if (!r.error) {
+    showToast(id ? 'Evenement mis a jour' : 'Evenement cree', 'OK');
+    closeAgentEventModal();
+    await loadAgentEvents();
+    if (agSelectedDate) agSelectDay(agSelectedDate);
+  } else showToast('Erreur', 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+async function agToggleDone(eventId, currentStatus) {
+  var newStatus = currentStatus === 'done' ? 'pending' : 'done';
+  await _sb.from('events').update({ status: newStatus }).eq('id', eventId);
+  var ev = agAllEvents.find(function(e){ return String(e.id) === String(eventId); });
+  if (ev) ev.status = newStatus;
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+}
+
+async function agDeleteEvent(eventId) {
+  if (!confirm('Supprimer ?')) return;
+  await _sb.from('events').delete().eq('id', eventId);
+  agAllEvents = agAllEvents.filter(function(e){ return String(e.id) !== String(eventId); });
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+  showToast('Supprime', 'OK');
+}
 </script>
 <script>
 /* ═══ CONFIG ═══════════════════════════════════════════════════════════════ */
@@ -628,7 +861,7 @@ async function initApp() {
 
   if (currentAgent.comm_m1) COMM_M1 = currentAgent.comm_m1 / 100;
   if (currentAgent.comm_rec) COMM_RECURRENT = currentAgent.comm_rec / 100;
-  await Promise.all([loadLeads(), loadProspects(), loadClients()]);
+  await Promise.all([loadLeads(), loadProspects(), loadClients(), loadAgentEvents()]);
   renderCommissions();
 }
 
@@ -1011,6 +1244,144 @@ async function addProspectLead() {
   }
   btn.disabled = false; btn.textContent = 'Ajouter';
 }
+
+/* AGENDA AGENT */
+var agAllEvents = [];
+var agCalYear = new Date().getFullYear();
+var agCalMonth = new Date().getMonth();
+var agSelectedDate = null;
+
+async function loadAgentEvents() {
+  var r = await _sb.from('events').select('*').eq('agent_id', currentAgent.id).order('date', { ascending: true });
+  agAllEvents = r.data || [];
+  renderAgentCalendar();
+}
+
+function agChangeMonth(dir) {
+  if (dir === 0) { agCalYear = new Date().getFullYear(); agCalMonth = new Date().getMonth(); }
+  else { agCalMonth += dir; if (agCalMonth > 11) { agCalMonth = 0; agCalYear++; } if (agCalMonth < 0) { agCalMonth = 11; agCalYear--; } }
+  renderAgentCalendar();
+}
+
+function renderAgentCalendar() {
+  var monthNames = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+  document.getElementById('ag-cal-title').textContent = monthNames[agCalMonth] + ' ' + agCalYear;
+  var firstDay = new Date(agCalYear, agCalMonth, 1);
+  var lastDay = new Date(agCalYear, agCalMonth + 1, 0);
+  var startDow = (firstDay.getDay() + 6) % 7;
+  var todayStr = new Date().toISOString().slice(0,10);
+  var grid = document.getElementById('agCalGrid');
+  var labels = Array.from(grid.querySelectorAll('.cal-day-label'));
+  grid.innerHTML = '';
+  labels.forEach(function(l){ grid.appendChild(l); });
+  var prevLast = new Date(agCalYear, agCalMonth, 0).getDate();
+  for (var i = startDow - 1; i >= 0; i--) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + (prevLast - i) + '</div>';
+    grid.appendChild(d);
+  }
+  for (var day = 1; day <= lastDay.getDate(); day++) {
+    var dateStr = agCalYear + '-' + String(agCalMonth+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+    var d = document.createElement('div');
+    d.className = 'cal-day' + (dateStr === todayStr ? ' today' : '') + (dateStr === agSelectedDate ? ' selected' : '');
+    d.onclick = (function(ds){ return function(){ agSelectDay(ds); }; })(dateStr);
+    var html = '<div class="cal-day-num">' + day + '</div>';
+    dayEvents.slice(0,2).forEach(function(ev) {
+      var cls = 'cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
+      html += '<div class="cal-event-dot ' + cls + '">' + escapeHTML(ev.title) + '</div>';
+    });
+    if (dayEvents.length > 2) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length-2) + '</div>';
+    d.innerHTML = html;
+    grid.appendChild(d);
+  }
+  var total = startDow + lastDay.getDate();
+  var remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (var i = 1; i <= remaining; i++) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + i + '</div>';
+    grid.appendChild(d);
+  }
+}
+
+function agSelectDay(dateStr) {
+  agSelectedDate = dateStr;
+  renderAgentCalendar();
+  var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+  var d = new Date(dateStr + 'T00:00:00');
+  document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
+  if (!dayEvents.length) {
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    return;
+  }
+  document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
+    var isDone = ev.status === 'done';
+    return '<div class="cal-event-item' + (isDone?' cal-event-item-done':'') + '">'
+      + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
+      + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
+      + '<div style="display:flex;gap:5px;margin-top:6px;">'
+      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '</div></div>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+}
+
+function openAgentEventModal(dateStr) {
+  document.getElementById('ag-ev-id').value = '';
+  document.getElementById('ag-ev-title').value = '';
+  document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
+  document.getElementById('ag-ev-time').value = '';
+  document.getElementById('ag-ev-type').value = 'rappel';
+  document.getElementById('ag-ev-desc').value = '';
+  document.getElementById('agEventTitle').textContent = '+ Nouvel evenement';
+  document.getElementById('agentEventModal').classList.add('show');
+}
+function closeAgentEventModal() { document.getElementById('agentEventModal').classList.remove('show'); }
+
+async function saveAgentEvent() {
+  var title = document.getElementById('ag-ev-title').value.trim();
+  var date = document.getElementById('ag-ev-date').value;
+  if (!title || !date) { showToast('Titre et date obligatoires', 'ERR'); return; }
+  var id = document.getElementById('ag-ev-id').value;
+  var payload = {
+    title: title, date: date,
+    time: document.getElementById('ag-ev-time').value || null,
+    type: document.getElementById('ag-ev-type').value,
+    description: document.getElementById('ag-ev-desc').value.trim() || null,
+    agent_id: currentAgent.id,
+    status: 'pending',
+  };
+  var btn = document.getElementById('agEventSaveBtn'); btn.disabled = true;
+  var r = id ? await _sb.from('events').update(payload).eq('id', id) : await _sb.from('events').insert([payload]);
+  if (!r.error) {
+    showToast(id ? 'Evenement mis a jour' : 'Evenement cree', 'OK');
+    closeAgentEventModal();
+    await loadAgentEvents();
+    if (agSelectedDate) agSelectDay(agSelectedDate);
+  } else showToast('Erreur', 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+async function agToggleDone(eventId, currentStatus) {
+  var newStatus = currentStatus === 'done' ? 'pending' : 'done';
+  await _sb.from('events').update({ status: newStatus }).eq('id', eventId);
+  var ev = agAllEvents.find(function(e){ return String(e.id) === String(eventId); });
+  if (ev) ev.status = newStatus;
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+}
+
+async function agDeleteEvent(eventId) {
+  if (!confirm('Supprimer ?')) return;
+  await _sb.from('events').delete().eq('id', eventId);
+  agAllEvents = agAllEvents.filter(function(e){ return String(e.id) !== String(eventId); });
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+  showToast('Supprime', 'OK');
+}
 </script>
 
 <!-- MODAL : Modifier contact -->
@@ -1047,7 +1418,145 @@ async function addProspectLead() {
   </div>
 </div>
 </body>
-</html<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</html<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">
+/* AGENDA AGENT */
+var agAllEvents = [];
+var agCalYear = new Date().getFullYear();
+var agCalMonth = new Date().getMonth();
+var agSelectedDate = null;
+
+async function loadAgentEvents() {
+  var r = await _sb.from('events').select('*').eq('agent_id', currentAgent.id).order('date', { ascending: true });
+  agAllEvents = r.data || [];
+  renderAgentCalendar();
+}
+
+function agChangeMonth(dir) {
+  if (dir === 0) { agCalYear = new Date().getFullYear(); agCalMonth = new Date().getMonth(); }
+  else { agCalMonth += dir; if (agCalMonth > 11) { agCalMonth = 0; agCalYear++; } if (agCalMonth < 0) { agCalMonth = 11; agCalYear--; } }
+  renderAgentCalendar();
+}
+
+function renderAgentCalendar() {
+  var monthNames = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+  document.getElementById('ag-cal-title').textContent = monthNames[agCalMonth] + ' ' + agCalYear;
+  var firstDay = new Date(agCalYear, agCalMonth, 1);
+  var lastDay = new Date(agCalYear, agCalMonth + 1, 0);
+  var startDow = (firstDay.getDay() + 6) % 7;
+  var todayStr = new Date().toISOString().slice(0,10);
+  var grid = document.getElementById('agCalGrid');
+  var labels = Array.from(grid.querySelectorAll('.cal-day-label'));
+  grid.innerHTML = '';
+  labels.forEach(function(l){ grid.appendChild(l); });
+  var prevLast = new Date(agCalYear, agCalMonth, 0).getDate();
+  for (var i = startDow - 1; i >= 0; i--) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + (prevLast - i) + '</div>';
+    grid.appendChild(d);
+  }
+  for (var day = 1; day <= lastDay.getDate(); day++) {
+    var dateStr = agCalYear + '-' + String(agCalMonth+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+    var d = document.createElement('div');
+    d.className = 'cal-day' + (dateStr === todayStr ? ' today' : '') + (dateStr === agSelectedDate ? ' selected' : '');
+    d.onclick = (function(ds){ return function(){ agSelectDay(ds); }; })(dateStr);
+    var html = '<div class="cal-day-num">' + day + '</div>';
+    dayEvents.slice(0,2).forEach(function(ev) {
+      var cls = 'cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
+      html += '<div class="cal-event-dot ' + cls + '">' + escapeHTML(ev.title) + '</div>';
+    });
+    if (dayEvents.length > 2) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length-2) + '</div>';
+    d.innerHTML = html;
+    grid.appendChild(d);
+  }
+  var total = startDow + lastDay.getDate();
+  var remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (var i = 1; i <= remaining; i++) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + i + '</div>';
+    grid.appendChild(d);
+  }
+}
+
+function agSelectDay(dateStr) {
+  agSelectedDate = dateStr;
+  renderAgentCalendar();
+  var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+  var d = new Date(dateStr + 'T00:00:00');
+  document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
+  if (!dayEvents.length) {
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    return;
+  }
+  document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
+    var isDone = ev.status === 'done';
+    return '<div class="cal-event-item' + (isDone?' cal-event-item-done':'') + '">'
+      + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
+      + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
+      + '<div style="display:flex;gap:5px;margin-top:6px;">'
+      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '</div></div>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+}
+
+function openAgentEventModal(dateStr) {
+  document.getElementById('ag-ev-id').value = '';
+  document.getElementById('ag-ev-title').value = '';
+  document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
+  document.getElementById('ag-ev-time').value = '';
+  document.getElementById('ag-ev-type').value = 'rappel';
+  document.getElementById('ag-ev-desc').value = '';
+  document.getElementById('agEventTitle').textContent = '+ Nouvel evenement';
+  document.getElementById('agentEventModal').classList.add('show');
+}
+function closeAgentEventModal() { document.getElementById('agentEventModal').classList.remove('show'); }
+
+async function saveAgentEvent() {
+  var title = document.getElementById('ag-ev-title').value.trim();
+  var date = document.getElementById('ag-ev-date').value;
+  if (!title || !date) { showToast('Titre et date obligatoires', 'ERR'); return; }
+  var id = document.getElementById('ag-ev-id').value;
+  var payload = {
+    title: title, date: date,
+    time: document.getElementById('ag-ev-time').value || null,
+    type: document.getElementById('ag-ev-type').value,
+    description: document.getElementById('ag-ev-desc').value.trim() || null,
+    agent_id: currentAgent.id,
+    status: 'pending',
+  };
+  var btn = document.getElementById('agEventSaveBtn'); btn.disabled = true;
+  var r = id ? await _sb.from('events').update(payload).eq('id', id) : await _sb.from('events').insert([payload]);
+  if (!r.error) {
+    showToast(id ? 'Evenement mis a jour' : 'Evenement cree', 'OK');
+    closeAgentEventModal();
+    await loadAgentEvents();
+    if (agSelectedDate) agSelectDay(agSelectedDate);
+  } else showToast('Erreur', 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+async function agToggleDone(eventId, currentStatus) {
+  var newStatus = currentStatus === 'done' ? 'pending' : 'done';
+  await _sb.from('events').update({ status: newStatus }).eq('id', eventId);
+  var ev = agAllEvents.find(function(e){ return String(e.id) === String(eventId); });
+  if (ev) ev.status = newStatus;
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+}
+
+async function agDeleteEvent(eventId) {
+  if (!confirm('Supprimer ?')) return;
+  await _sb.from('events').delete().eq('id', eventId);
+  agAllEvents = agAllEvents.filter(function(e){ return String(e.id) !== String(eventId); });
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+  showToast('Supprime', 'OK');
+}
+</script>
 <script>
 var SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
 var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
@@ -1117,7 +1626,7 @@ async function initApp() {
   document.getElementById('welcomeTitle').textContent = 'Bonjour ' + currentAgent.name.split(' ')[0] + ' !';
   document.getElementById('welcomeSub').textContent = 'Marche : ' + (currentAgent.market || '—') + ' · ' + (currentAgent.sector || 'Tous secteurs');
   document.getElementById('welcomeDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  await Promise.all([loadLeads(), loadProspects(), loadClients()]);
+  await Promise.all([loadLeads(), loadProspects(), loadClients(), loadAgentEvents()]);
   renderCommissions();
 }
 
@@ -1400,11 +1909,149 @@ async function checkSession() {
 }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') { closeSubmitModal(); closeAddProspectModal(); document.getElementById('editLeadModal').classList.remove('show'); }
+  if (e.key === 'Escape') { closeSubmitModal(); closeAddProspectModal(); document.getElementById('editLeadModal').classList.remove('show'); closeAgentEventModal(); }
   if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') handleLogin();
 });
 
 document.addEventListener('DOMContentLoaded', checkSession);
+
+/* AGENDA AGENT */
+var agAllEvents = [];
+var agCalYear = new Date().getFullYear();
+var agCalMonth = new Date().getMonth();
+var agSelectedDate = null;
+
+async function loadAgentEvents() {
+  var r = await _sb.from('events').select('*').eq('agent_id', currentAgent.id).order('date', { ascending: true });
+  agAllEvents = r.data || [];
+  renderAgentCalendar();
+}
+
+function agChangeMonth(dir) {
+  if (dir === 0) { agCalYear = new Date().getFullYear(); agCalMonth = new Date().getMonth(); }
+  else { agCalMonth += dir; if (agCalMonth > 11) { agCalMonth = 0; agCalYear++; } if (agCalMonth < 0) { agCalMonth = 11; agCalYear--; } }
+  renderAgentCalendar();
+}
+
+function renderAgentCalendar() {
+  var monthNames = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+  document.getElementById('ag-cal-title').textContent = monthNames[agCalMonth] + ' ' + agCalYear;
+  var firstDay = new Date(agCalYear, agCalMonth, 1);
+  var lastDay = new Date(agCalYear, agCalMonth + 1, 0);
+  var startDow = (firstDay.getDay() + 6) % 7;
+  var todayStr = new Date().toISOString().slice(0,10);
+  var grid = document.getElementById('agCalGrid');
+  var labels = Array.from(grid.querySelectorAll('.cal-day-label'));
+  grid.innerHTML = '';
+  labels.forEach(function(l){ grid.appendChild(l); });
+  var prevLast = new Date(agCalYear, agCalMonth, 0).getDate();
+  for (var i = startDow - 1; i >= 0; i--) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + (prevLast - i) + '</div>';
+    grid.appendChild(d);
+  }
+  for (var day = 1; day <= lastDay.getDate(); day++) {
+    var dateStr = agCalYear + '-' + String(agCalMonth+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+    var d = document.createElement('div');
+    d.className = 'cal-day' + (dateStr === todayStr ? ' today' : '') + (dateStr === agSelectedDate ? ' selected' : '');
+    d.onclick = (function(ds){ return function(){ agSelectDay(ds); }; })(dateStr);
+    var html = '<div class="cal-day-num">' + day + '</div>';
+    dayEvents.slice(0,2).forEach(function(ev) {
+      var cls = 'cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
+      html += '<div class="cal-event-dot ' + cls + '">' + escapeHTML(ev.title) + '</div>';
+    });
+    if (dayEvents.length > 2) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length-2) + '</div>';
+    d.innerHTML = html;
+    grid.appendChild(d);
+  }
+  var total = startDow + lastDay.getDate();
+  var remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (var i = 1; i <= remaining; i++) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + i + '</div>';
+    grid.appendChild(d);
+  }
+}
+
+function agSelectDay(dateStr) {
+  agSelectedDate = dateStr;
+  renderAgentCalendar();
+  var dayEvents = agAllEvents.filter(function(e){ return e.date === dateStr; });
+  var d = new Date(dateStr + 'T00:00:00');
+  document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
+  if (!dayEvents.length) {
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    return;
+  }
+  document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
+    var isDone = ev.status === 'done';
+    return '<div class="cal-event-item' + (isDone?' cal-event-item-done':'') + '">'
+      + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
+      + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
+      + '<div style="display:flex;gap:5px;margin-top:6px;">'
+      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '</div></div>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+}
+
+function openAgentEventModal(dateStr) {
+  document.getElementById('ag-ev-id').value = '';
+  document.getElementById('ag-ev-title').value = '';
+  document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
+  document.getElementById('ag-ev-time').value = '';
+  document.getElementById('ag-ev-type').value = 'rappel';
+  document.getElementById('ag-ev-desc').value = '';
+  document.getElementById('agEventTitle').textContent = '+ Nouvel evenement';
+  document.getElementById('agentEventModal').classList.add('show');
+}
+function closeAgentEventModal() { document.getElementById('agentEventModal').classList.remove('show'); }
+
+async function saveAgentEvent() {
+  var title = document.getElementById('ag-ev-title').value.trim();
+  var date = document.getElementById('ag-ev-date').value;
+  if (!title || !date) { showToast('Titre et date obligatoires', 'ERR'); return; }
+  var id = document.getElementById('ag-ev-id').value;
+  var payload = {
+    title: title, date: date,
+    time: document.getElementById('ag-ev-time').value || null,
+    type: document.getElementById('ag-ev-type').value,
+    description: document.getElementById('ag-ev-desc').value.trim() || null,
+    agent_id: currentAgent.id,
+    status: 'pending',
+  };
+  var btn = document.getElementById('agEventSaveBtn'); btn.disabled = true;
+  var r = id ? await _sb.from('events').update(payload).eq('id', id) : await _sb.from('events').insert([payload]);
+  if (!r.error) {
+    showToast(id ? 'Evenement mis a jour' : 'Evenement cree', 'OK');
+    closeAgentEventModal();
+    await loadAgentEvents();
+    if (agSelectedDate) agSelectDay(agSelectedDate);
+  } else showToast('Erreur', 'ERR');
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+}
+
+async function agToggleDone(eventId, currentStatus) {
+  var newStatus = currentStatus === 'done' ? 'pending' : 'done';
+  await _sb.from('events').update({ status: newStatus }).eq('id', eventId);
+  var ev = agAllEvents.find(function(e){ return String(e.id) === String(eventId); });
+  if (ev) ev.status = newStatus;
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+}
+
+async function agDeleteEvent(eventId) {
+  if (!confirm('Supprimer ?')) return;
+  await _sb.from('events').delete().eq('id', eventId);
+  agAllEvents = agAllEvents.filter(function(e){ return String(e.id) !== String(eventId); });
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+  showToast('Supprime', 'OK');
+}
 </script>
 </body>
 </html>
