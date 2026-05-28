@@ -1698,7 +1698,8 @@ function selectDay(dateStr) {
   var label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   document.getElementById('cal-sidebar-title').textContent = label;
   if (!dayEvents.length) {
-    document.getElementById('cal-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:12px;">Aucun événement</div><button class="btn-add" onclick="openEventModal('' + dateStr + '')" style="width:100%;margin-top:8px;">+ Ajouter</button>';
+    var noEvtHtml = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:12px;">Aucun evenement</div><button class="btn-add" onclick="openEventModal()" style="width:100%;margin-top:8px;">+ Ajouter</button>';
+    document.getElementById('cal-sidebar-events').innerHTML = noEvtHtml;
     return;
   }
   var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
@@ -1713,11 +1714,11 @@ function selectDay(dateStr) {
       + (ev.description ? escapeHTML(ev.description) : '')
       + '</div>'
       + '<div style="display:flex;gap:6px;margin-top:8px;">'
-      + '<button class="btn-sm success" onclick="toggleEventDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩ Rouvrir' : '✓ Fait') + '</button>'
-      + '<button class="btn-sm" onclick="openEventDetail('' + ev.id + '')">Modifier</button>'
-      + '<button class="btn-sm danger" onclick="deleteEvent('' + ev.id + '')">✕</button>'
+      + '<button class="btn-sm success" onclick="toggleEventDone(' + ev.id + ',' + JSON.stringify(ev.status) + ')">'  + (isDone ? '↩ Rouvrir' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm" onclick="openEventDetailById(' + ev.id + ')">Modifier</button>'
+      + '<button class="btn-sm danger" onclick="deleteEvent(' + ev.id + ')">✕</button>'
       + '</div></div>';
-  }).join('') + '<button class="btn-add" onclick="openEventModal('' + dateStr + '')" style="width:100%;margin-top:8px;">+ Ajouter</button>';
+  }).join('') + '<button class="btn-add" onclick="openEventModal()" style="width:100%;margin-top:8px;">+ Ajouter</button>';
 }
 
 function openEventModal(dateStr) {
@@ -1733,6 +1734,7 @@ function openEventModal(dateStr) {
   document.getElementById('eventModal').classList.add('show');
 }
 
+function openEventDetailById(eventId) { openEventDetail(eventId); }
 function openEventDetail(eventId) {
   var ev = allEvents.find(function(e){ return String(e.id) === String(eventId); });
   if (!ev) return;
