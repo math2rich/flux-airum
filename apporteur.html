@@ -704,7 +704,7 @@ function renderLeads() {
       + '<option value="interesse"' + (statut === 'interesse' ? ' selected' : '') + '>Interesse</option>'
       + '<option value="pas-interesse"' + (statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
       + '</select></td>'
-      + '<td><button class="btn-sm" onclick="openEditLead(' + "'" + l.id + "'" + ')" style="font-size:.6rem;padding:4px 8px;">Modifier</button></td>'
+      + '<td><button onclick="openEditLead(' + "'" + l.id + "'" + ')" style="background:var(--surface-2);border:1px solid var(--border-hi);color:var(--accent);border-radius:var(--r);padding:5px 10px;font-family:var(--font-m);font-size:.55rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:.15s;" onmouseover="this.style.background='var(--accent-dim)'" onmouseout="this.style.background='var(--surface-2)'">✏️ Modifier</button></td>'
       + '</tr>';
   }).join('');
 }
@@ -1012,5 +1012,39 @@ async function addProspectLead() {
   btn.disabled = false; btn.textContent = 'Ajouter';
 }
 </script>
+
+<!-- MODAL : Modifier contact -->
+<div class="modal-overlay" id="editLeadModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">✏️ Modifier le contact</span>
+      <button onclick="document.getElementById('editLeadModal').classList.remove('show')" class="modal-close">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-lead-id">
+      <div><label class="field-label">Nom / Entreprise *</label><input type="text" id="edit-name" class="field-input"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Téléphone</label><input type="tel" id="edit-phone" class="field-input"></div>
+        <div><label class="field-label">Ville</label><input type="text" id="edit-ville" class="field-input"></div>
+      </div>
+      <div><label class="field-label">Email</label><input type="email" id="edit-email" class="field-input"></div>
+      <div><label class="field-label">Statut</label>
+        <select id="edit-statut" class="field-select">
+          <option value="nouveau">⬜ Nouveau</option>
+          <option value="contacte">📞 Contacté</option>
+          <option value="interesse">🔥 Intéressé</option>
+          <option value="pas-interesse">❌ Pas intéressé</option>
+        </select>
+      </div>
+      <div><label class="field-label">Notes</label>
+        <textarea id="edit-notes" class="field-textarea" placeholder="Rappeler lundi matin, intéressé par BUSINESS, 200 contacts..." style="min-height:80px;"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="document.getElementById('editLeadModal').classList.remove('show')" class="btn-ghost">Annuler</button>
+      <button onclick="saveLeadEdit()" id="saveLeadBtn" class="btn-primary">Enregistrer →</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
