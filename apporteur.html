@@ -709,7 +709,7 @@ function agSelectDay(dateStr) {
   document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
   if (!dayEvents.length) {
-    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
     return;
   }
   document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
@@ -718,13 +718,13 @@ function agSelectDay(dateStr) {
       + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
       + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
       + '<div style="display:flex;gap:5px;margin-top:6px;">'
-      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
-      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '<button class="btn-sm success" onclick="agToggleDone(' + ev.id + ',' + JSON.stringify(ev.status) + ')">'  + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent(' + ev.id + ')">✕</button>'
       + '</div></div>';
-  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
 }
 
-function openAgentEventModal(dateStr) {
+function openAgentEventModal() {
   document.getElementById('ag-ev-id').value = '';
   document.getElementById('ag-ev-title').value = '';
   document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
@@ -1324,13 +1324,13 @@ function agSelectDay(dateStr) {
       + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
       + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
       + '<div style="display:flex;gap:5px;margin-top:6px;">'
-      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
-      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '<button class="btn-sm success" onclick="agToggleDone(' + ev.id + ',' + JSON.stringify(ev.status) + ')">'  + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent(' + ev.id + ')">✕</button>'
       + '</div></div>';
-  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
 }
 
-function openAgentEventModal(dateStr) {
+function openAgentEventModal() {
   document.getElementById('ag-ev-id').value = '';
   document.getElementById('ag-ev-title').value = '';
   document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
@@ -1489,7 +1489,7 @@ function agSelectDay(dateStr) {
   document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   var TYPE_ICONS = { rappel: '📞', demo: '🎯', relance: '🔄', autre: '📌' };
   if (!dayEvents.length) {
-    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+    document.getElementById('ag-sidebar-events').innerHTML = '<div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);padding:8px;">Aucun evenement</div><button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
     return;
   }
   document.getElementById('ag-sidebar-events').innerHTML = dayEvents.map(function(ev) {
@@ -1498,13 +1498,13 @@ function agSelectDay(dateStr) {
       + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
       + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
       + '<div style="display:flex;gap:5px;margin-top:6px;">'
-      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
-      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '<button class="btn-sm success" onclick="agToggleDone(' + ev.id + ',' + JSON.stringify(ev.status) + ')">'  + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent(' + ev.id + ')">✕</button>'
       + '</div></div>';
-  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
 }
 
-function openAgentEventModal(dateStr) {
+function openAgentEventModal() {
   document.getElementById('ag-ev-id').value = '';
   document.getElementById('ag-ev-title').value = '';
   document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
@@ -1995,13 +1995,13 @@ function agSelectDay(dateStr) {
       + '<div class="cal-event-item-title">' + (TYPE_ICONS[ev.type]||'📌') + ' ' + escapeHTML(ev.title) + '</div>'
       + '<div class="cal-event-item-meta">' + (ev.time ? ev.time.slice(0,5) + ' · ' : '') + (ev.description ? escapeHTML(ev.description) : '') + '</div>'
       + '<div style="display:flex;gap:5px;margin-top:6px;">'
-      + '<button class="btn-sm success" onclick="agToggleDone('' + ev.id + '','' + ev.status + '')">' + (isDone ? '↩' : '✓ Fait') + '</button>'
-      + '<button class="btn-sm danger" onclick="agDeleteEvent('' + ev.id + '')">✕</button>'
+      + '<button class="btn-sm success" onclick="agToggleDone(' + ev.id + ',' + JSON.stringify(ev.status) + ')">'  + (isDone ? '↩' : '✓ Fait') + '</button>'
+      + '<button class="btn-sm danger" onclick="agDeleteEvent(' + ev.id + ')">✕</button>'
       + '</div></div>';
-  }).join('') + '<button class="btn-add" onclick="openAgentEventModal('' + dateStr + '')" style="width:100%;margin-top:6px;">+ Ajouter</button>';
+  }).join('') + '<button class="btn-add" onclick="openAgentEventModal()" style="width:100%;margin-top:6px;">+ Ajouter</button>';
 }
 
-function openAgentEventModal(dateStr) {
+function openAgentEventModal() {
   document.getElementById('ag-ev-id').value = '';
   document.getElementById('ag-ev-title').value = '';
   document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0,10);
