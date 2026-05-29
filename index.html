@@ -97,7 +97,19 @@ img{max-width:100%;display:block;}
 .mobile-nav a,.mobile-nav button{font-size:.78rem;color:var(--muted);text-decoration:none;padding:13px 16px;border:1px solid var(--border);border-radius:6px;display:block;text-align:center;text-transform:uppercase;letter-spacing:1px;background:none;cursor:pointer;font-family:var(--font-body);font-weight:500;transition:.2s;}
 .mobile-nav a:hover,.mobile-nav button:hover{color:var(--accent);border-color:rgba(37,211,102,.3);}
 .mobile-nav .nav-cta{color:#000!important;}
-
+.nav-sep{width:1px;height:20px;background:var(--border-hi);margin:0 4px;}
+.btn-login-nav{
+  font-family:var(--font-body);font-size:.7rem;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;
+  background:transparent;color:var(--muted);
+  padding:8px 14px;border-radius:6px;
+  text-decoration:none;border:1px solid var(--border-hi);
+  transition:.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-login-nav:hover{color:var(--text);border-color:var(--text);}
+.scroll-bar{position:fixed;top:var(--nav-h);left:0;height:2px;
+  background:var(--accent);z-index:1001;width:0%;
+  transition:width .1s linear;pointer-events:none;}
 /* ═══ ANIMATIONS ═══════════════════════════════════════ */
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
 @keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4);}60%{box-shadow:0 0 0 6px rgba(37,211,102,0);}}
@@ -357,19 +369,23 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
 <div class="bg-noise"></div>
 <div class="bg-glow"></div>
 <div id="nav-sentinel" style="position:absolute;top:0;left:0;width:1px;height:1px;"></div>
-
+<div class="scroll-bar" id="scrollBar"></div>
 <!-- ═══ NAV ═══ -->
 <nav class="nav" id="navbar">
   <div class="nav-inner">
     <a href="#" class="logo">FLUX<em>AIRUM</em></a>
-    <div class="nav-links">
-      <a href="about.html" class="nav-link" data-fr="À propos" data-en="About">À propos</a>
-      <a href="blog.html" class="nav-link" data-fr="Blog" data-en="Blog">Blog</a>
-      <a href="benchmarks.html" class="nav-link" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
-      <button id="lang-btn" class="lang-switch">FR / EN</button>
-      <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
-      <a href="/login.html" class="nav-cta" style="background:transparent;border:1px solid var(--border);">Se connecter</a>
-    </div>
+<div class="nav-links">
+  <a href="about.html" class="nav-link" data-fr="À propos" data-en="About">À propos</a>
+  <a href="blog.html" class="nav-link" data-fr="Blog" data-en="Blog">Blog</a>
+  <a href="benchmarks.html" class="nav-link" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
+  <button id="lang-btn" class="lang-switch">FR / EN</button>
+  <div class="nav-sep"></div>
+  <a href="/login.html" class="btn-login-nav">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+    Se connecter
+  </a>
+  <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
+</div>
     <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -380,6 +396,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
   <a href="blog.html" data-fr="Blog" data-en="Blog">Blog</a>
   <a href="benchmarks.html" data-fr="Benchmarks" data-en="Benchmarks">Benchmarks</a>
   <button id="lang-btn-mobile" class="lang-switch">FR / EN</button>
+  <a href="/login.html" class="nav-link" style="text-align:center;border:1px solid var(--border-hi);border-radius:6px;padding:13px 16px;display:block;">Se connecter →</a>
   <a href="#contact" class="nav-cta" data-fr="Audit gratuit →" data-en="Free audit →">Audit gratuit →</a>
 </div>
 
