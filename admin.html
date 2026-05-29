@@ -506,6 +506,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
             <button class="pill" data-lf="signe" onclick="setLeadFilter('signe',this)">✅ Signé</button>
             <button class="pill" data-lf="injoignable" onclick="setLeadFilter('injoignable',this)">📵 Injoignable</button>
             <button class="pill" data-lf="recontacter" onclick="setLeadFilter('recontacter',this)">🔁 À recontacter</button>
+            <button class="pill" data-lf="mail-pas-interesse" onclick="setLeadFilter('mail-pas-interesse',this)">📧 Mail envoyé — Pas int.</button>
             <span style="width:1px;height:16px;background:var(--border);display:inline-block;margin:0 6px;vertical-align:middle;"></span>
             <button class="pill" data-lf="pays_France" onclick="setLeadFilter('pays_France',this)">🇫🇷 France</button>
             <button class="pill" data-lf="pays_Australie" onclick="setLeadFilter('pays_Australie',this)">🇦🇺 Australie</button>
@@ -1120,7 +1121,7 @@ function renderLeads() {
     var matchRegion = !activeRegionFilter || (l.region && l.region.toLowerCase().includes(activeRegionFilter.toLowerCase()));
     return matchSearch && matchFilter && matchRegion;
   });
-  var counts = { nouveau: 0, contacte: 0, interesse: 0, signe: 0, injoignable: 0, recontacter: 0 };
+  var counts = { nouveau: 0, contacte: 0, interesse: 0, signe: 0, injoignable: 0, recontacter: 0, 'mail-pas-interesse': 0 };
   filtered.forEach(function(l){ if (counts[l.statut] !== undefined) counts[l.statut]++; });
   document.getElementById('leads-stats-bar').innerHTML =
     '<strong>' + filtered.length + '</strong> leads <span class="sep">·</span> '
@@ -1134,8 +1135,8 @@ function renderLeads() {
     document.getElementById('leadsBody').innerHTML = '<tr><td colspan="11"><div class="table-empty">Aucun lead</div></td></tr>';
     return;
   }
-  var STATUT_CLASS = { nouveau: 'badge-gray', contacte: 'lead-statut-contacte', interesse: 'lead-statut-interesse', signe: 'lead-statut-signe', 'pas-interesse': 'lead-statut-pas-interesse', injoignable: 'lead-statut-injoignable', recontacter: 'lead-statut-recontacter' };
-  var STATUT_LABEL = { nouveau: 'Nouveau', contacte: '📞 Contacté', interesse: '🔥 Intéressé', signe: '✅ Signé', 'pas-interesse': '❌ Non int.', injoignable: '📵 Injoignable', recontacter: '🔁 Recontacter' };
+  var STATUT_CLASS = { nouveau: 'badge-gray', contacte: 'lead-statut-contacte', interesse: 'lead-statut-interesse', signe: 'lead-statut-signe', 'pas-interesse': 'lead-statut-pas-interesse', injoignable: 'lead-statut-injoignable', recontacter: 'lead-statut-recontacter', 'mail-pas-interesse': 'lead-statut-pas-interesse' };
+  var STATUT_LABEL = { nouveau: 'Nouveau', contacte: '📞 Contacté', interesse: '🔥 Intéressé', signe: '✅ Signé', 'pas-interesse': '❌ Non int.', injoignable: '📵 Injoignable', recontacter: '🔁 Recontacter', 'mail-pas-interesse': '📧 Mail envoyé — Pas int.' };
   var paysFlags = { France: '🇫🇷', Australie: '🇦🇺', UAE: '🇦🇪', Suisse: '🇨🇭' };
   document.getElementById('leadsBody').innerHTML = filtered.map(function(l) {
     if (!l.pays && (l.source === 'google_maps' || l.source === 'apify_auto')) l.pays = 'France';
@@ -1168,6 +1169,7 @@ function renderLeads() {
       + '<option value="pas-interesse"' + (l.statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>'
       + '<option value="injoignable"' + (l.statut === 'injoignable' ? ' selected' : '') + '>Injoignable</option>'
       + '<option value="recontacter"' + (l.statut === 'recontacter' ? ' selected' : '') + '>A recontacter</option>'
+      + '<option value="mail-pas-interesse"' + (l.statut === 'mail-pas-interesse' ? ' selected' : '') + '>Mail envoye - Pas int.</option>'
       + '</select></td>'
       + '<td><button class="btn-sm danger" onclick="deleteLead(' + "'" + l.id + "'" + ')" title="Supprimer">✕</button></td>'
       + '</tr>';
