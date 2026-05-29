@@ -46,7 +46,11 @@ function formatPlanPrice(planKey, cur, lang) {
 
 let currentCurrency = 'EUR';
 let currentLang = 'fr';
-
+// Scroll progress bar
+window.addEventListener('scroll', function() {
+  var scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scrollBar').style.width = scrolled + '%';
+});
 // ── FORMATAGE ─────────────────────────────────────────
 function fmtRaw(val) {
   const s = SYM[currentCurrency];
