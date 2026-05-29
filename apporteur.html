@@ -208,6 +208,8 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
             <button class="pill" data-f="contacte" onclick="setFilter('contacte',this)">Contacte</button>
             <button class="pill" data-f="interesse" onclick="setFilter('interesse',this)">Interesse</button>
             <button class="pill" data-f="pas-interesse" onclick="setFilter('pas-interesse',this)">Pas int.</button>
+            <button class="pill" data-f="injoignable" onclick="setFilter('injoignable',this)">Injoignable</button>
+            <button class="pill" data-f="recontacter" onclick="setFilter('recontacter',this)">A recontacter</button>
           </div>
         </div>
         <span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);" id="leads-count-bar"></span>
@@ -302,6 +304,8 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
         <select id="edit-statut" class="field-select">
           <option value="nouveau">Nouveau</option><option value="contacte">Contacte</option>
           <option value="interesse">Interesse</option><option value="pas-interesse">Pas interesse</option>
+          <option value="injoignable">Injoignable</option>
+          <option value="recontacter">A recontacter</option>
         </select>
       </div>
       <div><label class="field-label">Notes</label><textarea id="edit-notes" class="field-textarea" placeholder="Notes..."></textarea></div>
@@ -442,8 +446,8 @@ function renderLeads() {
     document.getElementById('leadsBody').innerHTML = '<tr><td colspan="9"><div class="table-empty">Aucun lead</div></td></tr>';
     return;
   }
-  var SC = { nouveau: 'badge-gray', contacte: 'badge-amber', interesse: 'badge-green', signe: 'badge-blue', 'pas-interesse': 'badge-red' };
-  var SL = { nouveau: 'Nouveau', contacte: 'Contacte', interesse: 'Interesse', signe: 'Signe', 'pas-interesse': 'Pas int.' };
+  var SC = { nouveau: 'badge-gray', contacte: 'badge-amber', interesse: 'badge-green', signe: 'badge-blue', 'pas-interesse': 'badge-red', injoignable: 'badge-gray', recontacter: 'badge-blue' };
+  var SL = { nouveau: 'Nouveau', contacte: 'Contacte', interesse: 'Interesse', signe: 'Signe', 'pas-interesse': 'Pas int.', injoignable: 'Injoignable', recontacter: 'A recontacter' };
   var rows = '';
   for (var i = 0; i < filtered.length; i++) {
     var l = filtered[i];
@@ -470,6 +474,8 @@ function renderLeads() {
     rows += '<option value="contacte"' + (statut === 'contacte' ? ' selected' : '') + '>Contacte</option>';
     rows += '<option value="interesse"' + (statut === 'interesse' ? ' selected' : '') + '>Interesse</option>';
     rows += '<option value="pas-interesse"' + (statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>';
+    rows += '<option value="injoignable"' + (statut === 'injoignable' ? ' selected' : '') + '>Injoignable</option>';
+    rows += '<option value="recontacter"' + (statut === 'recontacter' ? ' selected' : '') + '>A recontacter</option>';
     rows += '</select></td>';
     rows += '<td><button class="btn-sm success" onclick="openEditLead(' + lid + ')">Modifier</button></td>';
     rows += '</tr>';
