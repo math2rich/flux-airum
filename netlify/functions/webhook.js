@@ -10,12 +10,12 @@ const supabase = createClient(
 );
 
 // ── BOT IA AUTO-RÉPONDEUR ─────────────────────────────────────────────────────
-async function generateAndSendBotReply(clientId, customerPhone, inboundContent, accessToken, phoneNumberId) {
+async function generateAndSendBotReply(clientId, customerPhone, inboundContent, inboundWaId, accessToken, phoneNumberId) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return;
+  if (!apiKey) { console.warn('[BOT] ANTHROPIC_API_KEY manquante'); return; }
 
   // 1. Bot actif pour ce client ?
-  const { data: bot } = await supabase
+  const { data: bot, error: botErr } = await supabase
     .from('bots')
     .select('system_prompt, biz_name, biz_info, tone, sector')
     .eq('client_id', clientId)
@@ -23,58 +23,98 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
     .limit(1)
     .single();
 
-  if (!bot) return;
+  if (botErr || !bot) return;
 
-  // 2. Historique de conversation (20 derniers messages)
-  const { data: history } = await supabase
+  // 2. Protection anti-doublon : ce message a-t-il déjà déclenché une réponse ?
+  //    On cherche un outbound créé après ce message inbound (même phone)
+  const { data: alreadyReplied } = await supabase
     .from('messages')
-    .select('content, direction')
+    .select('id')
+    .eq('client_id', clientId)
+    .eq('customer_phone', customerPhone)
+    .eq('direction', 'outbound')
+    .ilike('wa_message_id', `bot-reply-${inboundWaId}%`)
+    .limit(1);
+
+  if (alreadyReplied?.length > 0) {
+    console.log('[BOT] Déjà répondu à ce message — skip');
+    return;
+  }
+
+  // 3. Historique de conversation (20 derniers messages, triés par date)
+  const { data: history, error: histErr } = await supabase
+    .from('messages')
+    .select('content, direction, created_at')
     .eq('client_id', clientId)
     .eq('customer_phone', customerPhone)
     .not('content', 'is', null)
     .order('created_at', { ascending: true })
     .limit(20);
 
-  const messages = (history || [])
-    .map(m => ({ role: m.direction === 'inbound' ? 'user' : 'assistant', content: m.content }))
+  if (histErr) console.warn('[BOT] Erreur historique:', histErr.message);
+
+  let msgs = (history || [])
+    .map(m => ({ role: m.direction === 'inbound' ? 'user' : 'assistant', content: (m.content || '').trim() }))
     .filter(m => m.content);
 
-  // Ajouter le message actuel s'il n'est pas déjà le dernier
-  const last = messages[messages.length - 1];
-  if (!last || last.role !== 'user' || last.content !== inboundContent) {
-    messages.push({ role: 'user', content: inboundContent });
+  // Garantit que le message actuel est bien présent en dernier
+  const lastMsg = msgs[msgs.length - 1];
+  if (!lastMsg || lastMsg.role !== 'user' || lastMsg.content !== inboundContent) {
+    msgs.push({ role: 'user', content: inboundContent });
   }
 
-  // 3. System prompt
+  // Normalise : fusionne les messages consécutifs du même rôle
+  // (Claude rejette user→user ou assistant→assistant consécutifs)
+  const normalized = [];
+  for (const m of msgs) {
+    const prev = normalized[normalized.length - 1];
+    if (prev && prev.role === m.role) {
+      prev.content += '\n' + m.content;
+    } else {
+      normalized.push({ role: m.role, content: m.content });
+    }
+  }
+  // Le premier message doit obligatoirement être 'user'
+  while (normalized.length > 0 && normalized[0].role !== 'user') normalized.shift();
+  if (normalized.length === 0) return;
+
+  // 4. System prompt
   const systemPrompt = bot.system_prompt?.trim() ||
-    `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector || 'professionnel'}. Ton style : ${bot.tone || 'professionnel et bienveillant'}. ${bot.biz_info || ''} Réponds en français, de façon concise (3 phrases max). Ne te présente jamais comme une IA.`;
+    `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector || 'professionnel'}. Style : ${bot.tone || 'professionnel et bienveillant'}. ${bot.biz_info || ''} Réponds en français, de façon concise (3 phrases max). Ne te présente jamais comme une IA.`;
 
-  // 4. Appel Claude Haiku
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-    },
-    body: JSON.stringify({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 300,
-      system: systemPrompt,
-      messages,
-    }),
-  });
+  // 5. Appel Claude Haiku
+  let aiText = null;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 300,
+        system: systemPrompt,
+        messages: normalized,
+      }),
+    });
 
-  if (!res.ok) {
-    console.error('[BOT] Erreur Claude:', res.status, await res.text());
+    if (!res.ok) {
+      console.error('[BOT] Erreur Claude:', res.status, await res.text());
+      return;
+    }
+
+    const aiData = await res.json();
+    aiText = aiData.content?.[0]?.text?.trim();
+  } catch (err) {
+    console.error('[BOT] Erreur fetch Claude:', err.message);
     return;
   }
 
-  const aiData = await res.json();
-  const aiText = aiData.content?.[0]?.text?.trim();
   if (!aiText) return;
 
-  // 5. Envoie via Meta
+  // 6. Envoie via Meta
   let waMessageId = null;
   try {
     const waRes = await axios.post(
@@ -88,17 +128,19 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
     return;
   }
 
-  // 6. Stocke le message sortant
-  await supabase.from('messages').insert({
+  // 7. Stocke le message sortant avec un ID traçable et un created_at explicite
+  const { error: storeErr } = await supabase.from('messages').insert({
     client_id:      clientId,
     customer_phone: customerPhone,
     direction:      'outbound',
     content:        aiText,
-    wa_message_id:  waMessageId,
+    wa_message_id:  waMessageId || `bot-reply-${inboundWaId}-${Date.now()}`,
     is_read:        true,
+    created_at:     new Date().toISOString(),
   });
 
-  console.log('[BOT] Réponse IA envoyée à:', customerPhone);
+  if (storeErr) console.error('[BOT] Erreur stockage réponse:', storeErr.message);
+  else console.log('[BOT] Réponse IA envoyée et stockée pour:', customerPhone);
 }
 
 function verifyMetaSignature(body, signature, appSecret) {
@@ -516,7 +558,7 @@ return {
       // Auto-réponse IA (texte uniquement)
       if (messageContent) {
         try {
-          await generateAndSendBotReply(client.id, customerPhone, messageContent, accessToken, phoneId);
+          await generateAndSendBotReply(client.id, customerPhone, messageContent, message.id, accessToken, phoneId);
         } catch (err) {
           console.error('[BOT] Échec auto-réponse:', err.message);
         }
