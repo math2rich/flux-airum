@@ -88,10 +88,6 @@
   conditions = {Cookie = ["!nf_jwt"]}
 
 # ── ROUTING ──────────────────────────────────────────────────────────────────
-[[redirects]]
-  from = "/bot/*"
-  to = "/bot.html"
-  status = 200
 
 [[redirects]]
   from = "/api/*"
