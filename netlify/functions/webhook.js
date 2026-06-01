@@ -29,11 +29,11 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
   //    tout problème si created_at est NULL sur certaines lignes
   const { data: history } = await supabase
     .from('messages')
-    .select('content, direction, id')
+    .select('content, direction, created_at')
     .eq('client_id', clientId)
     .eq('customer_phone', customerPhone)
     .not('content', 'is', null)
-    .order('id', { ascending: true })
+    .order('created_at', { ascending: true, nullsFirst: false })
     .limit(30);
 
   let msgs = (history || [])
