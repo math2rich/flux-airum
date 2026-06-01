@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /dashboard.html
+Disallow: /dashboard
+Disallow: /login.html
+Disallow: /payment-required.html
+Disallow: /apporteur.html
+Disallow: /.netlify/
+
 Sitemap: https://www.fluxairum.com/sitemap.xml
