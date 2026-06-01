@@ -25,18 +25,21 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
 
   if (botErr || !bot) return;
 
-  // 2. Historique (30 derniers messages, toutes directions)
+  // 2. Historique — filtre par client_id seulement, phone normalisé en JS
+  //    (évite les écarts de format +33 vs 33 entre Meta et le dashboard)
   const { data: history } = await supabase
     .from('messages')
-    .select('content, direction')
+    .select('content, direction, customer_phone')
     .eq('client_id', clientId)
-    .eq('customer_phone', customerPhone)
     .not('content', 'is', null)
     .order('created_at', { ascending: true })
-    .limit(30);
+    .limit(100);
 
-  // Construction robuste : toLowerCase() pour éviter tout pb de casse
+  const normalize = p => (p || '').replace(/\D/g, '').replace(/^0+/, '');
+  const targetPhone = normalize(customerPhone);
+
   let msgs = (history || [])
+    .filter(m => normalize(m.customer_phone) === targetPhone)
     .map(m => ({
       role:    (m.direction || '').toLowerCase() === 'inbound' ? 'user' : 'assistant',
       content: (m.content || '').trim()
