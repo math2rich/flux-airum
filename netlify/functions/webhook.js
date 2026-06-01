@@ -25,21 +25,18 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
 
   if (botErr || !bot) return;
 
-  // 2. Historique — filtre par client_id seulement, phone normalisé en JS
-  //    (évite les écarts de format +33 vs 33 entre Meta et le dashboard)
+  // 2. Historique — filtre SQL par client + phone, trié par id pour éviter
+  //    tout problème si created_at est NULL sur certaines lignes
   const { data: history } = await supabase
     .from('messages')
-    .select('content, direction, customer_phone')
+    .select('content, direction, id')
     .eq('client_id', clientId)
+    .eq('customer_phone', customerPhone)
     .not('content', 'is', null)
-    .order('created_at', { ascending: true })
-    .limit(100);
-
-  const normalize = p => (p || '').replace(/\D/g, '').replace(/^0+/, '');
-  const targetPhone = normalize(customerPhone);
+    .order('id', { ascending: true })
+    .limit(30);
 
   let msgs = (history || [])
-    .filter(m => normalize(m.customer_phone) === targetPhone)
     .map(m => ({
       role:    (m.direction || '').toLowerCase() === 'inbound' ? 'user' : 'assistant',
       content: (m.content || '').trim()
@@ -113,7 +110,7 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
     return;
   }
 
-  // 6. Stocke la réponse — même structure exacte que send-message.js
+  // 6. Stocke la réponse avec created_at explicite pour garantir l'ordre
   const fallbackId = `bot-${inboundWaId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const { data: stored, error: storeErr } = await supabase
     .from('messages')
@@ -126,6 +123,7 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
       media_url:      null,
       media_type:     null,
       is_read:        false,
+      created_at:     new Date().toISOString(),
     })
     .select('id')
     .single();
