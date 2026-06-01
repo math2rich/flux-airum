@@ -12,7 +12,7 @@ const supabase = createClient(
 // ── BOT IA AUTO-RÉPONDEUR ─────────────────────────────────────────────────────
 async function generateAndSendBotReply(clientId, customerPhone, inboundContent, inboundWaId, accessToken, phoneNumberId) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) { console.warn('[BOT] ANTHROPIC_API_KEY manquante'); return; }
+  if (!apiKey) { console.error('[BOT] ANTHROPIC_API_KEY manquante — ajoutez-la dans Netlify env vars'); return; }
 
   // 1. Bot actif pour ce client ?
   const { data: bot, error: botErr } = await supabase
@@ -23,48 +23,35 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
     .limit(1)
     .single();
 
-  if (botErr || !bot) return;
+  if (botErr) { console.error('[BOT] Erreur fetch bot:', botErr.message); return; }
+  if (!bot)   { console.log('[BOT] Aucun bot actif pour client:', clientId); return; }
+  console.log('[BOT] Bot trouvé:', bot.biz_name);
 
-  // 2. Protection anti-doublon : ce message a-t-il déjà déclenché une réponse ?
-  //    On cherche un outbound créé après ce message inbound (même phone)
-  const { data: alreadyReplied } = await supabase
-    .from('messages')
-    .select('id')
-    .eq('client_id', clientId)
-    .eq('customer_phone', customerPhone)
-    .eq('direction', 'outbound')
-    .ilike('wa_message_id', `bot-reply-${inboundWaId}%`)
-    .limit(1);
-
-  if (alreadyReplied?.length > 0) {
-    console.log('[BOT] Déjà répondu à ce message — skip');
-    return;
-  }
-
-  // 3. Historique de conversation (20 derniers messages, triés par date)
+  // 2. Historique de conversation (20 derniers messages)
   const { data: history, error: histErr } = await supabase
     .from('messages')
-    .select('content, direction, created_at')
+    .select('content, direction')
     .eq('client_id', clientId)
     .eq('customer_phone', customerPhone)
     .not('content', 'is', null)
     .order('created_at', { ascending: true })
     .limit(20);
 
-  if (histErr) console.warn('[BOT] Erreur historique:', histErr.message);
+  if (histErr) console.error('[BOT] Erreur historique:', histErr.message);
+  console.log('[BOT] Historique:', history?.length ?? 0, 'messages pour', customerPhone);
 
+  // Construit le tableau de messages pour Claude
   let msgs = (history || [])
     .map(m => ({ role: m.direction === 'inbound' ? 'user' : 'assistant', content: (m.content || '').trim() }))
     .filter(m => m.content);
 
-  // Garantit que le message actuel est bien présent en dernier
+  // S'assure que le message actuel est en dernier
   const lastMsg = msgs[msgs.length - 1];
   if (!lastMsg || lastMsg.role !== 'user' || lastMsg.content !== inboundContent) {
     msgs.push({ role: 'user', content: inboundContent });
   }
 
-  // Normalise : fusionne les messages consécutifs du même rôle
-  // (Claude rejette user→user ou assistant→assistant consécutifs)
+  // Fusionne les rôles consécutifs identiques (Claude rejette user→user)
   const normalized = [];
   for (const m of msgs) {
     const prev = normalized[normalized.length - 1];
@@ -74,15 +61,16 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
       normalized.push({ role: m.role, content: m.content });
     }
   }
-  // Le premier message doit obligatoirement être 'user'
   while (normalized.length > 0 && normalized[0].role !== 'user') normalized.shift();
   if (normalized.length === 0) return;
 
-  // 4. System prompt
+  console.log('[BOT] Messages envoyés à Claude:', normalized.length, '— dernier:', normalized[normalized.length - 1]?.content?.slice(0, 60));
+
+  // 3. System prompt
   const systemPrompt = bot.system_prompt?.trim() ||
     `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector || 'professionnel'}. Style : ${bot.tone || 'professionnel et bienveillant'}. ${bot.biz_info || ''} Réponds en français, de façon concise (3 phrases max). Ne te présente jamais comme une IA.`;
 
-  // 5. Appel Claude Haiku
+  // 4. Appel Claude Haiku
   let aiText = null;
   try {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -101,20 +89,22 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
     });
 
     if (!res.ok) {
-      console.error('[BOT] Erreur Claude:', res.status, await res.text());
+      const errText = await res.text();
+      console.error('[BOT] Erreur Claude:', res.status, errText);
       return;
     }
 
     const aiData = await res.json();
     aiText = aiData.content?.[0]?.text?.trim();
+    console.log('[BOT] Réponse Claude générée:', aiText?.slice(0, 80));
   } catch (err) {
     console.error('[BOT] Erreur fetch Claude:', err.message);
     return;
   }
 
-  if (!aiText) return;
+  if (!aiText) { console.error('[BOT] Réponse Claude vide'); return; }
 
-  // 6. Envoie via Meta
+  // 5. Envoie via Meta
   let waMessageId = null;
   try {
     const waRes = await axios.post(
@@ -123,24 +113,24 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
     waMessageId = waRes.data?.messages?.[0]?.id || null;
+    console.log('[BOT] Envoyé via Meta — waMessageId:', waMessageId);
   } catch (err) {
     console.error('[BOT] Erreur envoi Meta:', err.response?.data || err.message);
     return;
   }
 
-  // 7. Stocke le message sortant avec un ID traçable et un created_at explicite
+  // 6. Stocke la réponse dans Supabase (sans created_at — géré par Supabase)
   const { error: storeErr } = await supabase.from('messages').insert({
     client_id:      clientId,
     customer_phone: customerPhone,
     direction:      'outbound',
     content:        aiText,
-    wa_message_id:  waMessageId || `bot-reply-${inboundWaId}-${Date.now()}`,
+    wa_message_id:  waMessageId || `bot-${inboundWaId}-${Date.now()}`,
     is_read:        true,
-    created_at:     new Date().toISOString(),
   });
 
-  if (storeErr) console.error('[BOT] Erreur stockage réponse:', storeErr.message);
-  else console.log('[BOT] Réponse IA envoyée et stockée pour:', customerPhone);
+  if (storeErr) console.error('[BOT] Erreur stockage — réponse non sauvegardée:', storeErr.message, storeErr.details);
+  else console.log('[BOT] ✓ Réponse stockée dans Supabase');
 }
 
 function verifyMetaSignature(body, signature, appSecret) {
