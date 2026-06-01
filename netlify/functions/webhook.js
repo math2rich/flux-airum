@@ -1,6 +1,7 @@
 const { createClient } = require('@supabase/supabase-js');
 const axios = require('axios');
 const ws = require('ws');
+const crypto = require('crypto');
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -8,8 +9,109 @@ const supabase = createClient(
   { realtime: { transport: ws } }
 );
 
+// ── BOT IA AUTO-RÉPONDEUR ─────────────────────────────────────────────────────
+async function generateAndSendBotReply(clientId, customerPhone, inboundContent, accessToken, phoneNumberId) {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) return;
+
+  // 1. Bot actif pour ce client ?
+  const { data: bot } = await supabase
+    .from('bots')
+    .select('system_prompt, biz_name, biz_info, tone, sector')
+    .eq('client_id', clientId)
+    .eq('active', true)
+    .limit(1)
+    .single();
+
+  if (!bot) return;
+
+  // 2. Historique de conversation (20 derniers messages)
+  const { data: history } = await supabase
+    .from('messages')
+    .select('content, direction')
+    .eq('client_id', clientId)
+    .eq('customer_phone', customerPhone)
+    .not('content', 'is', null)
+    .order('created_at', { ascending: true })
+    .limit(20);
+
+  const messages = (history || [])
+    .map(m => ({ role: m.direction === 'inbound' ? 'user' : 'assistant', content: m.content }))
+    .filter(m => m.content);
+
+  // Ajouter le message actuel s'il n'est pas déjà le dernier
+  const last = messages[messages.length - 1];
+  if (!last || last.role !== 'user' || last.content !== inboundContent) {
+    messages.push({ role: 'user', content: inboundContent });
+  }
+
+  // 3. System prompt
+  const systemPrompt = bot.system_prompt?.trim() ||
+    `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector || 'professionnel'}. Ton style : ${bot.tone || 'professionnel et bienveillant'}. ${bot.biz_info || ''} Réponds en français, de façon concise (3 phrases max). Ne te présente jamais comme une IA.`;
+
+  // 4. Appel Claude Haiku
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: 300,
+      system: systemPrompt,
+      messages,
+    }),
+  });
+
+  if (!res.ok) {
+    console.error('[BOT] Erreur Claude:', res.status, await res.text());
+    return;
+  }
+
+  const aiData = await res.json();
+  const aiText = aiData.content?.[0]?.text?.trim();
+  if (!aiText) return;
+
+  // 5. Envoie via Meta
+  let waMessageId = null;
+  try {
+    const waRes = await axios.post(
+      `https://graph.facebook.com/v21.0/${phoneNumberId}/messages`,
+      { messaging_product: 'whatsapp', recipient_type: 'individual', to: customerPhone, type: 'text', text: { body: aiText } },
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+    waMessageId = waRes.data?.messages?.[0]?.id || null;
+  } catch (err) {
+    console.error('[BOT] Erreur envoi Meta:', err.response?.data || err.message);
+    return;
+  }
+
+  // 6. Stocke le message sortant
+  await supabase.from('messages').insert({
+    client_id:      clientId,
+    customer_phone: customerPhone,
+    direction:      'outbound',
+    content:        aiText,
+    wa_message_id:  waMessageId,
+    is_read:        true,
+  });
+
+  console.log('[BOT] Réponse IA envoyée à:', customerPhone);
+}
+
+function verifyMetaSignature(body, signature, appSecret) {
+  if (!signature || !appSecret) return false;
+  const expected = 'sha256=' + crypto.createHmac('sha256', appSecret).update(body, 'utf8').digest('hex');
+  try {
+    return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+  } catch { return false; }
+}
+
+const ALLOWED_ORIGIN = process.env.SITE_URL || 'https://www.fluxairum.com';
 const headers = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
 };
@@ -175,8 +277,11 @@ async function handleNewClient(code, email) {
 
 
 // ── ONESIGNAL PUSH NOTIFICATION ──────────────────────────────────────────────
-const ONESIGNAL_APP_ID  = 'c92b1454-b3b5-4073-9f0a-72eb9cb2da86';
-const ONESIGNAL_API_KEY = 'os_v2_app_zevrivftwvahhhykolvzzmw2qywoyrddthoex2uu77nc6fltil5m6e7ufqcezsquin2k2fm2xpjbuhvw4ispc6benpihg7bldulrdli';
+const ONESIGNAL_APP_ID     = process.env.ONESIGNAL_APP_ID;
+const ONESIGNAL_API_KEY    = process.env.ONESIGNAL_API_KEY;
+const EMAILJS_SERVICE_WH   = process.env.EMAILJS_SERVICE       || 'service_a3ksxbh';
+const EMAILJS_PUBKEY_WH    = process.env.EMAILJS_PUBLIC_KEY    || 'EKhc1K4Wusr3mE9uu';
+const EMAILJS_TEMPLATE_WEL = process.env.EMAILJS_TEMPLATE_WELCOME || 'template_zrgfhto';
 
 async function sendPushNotification(title, message, clientId) {
   try {
@@ -211,9 +316,9 @@ async function sendWelcomeEmail(email, businessName, phoneNumber) {
   if (!email) return;
   try {
     await axios.post('https://api.emailjs.com/api/v1.0/email/send', {
-      service_id:      'service_a3ksxbh',
-      template_id:     'template_zrgfhto',
-      user_id:         'EKhc1K4Wusr3mE9uu',
+      service_id:      EMAILJS_SERVICE_WH,
+      template_id:     EMAILJS_TEMPLATE_WEL,
+      user_id:         EMAILJS_PUBKEY_WH,
       template_params: {
         to_email:      email,
         to_name:       businessName || email,
@@ -282,6 +387,12 @@ return {
       }
 
       // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
+      // Vérifie la signature HMAC-SHA256 envoyée par Meta (warn seulement — non bloquant)
+      const metaSig = event.headers['x-hub-signature-256'] || '';
+      if (!verifyMetaSignature(event.body, metaSig, process.env.META_APP_SECRET)) {
+        console.warn('Meta webhook: signature invalide ou META_APP_SECRET non configuré');
+      }
+
       if (data.object !== 'whatsapp_business_account') {
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
@@ -401,6 +512,15 @@ return {
 
       if (insertErr) console.error('Insert error:', insertErr.message);
       else console.log('Inséré OK — type:', msgType);
+
+      // Auto-réponse IA (texte uniquement)
+      if (messageContent) {
+        try {
+          await generateAndSendBotReply(client.id, customerPhone, messageContent, accessToken, phoneId);
+        } catch (err) {
+          console.error('[BOT] Échec auto-réponse:', err.message);
+        }
+      }
 
       // Push notification OneSignal
 if (messageContent) {
