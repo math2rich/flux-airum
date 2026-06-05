@@ -6,10 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Fluxairum | Espace Agent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08080a;--surface:#0f1012;--surface-2:#16171a;--surface-3:#0a0a0c;--border:#1c1d20;--border-hi:#26282c;--accent:#25D366;--accent-2:#1aa854;--accent-dim:rgba(37,211,102,.08);--red:#ff4d4d;--red-dim:rgba(255,77,77,.08);--amber:#f59e0b;--amber-dim:rgba(245,158,11,.08);--blue:#3b82f6;--blue-dim:rgba(59,130,246,.08);--text:#f4f4f6;--muted:#7a7d83;--sub:#3a3c40;--font-d:'Bebas Neue',sans-serif;--font-m:'DM Mono',ui-monospace,monospace;--font-b:'DM Sans',system-ui,sans-serif;--r:8px;--nav-h:60px;}
+:root{--bg:#0c0c0e;--surface:#161618;--surface-2:#1c1c1f;--surface-3:#0f0f11;--border:#1e1e1e;--border-hi:#2a2a2a;--accent:#25D366;--accent-dim:rgba(37,211,102,.08);--red:#ff4d4d;--red-dim:rgba(255,77,77,.08);--amber:#f59e0b;--amber-dim:rgba(245,158,11,.08);--blue:#3b82f6;--blue-dim:rgba(59,130,246,.08);--text:#f5f5f7;--muted:#555;--sub:#2a2a2a;--font-d:'Syncopate',sans-serif;--font-m:'JetBrains Mono',monospace;--font-b:'Inter',sans-serif;--r:6px;--nav-h:54px;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;}
 body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
@@ -139,61 +138,94 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 .cal-event-item-title{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:2px;}
 .cal-event-item-meta{font-family:var(--font-m);font-size:.56rem;color:var(--muted);}
 
-/* ── KIT COMMERCIAL ── */
+.btn-kit{
+  font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.5px;
+  padding:7px 12px;border-radius:var(--r);cursor:pointer;transition:.15s;
+  border:1px solid var(--border-hi);background:var(--surface-2);color:var(--muted);
+  white-space:nowrap;
+}
+.btn-kit:hover{color:var(--text);border-color:var(--text);}
+.btn-kit-accent{background:var(--accent-dim);color:var(--accent);border-color:rgba(37,211,102,.3);}
+.btn-kit-accent:hover{background:var(--accent);color:#000;}
+
+/* ── CLOSING KIT ── */
+.closing-step{display:flex;gap:16px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:10px;transition:border-color .2s;}
+.closing-step:hover{border-color:var(--border-hi);}
+.closing-step-num{min-width:36px;height:36px;border-radius:50%;background:var(--accent);color:#000;font-family:var(--font-d);font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:1px;}
+.closing-step-body{flex:1;}
+.closing-step-title{font-weight:600;color:var(--text);font-size:.95rem;margin-bottom:4px;}
+.closing-step-desc{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.closing-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.copy-btn{font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.5px;padding:7px 13px;border-radius:6px;cursor:pointer;transition:.15s;border:1px solid var(--border-hi);background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;gap:6px;}
+.copy-btn:hover{color:var(--text);border-color:var(--border-hi);}
+.copy-btn.green{background:var(--accent-dim);color:var(--accent);border-color:rgba(37,211,102,.3);}
+.copy-btn.green:hover{background:var(--accent);color:#000;}
+.copy-btn.copied{background:var(--accent);color:#000;border-color:var(--accent);}
+.msg-template{background:var(--surface-3);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-family:var(--font-m);font-size:.65rem;color:#bcbdc2;line-height:1.9;white-space:pre-wrap;margin-top:10px;}
+
+/* ── CLOSING KIT ── */
+.closing-step{display:flex;gap:16px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:10px;transition:border-color .2s;}
+.closing-step:hover{border-color:var(--border-hi);}
+.closing-step-num{min-width:36px;height:36px;border-radius:50%;background:var(--accent);color:#000;font-family:var(--font-d);font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.closing-step-body{flex:1;}
+.closing-step-title{font-weight:600;color:var(--text);font-size:.95rem;margin-bottom:4px;}
+.closing-step-desc{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.closing-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.copy-btn{font-family:var(--font-m);font-size:.58rem;font-weight:700;padding:7px 13px;border-radius:6px;cursor:pointer;transition:.15s;border:1px solid var(--border-hi);background:var(--surface);color:var(--muted);}
+.copy-btn.green{background:var(--accent-dim);color:var(--accent);border-color:rgba(37,211,102,.3);}
+.copy-btn.green:hover{background:var(--accent);color:#000;}
+.copy-btn.copied{background:var(--accent);color:#000;}
+.msg-template{background:var(--surface-3);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-family:var(--font-m);font-size:.65rem;color:#bcbdc2;line-height:1.9;white-space:pre-wrap;margin-top:10px;}
+/* KIT COMMERCIAL (from doc8) */
 .kit-wrap{margin-bottom:28px;}
 .kit-tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:4px;flex-wrap:wrap;}
-.kit-tab{font-family:var(--font-m);font-size:.6rem;font-weight:600;padding:8px 14px;border-radius:6px;background:none;border:none;color:var(--muted);cursor:pointer;transition:.15s;letter-spacing:.8px;text-transform:uppercase;flex:1;min-width:120px;}
+.kit-tab{font-family:var(--font-m);font-size:.6rem;font-weight:600;padding:8px 14px;border-radius:6px;background:none;border:none;color:var(--muted);cursor:pointer;transition:.15s;letter-spacing:.8px;text-transform:uppercase;flex:1;min-width:100px;}
 .kit-tab:hover{color:var(--text);}
 .kit-tab.active{background:var(--accent);color:#000;}
 .kit-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-top:12px;}
 .kit-panel.active{display:block;}
-.kit-search{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:11px 14px;font-family:var(--font-b);font-size:.88rem;outline:none;margin-bottom:14px;transition:border-color .15s;}
+.kit-search{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:11px 14px;font-family:var(--font-b);font-size:.88rem;outline:none;margin-bottom:14px;}
 .kit-search:focus{border-color:var(--accent);}
 .kit-search::placeholder{color:var(--muted);}
 .obj-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
-.obj-pill{font-family:var(--font-m);font-size:.58rem;font-weight:600;padding:6px 12px;border-radius:40px;border:1px solid var(--border-hi);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;letter-spacing:.5px;text-transform:uppercase;}
+.obj-pill{font-family:var(--font-m);font-size:.58rem;font-weight:600;padding:6px 12px;border-radius:40px;border:1px solid var(--border-hi);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;}
 .obj-pill:hover{color:var(--accent);border-color:rgba(37,211,102,.4);}
 .obj-pill.active{background:var(--accent);color:#000;border-color:var(--accent);}
 .obj-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;overflow:hidden;}
-.obj-card.hidden{display:none;}
 .obj-q{padding:12px 16px;background:none;border:none;color:var(--text);font-family:var(--font-b);font-size:.9rem;font-weight:500;text-align:left;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .15s;}
 .obj-q:hover{background:rgba(37,211,102,.04);color:var(--accent);}
-.obj-q-icon{font-family:var(--font-d);font-size:1.3rem;color:var(--accent);transition:transform .25s;line-height:1;flex-shrink:0;letter-spacing:0;}
+.obj-q-icon{font-family:var(--font-d);font-size:1.3rem;color:var(--accent);transition:transform .25s;line-height:1;flex-shrink:0;}
 .obj-card.open .obj-q-icon{transform:rotate(45deg);}
 .obj-cat-tag{font-family:var(--font-m);font-size:.5rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2px 8px;letter-spacing:.8px;text-transform:uppercase;margin-right:8px;}
 .obj-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
-.obj-a-inner{padding:0 16px 14px;font-size:.85rem;line-height:1.7;color:#bcbdc2;border-top:1px solid var(--border);padding-top:14px;}
+.obj-a-inner{padding:14px 16px;font-size:.85rem;line-height:1.7;color:#bcbdc2;border-top:1px solid var(--border);}
 .obj-a-inner strong{color:var(--text);font-weight:600;}
 .obj-a-inner em{color:var(--accent);font-style:normal;font-family:var(--font-m);font-size:.65rem;display:block;margin-top:10px;letter-spacing:1px;text-transform:uppercase;}
-.obj-empty{padding:24px;text-align:center;font-family:var(--font-m);font-size:.65rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
-/* Pitch */
+.obj-empty{padding:24px;text-align:center;font-family:var(--font-m);font-size:.65rem;color:var(--muted);}
 .pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;}
 .pitch-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:background .15s;}
 .pitch-card:hover{background:var(--surface-3);border-color:var(--border-hi);}
-.pitch-num{font-family:var(--font-d);font-size:2rem;color:var(--accent);line-height:1;margin-bottom:10px;letter-spacing:1px;}
+.pitch-num{font-family:var(--font-d);font-size:2rem;color:var(--accent);line-height:1;margin-bottom:10px;}
 .pitch-title{font-family:var(--font-b);font-size:.92rem;font-weight:600;color:var(--text);margin-bottom:8px;}
 .pitch-body{font-size:.82rem;color:var(--muted);line-height:1.65;}
 .pitch-body strong{color:var(--text);font-weight:600;}
-/* Scripts */
 .script-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;}
 .script-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;}
 .script-title{font-family:var(--font-m);font-size:.62rem;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;}
-.script-copy{font-family:var(--font-m);font-size:.58rem;font-weight:700;padding:7px 14px;background:var(--accent);color:#000;border:none;border-radius:6px;cursor:pointer;transition:.15s;letter-spacing:1px;text-transform:uppercase;}
-.script-copy:hover{filter:brightness(1.1);}
+.script-copy{font-family:var(--font-m);font-size:.58rem;font-weight:700;padding:7px 14px;background:var(--accent);color:#000;border:none;border-radius:6px;cursor:pointer;transition:.15s;}
 .script-copy.ok{background:#fff;}
 .script-text{font-family:var(--font-b);font-size:.88rem;line-height:1.7;color:#cfcfd2;white-space:pre-wrap;background:var(--surface-3);padding:14px 16px;border-radius:6px;border:1px solid var(--border);}
-.script-note{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-top:8px;letter-spacing:.5px;}
+.script-note{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-top:8px;}
 .script-note strong{color:var(--accent);}
-/* Tarifs */
 .tarif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
 .tarif-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;}
 .tarif-card.featured{border-color:rgba(37,211,102,.4);background:linear-gradient(180deg,#0e1a13 0%,#16171a 100%);}
 .tarif-name{font-family:var(--font-d);font-size:1.4rem;color:var(--text);letter-spacing:1.5px;margin-bottom:4px;}
 .tarif-cible{font-family:var(--font-m);font-size:.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
-.tarif-price{font-family:var(--font-d);font-size:2.2rem;color:var(--text);line-height:1;margin-bottom:14px;letter-spacing:1px;}
-.tarif-price span{font-family:var(--font-b);font-size:.7rem;color:var(--muted);font-weight:400;letter-spacing:0;}
+.tarif-price{font-family:var(--font-d);font-size:2.2rem;color:var(--text);line-height:1;margin-bottom:14px;}
+.tarif-price span{font-family:var(--font-b);font-size:.7rem;color:var(--muted);font-weight:400;}
 .tarif-comm{padding-top:14px;border-top:1px solid var(--border);font-family:var(--font-m);font-size:.62rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;line-height:1.8;}
-.tarif-comm strong{color:var(--accent);font-weight:700;display:block;font-size:1.05rem;font-family:var(--font-d);letter-spacing:.5px;margin-top:2px;text-transform:none;}
+.tarif-comm strong{color:var(--accent);font-weight:700;display:block;font-size:1.05rem;font-family:var(--font-d);margin-top:2px;text-transform:none;}
 .tarif-comm .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;}
 .tarif-calc{background:linear-gradient(180deg,#0e1a13 0%,#16171a 100%);border:1px solid rgba(37,211,102,.3);border-radius:var(--r);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
 .tarif-calc-lbl{font-family:var(--font-m);font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
@@ -201,8 +233,8 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 .tarif-calc input[type=number]{background:var(--surface);border:1px solid var(--border-hi);border-radius:5px;color:var(--text);padding:6px 8px;font-family:var(--font-m);font-size:.85rem;width:54px;text-align:center;outline:none;-moz-appearance:textfield;}
 .tarif-calc input[type=number]::-webkit-outer-spin-button,.tarif-calc input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .tarif-calc input[type=number]:focus{border-color:var(--accent);}
-.tarif-calc-result{font-family:var(--font-d);font-size:2rem;color:var(--accent);line-height:1;letter-spacing:1px;}
-.tarif-calc-result-sub{font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;letter-spacing:.5px;}
+.tarif-calc-result{font-family:var(--font-d);font-size:2rem;color:var(--accent);line-height:1;}
+.tarif-calc-result-sub{font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;}
 @media(max-width:768px){.tarif-grid{grid-template-columns:1fr;}.tarif-calc{flex-direction:column;align-items:flex-start;}}
 </style>
 </head>
@@ -251,20 +283,100 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div class="stat-cell"><div class="stat-val" id="s-contacte">0</div><div class="stat-lbl">Contactes</div><div class="stat-sub" id="s-contacte-sub"></div></div>
       <div class="stat-cell"><div class="stat-val" id="s-interesse">0</div><div class="stat-lbl">Interesses</div><div class="stat-sub">prospects chauds</div></div>
       <div class="stat-cell"><div class="stat-val amber" id="s-commission">0</div><div class="stat-lbl">Commissions</div><div class="stat-sub" id="s-commission-sub"></div></div>
+
+      <!-- Panel : Closer un client -->
+      <div class="kit-panel kit-panel-closing">
+
+        <div class="closing-step">
+          <div class="closing-step-num">1</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Envoyez la plaquette</div>
+            <div class="closing-step-desc">Presentez Fluxairum par WhatsApp ou email. Copiez le lien et envoyez-le directement au prospect.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-paysagistes.pdf')">📄 Plaquette Paysagistes</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-piscinistes.pdf')">📄 Plaquette Piscinistes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-step">
+          <div class="closing-step-num">2</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Envoyez ce message type au prospect</div>
+            <div class="closing-step-desc">Copiez et personnalisez avec son prenom et son plan.</div>
+            <button class="copy-btn green" onclick="copyAndMark(this, document.getElementById('msgTypeText').textContent)" style="margin-bottom:8px;">📋 Copier le message complet</button>
+            <div class="msg-template" id="msgTypeText">Bonjour [Prenom],
+
+Suite a notre echange, voici comment demarrer avec Fluxairum en 2 minutes :
+
+1. Choisissez votre plan et payez en ligne (sans engagement) :
+STARTER 169EUR/mois : https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00
+BUSINESS 299EUR/mois : https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01
+
+2. Inscrivez-vous et connectez votre WhatsApp Business :
+https://www.fluxairum.com/login.html
+(cliquez sur "Connecter votre entreprise WhatsApp" et suivez les etapes)
+
+3. L'equipe Fluxairum vous contacte sous 24h pour demarrer.
+
+Des questions ? Je suis disponible.</div>
+          </div>
+        </div>
+
+        <div class="closing-step">
+          <div class="closing-step-num">3</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Il choisit son plan — envoyez le lien de paiement</div>
+            <div class="closing-step-desc">Le client paie directement en ligne. Confirmation automatique par email.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00')">💳 STARTER — 169EUR/mois</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01')">💳 BUSINESS — 299EUR/mois</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum')">💬 ENTERPRISE — Devis</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-step">
+          <div class="closing-step-num">4</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Il s'inscrit sur la plateforme</div>
+            <div class="closing-step-desc">Envoyez-lui ce lien. Il clique sur "Connecter votre entreprise WhatsApp" et suit les etapes seul. Ca prend 5 minutes.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/login.html')">🔗 Lien inscription plateforme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-step" style="border-color:rgba(37,211,102,.3);background:linear-gradient(135deg,rgba(37,211,102,.06) 0%,transparent 100%);">
+          <div class="closing-step-num">5</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Soumettez le prospect a Mathys</div>
+            <div class="closing-step-desc">Clic sur le bouton ci-dessous. Mathys prend le relais pour l'onboarding. Votre commission est enregistree.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="openSubmitModal()">✅ Soumettre le client signe</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532')">💬 Contacter Mathys directement</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </div>
+
 
     <div class="section-head"><div class="section-title">Kit commercial</div><span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Argumentaire, objections, scripts, commissions</span></div>
     <div class="kit-wrap">
       <div class="kit-tabs">
         <button class="kit-tab active" data-tab="obj">Objections</button>
         <button class="kit-tab" data-tab="pitch">Argumentaire</button>
-        <button class="kit-tab" data-tab="scripts">Scripts WhatsApp</button>
-        <button class="kit-tab" data-tab="prices">Tarifs & commissions</button>
+        <button class="kit-tab" data-tab="scripts">Scripts</button>
+        <button class="kit-tab" data-tab="prices">Tarifs</button>
+        <button class="kit-tab" data-tab="closing">Closer un client</button>
       </div>
 
-      <!-- Panel : Objections -->
+      <!-- Objections -->
       <div class="kit-panel kit-panel-obj active">
-        <input type="text" class="kit-search" placeholder="Tapez votre objection (ex : trop cher, pas le temps, pas RGPD...)" id="objSearch" oninput="filterObjections()">
+        <input type="text" class="kit-search" placeholder="Tapez votre objection..." id="objSearch" oninput="filterObjections()">
         <div class="obj-pills" id="objPills">
           <button class="obj-pill active" data-cat="all" onclick="setObjCat('all',this)">Tout</button>
           <button class="obj-pill" data-cat="prix" onclick="setObjCat('prix',this)">Prix</button>
@@ -276,46 +388,22 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
         <div class="obj-list" id="objList"></div>
       </div>
 
-      <!-- Panel : Argumentaire -->
+      <!-- Argumentaire -->
       <div class="kit-panel kit-panel-pitch">
         <div class="pitch-grid">
-          <div class="pitch-card">
-            <div class="pitch-num">01</div>
-            <div class="pitch-title">Le probleme</div>
-            <div class="pitch-body">70% des clients ne reviennent jamais. Pas par insatisfaction, par oubli. C'est <strong>20 000EUR a 150 000EUR/an</strong> de CA dormant dans leur base.</div>
-          </div>
-          <div class="pitch-card">
-            <div class="pitch-num">02</div>
-            <div class="pitch-title">La solution</div>
-            <div class="pitch-body">Une <strong>IA WhatsApp</strong> entrainee sur leur metier qui repond 24/7. Reactive les dormants, qualifie les prospects, remplit l'agenda.</div>
-          </div>
-          <div class="pitch-card">
-            <div class="pitch-num">03</div>
-            <div class="pitch-title">Les preuves</div>
-            <div class="pitch-body"><strong>98%</strong> d'ouverture (vs 22% email). Sophie : <strong>+38 RDV</strong> en 6 semaines. Thomas : <strong>147 clients reactives</strong> sur 1 200.</div>
-          </div>
-          <div class="pitch-card">
-            <div class="pitch-num">04</div>
-            <div class="pitch-title">La garantie</div>
-            <div class="pitch-body"><strong>0 client reactive en 60 jours = 2e mois offert</strong>. Sans condition, sans demarche. Risque zero pour le client.</div>
-          </div>
-          <div class="pitch-card">
-            <div class="pitch-num">05</div>
-            <div class="pitch-title">L'investissement</div>
-            <div class="pitch-body"><strong>169EUR a 549EUR/mois</strong> tout inclus (IA, copywriting, config, rapport). <strong>Sans setup, sans engagement</strong>. Resiliable 30j.</div>
-          </div>
-          <div class="pitch-card">
-            <div class="pitch-num">06</div>
-            <div class="pitch-title">Le demarrage</div>
-            <div class="pitch-body">Operationnel en <strong>5 a 7 jours</strong>. Premier message envoye J+7. Premiers resultats J+14. ROI mois 1 typique : <strong>x8 a x17</strong>.</div>
-          </div>
+          <div class="pitch-card"><div class="pitch-num">01</div><div class="pitch-title">Le probleme</div><div class="pitch-body">70% des clients ne reviennent jamais. Par oubli. C'est <strong>20 000EUR a 150 000EUR/an</strong> de CA dormant.</div></div>
+          <div class="pitch-card"><div class="pitch-num">02</div><div class="pitch-title">La solution</div><div class="pitch-body">Une <strong>IA WhatsApp</strong> entrainee sur leur metier qui repond 24/7. Reactive les dormants, remplit l'agenda.</div></div>
+          <div class="pitch-card"><div class="pitch-num">03</div><div class="pitch-title">Les preuves</div><div class="pitch-body"><strong>98%</strong> d'ouverture. Sophie : <strong>+38 RDV</strong> en 6 semaines. Thomas : <strong>147 clients reactives</strong> sur 1 200.</div></div>
+          <div class="pitch-card"><div class="pitch-num">04</div><div class="pitch-title">La garantie</div><div class="pitch-body"><strong>0 client reactive en 60 jours = 2e mois offert</strong>. Sans condition. Risque zero.</div></div>
+          <div class="pitch-card"><div class="pitch-num">05</div><div class="pitch-title">L'investissement</div><div class="pitch-body"><strong>169EUR a 549EUR/mois</strong> tout inclus. <strong>Sans setup, sans engagement</strong>. Resiliable 30j.</div></div>
+          <div class="pitch-card"><div class="pitch-num">06</div><div class="pitch-title">Le demarrage</div><div class="pitch-body">Operationnel en <strong>5 a 7 jours</strong>. ROI mois 1 typique : <strong>x8 a x17</strong>.</div></div>
         </div>
       </div>
 
-      <!-- Panel : Scripts -->
+      <!-- Scripts -->
       <div class="kit-panel kit-panel-scripts">
         <div class="script-card">
-          <div class="script-head"><div class="script-title">Premier contact WhatsApp (a froid)</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
+          <div class="script-head"><div class="script-title">Premier contact (a froid)</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
           <div class="script-text">Bonjour {prenom}, je suis {votre nom}, j'accompagne les {secteur} sur la retention de leur base client.
 
 J'ai jete un oeil a {nom entreprise} : vous avez une belle clientele.
@@ -325,59 +413,51 @@ Une question simple : combien de vos anciens clients sont revenus ces 6 derniers
 Si c'est moins de 30%, j'ai un systeme qui pourrait vous en recuperer 15 a 25% en 60 jours. Garantie resultat ou 2e mois offert.
 
 15 min d'appel quand ca vous va ?</div>
-          <div class="script-note"><strong>Variables a remplacer :</strong> {prenom}, {votre nom}, {secteur}, {nom entreprise}</div>
+          <div class="script-note"><strong>Variables :</strong> {prenom}, {votre nom}, {secteur}, {nom entreprise}</div>
         </div>
-
         <div class="script-card">
-          <div class="script-head"><div class="script-title">Relance apres no-answer (J+3)</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
-          <div class="script-text">Bonjour {prenom}, je reviens vers vous suite a mon message de lundi.
+          <div class="script-head"><div class="script-title">Relance no-answer (J+3)</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
+          <div class="script-text">Bonjour {prenom}, je reviens suite a mon message de lundi.
 
-Pas de souci si ce n'est pas le bon moment. Si oui, voici le pitch en 30 secondes : votre base de clients dormants represente probablement 20 a 80kEUR/an de CA recuperable. Nous l'activons par WhatsApp (98% d'ouverture), sans engagement, garantie resultat.
+Voici le pitch en 30 secondes : votre base de clients dormants represente probablement 20 a 80kEUR/an de CA recuperable. On l'active par WhatsApp (98% d'ouverture), sans engagement, garantie resultat.
 
-Audit gratuit de votre base en 15 min cette semaine ?</div>
+Audit gratuit en 15 min cette semaine ?</div>
         </div>
-
         <div class="script-card">
           <div class="script-head"><div class="script-title">Confirmation RDV demo</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
-          <div class="script-text">Parfait {prenom} ! C'est note pour {jour date} a {heure}.
+          <div class="script-text">Parfait {prenom} ! Note pour {jour} a {heure}.
 
-Mathys (fondateur Fluxairum) prend le relais et vous appellera au {numero}.
+Mathys (fondateur) vous appellera au {numero}.
 
-Pour optimiser l'appel, deux infos utiles :
-1. Combien de clients dans votre base aujourd'hui (approx) ?
-2. Panier moyen sur une visite (approx) ?
-
-Pas besoin de chiffres exacts, un ordre de grandeur suffit pour calculer votre potentiel en direct.
+Deux infos utiles pour l'appel :
+1. Combien de clients dans votre base (approx) ?
+2. Panier moyen d'une visite (approx) ?
 
 A demain.</div>
         </div>
-
         <div class="script-card">
           <div class="script-head"><div class="script-title">Suivi post-demo positive</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
           <div class="script-text">{prenom}, ravi de notre echange.
 
-Pour recap : potentiel estime chez {nom entreprise} = {X}EUR/mois recuperable via campagne reactivation + suivi avis Google.
+Potentiel estime = {X}EUR/mois recuperable via reactivation + avis Google.
 
-Plan recommande : {STARTER/BUSINESS/ENTERPRISE} a {Y}EUR/mois, sans engagement, garantie 60j.
+Plan recommande : {PLAN} a {Y}EUR/mois, sans engagement, garantie 60j.
 
-Mathys vous envoie le lien de signature aujourd'hui. Onboarding demarre des reception (5-7 jours pour go-live).
-
-Une question avant ?</div>
+Mathys vous envoie le lien de signature aujourd'hui.</div>
         </div>
-
         <div class="script-card">
           <div class="script-head"><div class="script-title">Reactivation prospect endormi</div><button class="script-copy" onclick="copyScript(this)">Copier</button></div>
           <div class="script-text">Bonjour {prenom},
 
-On s'est parle il y a {X semaines} de Fluxairum. Pas de pression : je voulais juste partager une donnee fraiche : nos clients en {secteur} ont recupere en moyenne {Y}% de leurs anciens clients ce trimestre.
+On s'est parle il y a {X semaines}. Nos clients en {secteur} ont recupere en moyenne {Y}% de leurs anciens clients ce trimestre.
 
-Si le sujet est toujours d'actualite, je vous propose un audit gratuit cette semaine pour mesurer concretement votre potentiel.
+Audit gratuit cette semaine pour mesurer votre potentiel ?
 
-Sinon, dites-moi simplement "pas le bon moment" et je vous oublie pendant 6 mois.</div>
+Sinon, dites "pas le bon moment" et je reviens dans 6 mois.</div>
         </div>
       </div>
 
-      <!-- Panel : Tarifs & commissions -->
+      <!-- Tarifs -->
       <div class="kit-panel kit-panel-prices">
         <div class="tarif-grid">
           <div class="tarif-card">
@@ -391,7 +471,7 @@ Sinon, dites-moi simplement "pas le bon moment" et je vous oublie pendant 6 mois
           </div>
           <div class="tarif-card featured">
             <div class="tarif-name">Business</div>
-            <div class="tarif-cible">PME, cabinets &middot; &le; 2 000 contacts</div>
+            <div class="tarif-cible">PME &middot; &le; 2 000 contacts</div>
             <div class="tarif-price">299EUR<span> / mois</span></div>
             <div class="tarif-comm">
               <div class="row"><span>M1 (30%)</span><strong>89,70EUR</strong></div>
@@ -410,7 +490,7 @@ Sinon, dites-moi simplement "pas le bon moment" et je vous oublie pendant 6 mois
         </div>
         <div class="tarif-calc">
           <div>
-            <div class="tarif-calc-lbl">Calcul rapide &mdash; si je signe ce mois-ci</div>
+            <div class="tarif-calc-lbl">Calcul rapide - si je signe ce mois-ci</div>
             <div class="tarif-calc-row">
               <input type="number" id="calcStarter" value="0" min="0" max="99" oninput="updateCalc()"> Starter +
               <input type="number" id="calcBusiness" value="0" min="0" max="99" oninput="updateCalc()"> Business +
@@ -423,10 +503,81 @@ Sinon, dites-moi simplement "pas le bon moment" et je vous oublie pendant 6 mois
           </div>
         </div>
       </div>
+
+      <!-- Closer un client -->
+      <div class="kit-panel kit-panel-closing">
+        <div class="closing-step">
+          <div class="closing-step-num">1</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Envoyez la plaquette</div>
+            <div class="closing-step-desc">Copiez le lien et envoyez-le par WhatsApp ou email.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-paysagistes.pdf')">Plaquette Paysagistes</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-piscinistes.pdf')">Plaquette Piscinistes</button>
+            </div>
+          </div>
+        </div>
+        <div class="closing-step">
+          <div class="closing-step-num">2</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Envoyez ce message au prospect</div>
+            <div class="closing-step-desc">Copiez et personnalisez avec son prenom et son plan.</div>
+            <button class="copy-btn green" onclick="copyAndMark(this, document.getElementById('msgTypeText').textContent)" style="margin-bottom:8px;">Copier le message complet</button>
+            <div class="msg-template" id="msgTypeText">Bonjour [Prenom],
+
+Suite a notre echange, voici comment demarrer avec Fluxairum en 2 minutes :
+
+1. Choisissez votre plan et payez en ligne (sans engagement) :
+STARTER 169EUR/mois : https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00
+BUSINESS 299EUR/mois : https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01
+
+2. Inscrivez-vous et connectez votre WhatsApp Business :
+https://www.fluxairum.com/login.html
+(cliquez sur "Connecter votre entreprise WhatsApp" et suivez les etapes)
+
+3. L'equipe Fluxairum vous contacte sous 24h pour demarrer.
+
+Des questions ? Je suis disponible.</div>
+          </div>
+        </div>
+        <div class="closing-step">
+          <div class="closing-step-num">3</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Envoyez le lien de paiement</div>
+            <div class="closing-step-desc">Le client paie en ligne, confirmation automatique par email.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00')">STARTER 169EUR/mois</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01')">BUSINESS 299EUR/mois</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum')">ENTERPRISE Devis</button>
+            </div>
+          </div>
+        </div>
+        <div class="closing-step">
+          <div class="closing-step-num">4</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Il s'inscrit et connecte son WhatsApp</div>
+            <div class="closing-step-desc">Envoyez ce lien. Il suit les etapes seul en 5 minutes.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/login.html')">Lien inscription plateforme</button>
+            </div>
+          </div>
+        </div>
+        <div class="closing-step" style="border-color:rgba(37,211,102,.3);background:linear-gradient(135deg,rgba(37,211,102,.06) 0%,transparent 100%);">
+          <div class="closing-step-num">5</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Soumettez le client signe a Mathys</div>
+            <div class="closing-step-desc">Votre commission est enregistree. Onboarding sous 24h.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="openSubmitModal()">Soumettre le client signe</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532')">Contacter Mathys</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="section-head"><div class="section-title">Commissions</div><span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Versement le 15 de chaque mois</span></div>
-    <div class="comm-grid" id="commGrid"><div class="comm-cell"><div class="comm-month">Chargement...</div><div class="comm-amount">&mdash;</div></div></div>
+    <div class="comm-grid" id="commGrid"><div class="comm-cell"><div class="comm-month">Chargement...</div><div class="comm-amount">—</div></div></div>
 
     <div class="section-head"><div class="section-title">Clients signes</div><span style="font-family:var(--font-m);font-size:.58rem;color:var(--accent);" id="signed-count"></span></div>
     <div class="table-wrap">
@@ -578,7 +729,145 @@ Sinon, dites-moi simplement "pas le bon moment" et je vous oublie pendant 6 mois
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">
+function copyKit(text, label) {
+  navigator.clipboard.writeText(text).then(function() {
+    showToast(label + ' copie !', 'OK');
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(label + ' copie !', 'OK');
+  });
+}
+
+/* KIT COMMERCIAL */
+var OBJECTIONS = [
+  {cat:'prix', q:"C'est trop cher", a:"<strong>Question retour :</strong> Trop cher par rapport a quoi ? A 299EUR/mois, un seul client reactive a 250EUR/visite couvre l'investissement. ROI x8 minimum.<em>Pitch garantie 60j : ils ne risquent rien</em>"},
+  {cat:'prix', q:"Je n'ai pas le budget", a:"<strong>Reformuler :</strong> Si ca genere plus que ca ne coute des le 1er mois, ce n'est plus une question de budget mais d'opportunite. Proposer l'audit gratuit (15 min).<em>Audit = pas d'engagement, juste des chiffres</em>"},
+  {cat:'prix', q:"Le ROI n'est pas garanti", a:"<strong>Si justement :</strong> 0 client reactive en 60 jours = 2e mois offert automatiquement. C'est dans le contrat, declenchement automatique.<em>Risque transfere chez nous, pas chez eux</em>"},
+  {cat:'temps', q:"Je n'ai pas le temps", a:"<strong>Precisement :</strong> C'est pour ca qu'on fait tout a votre place. Vous fournissez un export Excel/CSV, on gere tout. 15 minutes au debut, zero apres.<em>0 outil a maitriser, 0 maintenance</em>"},
+  {cat:'temps', q:"Pas le bon moment", a:"<strong>Question d'urgence :</strong> Combien de clients vont vous quitter dans les 60 prochains jours pendant qu'on attend ? Proposer l'audit gratuit.<em>'On verra' = ils continuent a perdre du CA</em>"},
+  {cat:'temps', q:"Ca va prendre 6 mois a mettre en place", a:"<strong>Faux :</strong> Operationnel en 5 a 7 jours ouvres. Export lundi, premier message vendredi, premiers RDV J+10.<em>Cas Sophie : signature lundi, +38 RDV a 6 semaines</em>"},
+  {cat:'risque', q:"Et si Meta bloque mon compte ?", a:"<strong>Differenciation :</strong> On utilise EXCLUSIVEMENT l'API officielle WhatsApp Business de Meta. Nous sommes <strong>certifies Tech Provider Meta</strong>. Zero risque de suspension.<em>Les outils tiers sont la vraie source de bans</em>"},
+  {cat:'risque', q:"C'est pas RGPD", a:"<strong>Inverser :</strong> On fait l'audit RGPD de la base AVANT d'envoyer. Re-consentement systematique. Opt-out en 1 message STOP.<em>Plus protege qu'avec leur emailing actuel</em>"},
+  {cat:'risque', q:"Mes clients vont etre agaces", a:"<strong>Cadrage :</strong> Les clients qui ont achete chez vous ATTENDENT un suivi. Un rappel utile au bon moment = satisfaction, pas agacement.<em>98% d'ouverture prouve qu'ils lisent volontiers</em>"},
+  {cat:'risque', q:"Si l'IA dit n'importe quoi ?", a:"<strong>Process :</strong> L'IA est entrainee sur leur ton, prestations, tarifs, FAQ. Ils VALIDENT chaque conversation avant le go-live. L'IA transfere les cas complexes.<em>Pas de reponse hasardeuse en production</em>"},
+  {cat:'confiance', q:"J'ai deja essaye l'emailing, ca marche pas", a:"<strong>Chiffres :</strong> Email = 22% d'ouverture, WhatsApp = 98%. Email percu comme pub, WhatsApp comme message personnel. Taux de reponse : 6 a 8x superieur.<em>Canal different, dynamique completement differente</em>"},
+  {cat:'confiance', q:"Je veux essayer avant de signer", a:"<strong>Reponse :</strong> C'est exactement ce que l'audit gratuit propose : analyse de la base, potentiel chiffre, exemples de campagnes. Si ca ne plait pas, vous ne signez rien.<em>Sans engagement = retirer la friction</em>"},
+  {cat:'confiance', q:"Et si vous disparaissez ?", a:"<strong>Honnetete :</strong> Data export disponible a tout moment. Aucun lock-in. Si on disparait, vous recuperez votre base + historique en 1 clic.<em>Transparence + reassurance technique</em>"},
+  {cat:'comparaison', q:"Pourquoi pas en interne ?", a:"<strong>Cout reel :</strong> En interne : 3 000EUR/mois + 3 mois d'apprentissage Meta API + maintenance + RGPD + copywriting. A 299EUR tout inclus, on est 10x moins cher.<em>Comparer le cout total, pas que le salaire</em>"},
+  {cat:'comparaison', q:"Vs une agence classique ?", a:"<strong>Specialisation :</strong> Une agence fait emailing + SEO + social + ads. Nous, on fait UNE chose : reactiver les dormants par WhatsApp. Meilleur ROI, operationnel en 5j vs 3 mois.<em>Specialiste > generaliste sur un sujet pointu</em>"},
+  {cat:'comparaison', q:"Quel ROI reel ?", a:"<strong>Chiffres :</strong> ROI mois 1 = x8 a x17. Sophie (osteo Lyon) : +38 RDV en 6 semaines. Thomas (garage) : 147 clients reactives, 42kEUR en 2 mois.<em>Toujours proposer l'audit pour leur chiffre</em>"}
+];
+
+var objCurrentCat = 'all';
+
+function renderObjections() {
+  var term = (document.getElementById('objSearch').value || '').toLowerCase().trim();
+  var list = OBJECTIONS.filter(function(o) {
+    var matchCat = objCurrentCat === 'all' || o.cat === objCurrentCat;
+    var matchSearch = !term || o.q.toLowerCase().includes(term) || o.a.toLowerCase().includes(term);
+    return matchCat && matchSearch;
+  });
+  var html = '';
+  if (!list.length) {
+    html = '<div class="obj-empty">Aucune objection trouvee.</div>';
+  } else {
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i];
+      html += '<div class="obj-card"><button class="obj-q" onclick="toggleObj(this)">';
+      html += '<span><span class="obj-cat-tag">' + o.cat + '</span>' + escapeHTML(o.q) + '</span>';
+      html += '<span class="obj-q-icon">+</span></button>';
+      html += '<div class="obj-a"><div class="obj-a-inner">' + o.a + '</div></div></div>';
+    }
+  }
+  document.getElementById('objList').innerHTML = html;
+}
+
+function toggleObj(btn) {
+  var card = btn.parentElement;
+  var ans = card.querySelector('.obj-a');
+  var isOpen = card.classList.contains('open');
+  document.querySelectorAll('.obj-card.open').forEach(function(c) {
+    c.classList.remove('open');
+    c.querySelector('.obj-a').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 40 + 'px';
+  }
+}
+
+function setObjCat(cat, el) {
+  objCurrentCat = cat;
+  document.querySelectorAll('.obj-pill').forEach(function(p) { p.classList.remove('active'); });
+  el.classList.add('active');
+  renderObjections();
+}
+
+function filterObjections() { renderObjections(); }
+
+document.querySelectorAll('.kit-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var tab = btn.dataset.tab;
+    document.querySelectorAll('.kit-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.kit-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelector('.kit-panel-' + tab).classList.add('active');
+  });
+});
+
+function copyScript(btn) {
+  var card = btn.closest('.script-card');
+  var txt = card.querySelector('.script-text').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      btn.textContent = 'Copie !'; btn.classList.add('ok');
+      setTimeout(function() { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); btn.textContent = 'Copie !'; btn.classList.add('ok'); setTimeout(function() { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1800); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyAndMark(btn, text) {
+  var original = btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copie !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    btn.textContent = 'Copie !'; btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+  }
+}
+
+function updateCalc() {
+  var s = parseInt(document.getElementById('calcStarter').value) || 0;
+  var b = parseInt(document.getElementById('calcBusiness').value) || 0;
+  var e = parseInt(document.getElementById('calcEnterprise').value) || 0;
+  var m1 = s * 169 * 0.30 + b * 299 * 0.30 + e * 549 * 0.30;
+  var rec = s * 169 * 0.10 + b * 299 * 0.10 + e * 549 * 0.10;
+  document.getElementById('calcM1').textContent = m1.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR';
+  document.getElementById('calcRec').textContent = rec.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR/mois';
+}
+
+renderObjections();
+updateCalc();
+
+</script>
 <script>
 var SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
 var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
@@ -1153,24 +1442,38 @@ document.addEventListener('keydown', function(e) {
 });
 document.addEventListener('DOMContentLoaded', checkSession);
 
-/* ─── KIT COMMERCIAL ─── */
+function copyKit(text, label) {
+  navigator.clipboard.writeText(text).then(function() {
+    showToast(label + ' copie !', 'OK');
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(label + ' copie !', 'OK');
+  });
+}
+
+/* KIT COMMERCIAL */
 var OBJECTIONS = [
-  {cat:'prix', q:"C'est trop cher", a:"<strong>Question retour :</strong> \"Trop cher par rapport a quoi ?\" Si pas de reference claire, recadrer sur le ROI : a 299EUR/mois, un seul client reactive a 250EUR/visite couvre l'investissement. Le plan Business avec 1 client/mois reactive = ROI x8 minimum.<em>Pitch garantie 60j : ils ne risquent rien</em>"},
-  {cat:'prix', q:"Je n'ai pas le budget en ce moment", a:"<strong>Reformuler :</strong> \"Si je vous prouve que ca genere plus que ca ne coute des le 1er mois, ce n'est plus une question de budget mais d'opportunite.\" Proposer un audit gratuit (15 min) pour mesurer leur potentiel concret avant d'engager quoi que ce soit.<em>Audit = pas d'engagement, juste des chiffres</em>"},
-  {cat:'prix', q:"Le ROI n'est pas garanti", a:"<strong>Si justement :</strong> \"0 client reactive en 60 jours = 2e mois offert automatiquement. C'est dans le contrat, declenchement automatique, pas de SAV a appeler. La seule condition : minimum 100 contacts opt-in valides dans la base.\"<em>Risque transfere chez nous, pas chez eux</em>"},
-  {cat:'temps', q:"Je n'ai pas le temps de gerer ca", a:"<strong>Precisement le point cle :</strong> \"C'est pour ca qu'on fait tout a votre place. Vous fournissez un export Excel/CSV, on s'occupe de l'IA, du copywriting, des campagnes. Vous recevez un rapport mensuel. 15 minutes au debut, zero apres.\"<em>0 outil a maitriser, 0 maintenance technique</em>"},
-  {cat:'temps', q:"Pas le bon moment, on verra plus tard", a:"<strong>Question d'urgence :</strong> \"Combien de clients vont vous quitter dans les 60 prochains jours pendant qu'on attend ?\" Les chiffrer mentalement. Proposer l'audit gratuit comme premier pas non engageant.<em>\"On verra\" = ils continuent a perdre du CA chaque jour</em>"},
-  {cat:'temps', q:"Ca va prendre 6 mois a mettre en place", a:"<strong>Faux :</strong> \"Operationnel en 5 a 7 jours ouvres. Pas 6 mois. Vous fournissez l'export de base lundi, on entraine l'IA + ecrit les campagnes, premier message envoye le vendredi suivant. Premiers RDV des J+10.\"<em>Cas Sophie : signature lundi, +38 RDV mesures a 6 semaines</em>"},
-  {cat:'risque', q:"Et si Meta bloque mon compte ?", a:"<strong>Differenciation cle :</strong> \"On utilise EXCLUSIVEMENT l'API officielle WhatsApp Business de Meta. Pas un outil grey-market. Nous sommes <strong>certifies Tech Provider Meta</strong>. Zero risque de suspension.\"<em>Mentionner que les outils tiers (Twilio non-officiel, etc.) sont la vraie source de bans</em>"},
-  {cat:'risque', q:"C'est pas RGPD / risque legal", a:"<strong>Inverser :</strong> \"Au contraire : on fait l'audit RGPD de leur base AVANT d'envoyer quoi que ce soit. Re-consentement systematique des contacts. Opt-out en 1 message STOP. Seuls les contacts ayant donne leur accord recoivent les messages.\"<em>Plus protege qu'avec leur emailing actuel</em>"},
-  {cat:'risque', q:"Mes clients vont etre agaces", a:"<strong>Cadrage psychologique :</strong> \"Les clients qui ont deja achete chez vous ATTENDENT un suivi. Ce qui les enerve c'est le silence prolonge puis la pub. Un rappel utile au bon moment (rappel detartrage, fin de saison, post-soin) = satisfaction, pas agacement.\"<em>98% d'ouverture prouve qu'ils ouvrent ET lisent volontiers</em>"},
-  {cat:'risque', q:"Si l'IA dit n'importe quoi a mes clients ?", a:"<strong>Process d'entrainement :</strong> \"L'IA est entrainee pendant l'onboarding sur leur ton, leurs prestations, leurs tarifs, leurs FAQ. Ils VALIDENT chaque conversation type avant le go-live. Ils gardent la main sur tout : l'IA transfere automatiquement les cas complexes.\"<em>Pas de reponse hasardeuse en production</em>"},
-  {cat:'confiance', q:"J'ai deja essaye l'emailing, ca marche pas", a:"<strong>Comparer les chiffres :</strong> \"C'est normal. Email = 22% d'ouverture, WhatsApp = 98%. Email percu comme pub, WhatsApp comme message personnel. Delai de lecture : 48h pour un email (si lu), moins de 5min pour WhatsApp. Taux de reponse : 6 a 8x superieur.\"<em>Canal different, dynamique completement differente</em>"},
-  {cat:'confiance', q:"Je veux essayer avant de signer", a:"<strong>Reponse :</strong> \"C'est exactement ce que l'audit gratuit propose : on analyse votre base, on vous chiffre le potentiel concret, on vous montre 2-3 exemples de campagnes que l'IA enverrait. Si ca ne vous plait pas, vous ne signez rien.\"<em>Sans engagement = retirer la friction d'achat</em>"},
-  {cat:'confiance', q:"Vous etes une petite structure, et si vous disparaissez ?", a:"<strong>Honnetete :</strong> \"Bonne question. Reponse : data export disponible a tout moment depuis le dashboard. Aucun lock-in. Si on disparait demain, vous recuperez votre base + historique en 1 clic. Mais on est rentables depuis le mois 3, donc l'hypothese est faible.\"<em>Transparence + reassurance technique</em>"},
-  {cat:'comparaison', q:"Pourquoi pas en interne ?", a:"<strong>Cout reel :</strong> \"En interne : recruter un commercial a 3 000EUR/mois + maitriser l'API Meta (3 mois d'apprentissage) + maintenir le code + gerer le RGPD + ecrire les campagnes. A 299EUR/mois tout inclus, on est 10x moins cher avec zero charge mentale.\"<em>Comparer cout total complet, pas que le salaire</em>"},
-  {cat:'comparaison', q:"Comment vous comparez a une agence classique ?", a:"<strong>Specialisation :</strong> \"Une agence generaliste fait emailing + SEO + social media + content + ads. Nous, on fait UNE chose : reactiver les clients dormants par WhatsApp. Notre IA et nos copywriters sont entraines sur ce sujet precis. Resultat : meilleur ROI, operationnel en 5j vs 3 mois.\"<em>Specialiste &gt; generaliste sur un sujet pointu</em>"},
-  {cat:'comparaison', q:"Quel ROI reel je peux attendre ?", a:"<strong>Donner les chiffres :</strong> \"ROI mois 1 typique = x8 a x17 selon secteur. Sophie (osteo Lyon, plan Business 490EUR) : +38 RDV en 6 semaines. Thomas (garage 69, plan Enterprise) : 147 clients reactives, 42kEUR recuperes en 2 mois. Audit gratuit pour estimation perso.\"<em>Toujours proposer l'audit pour leur chiffre a eux</em>"}
+  {cat:'prix', q:"C'est trop cher", a:"<strong>Question retour :</strong> Trop cher par rapport a quoi ? A 299EUR/mois, un seul client reactive a 250EUR/visite couvre l'investissement. ROI x8 minimum.<em>Pitch garantie 60j : ils ne risquent rien</em>"},
+  {cat:'prix', q:"Je n'ai pas le budget", a:"<strong>Reformuler :</strong> Si ca genere plus que ca ne coute des le 1er mois, ce n'est plus une question de budget mais d'opportunite. Proposer l'audit gratuit (15 min).<em>Audit = pas d'engagement, juste des chiffres</em>"},
+  {cat:'prix', q:"Le ROI n'est pas garanti", a:"<strong>Si justement :</strong> 0 client reactive en 60 jours = 2e mois offert automatiquement. C'est dans le contrat, declenchement automatique.<em>Risque transfere chez nous, pas chez eux</em>"},
+  {cat:'temps', q:"Je n'ai pas le temps", a:"<strong>Precisement :</strong> C'est pour ca qu'on fait tout a votre place. Vous fournissez un export Excel/CSV, on gere tout. 15 minutes au debut, zero apres.<em>0 outil a maitriser, 0 maintenance</em>"},
+  {cat:'temps', q:"Pas le bon moment", a:"<strong>Question d'urgence :</strong> Combien de clients vont vous quitter dans les 60 prochains jours pendant qu'on attend ? Proposer l'audit gratuit.<em>'On verra' = ils continuent a perdre du CA</em>"},
+  {cat:'temps', q:"Ca va prendre 6 mois a mettre en place", a:"<strong>Faux :</strong> Operationnel en 5 a 7 jours ouvres. Export lundi, premier message vendredi, premiers RDV J+10.<em>Cas Sophie : signature lundi, +38 RDV a 6 semaines</em>"},
+  {cat:'risque', q:"Et si Meta bloque mon compte ?", a:"<strong>Differenciation :</strong> On utilise EXCLUSIVEMENT l'API officielle WhatsApp Business de Meta. Nous sommes <strong>certifies Tech Provider Meta</strong>. Zero risque de suspension.<em>Les outils tiers sont la vraie source de bans</em>"},
+  {cat:'risque', q:"C'est pas RGPD", a:"<strong>Inverser :</strong> On fait l'audit RGPD de la base AVANT d'envoyer. Re-consentement systematique. Opt-out en 1 message STOP.<em>Plus protege qu'avec leur emailing actuel</em>"},
+  {cat:'risque', q:"Mes clients vont etre agaces", a:"<strong>Cadrage :</strong> Les clients qui ont achete chez vous ATTENDENT un suivi. Un rappel utile au bon moment = satisfaction, pas agacement.<em>98% d'ouverture prouve qu'ils lisent volontiers</em>"},
+  {cat:'risque', q:"Si l'IA dit n'importe quoi ?", a:"<strong>Process :</strong> L'IA est entrainee sur leur ton, prestations, tarifs, FAQ. Ils VALIDENT chaque conversation avant le go-live. L'IA transfere les cas complexes.<em>Pas de reponse hasardeuse en production</em>"},
+  {cat:'confiance', q:"J'ai deja essaye l'emailing, ca marche pas", a:"<strong>Chiffres :</strong> Email = 22% d'ouverture, WhatsApp = 98%. Email percu comme pub, WhatsApp comme message personnel. Taux de reponse : 6 a 8x superieur.<em>Canal different, dynamique completement differente</em>"},
+  {cat:'confiance', q:"Je veux essayer avant de signer", a:"<strong>Reponse :</strong> C'est exactement ce que l'audit gratuit propose : analyse de la base, potentiel chiffre, exemples de campagnes. Si ca ne plait pas, vous ne signez rien.<em>Sans engagement = retirer la friction</em>"},
+  {cat:'confiance', q:"Et si vous disparaissez ?", a:"<strong>Honnetete :</strong> Data export disponible a tout moment. Aucun lock-in. Si on disparait, vous recuperez votre base + historique en 1 clic.<em>Transparence + reassurance technique</em>"},
+  {cat:'comparaison', q:"Pourquoi pas en interne ?", a:"<strong>Cout reel :</strong> En interne : 3 000EUR/mois + 3 mois d'apprentissage Meta API + maintenance + RGPD + copywriting. A 299EUR tout inclus, on est 10x moins cher.<em>Comparer le cout total, pas que le salaire</em>"},
+  {cat:'comparaison', q:"Vs une agence classique ?", a:"<strong>Specialisation :</strong> Une agence fait emailing + SEO + social + ads. Nous, on fait UNE chose : reactiver les dormants par WhatsApp. Meilleur ROI, operationnel en 5j vs 3 mois.<em>Specialiste > generaliste sur un sujet pointu</em>"},
+  {cat:'comparaison', q:"Quel ROI reel ?", a:"<strong>Chiffres :</strong> ROI mois 1 = x8 a x17. Sophie (osteo Lyon) : +38 RDV en 6 semaines. Thomas (garage) : 147 clients reactives, 42kEUR en 2 mois.<em>Toujours proposer l'audit pour leur chiffre</em>"}
 ];
 
 var objCurrentCat = 'all';
@@ -1179,12 +1482,12 @@ function renderObjections() {
   var term = (document.getElementById('objSearch').value || '').toLowerCase().trim();
   var list = OBJECTIONS.filter(function(o) {
     var matchCat = objCurrentCat === 'all' || o.cat === objCurrentCat;
-    var matchSearch = !term || o.q.toLowerCase().includes(term) || o.a.toLowerCase().includes(term) || o.cat.includes(term);
+    var matchSearch = !term || o.q.toLowerCase().includes(term) || o.a.toLowerCase().includes(term);
     return matchCat && matchSearch;
   });
   var html = '';
   if (!list.length) {
-    html = '<div class="obj-empty">Aucune objection ne correspond. Essayez un autre mot-cle.</div>';
+    html = '<div class="obj-empty">Aucune objection trouvee.</div>';
   } else {
     for (var i = 0; i < list.length; i++) {
       var o = list[i];
@@ -1218,9 +1521,7 @@ function setObjCat(cat, el) {
   renderObjections();
 }
 
-function filterObjections() {
-  renderObjections();
-}
+function filterObjections() { renderObjections(); }
 
 document.querySelectorAll('.kit-tab').forEach(function(btn) {
   btn.addEventListener('click', function() {
@@ -1237,17 +1538,31 @@ function copyScript(btn) {
   var txt = card.querySelector('.script-text').textContent;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function() {
-      btn.textContent = 'Copie !';
-      btn.classList.add('ok');
+      btn.textContent = 'Copie !'; btn.classList.add('ok');
       setTimeout(function() { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1800);
     });
   } else {
-    var ta = document.createElement('textarea');
-    ta.value = txt;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); btn.textContent = 'Copie !'; btn.classList.add('ok'); setTimeout(function() { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1800); } catch (e) {}
+    var ta = document.createElement('textarea'); ta.value = txt;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); btn.textContent = 'Copie !'; btn.classList.add('ok'); setTimeout(function() { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1800); } catch(e) {}
     document.body.removeChild(ta);
+  }
+}
+
+function copyAndMark(btn, text) {
+  var original = btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copie !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    btn.textContent = 'Copie !'; btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
   }
 }
 
@@ -1263,6 +1578,7 @@ function updateCalc() {
 
 renderObjections();
 updateCalc();
+
 </script>
 </body>
 </html>
