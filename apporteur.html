@@ -278,6 +278,32 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);" id="welcomeDate"></div>
     </div>
 
+    
+    <!-- SPRINT BANNER -->
+    <div id="sprintBanner" style="background:linear-gradient(135deg,rgba(245,158,11,.12) 0%,transparent 100%);border:1px solid rgba(245,158,11,.35);border-radius:var(--r);padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:1.4rem;">&#x1F525;</div>
+        <div>
+          <div style="font-family:var(--font-d);font-size:1rem;color:var(--amber);letter-spacing:1px;text-transform:uppercase;">Sprint Commission — Jusqu'au 1er juillet</div>
+          <div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-top:3px;">Commission M1 montee a <strong style="color:var(--amber);">40%</strong> au lieu de 30%</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-d);font-size:1.5rem;color:var(--amber);line-height:1;">67,60EUR</div>
+          <div style="font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Starter M1</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-d);font-size:1.5rem;color:var(--amber);line-height:1;">119,60EUR</div>
+          <div style="font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Business M1</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-d);font-size:1.5rem;color:var(--amber);line-height:1;">219,60EUR</div>
+          <div style="font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Enterprise M1</div>
+        </div>
+      </div>
+    </div>
+
     <div class="stats-grid fade-up">
       <div class="stat-cell"><div class="stat-val" id="s-leads">0</div><div class="stat-lbl">Leads assignes</div><div class="stat-sub" id="s-leads-sub"></div></div>
       <div class="stat-cell"><div class="stat-val" id="s-contacte">0</div><div class="stat-lbl">Contactes</div><div class="stat-sub" id="s-contacte-sub"></div></div>
@@ -465,7 +491,7 @@ Sinon, dites "pas le bon moment" et je reviens dans 6 mois.</div>
             <div class="tarif-cible">Solo, TPE &middot; &le; 500 contacts</div>
             <div class="tarif-price">169EUR<span> / mois</span></div>
             <div class="tarif-comm">
-              <div class="row"><span>M1 (30%)</span><strong>50,70EUR</strong></div>
+              <div class="row"><span>M1 (<span style="color:var(--amber);">40%</span> sprint)</span><strong style="color:var(--amber);">67,60EUR</strong></div>
               <div class="row"><span>Recurrent (10%)</span><strong>16,90EUR/mois</strong></div>
             </div>
           </div>
@@ -474,7 +500,7 @@ Sinon, dites "pas le bon moment" et je reviens dans 6 mois.</div>
             <div class="tarif-cible">PME &middot; &le; 2 000 contacts</div>
             <div class="tarif-price">299EUR<span> / mois</span></div>
             <div class="tarif-comm">
-              <div class="row"><span>M1 (30%)</span><strong>89,70EUR</strong></div>
+              <div class="row"><span>M1 (<span style="color:var(--amber);">40%</span> sprint)</span><strong style="color:var(--amber);">119,60EUR</strong></div>
               <div class="row"><span>Recurrent (10%)</span><strong>29,90EUR/mois</strong></div>
             </div>
           </div>
@@ -483,7 +509,7 @@ Sinon, dites "pas le bon moment" et je reviens dans 6 mois.</div>
             <div class="tarif-cible">Multi-sites &middot; 5 000+ contacts</div>
             <div class="tarif-price">549EUR+<span> / mois</span></div>
             <div class="tarif-comm">
-              <div class="row"><span>M1 (30%)</span><strong>164,70EUR+</strong></div>
+              <div class="row"><span>M1 (<span style="color:var(--amber);">40%</span> sprint)</span><strong style="color:var(--amber);">219,60EUR+</strong></div>
               <div class="row"><span>Recurrent (10%)</span><strong>54,90EUR+/mois</strong></div>
             </div>
           </div>
@@ -858,7 +884,7 @@ function updateCalc() {
   var s = parseInt(document.getElementById('calcStarter').value) || 0;
   var b = parseInt(document.getElementById('calcBusiness').value) || 0;
   var e = parseInt(document.getElementById('calcEnterprise').value) || 0;
-  var m1 = s * 169 * 0.30 + b * 299 * 0.30 + e * 549 * 0.30;
+  var sprintActive = new Date() < new Date("2026-07-01"); var commRate = sprintActive ? 0.40 : 0.30; var m1 = s * 169 * commRate + b * 299 * commRate + e * 549 * commRate;
   var rec = s * 169 * 0.10 + b * 299 * 0.10 + e * 549 * 0.10;
   document.getElementById('calcM1').textContent = m1.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR';
   document.getElementById('calcRec').textContent = rec.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR/mois';
@@ -940,7 +966,16 @@ async function handleLogout() {
 }
 
 async function initApp() {
+  // Sprint 40% jusqu'au 1er juillet 2026
+var now = new Date();
+var sprintEnd = new Date('2026-07-01');
+if (now < sprintEnd) {
+  COMM_M1 = 0.40;
+  document.getElementById('sprintBanner').style.display = 'flex';
+} else {
+  document.getElementById('sprintBanner').style.display = 'none';
   if (currentAgent.comm_m1) COMM_M1 = currentAgent.comm_m1 / 100;
+}
   if (currentAgent.comm_rec) COMM_RECURRENT = currentAgent.comm_rec / 100;
   document.getElementById('agentName').textContent = currentAgent.name;
   document.getElementById('welcomeTitle').textContent = 'Bonjour ' + currentAgent.name.split(' ')[0] + ' !';
@@ -1570,7 +1605,7 @@ function updateCalc() {
   var s = parseInt(document.getElementById('calcStarter').value) || 0;
   var b = parseInt(document.getElementById('calcBusiness').value) || 0;
   var e = parseInt(document.getElementById('calcEnterprise').value) || 0;
-  var m1 = s * 169 * 0.30 + b * 299 * 0.30 + e * 549 * 0.30;
+  var sprintActive = new Date() < new Date("2026-07-01"); var commRate = sprintActive ? 0.40 : 0.30; var m1 = s * 169 * commRate + b * 299 * commRate + e * 549 * commRate;
   var rec = s * 169 * 0.10 + b * 299 * 0.10 + e * 549 * 0.10;
   document.getElementById('calcM1').textContent = m1.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR';
   document.getElementById('calcRec').textContent = rec.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR/mois';
