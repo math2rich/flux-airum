@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Fluxairum | Agent Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0e;--surface:#161618;--surface-2:#1c1c1f;--surface-3:#0f0f11;--border:#1e1e1e;--border-hi:#2a2a2a;--accent:#25D366;--accent-dim:rgba(37,211,102,.08);--red:#ff4d4d;--red-dim:rgba(255,77,77,.08);--amber:#f59e0b;--amber-dim:rgba(245,158,11,.08);--blue:#3b82f6;--blue-dim:rgba(59,130,246,.08);--text:#f5f5f7;--muted:#555;--sub:#2a2a2a;--font-d:'Syncopate',sans-serif;--font-m:'JetBrains Mono',monospace;--font-b:'Inter',sans-serif;--r:6px;--nav-h:54px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.06;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.fade-up{animation:fadeUp .35s ease both;}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(8,8,10,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:1000;}
+.nav-logo{font-family:var(--font-d);font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;}
+.nav-logo span{color:var(--accent);}
+.nav-tag{font-family:var(--font-m);font-size:.55rem;font-weight:700;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(37,211,102,.2);border-radius:20px;padding:3px 10px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite;display:inline-block;margin-right:4px;}
+.nav-left{display:flex;align-items:center;gap:14px;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.nav-agent{font-family:var(--font-m);font-size:.62rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 10px;border-radius:20px;}
+.btn-nav{font-family:var(--font-m);font-size:.6rem;font-weight:700;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);border-radius:var(--r);padding:6px 12px;cursor:pointer;transition:.15s;}
+.btn-nav:hover{color:var(--text);border-color:var(--border-hi);}
+.page{position:relative;z-index:1;padding:calc(var(--nav-h) + 24px) 28px 40px;max-width:1200px;margin:0 auto;}
+.welcome-banner{background:linear-gradient(135deg,rgba(37,211,102,.08) 0%,transparent 100%);border:1px solid rgba(37,211,102,.2);border-radius:var(--r);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.welcome-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:1px;text-transform:uppercase;}
+.welcome-sub{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-top:4px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:28px;}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-cell{background:var(--surface);padding:20px 18px;transition:background .2s;}
+.stat-cell:hover{background:var(--surface-2);}
+.stat-val{font-family:var(--font-d);font-size:1.8rem;color:var(--accent);line-height:1;margin-bottom:6px;}
+.stat-val.amber{color:var(--amber);}
+.stat-lbl{font-family:var(--font-m);font-size:.55rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.stat-sub{font-size:.68rem;color:var(--sub);margin-top:4px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.section-title{font-family:var(--font-m);font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.section-title::before{content:'';width:3px;height:12px;background:var(--accent);border-radius:2px;}
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:24px;}
+.table-toolbar{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.search-bar{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:7px 12px;font-family:var(--font-b);font-size:.8rem;outline:none;width:220px;}
+.search-bar:focus{border-color:var(--accent);}
+.search-bar::placeholder{color:var(--muted);}
+.filter-pills{display:flex;gap:5px;flex-wrap:wrap;}
+.pill{font-family:var(--font-m);font-size:.55rem;font-weight:700;padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;}
+.pill.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.btn-add{font-family:var(--font-m);font-size:.6rem;font-weight:700;background:var(--accent);color:#000;border:none;border-radius:var(--r);padding:7px 14px;cursor:pointer;white-space:nowrap;}
+table{width:100%;border-collapse:collapse;}
+thead tr{border-bottom:1px solid var(--border);}
+th{font-family:var(--font-m);font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:10px 14px;text-align:left;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--surface-2);}
+td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
+.lead-name{font-weight:600;color:var(--text);}
+.lead-sub{font-family:var(--font-m);font-size:.62rem;color:var(--muted);margin-top:2px;}
+.table-empty{padding:48px;text-align:center;font-family:var(--font-m);font-size:.62rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-family:var(--font-m);font-size:.55rem;font-weight:700;white-space:nowrap;}
+.badge-green{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(37,211,102,.2);}
+.badge-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,77,77,.2);}
+.badge-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.2);}
+.badge-gray{background:var(--surface-2);color:var(--muted);border:1px solid var(--border);}
+.badge-blue{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(59,130,246,.2);}
+.statut-select{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:4px 8px;font-family:var(--font-m);font-size:.58rem;outline:none;cursor:pointer;}
+.btn-sm{font-family:var(--font-m);font-size:.55rem;font-weight:700;padding:5px 9px;border-radius:var(--r);cursor:pointer;transition:.15s;border:1px solid var(--border);background:transparent;color:var(--muted);}
+.btn-sm.success{color:var(--accent);border-color:rgba(37,211,102,.2);}
+.btn-sm.danger{color:var(--red);border-color:rgba(255,77,77,.2);}
+.comm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:24px;}
+@media(max-width:768px){.comm-grid{grid-template-columns:1fr;}}
+.comm-cell{background:var(--surface);padding:20px 18px;}
+.comm-month{font-family:var(--font-m);font-size:.58rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.comm-amount{font-family:var(--font-d);font-size:1.6rem;color:var(--text);line-height:1;margin-bottom:4px;}
+.comm-amount.paid{color:var(--accent);}
+.comm-amount.pending{color:var(--amber);}
+.modal-overlay{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border-hi);border-radius:var(--r);width:100%;max-width:500px;box-shadow:0 24px 80px rgba(0,0,0,.9);overflow:hidden;}
+.modal-box::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:var(--font-m);font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;line-height:1;}
+.modal-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.modal-footer button{flex:1;}
+.field-label{display:block;font-family:var(--font-m);font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.field-input{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:9px 12px;font-family:var(--font-b);font-size:.85rem;outline:none;transition:border-color .15s;}
+.field-input:focus{border-color:var(--accent);}
+.field-input::placeholder{color:var(--sub);}
+.field-select{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:9px 12px;font-family:var(--font-m);font-size:.78rem;outline:none;cursor:pointer;}
+.field-textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:9px 12px;font-family:var(--font-b);font-size:.85rem;outline:none;resize:vertical;min-height:70px;}
+.btn-primary{width:100%;padding:10px;background:var(--accent);color:#000;border:1px solid var(--accent);border-radius:var(--r);font-family:var(--font-m);font-weight:700;font-size:.65rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn-ghost{width:100%;padding:9px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:var(--r);font-family:var(--font-m);font-weight:700;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+.toast{position:fixed;bottom:20px;right:20px;z-index:9999;background:var(--surface-2);border:1px solid var(--border-hi);border-radius:var(--r);padding:10px 16px;font-family:var(--font-m);font-size:.7rem;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none;max-width:300px;}
+.toast.show{opacity:1;transform:translateY(0);}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-box{background:var(--surface);border:1px solid var(--border-hi);border-radius:var(--r);width:100%;max-width:380px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.8);}
+.login-box::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.login-header{padding:28px 24px 20px;text-align:center;}
+.login-logo{font-family:var(--font-d);font-size:1.3rem;letter-spacing:2px;margin-bottom:6px;}
+.login-logo span{color:var(--accent);}
+.login-sub{font-family:var(--font-m);font-size:.6rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.login-body{padding:0 24px 24px;display:flex;flex-direction:column;gap:14px;}
+.login-error{background:var(--red-dim);border:1px solid rgba(255,77,77,.2);border-radius:var(--r);padding:8px 12px;font-family:var(--font-m);font-size:.65rem;color:var(--red);display:none;}
+.login-error.show{display:block;}
+.info-box{background:var(--accent-dim);border:1px solid rgba(37,211,102,.2);border-radius:var(--r);padding:12px 16px;font-family:var(--font-m);font-size:.62rem;color:var(--accent);line-height:1.6;}
+.cal-wrap{margin-bottom:24px;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.cal-title{font-family:var(--font-d);font-size:1rem;letter-spacing:1px;text-transform:uppercase;}
+.cal-nav{display:flex;gap:6px;}
+.cal-nav-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);border-radius:var(--r);padding:5px 10px;cursor:pointer;font-family:var(--font-m);font-size:.6rem;}
+.cal-grid-wrap{display:grid;grid-template-columns:1fr 280px;gap:16px;}
+@media(max-width:768px){.cal-grid-wrap{grid-template-columns:1fr;}}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.cal-day-label{background:var(--surface-2);padding:6px 4px;text-align:center;font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;}
+.cal-day{background:var(--surface);min-height:70px;padding:5px;cursor:pointer;transition:background .15s;}
+.cal-day:hover{background:var(--surface-2);}
+.cal-day.other-month{background:var(--surface-3);}
+.cal-day.today{border:1px solid var(--accent);}
+.cal-day.selected{background:var(--accent-dim);}
+.cal-day-num{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-bottom:3px;}
+.cal-day.today .cal-day-num{color:var(--accent);font-weight:700;}
+.cal-event-dot{font-family:var(--font-m);font-size:.5rem;padding:2px 4px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cal-event-rappel{background:var(--amber-dim);color:var(--amber);}
+.cal-event-demo{background:var(--accent-dim);color:var(--accent);}
+.cal-event-relance{background:var(--blue-dim);color:var(--blue);}
+.cal-event-autre{background:var(--surface-2);color:var(--muted);}
+.cal-event-done{opacity:.4;text-decoration:line-through;}
+.cal-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.cal-sidebar-title{font-family:var(--font-m);font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.cal-event-item{padding:8px 10px;border-radius:var(--r);border:1px solid var(--border);margin-bottom:6px;transition:background .15s;}
+.cal-event-item:hover{background:var(--surface-2);}
+.cal-event-item-title{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:2px;}
+.cal-event-item-meta{font-family:var(--font-m);font-size:.56rem;color:var(--muted);}
+
+.btn-kit{
+  font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.5px;
+  padding:7px 12px;border-radius:var(--r);cursor:pointer;transition:.15s;
+  border:1px solid var(--border-hi);background:var(--surface-2);color:var(--muted);
+  white-space:nowrap;
+}
+.btn-kit:hover{color:var(--text);border-color:var(--text);}
+.btn-kit-accent{background:var(--accent-dim);color:var(--accent);border-color:rgba(37,211,102,.3);}
+.btn-kit-accent:hover{background:var(--accent);color:#000;}
+
+/* ── CLOSING KIT ── */
+.closing-step{display:flex;gap:16px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:10px;transition:border-color .2s;}
+.closing-step:hover{border-color:var(--border-hi);}
+.closing-step-num{min-width:36px;height:36px;border-radius:50%;background:var(--accent);color:#000;font-family:var(--font-d);font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:1px;}
+.closing-step-body{flex:1;}
+.closing-step-title{font-weight:600;color:var(--text);font-size:.95rem;margin-bottom:4px;}
+.closing-step-desc{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.closing-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.copy-btn{font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.5px;padding:7px 13px;border-radius:6px;cursor:pointer;transition:.15s;border:1px solid var(--border-hi);background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;gap:6px;}
+.copy-btn:hover{color:var(--text);border-color:var(--border-hi);}
+.copy-btn.green{background:var(--accent-dim);color:var(--accent);border-color:rgba(37,211,102,.3);}
+.copy-btn.green:hover{background:var(--accent);color:#000;}
+.copy-btn.copied{background:var(--accent);color:#000;border-color:var(--accent);}
+.msg-template{background:var(--surface-3);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-family:var(--font-m);font-size:.65rem;color:#bcbdc2;line-height:1.9;white-space:pre-wrap;margin-top:10px;}
+
+/* ── CLOSING KIT ── */
+.closing-step{display:flex;gap:16px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:10px;transition:border-color .2s;}
+.closing-step:hover{border-color:var(--border-hi);}
+.closing-step-num{min-width:36px;height:36px;border-radius:50%;background:var(--accent);color:#000;font-family:var(--font-d);font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.closing-step-body{flex:1;}
+.closing-step-title{font-weight:600;color:var(--text);font-size:.95rem;margin-bottom:4px;}
+.closing-step-desc{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.closing-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.copy-btn{font-family:var(--font-m);font-size:.58rem;font-weight:700;padding:7px 13px;border-radius:6px;cursor:pointer;transition:.15s;border:1px solid var(--border-hi);background:var(--surface);color:var(--muted);}
+.copy-btn.green{background:var(--accent-dim);color:var(--accent);border-color:rgba(37,211,102,.3);}
+.copy-btn.green:hover{background:var(--accent);color:#000;}
+.copy-btn.copied{background:var(--accent);color:#000;}
+.msg-template{background:var(--surface-3);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-family:var(--font-m);font-size:.65rem;color:#bcbdc2;line-height:1.9;white-space:pre-wrap;margin-top:10px;}
+/* KIT COMMERCIAL (from doc8) */
+.kit-wrap{margin-bottom:28px;}
+.kit-tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:4px;flex-wrap:wrap;}
+.kit-tab{font-family:var(--font-m);font-size:.6rem;font-weight:600;padding:8px 14px;border-radius:6px;background:none;border:none;color:var(--muted);cursor:pointer;transition:.15s;letter-spacing:.8px;text-transform:uppercase;flex:1;min-width:100px;}
+.kit-tab:hover{color:var(--text);}
+.kit-tab.active{background:var(--accent);color:#000;}
+.kit-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-top:12px;}
+.kit-panel.active{display:block;}
+.kit-search{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:11px 14px;font-family:var(--font-b);font-size:.88rem;outline:none;margin-bottom:14px;}
+.kit-search:focus{border-color:var(--accent);}
+.kit-search::placeholder{color:var(--muted);}
+.obj-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.obj-pill{font-family:var(--font-m);font-size:.58rem;font-weight:600;padding:6px 12px;border-radius:40px;border:1px solid var(--border-hi);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;}
+.obj-pill:hover{color:var(--accent);border-color:rgba(37,211,102,.4);}
+.obj-pill.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.obj-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;overflow:hidden;}
+.obj-q{padding:12px 16px;background:none;border:none;color:var(--text);font-family:var(--font-b);font-size:.9rem;font-weight:500;text-align:left;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .15s;}
+.obj-q:hover{background:rgba(37,211,102,.04);color:var(--accent);}
+.obj-q-icon{font-family:var(--font-d);font-size:1.3rem;color:var(--accent);transition:transform .25s;line-height:1;flex-shrink:0;}
+.obj-card.open .obj-q-icon{transform:rotate(45deg);}
+.obj-cat-tag{font-family:var(--font-m);font-size:.5rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2px 8px;letter-spacing:.8px;text-transform:uppercase;margin-right:8px;}
+.obj-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.obj-a-inner{padding:14px 16px;font-size:.85rem;line-height:1.7;color:#bcbdc2;border-top:1px solid var(--border);}
+.obj-a-inner strong{color:var(--text);font-weight:600;}
+.obj-a-inner em{color:var(--accent);font-style:normal;font-family:var(--font-m);font-size:.65rem;display:block;margin-top:10px;letter-spacing:1px;text-transform:uppercase;}
+.obj-empty{padding:24px;text-align:center;font-family:var(--font-m);font-size:.65rem;color:var(--muted);}
+.pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;}
+.pitch-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:background .15s;}
+.pitch-card:hover{background:var(--surface-3);border-color:var(--border-hi);}
+.pitch-num{font-family:var(--font-d);font-size:2rem;color:var(--accent);line-height:1;margin-bottom:10px;}
+.pitch-title{font-family:var(--font-b);font-size:.92rem;font-weight:600;color:var(--text);margin-bottom:8px;}
+.pitch-body{font-size:.82rem;color:var(--muted);line-height:1.65;}
+.pitch-body strong{color:var(--text);font-weight:600;}
+.script-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;}
+.script-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;}
+.script-title{font-family:var(--font-m);font-size:.62rem;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;}
+.script-copy{font-family:var(--font-m);font-size:.58rem;font-weight:700;padding:7px 14px;background:var(--accent);color:#000;border:none;border-radius:6px;cursor:pointer;transition:.15s;}
+.script-copy.ok{background:#fff;}
+.script-text{font-family:var(--font-b);font-size:.88rem;line-height:1.7;color:#cfcfd2;white-space:pre-wrap;background:var(--surface-3);padding:14px 16px;border-radius:6px;border:1px solid var(--border);}
+.script-note{font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-top:8px;}
+.script-note strong{color:var(--accent);}
+.tarif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.tarif-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;}
+.tarif-card.featured{border-color:rgba(37,211,102,.4);background:linear-gradient(180deg,#0e1a13 0%,#16171a 100%);}
+.tarif-name{font-family:var(--font-d);font-size:1.4rem;color:var(--text);letter-spacing:1.5px;margin-bottom:4px;}
+.tarif-cible{font-family:var(--font-m);font-size:.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+.tarif-price{font-family:var(--font-d);font-size:2.2rem;color:var(--text);line-height:1;margin-bottom:14px;}
+.tarif-price span{font-family:var(--font-b);font-size:.7rem;color:var(--muted);font-weight:400;}
+.tarif-comm{padding-top:14px;border-top:1px solid var(--border);font-family:var(--font-m);font-size:.62rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;line-height:1.8;}
+.tarif-comm strong{color:var(--accent);font-weight:700;display:block;font-size:1.05rem;font-family:var(--font-d);margin-top:2px;text-transform:none;}
+.tarif-comm .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;}
+.tarif-calc{background:linear-gradient(180deg,#0e1a13 0%,#16171a 100%);border:1px solid rgba(37,211,102,.3);border-radius:var(--r);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
+.tarif-calc-lbl{font-family:var(--font-m);font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.tarif-calc-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--font-m);font-size:.78rem;color:var(--text);}
+.tarif-calc input[type=number]{background:var(--surface);border:1px solid var(--border-hi);border-radius:5px;color:var(--text);padding:6px 8px;font-family:var(--font-m);font-size:.85rem;width:54px;text-align:center;outline:none;-moz-appearance:textfield;}
+.tarif-calc input[type=number]::-webkit-outer-spin-button,.tarif-calc input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.tarif-calc input[type=number]:focus{border-color:var(--accent);}
+.tarif-calc-result{font-family:var(--font-d);font-size:2rem;color:var(--accent);line-height:1;}
+.tarif-calc-result-sub{font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;}
+@media(max-width:768px){.tarif-grid{grid-template-columns:1fr;}.tarif-calc{flex-direction:column;align-items:flex-start;}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login-box">
+    <div class="login-header">
+      <div class="login-logo">FLUX<span>AIRUM</span></div>
+      <div class="login-sub">Sales Agent Portal</div>
+    </div>
+    <div class="login-body">
+      <div class="login-error" id="loginError">Incorrect email or password.</div>
+      <div><label class="field-label">Email</label><input type="email" id="loginEmail" class="field-input" placeholder="votre@email.com"></div>
+      <div><label class="field-label">Mot de passe</label><input type="password" id="loginPassword" class="field-input" placeholder="••••••••"></div>
+      <button class="btn-primary" id="loginBtn" onclick="handleLogin()">Sign in</button>
+    </div>
+  </div>
+</div>
+
+<div id="appScreen" style="display:none;">
+  <nav class="nav">
+    <div class="nav-left">
+      <div class="nav-logo">FLUX<span>AIRUM</span></div>
+      <div class="nav-tag"><span class="live-dot"></span>Agent</div>
+    </div>
+    <div class="nav-right">
+      <span class="nav-agent" id="agentName"></span>
+      <button class="btn-nav" onclick="openSubmitModal()">+ Submit prospect</button>
+      <button class="btn-nav" onclick="handleLogout()">Sign out</button>
+    </div>
+  </nav>
+  <div class="page">
+
+    <div class="welcome-banner fade-up">
+      <div>
+        <div class="welcome-title" id="welcomeTitle">Bonjour</div>
+        <div class="welcome-sub" id="welcomeSub"></div>
+      </div>
+      <div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);" id="welcomeDate"></div>
+    </div>
+
+    
+    <!-- SPRINT BANNER -->
+    <div id="sprintBanner" style="background:linear-gradient(135deg,rgba(245,158,11,.12) 0%,transparent 100%);border:1px solid rgba(245,158,11,.35);border-radius:var(--r);padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:1.4rem;">&#x1F525;</div>
+        <div>
+          <div style="font-family:var(--font-d);font-size:1rem;color:var(--amber);letter-spacing:1px;text-transform:uppercase;">Commission Sprint — Until July 1st</div>
+          <div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);margin-top:3px;">M1 commission raised to <strong style="color:var(--amber);">40%</strong> instead of 30%</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-d);font-size:1.5rem;color:var(--amber);line-height:1;">67,60EUR</div>
+          <div style="font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Starter M1</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-d);font-size:1.5rem;color:var(--amber);line-height:1;">119,60EUR</div>
+          <div style="font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Business M1</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-d);font-size:1.5rem;color:var(--amber);line-height:1;">219,60EUR</div>
+          <div style="font-family:var(--font-m);font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">Enterprise M1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid fade-up">
+      <div class="stat-cell"><div class="stat-val" id="s-leads">0</div><div class="stat-lbl">Assignedd leads</div><div class="stat-sub" id="s-leads-sub"></div></div>
+      <div class="stat-cell"><div class="stat-val" id="s-contacte">0</div><div class="stat-lbl">Contactedd</div><div class="stat-sub" id="s-contacte-sub"></div></div>
+      <div class="stat-cell"><div class="stat-val" id="s-interesse">0</div><div class="stat-lbl">Interested</div><div class="stat-sub">hot prospects</div></div>
+      <div class="stat-cell"><div class="stat-val amber" id="s-commission">0</div><div class="stat-lbl">Commissions</div><div class="stat-sub" id="s-commission-sub"></div></div>
+
+      <!-- Panel : Close a client -->
+      <div class="kit-panel kit-panel-closing">
+
+        <div class="closing-step">
+          <div class="closing-step-num">1</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Send the brochure</div>
+            <div class="closing-step-desc">Presentez Fluxairum par WhatsApp ou email. Copiez le lien et envoyez-le directement au prospect.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-paysagistes.pdf')">📄 Landscapers Brochure</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-piscinistes.pdf')">📄 Pool Professionals Brochure</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-step">
+          <div class="closing-step-num">2</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Envoyez ce message type au prospect</div>
+            <div class="closing-step-desc">Copy and personalise with their name and plan.</div>
+            <button class="copy-btn green" onclick="copyAndMark(this, document.getElementById('msgTypeText').textContent)" style="margin-bottom:8px;">📋 Copy le message complet</button>
+            <div class="msg-template" id="msgTypeText">Hello [Prenom],
+
+Following our conversation, here is how to get started with Fluxairum in 2 minutes :
+
+1. Choose your plan and pay online (no commitment) :
+STARTER 169EUR/mois : https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00
+BUSINESS 299EUR/mois : https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01
+
+2. Sign up and connect your WhatsApp Business :
+https://www.fluxairum.com/login.html
+(click on "Connect your WhatsApp Business" and follow the steps)
+
+3. The Fluxairum team will contact you within 24h to get started.
+
+Any questions? I am available.</div>
+          </div>
+        </div>
+
+        <div class="closing-step">
+          <div class="closing-step-num">3</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Il choisit son plan — envoyez le lien de paiement</div>
+            <div class="closing-step-desc">Le client paie directement en ligne. Confirmation automatique par email.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00')">💳 STARTER — 169EUR/mois</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01')">💳 BUSINESS — 299EUR/mois</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum')">💬 ENTERPRISE — Devis</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-step">
+          <div class="closing-step-num">4</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Il s'inscrit sur la plateforme</div>
+            <div class="closing-step-desc">Envoyez-lui ce lien. Il clique sur "Connecter votre entreprise WhatsApp" et suit les etapes seul. Ca prend 5 minutes.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/login.html')">🔗 Platform signup link</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-step" style="border-color:rgba(37,211,102,.3);background:linear-gradient(135deg,rgba(37,211,102,.06) 0%,transparent 100%);">
+          <div class="closing-step-num">5</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Soumettez le prospect a Mathys</div>
+            <div class="closing-step-desc">Clic sur le bouton ci-dessous. Mathys prend le relais pour l'onboarding. Votre commission est enregistree.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="openSubmitModal()">✅ Submit le client signed</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532')">💬 Contactedr Mathys directement</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="section-head"><div class="section-title">Kit commercial</div><span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Pitch, objections, scripts, commissions</span></div>
+    <div class="kit-wrap">
+      <div class="kit-tabs">
+        <button class="kit-tab active" data-tab="obj">Objections</button>
+        <button class="kit-tab" data-tab="pitch">Pitch</button>
+        <button class="kit-tab" data-tab="scripts">Scripts</button>
+        <button class="kit-tab" data-tab="prices">Pricing</button>
+        <button class="kit-tab" data-tab="closing">Close a client</button>
+      </div>
+
+      <!-- Objections -->
+      <div class="kit-panel kit-panel-obj active">
+        <input type="text" class="kit-search" placeholder="Type your objection..." id="objSearch" oninput="filterObjections()">
+        <div class="obj-pills" id="objPills">
+          <button class="obj-pill active" data-cat="all" onclick="setObjCat('all',this)">All</button>
+          <button class="obj-pill" data-cat="prix" onclick="setObjCat('prix',this)">Price</button>
+          <button class="obj-pill" data-cat="temps" onclick="setObjCat('temps',this)">Time</button>
+          <button class="obj-pill" data-cat="risque" onclick="setObjCat('risque',this)">Risk</button>
+          <button class="obj-pill" data-cat="confiance" onclick="setObjCat('confiance',this)">Trust</button>
+          <button class="obj-pill" data-cat="comparaison" onclick="setObjCat('comparaison',this)">Comparison</button>
+        </div>
+        <div class="obj-list" id="objList"></div>
+      </div>
+
+      <!-- Pitch -->
+      <div class="kit-panel kit-panel-pitch">
+        <div class="pitch-grid">
+          <div class="pitch-card"><div class="pitch-num">01</div><div class="pitch-title">The problem</div><div class="pitch-body">70% des clients ne reviennent jamais. Par oubli. C'est <strong>20 000EUR a 150 000EUR/an</strong> de CA dormant.</div></div>
+          <div class="pitch-card"><div class="pitch-num">02</div><div class="pitch-title">The solution</div><div class="pitch-body">Une <strong>IA WhatsApp</strong> entrainee sur leur metier qui repond 24/7. Reactive les dormants, remplit l'agenda.</div></div>
+          <div class="pitch-card"><div class="pitch-num">03</div><div class="pitch-title">The proof</div><div class="pitch-body"><strong>98%</strong> d'ouverture. Sophie : <strong>+38 RDV</strong> en 6 semaines. Thomas : <strong>147 clients reactives</strong> sur 1 200.</div></div>
+          <div class="pitch-card"><div class="pitch-num">04</div><div class="pitch-title">The guarantee</div><div class="pitch-body"><strong>0 client reactive en 60 jours = 2e mois offert</strong>. Sans condition. Risk zero.</div></div>
+          <div class="pitch-card"><div class="pitch-num">05</div><div class="pitch-title">The investment</div><div class="pitch-body"><strong>169EUR a 549EUR/mois</strong> tout inclus. <strong>Sans setup, sans engagement</strong>. Resiliable 30j.</div></div>
+          <div class="pitch-card"><div class="pitch-num">06</div><div class="pitch-title">Getting started</div><div class="pitch-body">Operationnel en <strong>5 a 7 jours</strong>. ROI mois 1 typique : <strong>x8 a x17</strong>.</div></div>
+        </div>
+      </div>
+
+      <!-- Scripts -->
+      <div class="kit-panel kit-panel-scripts">
+        <div class="script-card">
+          <div class="script-head"><div class="script-title">First contact (cold)</div><button class="script-copy" onclick="copyScript(this)">Copy</button></div>
+          <div class="script-text">Hello {prenom}, je suis {votre nom}, j'accompagne les {secteur} sur la retention de leur base client.
+
+J'ai jete un oeil a {nom entreprise} : vous avez une belle clientele.
+
+Une question simple : combien de vos anciens clients sont revenus ces 6 derniers mois ?
+
+Si c'est moins de 30%, j'ai un systeme qui pourrait vous en recuperer 15 a 25% en 60 jours. Garantie resultat ou 2e mois offert.
+
+15 min d'appel quand ca vous va ?</div>
+          <div class="script-note"><strong>Variables:</strong> {prenom}, {votre nom}, {secteur}, {nom entreprise}</div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><div class="script-title">Follow-up no-answer (J+3)</div><button class="script-copy" onclick="copyScript(this)">Copy</button></div>
+          <div class="script-text">Hello {prenom}, je reviens suite a mon message de lundi.
+
+Voici le pitch en 30 secondes : votre base de clients dormants represente probablement 20 a 80kEUR/an de CA recuperable. On l'active par WhatsApp (98% d'ouverture), sans engagement, garantie resultat.
+
+Audit gratuit en 15 min cette semaine ?</div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><div class="script-title">Demo appointment confirmation</div><button class="script-copy" onclick="copyScript(this)">Copy</button></div>
+          <div class="script-text">Parfait {prenom} ! Note pour {jour} a {heure}.
+
+Mathys (fondateur) vous appellera au {numero}.
+
+Deux infos utiles pour l'appel :
+1. Combien de clients dans votre base (approx) ?
+2. Panier moyen d'une visite (approx) ?
+
+A demain.</div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><div class="script-title">Post-demo follow-up</div><button class="script-copy" onclick="copyScript(this)">Copy</button></div>
+          <div class="script-text">{prenom}, ravi de notre echange.
+
+Potentiel estime = {X}EUR/mois recuperable via reactivation + avis Google.
+
+Plan recommande : {PLAN} a {Y}EUR/mois, sans engagement, garantie 60j.
+
+Mathys vous envoie le lien de signature aujourd'hui.</div>
+        </div>
+        <div class="script-card">
+          <div class="script-head"><div class="script-title">Reactivating dormant prospect</div><button class="script-copy" onclick="copyScript(this)">Copy</button></div>
+          <div class="script-text">Hello {prenom},
+
+On s'est parle il y a {X semaines}. Nos clients en {secteur} ont recupere en moyenne {Y}% de leurs anciens clients ce trimestre.
+
+Audit gratuit cette semaine pour mesurer votre potentiel ?
+
+Sinon, dites "pas le bon moment" et je reviens dans 6 mois.</div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="kit-panel kit-panel-prices">
+        <div class="tarif-grid">
+          <div class="tarif-card">
+            <div class="tarif-name">Starter</div>
+            <div class="tarif-cible">Solo, small biz &middot; &le; 500 contacts</div>
+            <div class="tarif-price">169EUR<span> / mois</span></div>
+            <div class="tarif-comm">
+              <div class="row"><span>M1 (<span style="color:var(--amber);">40%</span> sprint)</span><strong style="color:var(--amber);">67,60EUR</strong></div>
+              <div class="row"><span>Recurrent (10%)</span><strong>16,90EUR/mois</strong></div>
+            </div>
+          </div>
+          <div class="tarif-card featured">
+            <div class="tarif-name">Business</div>
+            <div class="tarif-cible">PME &middot; &le; 2 000 contacts</div>
+            <div class="tarif-price">299EUR<span> / mois</span></div>
+            <div class="tarif-comm">
+              <div class="row"><span>M1 (<span style="color:var(--amber);">40%</span> sprint)</span><strong style="color:var(--amber);">119,60EUR</strong></div>
+              <div class="row"><span>Recurrent (10%)</span><strong>29,90EUR/mois</strong></div>
+            </div>
+          </div>
+          <div class="tarif-card">
+            <div class="tarif-name">Enterprise</div>
+            <div class="tarif-cible">Multi-sites &middot; 5 000+ contacts</div>
+            <div class="tarif-price">549EUR+<span> / mois</span></div>
+            <div class="tarif-comm">
+              <div class="row"><span>M1 (<span style="color:var(--amber);">40%</span> sprint)</span><strong style="color:var(--amber);">219,60EUR+</strong></div>
+              <div class="row"><span>Recurrent (10%)</span><strong>54,90EUR+/mois</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="tarif-calc">
+          <div>
+            <div class="tarif-calc-lbl">Quick calc - if I sign this month</div>
+            <div class="tarif-calc-row">
+              <input type="number" id="calcStarter" value="0" min="0" max="99" oninput="updateCalc()"> Starter +
+              <input type="number" id="calcBusiness" value="0" min="0" max="99" oninput="updateCalc()"> Business +
+              <input type="number" id="calcEnterprise" value="0" min="0" max="99" oninput="updateCalc()"> Enterprise
+            </div>
+          </div>
+          <div>
+            <div class="tarif-calc-result" id="calcM1">0,00EUR</div>
+            <div class="tarif-calc-result-sub">Immediate M1 + <span id="calcRec" style="color:var(--accent);">0,00EUR/mois</span> recurring</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Close a client -->
+      <div class="kit-panel kit-panel-closing">
+        <div class="closing-step">
+          <div class="closing-step-num">1</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Send the brochure</div>
+            <div class="closing-step-desc">Copy the link and send it via WhatsApp or email.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-paysagistes.pdf')">Landscapers Brochure</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/plaquette-piscinistes.pdf')">Pool Professionals Brochure</button>
+            </div>
+          </div>
+        </div>
+        <div class="closing-step">
+          <div class="closing-step-num">2</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Send this message to the prospect</div>
+            <div class="closing-step-desc">Copy and personalise with their name and plan.</div>
+            <button class="copy-btn green" onclick="copyAndMark(this, document.getElementById('msgTypeText').textContent)" style="margin-bottom:8px;">Copy le message complet</button>
+            <div class="msg-template" id="msgTypeText">Hello [Prenom],
+
+Following our conversation, here is how to get started with Fluxairum in 2 minutes :
+
+1. Choose your plan and pay online (no commitment) :
+STARTER 169EUR/mois : https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00
+BUSINESS 299EUR/mois : https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01
+
+2. Sign up and connect your WhatsApp Business :
+https://www.fluxairum.com/login.html
+(click on "Connect your WhatsApp Business" and follow the steps)
+
+3. The Fluxairum team will contact you within 24h to get started.
+
+Any questions? I am available.</div>
+          </div>
+        </div>
+        <div class="closing-step">
+          <div class="closing-step-num">3</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Send the payment link</div>
+            <div class="closing-step-desc">Client pays online, automatic email confirmation.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00')">STARTER 169EUR/mois</button>
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01')">BUSINESS 299EUR/mois</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum')">ENTERPRISE Devis</button>
+            </div>
+          </div>
+        </div>
+        <div class="closing-step">
+          <div class="closing-step-num">4</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">They sign up and connect their WhatsApp</div>
+            <div class="closing-step-desc">Send this link. They follow the steps alone in 5 minutes.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="copyAndMark(this,'https://www.fluxairum.com/login.html')">Platform signup link</button>
+            </div>
+          </div>
+        </div>
+        <div class="closing-step" style="border-color:rgba(37,211,102,.3);background:linear-gradient(135deg,rgba(37,211,102,.06) 0%,transparent 100%);">
+          <div class="closing-step-num">5</div>
+          <div class="closing-step-body">
+            <div class="closing-step-title">Submit the signedd client to Mathys</div>
+            <div class="closing-step-desc">Your commission is recorded. Onboarding within 24h.</div>
+            <div class="closing-btns">
+              <button class="copy-btn green" onclick="openSubmitModal()">Submit le client signed</button>
+              <button class="copy-btn" onclick="copyAndMark(this,'https://wa.me/33649454532')">Contactedr Mathys</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><div class="section-title">Commissions</div><span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);">Payment on the 15th of each month</span></div>
+    <div class="comm-grid" id="commGrid"><div class="comm-cell"><div class="comm-month">Loading...</div><div class="comm-amount">—</div></div></div>
+
+    <div class="section-head"><div class="section-title">Signed clients</div><span style="font-family:var(--font-m);font-size:.58rem;color:var(--accent);" id="signedd-count"></span></div>
+    <div class="table-wrap">
+      <div style="overflow-x:auto;"><table>
+        <thead><tr><th>Client</th><th>Plan</th><th>Since</th><th>Comm. M1</th><th>Recurring/month</th><th>Status</th></tr></thead>
+        <tbody id="signeddBody"><tr><td colspan="6"><div class="table-empty">No signedd clients</div></td></tr></tbody>
+      </table></div>
+    </div>
+
+    <div class="section-head"><div class="section-title">My assignedd leads</div><button class="btn-add" onclick="openAddProspectModal()">+ Add contact</button></div>
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" class="search-bar" id="leadsSearch" placeholder="Search..." oninput="filterLeads()">
+          <div class="filter-pills">
+            <button class="pill active" data-f="all" onclick="setFilter('all',this)">All</button>
+            <button class="pill" data-f="nouveau" onclick="setFilter('nouveau',this)">New</button>
+            <button class="pill" data-f="contacte" onclick="setFilter('contacte',this)">Contacted</button>
+            <button class="pill" data-f="interesse" onclick="setFilter('interesse',this)">Interested</button>
+            <button class="pill" data-f="pas-interesse" onclick="setFilter('pas-interesse',this)">Pas int.</button>
+            <button class="pill" data-f="injoignable" onclick="setFilter('injoignable',this)">Unreachable</button>
+            <button class="pill" data-f="recontacter" onclick="setFilter('recontacter',this)">To follow up</button>
+            <button class="pill" data-f="mail-pas-interesse" onclick="setFilter('mail-pas-interesse',this)">Email - Not int.</button>
+          </div>
+        </div>
+        <span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);" id="leads-count-bar"></span>
+      </div>
+      <div style="overflow-x:auto;"><table>
+        <thead><tr><th>Company</th><th>Sector</th><th>City</th><th>Phone</th><th>Email</th><th>Google</th><th>Status</th><th>Changer</th><th></th></tr></thead>
+        <tbody id="leadsBody"><tr><td colspan="9"><div class="table-empty">Loading...</div></td></tr></tbody>
+      </table></div>
+    </div>
+
+    <div class="section-head"><div class="section-title">My submitted prospects</div></div>
+    <div class="table-wrap">
+      <div style="overflow-x:auto;"><table>
+        <thead><tr><th>Company</th><th>Contact</th><th>Phone</th><th>Sector</th><th>Submitted</th><th>Status</th></tr></thead>
+        <tbody id="prospectsBody"><tr><td colspan="6"><div class="table-empty">No prospects submitted</div></td></tr></tbody>
+      </table></div>
+    </div>
+
+    <div class="section-head"><div class="section-title">My calendar</div><button class="btn-add" onclick="openAgentEventModal(null)">+ Evenement</button></div>
+    <div class="cal-wrap">
+      <div class="cal-header">
+        <div class="cal-title" id="ag-cal-title"></div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="agChangeMonth(-1)">Prev.</button>
+          <button class="cal-nav-btn" onclick="agChangeMonth(0)">Today</button>
+          <button class="cal-nav-btn" onclick="agChangeMonth(1)">Next</button>
+        </div>
+      </div>
+      <div class="cal-grid-wrap">
+        <div class="cal-grid" id="agCalGrid">
+          <div class="cal-day-label">Lun</div><div class="cal-day-label">Mar</div><div class="cal-day-label">Mer</div>
+          <div class="cal-day-label">Jeu</div><div class="cal-day-label">Ven</div><div class="cal-day-label">Sam</div><div class="cal-day-label">Dim</div>
+        </div>
+        <div class="cal-sidebar">
+          <div class="cal-sidebar-title" id="ag-sidebar-title">Evenements</div>
+          <div id="ag-sidebar-events"><div style="font-family:var(--font-m);font-size:.6rem;color:var(--muted);">Click on a day</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="submitModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">+ Submit a prospect</span><button onclick="closeSubmitModal()" class="modal-close">x</button></div>
+    <div class="modal-body">
+      <div class="info-box">Submit only prospects with genuine interest. Mathys follows up within 24h.</div>
+      <div><label class="field-label">Company *</label><input type="text" id="p-company" class="field-input" placeholder="Piscines Martin"></div>
+      <div><label class="field-label">Contact *</label><input type="text" id="p-contact" class="field-input" placeholder="Jean Martin"></div>
+      <div><label class="field-label">Phone *</label><input type="tel" id="p-phone" class="field-input" placeholder="+33 6 ..."></div>
+      <div><label class="field-label">Email</label><input type="email" id="p-email" class="field-input"></div>
+      <div><label class="field-label">Sector</label>
+        <select id="p-sector" class="field-select"><option value="pisciniste">Pisciniste</option><option value="paysagiste">Paysagiste</option><option value="autre">Other</option></select>
+      </div>
+      <div><label class="field-label">Notes</label><textarea id="p-notes" class="field-textarea" placeholder="Interested par BUSINESS, 300 contacts..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button onclick="closeSubmitModal()" class="btn-ghost">Cancel</button><button onclick="submitProspect()" id="submitBtn" class="btn-primary">Submit</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addProspectModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">+ Add a contact</span><button onclick="closeAddProspectModal()" class="modal-close">x</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Nom / Company *</label><input type="text" id="ap-name" class="field-input" placeholder="Piscines Martin"></div>
+      <div><label class="field-label">Phone</label><input type="tel" id="ap-phone" class="field-input" placeholder="+33 6 ..."></div>
+      <div><label class="field-label">Email</label><input type="email" id="ap-email" class="field-input"></div>
+      <div><label class="field-label">City</label><input type="text" id="ap-ville" class="field-input" placeholder="Bordeaux"></div>
+      <div><label class="field-label">Sector</label>
+        <select id="ap-secteur" class="field-select"><option value="pisciniste">Pisciniste</option><option value="paysagiste">Paysagiste</option><option value="autre">Other</option></select>
+      </div>
+      <div><label class="field-label">Notes</label><textarea id="ap-notes" class="field-textarea" placeholder="Reminderer lundi matin..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button onclick="closeAddProspectModal()" class="btn-ghost">Cancel</button><button onclick="addProspectLead()" id="addProspectBtn" class="btn-primary">Add</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editLeadModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">Edit le contact</span><button onclick="closeEditLeadModal()" class="modal-close">x</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-lead-id">
+      <div><label class="field-label">Name *</label><input type="text" id="edit-name" class="field-input"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Phone</label><input type="tel" id="edit-phone" class="field-input"></div>
+        <div><label class="field-label">City</label><input type="text" id="edit-ville" class="field-input"></div>
+      </div>
+      <div><label class="field-label">Email</label><input type="email" id="edit-email" class="field-input"></div>
+      <div><label class="field-label">Status</label>
+        <select id="edit-statut" class="field-select">
+          <option value="nouveau">New</option><option value="contacte">Contacted</option>
+          <option value="interesse">Interested</option><option value="pas-interesse">Pas interesse</option>
+          <option value="injoignable">Unreachable</option>
+          <option value="recontacter">To follow up</option>
+          <option value="mail-pas-interesse">Mail envoye - Pas int.</option>
+        </select>
+      </div>
+      <div><label class="field-label">Notes</label><textarea id="edit-notes" class="field-textarea" placeholder="Notes..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button onclick="closeEditLeadModal()" class="btn-ghost">Cancel</button><button onclick="saveLeadEdit()" id="saveLeadBtn" class="btn-primary">Save</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="agentEventModal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title" id="agEventTitle">+ New event</span><button onclick="closeAgentEventModal()" class="modal-close">x</button></div>
+    <div class="modal-body">
+      <div><label class="field-label">Title *</label><input type="text" id="ag-ev-title" class="field-input" placeholder="Reminderer M. Dupont..."></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Date *</label><input type="date" id="ag-ev-date" class="field-input"></div>
+        <div><label class="field-label">Time</label><input type="time" id="ag-ev-time" class="field-input"></div>
+      </div>
+      <div><label class="field-label">Type</label>
+        <select id="ag-ev-type" class="field-select">
+          <option value="rappel">Reminder</option><option value="demo">Demo</option><option value="relance">Follow-up</option><option value="autre">Other</option>
+        </select>
+      </div>
+      <div><label class="field-label">Notes</label><input type="text" id="ag-ev-desc" class="field-input" placeholder="Details..."></div>
+      <input type="hidden" id="ag-ev-id">
+    </div>
+    <div class="modal-footer"><button onclick="closeAgentEventModal()" class="btn-ghost">Cancel</button><button onclick="saveAgentEvent()" id="agEventSaveBtn" class="btn-primary">Save</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">
+function copyKit(text, label) {
+  navigator.clipboard.writeText(text).then(function() {
+    showToast(label + ' copie !', 'OK');
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(label + ' copie !', 'OK');
+  });
+}
+
+/* KIT COMMERCIAL */
+var OBJECTIONS = [
+  {cat:'prix', q:"C'est trop cher", a:"<strong>Question retour :</strong> Trop cher par rapport a quoi ? A 299EUR/mois, un seul client reactive a 250EUR/visite couvre l'investissement. ROI x8 minimum.<em>Pitch garantie 60j : ils ne risquent rien</em>"},
+  {cat:'prix', q:"Je n'ai pas le budget", a:"<strong>Reformuler :</strong> Si ca genere plus que ca ne coute des le 1er mois, ce n'est plus une question de budget mais d'opportunite. Proposer l'audit gratuit (15 min).<em>Audit = pas d'engagement, juste des chiffres</em>"},
+  {cat:'prix', q:"Le ROI n'est pas garanti", a:"<strong>Si justement :</strong> 0 client reactive en 60 jours = 2e mois offert automatiquement. C'est dans le contrat, declenchement automatique.<em>Risk transfere chez nous, pas chez eux</em>"},
+  {cat:'temps', q:"Je n'ai pas le temps", a:"<strong>Precisement :</strong> C'est pour ca qu'on fait tout a votre place. Vous fournissez un export Excel/CSV, on gere tout. 15 minutes au debut, zero apres.<em>0 outil a maitriser, 0 maintenance</em>"},
+  {cat:'temps', q:"Pas le bon moment", a:"<strong>Question d'urgence :</strong> Combien de clients vont vous quitter dans les 60 prochains jours pendant qu'on attend ? Proposer l'audit gratuit.<em>'On verra' = ils continuent a perdre du CA</em>"},
+  {cat:'temps', q:"Ca va prendre 6 mois a mettre en place", a:"<strong>Faux :</strong> Operationnel en 5 a 7 jours ouvres. Export lundi, premier message vendredi, premiers RDV J+10.<em>Cas Sophie : signature lundi, +38 RDV a 6 semaines</em>"},
+  {cat:'risque', q:"Et si Meta bloque mon compte ?", a:"<strong>Differenciation :</strong> On utilise EXCLUSIVEMENT l'API officielle WhatsApp Business de Meta. Nous sommes <strong>certifies Tech Provider Meta</strong>. Zero risque de suspension.<em>Les outils tiers sont la vraie source de bans</em>"},
+  {cat:'risque', q:"C'est pas RGPD", a:"<strong>Inverser :</strong> On fait l'audit RGPD de la base AVANT d'envoyer. Re-consentement systematique. Opt-out en 1 message STOP.<em>Plus protege qu'avec leur emailing actuel</em>"},
+  {cat:'risque', q:"Mes clients vont etre agaces", a:"<strong>Cadrage :</strong> Les clients qui ont achete chez vous ATTENDENT un suivi. Un rappel utile au bon moment = satisfaction, pas agacement.<em>98% d'ouverture prouve qu'ils lisent volontiers</em>"},
+  {cat:'risque', q:"Si l'IA dit n'importe quoi ?", a:"<strong>Process :</strong> L'IA est entrainee sur leur ton, prestations, tarifs, FAQ. Ils VALIDENT chaque conversation avant le go-live. L'IA transfere les cas complexes.<em>Pas de reponse hasardeuse en production</em>"},
+  {cat:'confiance', q:"J'ai deja essaye l'emailing, ca marche pas", a:"<strong>Chiffres :</strong> Email = 22% d'ouverture, WhatsApp = 98%. Email percu comme pub, WhatsApp comme message personnel. Taux de reponse : 6 a 8x superieur.<em>Canal different, dynamique completement differente</em>"},
+  {cat:'confiance', q:"Je veux essayer avant de signedr", a:"<strong>Reponse :</strong> C'est exactement ce que l'audit gratuit propose : analyse de la base, potentiel chiffre, exemples de campagnes. Si ca ne plait pas, vous ne signedz rien.<em>Sans engagement = retirer la friction</em>"},
+  {cat:'confiance', q:"Et si vous disparaissez ?", a:"<strong>Honnetete :</strong> Data export disponible a tout moment. Aucun lock-in. Si on disparait, vous recuperez votre base + historique en 1 clic.<em>Transparence + reassurance technique</em>"},
+  {cat:'comparaison', q:"Pourquoi pas en interne ?", a:"<strong>Cout reel :</strong> En interne : 3 000EUR/mois + 3 mois d'apprentissage Meta API + maintenance + RGPD + copywriting. A 299EUR tout inclus, on est 10x moins cher.<em>Comparer le cout total, pas que le salaire</em>"},
+  {cat:'comparaison', q:"Vs une agence classique ?", a:"<strong>Specialisation :</strong> Une agence fait emailing + SEO + social + ads. Nous, on fait UNE chose : reactiver les dormants par WhatsApp. Meilleur ROI, operationnel en 5j vs 3 mois.<em>Specialiste > generaliste sur un sujet pointu</em>"},
+  {cat:'comparaison', q:"Quel ROI reel ?", a:"<strong>Chiffres :</strong> ROI mois 1 = x8 a x17. Sophie (osteo Lyon) : +38 RDV en 6 semaines. Thomas (garage) : 147 clients reactives, 42kEUR en 2 mois.<em>Toujours proposer l'audit pour leur chiffre</em>"}
+];
+
+var objCurrentCat = 'all';
+
+function renderObjections() {
+  var term = (document.getElementById('objSearch').value || '').toLowerCase().trim();
+  var list = OBJECTIONS.filter(function(o) {
+    var matchCat = objCurrentCat === 'all' || o.cat === objCurrentCat;
+    var matchSearch = !term || o.q.toLowerCase().includes(term) || o.a.toLowerCase().includes(term);
+    return matchCat && matchSearch;
+  });
+  var html = '';
+  if (!list.length) {
+    html = '<div class="obj-empty">No objection found.</div>';
+  } else {
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i];
+      html += '<div class="obj-card"><button class="obj-q" onclick="toggleObj(this)">';
+      html += '<span><span class="obj-cat-tag">' + o.cat + '</span>' + escapeHTML(o.q) + '</span>';
+      html += '<span class="obj-q-icon">+</span></button>';
+      html += '<div class="obj-a"><div class="obj-a-inner">' + o.a + '</div></div></div>';
+    }
+  }
+  document.getElementById('objList').innerHTML = html;
+}
+
+function toggleObj(btn) {
+  var card = btn.parentElement;
+  var ans = card.querySelector('.obj-a');
+  var isOpen = card.classList.contains('open');
+  document.querySelectorAll('.obj-card.open').forEach(function(c) {
+    c.classList.remove('open');
+    c.querySelector('.obj-a').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 40 + 'px';
+  }
+}
+
+function setObjCat(cat, el) {
+  objCurrentCat = cat;
+  document.querySelectorAll('.obj-pill').forEach(function(p) { p.classList.remove('active'); });
+  el.classList.add('active');
+  renderObjections();
+}
+
+function filterObjections() { renderObjections(); }
+
+document.querySelectorAll('.kit-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var tab = btn.dataset.tab;
+    document.querySelectorAll('.kit-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.kit-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelector('.kit-panel-' + tab).classList.add('active');
+  });
+});
+
+function copyScript(btn) {
+  var card = btn.closest('.script-card');
+  var txt = card.querySelector('.script-text').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      btn.textContent = 'Copied!'; btn.classList.add('ok');
+      setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); btn.textContent = 'Copied!'; btn.classList.add('ok'); setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyAndMark(btn, text) {
+  var original = btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    btn.textContent = 'Copied!'; btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+  }
+}
+
+function updateCalc() {
+  var s = parseInt(document.getElementById('calcStarter').value) || 0;
+  var b = parseInt(document.getElementById('calcBusiness').value) || 0;
+  var e = parseInt(document.getElementById('calcEnterprise').value) || 0;
+  var sprintActive = new Date() < new Date("2026-07-01"); var commRate = sprintActive ? 0.40 : 0.30; var m1 = s * 169 * commRate + b * 299 * commRate + e * 549 * commRate;
+  var rec = s * 169 * 0.10 + b * 299 * 0.10 + e * 549 * 0.10;
+  document.getElementById('calcM1').textContent = m1.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR';
+  document.getElementById('calcRec').textContent = rec.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR/mois';
+}
+
+renderObjections();
+updateCalc();
+
+</script>
+<script>
+var SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
+var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
+var _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+var COMM_M1 = 0.30;
+var COMM_RECURRENT = 0.10;
+var PLANS_PRICE = { starter: 169, business: 299, enterprise: 549 };
+var currentAgent = null;
+var allLeads = [];
+var activeFilter = 'all';
+var myProspects = [];
+var myClients = [];
+var agAllEvents = [];
+var agCalYear = new Date().getFullYear();
+var agCalMonth = new Date().getMonth();
+var agSelectedDate = null;
+
+function showToast(msg, icon) {
+  icon = icon || 'OK';
+  var el = document.getElementById('toast');
+  el.innerHTML = '<span>' + icon + '</span><span>' + msg + '</span>';
+  el.classList.add('show');
+  setTimeout(function() { el.classList.remove('show'); }, 3000);
+}
+function escapeHTML(s) {
+  var d = document.createElement('div');
+  d.textContent = s || '';
+  return d.innerHTML;
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' });
+}
+function fmtMoney(n) {
+  return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR';
+}
+
+async function handleLogin() {
+  var email = document.getElementById('loginEmail').value.trim();
+  var pwd = document.getElementById('loginPassword').value.trim();
+  if (!email || !pwd) return;
+  var btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+  var r = await _sb.auth.signInWithPassword({ email: email, password: pwd });
+  if (r.error) {
+    document.getElementById('loginError').classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+    return;
+  }
+  var r2 = await _sb.from('agents').select('*').eq('user_id', r.data.user.id).single();
+  if (!r2.data) {
+    document.getElementById('loginError').textContent = 'Agent account not found.';
+    document.getElementById('loginError').classList.add('show');
+    await _sb.auth.signOut();
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+    return;
+  }
+  currentAgent = r2.data;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+  await initApp();
+}
+
+async function handleLogout() {
+  await _sb.auth.signOut();
+  location.reload();
+}
+
+async function initApp() {
+  // Sprint 40% jusqu'au 1er juillet 2026
+var now = new Date();
+var sprintEnd = new Date('2026-07-01');
+if (now < sprintEnd) {
+  COMM_M1 = 0.40;
+  document.getElementById('sprintBanner').style.display = 'flex';
+} else {
+  document.getElementById('sprintBanner').style.display = 'none';
+  if (currentAgent.comm_m1) COMM_M1 = currentAgent.comm_m1 / 100;
+}
+  if (currentAgent.comm_rec) COMM_RECURRENT = currentAgent.comm_rec / 100;
+  document.getElementById('agentName').textContent = currentAgent.name;
+  document.getElementById('welcomeTitle').textContent = 'Hello ' + currentAgent.name.split(' ')[0] + ' !';
+  document.getElementById('welcomeSub').textContent = 'Market: ' + (currentAgent.market || 'France') + ' - ' + (currentAgent.sector || 'All sectors');
+  document.getElementById('welcomeDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  await Promise.all([loadLeads(), loadProspects(), loadClients(), loadAgentEvents()]);
+  renderCommissions();
+}
+
+async function loadLeads() {
+  var r = await _sb.from('leads').select('*').eq('agent_id', currentAgent.id).order('google_reviews', { ascending: false }).limit(1000);
+  allLeads = r.data || [];
+  var contacte = allLeads.filter(function(l) { return l.statut === 'contacte'; }).length;
+  var interesse = allLeads.filter(function(l) { return l.statut === 'interesse'; }).length;
+  var nouveau = allLeads.filter(function(l) { return l.statut === 'nouveau' || !l.statut; }).length;
+  document.getElementById('s-leads').textContent = allLeads.length;
+  document.getElementById('s-leads-sub').textContent = nouveau + ' new to contact';
+  document.getElementById('s-contacte').textContent = contacte;
+  document.getElementById('s-contacte-sub').textContent = Math.round(contacte / Math.max(allLeads.length, 1) * 100) + '% of the list';
+  document.getElementById('s-interesse').textContent = interesse;
+  renderLeads();
+}
+
+function renderLeads() {
+  var term = document.getElementById('leadsSearch').value.toLowerCase();
+  var filtered = allLeads.filter(function(l) {
+    var matchSearch = !term || [l.name, l.ville, l.telephone, l.email].some(function(v) { return v && v.toLowerCase().includes(term); });
+    var matchFilter = activeFilter === 'all' ? true : (l.statut || 'nouveau') === activeFilter;
+    return matchSearch && matchFilter;
+  });
+  document.getElementById('leads-count-bar').textContent = filtered.length + ' lead' + (filtered.length > 1 ? 's' : '');
+  if (!filtered.length) {
+    document.getElementById('leadsBody').innerHTML = '<tr><td colspan="9"><div class="table-empty">No leads</div></td></tr>';
+    return;
+  }
+  var SC = { nouveau: 'badge-gray', contacte: 'badge-amber', interesse: 'badge-green', signed: 'badge-blue', 'pas-interesse': 'badge-red', injoignable: 'badge-gray', recontacter: 'badge-blue', 'mail-pas-interesse': 'badge-red' };
+  var SL = { nouveau: 'New', contacte: 'Contacted', interesse: 'Interested', signed: 'Signed', 'pas-interesse': 'Not int.', injoignable: 'Unreachable', recontacter: 'To follow up', 'mail-pas-interesse': 'Email sent - Not int.' };
+  var rows = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var l = filtered[i];
+    var statut = l.statut || 'nouveau';
+    var sc = SC[statut] || 'badge-gray';
+    var sl = SL[statut] || 'New';
+    var tel = l.telephone ? '<a href="tel:' + escapeHTML(l.telephone) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(l.telephone) + '</a>' : '—';
+    var email = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
+    var stars = l.google_rating ? '<span style="color:var(--amber);">' + '&#9733;'.repeat(Math.round(l.google_rating)) + '</span> ' + l.google_rating : '—';
+    var icon = l.secteur === 'pisciniste' ? 'Pisc.' : l.secteur === 'paysagiste' ? 'Pays.' : 'Aut.';
+    var site = l.website ? '<div class="lead-sub"><a href="' + escapeHTML(l.website) + '" target="_blank" style="color:var(--accent);text-decoration:none;">site</a></div>' : '';
+    var notes = l.notes ? '<div class="lead-sub" style="color:var(--amber);">Note: ' + escapeHTML(l.notes.slice(0, 35)) + (l.notes.length > 35 ? '...' : '') + '</div>' : '';
+    var lid = l.id;
+    rows += '<tr>';
+    rows += '<td><div class="lead-name">' + escapeHTML(l.name || '—') + '</div>' + site + notes + '</td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.7rem;">' + icon + '</td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>';
+    rows += '<td>' + tel + '</td>';
+    rows += '<td>' + email + '</td>';
+    rows += '<td>' + stars + '</td>';
+    rows += '<td><span class="badge ' + sc + '">' + sl + '</span></td>';
+    rows += '<td><select class="statut-select" onchange="updateLeadStatus(' + lid + ', this.value)">';
+    rows += '<option value="nouveau"' + (statut === 'nouveau' ? ' selected' : '') + '>New</option>';
+    rows += '<option value="contacte"' + (statut === 'contacte' ? ' selected' : '') + '>Contacted</option>';
+    rows += '<option value="interesse"' + (statut === 'interesse' ? ' selected' : '') + '>Interested</option>';
+    rows += '<option value="pas-interesse"' + (statut === 'pas-interesse' ? ' selected' : '') + '>Pas int.</option>';
+    rows += '<option value="injoignable"' + (statut === 'injoignable' ? ' selected' : '') + '>Unreachable</option>';
+    rows += '<option value="recontacter"' + (statut === 'recontacter' ? ' selected' : '') + '>To follow up</option>';
+    rows += '<option value="mail-pas-interesse"' + (statut === 'mail-pas-interesse' ? ' selected' : '') + '>Mail envoye - Pas int.</option>';
+    rows += '</select></td>';
+    rows += '<td><button class="btn-sm success" onclick="openEditLead(' + lid + ')">Edit</button></td>';
+    rows += '</tr>';
+  }
+  document.getElementById('leadsBody').innerHTML = rows;
+}
+
+function filterLeads() { renderLeads(); }
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.pill[data-f]').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderLeads();
+}
+
+async function updateLeadStatus(leadId, statut) {
+  var r = await _sb.from('leads').update({ statut: statut }).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l) { return l.id == leadId; });
+    if (lead) lead.statut = statut;
+    renderLeads();
+    showToast('Status mis a jour', 'OK');
+  } else {
+    showToast('Erreur', 'ERR');
+  }
+}
+
+function openEditLead(leadId) {
+  var lead = allLeads.find(function(l) { return String(l.id) === String(leadId); });
+  if (!lead) return;
+  document.getElementById('edit-lead-id').value = leadId;
+  document.getElementById('edit-name').value = lead.name || '';
+  document.getElementById('edit-phone').value = lead.telephone || '';
+  document.getElementById('edit-email').value = lead.email || '';
+  document.getElementById('edit-ville').value = lead.ville || '';
+  document.getElementById('edit-statut').value = lead.statut || 'nouveau';
+  document.getElementById('edit-notes').value = lead.notes || '';
+  document.getElementById('editLeadModal').classList.add('show');
+}
+function closeEditLeadModal() { document.getElementById('editLeadModal').classList.remove('show'); }
+
+async function saveLeadEdit() {
+  var leadId = document.getElementById('edit-lead-id').value;
+  var payload = {
+    name: document.getElementById('edit-name').value.trim(),
+    telephone: document.getElementById('edit-phone').value.trim() || null,
+    email: document.getElementById('edit-email').value.trim() || null,
+    ville: document.getElementById('edit-ville').value.trim() || null,
+    statut: document.getElementById('edit-statut').value,
+    notes: document.getElementById('edit-notes').value.trim() || null
+  };
+  if (!payload.name) { showToast('Name required', 'ERR'); return; }
+  var btn = document.getElementById('saveLeadBtn');
+  btn.disabled = true;
+  btn.textContent = 'Enregistrement...';
+  var r = await _sb.from('leads').update(payload).eq('id', leadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l) { return String(l.id) === String(leadId); });
+    if (lead) { lead.name = payload.name; lead.telephone = payload.telephone; lead.email = payload.email; lead.ville = payload.ville; lead.statut = payload.statut; lead.notes = payload.notes; }
+    renderLeads();
+    closeEditLeadModal();
+    showToast('Contact updated', 'OK');
+  } else {
+    showToast('Erreur', 'ERR');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Save';
+}
+
+function openAddProspectModal() {
+  ['ap-name', 'ap-phone', 'ap-email', 'ap-ville', 'ap-notes'].forEach(function(id) { document.getElementById(id).value = ''; });
+  document.getElementById('ap-secteur').value = 'pisciniste';
+  document.getElementById('addProspectModal').classList.add('show');
+}
+function closeAddProspectModal() { document.getElementById('addProspectModal').classList.remove('show'); }
+
+async function addProspectLead() {
+  var name = document.getElementById('ap-name').value.trim();
+  if (!name) { showToast('Name required', 'ERR'); return; }
+  var btn = document.getElementById('addProspectBtn');
+  btn.disabled = true;
+  btn.textContent = 'Ajout...';
+  var payload = {
+    name: name,
+    telephone: document.getElementById('ap-phone').value.trim() || null,
+    email: document.getElementById('ap-email').value.trim() || null,
+    ville: document.getElementById('ap-ville').value.trim() || null,
+    notes: document.getElementById('ap-notes').value.trim() || null,
+    secteur: document.getElementById('ap-secteur').value,
+    pays: currentAgent.market || 'France',
+    region: currentAgent.region || null,
+    agent_id: currentAgent.id,
+    statut: 'nouveau',
+    source: 'agent_manuel'
+  };
+  var r = await _sb.from('leads').insert([payload]).select();
+  if (!r.error && r.data && r.data.length) {
+    allLeads.unshift(r.data[0]);
+    renderLeads();
+    closeAddProspectModal();
+    showToast('Contact added', 'OK');
+    document.getElementById('s-leads').textContent = allLeads.length;
+  } else {
+    showToast('Erreur: ' + (r.error ? r.error.message : 'inconnu'), 'ERR');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Add';
+}
+
+async function loadProspects() {
+  var r = await _sb.from('agent_prospects').select('*').eq('agent_id', currentAgent.id).order('created_at', { ascending: false });
+  myProspects = r.data || [];
+  renderProspects();
+}
+
+function renderProspects() {
+  if (!myProspects.length) {
+    document.getElementById('prospectsBody').innerHTML = '<tr><td colspan="6"><div class="table-empty">No prospects submitted</div></td></tr>';
+    return;
+  }
+  var STATUT = { pending: { label: 'En attente', cls: 'badge-amber' }, demo_scheduled: { label: 'Demo planifiee', cls: 'badge-blue' }, signedd: { label: 'Signed', cls: 'badge-green' }, lost: { label: 'Perdu', cls: 'badge-red' } };
+  var rows = '';
+  for (var i = 0; i < myProspects.length; i++) {
+    var p = myProspects[i];
+    var s = STATUT[p.status] || { label: 'En attente', cls: 'badge-amber' };
+    var telCell = p.phone ? '<a href="tel:' + escapeHTML(p.phone) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(p.phone) + '</a>' : '—';
+    rows += '<tr><td><div class="lead-name">' + escapeHTML(p.company_name || '—') + '</div></td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.72rem;color:var(--muted);">' + escapeHTML(p.contact_name || '—') + '</td>';
+    rows += '<td>' + telCell + '</td>';
+    rows += '<td style="font-size:.78rem;">' + escapeHTML(p.sector || '—') + '</td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(p.created_at) + '</td>';
+    rows += '<td><span class="badge ' + s.cls + '">' + s.label + '</span></td></tr>';
+  }
+  document.getElementById('prospectsBody').innerHTML = rows;
+}
+
+function openSubmitModal() { document.getElementById('submitModal').classList.add('show'); }
+function closeSubmitModal() { document.getElementById('submitModal').classList.remove('show'); }
+
+async function submitProspect() {
+  var company = document.getElementById('p-company').value.trim();
+  var contact = document.getElementById('p-contact').value.trim();
+  var phone = document.getElementById('p-phone').value.trim();
+  if (!company || !contact || !phone) { showToast('Company, contact et tel obligatoires', 'ERR'); return; }
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Envoi...';
+  var r = await _sb.from('agent_prospects').insert([{
+    agent_id: currentAgent.id, agent_name: currentAgent.name,
+    company_name: company, contact_name: contact,
+    phone: phone, email: document.getElementById('p-email').value.trim(),
+    sector: document.getElementById('p-sector').value,
+    notes: document.getElementById('p-notes').value.trim(), status: 'pending'
+  }]);
+  if (!r.error) {
+    showToast('Prospect submitted!', 'OK');
+    closeSubmitModal();
+    ['p-company', 'p-contact', 'p-phone', 'p-email', 'p-notes'].forEach(function(id) { document.getElementById(id).value = ''; });
+    await loadProspects();
+  } else {
+    showToast('Erreur', 'ERR');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Submit';
+}
+
+async function loadClients() {
+  var r = await _sb.from('agent_clients').select('*').eq('agent_id', currentAgent.id).order('created_at', { ascending: false });
+  myClients = r.data || [];
+  document.getElementById('signedd-count').textContent = myClients.length + ' client' + (myClients.length > 1 ? 's' : '') + ' signed' + (myClients.length > 1 ? 's' : '');
+  renderClients();
+}
+
+function renderClients() {
+  if (!myClients.length) {
+    document.getElementById('signeddBody').innerHTML = '<tr><td colspan="6"><div class="table-empty">No signedd clients</div></td></tr>';
+    return;
+  }
+  var rows = '';
+  for (var i = 0; i < myClients.length; i++) {
+    var c = myClients[i];
+    var plan = (c.plan ? c.plan.toLowerCase() : '') || 'business';
+    var price = PLANS_PRICE[plan] || 299;
+    var cm1 = price * COMM_M1;
+    var crec = price * COMM_RECURRENT;
+    var isActive = c.is_active !== false;
+    var pcls = plan === 'business' ? 'badge-green' : plan === 'enterprise' ? 'badge-amber' : 'badge-gray';
+    rows += '<tr>';
+    rows += '<td><div class="lead-name">' + escapeHTML(c.client_name || '—') + '</div><div class="lead-sub">' + escapeHTML(c.client_email || '') + '</div></td>';
+    rows += '<td><span class="badge ' + pcls + '">' + plan.toUpperCase() + '</span></td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + fmtDate(c.created_at) + '</td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.78rem;color:var(--accent);">' + cm1.toFixed(2) + 'EUR</td>';
+    rows += '<td style="font-family:var(--font-m);font-size:.78rem;color:var(--amber);">' + crec.toFixed(2) + 'EUR/mois</td>';
+    rows += '<td><span class="badge ' + (isActive ? 'badge-green' : 'badge-red') + '">' + (isActive ? 'Actif' : 'Inactif') + '</span></td>';
+    rows += '</tr>';
+  }
+  document.getElementById('signeddBody').innerHTML = rows;
+}
+
+function renderCommissions() {
+  var now = new Date();
+  var months = [];
+  for (var i = 2; i >= 0; i--) {
+    var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push({ label: d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) });
+  }
+  var activeC = myClients.filter(function(c) { return c.is_active !== false; });
+  var recTotal = activeC.reduce(function(s, c) { return s + (PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299) * COMM_RECURRENT; }, 0);
+  var thisM = now.getMonth(), thisY = now.getFullYear();
+  var newThisM = myClients.filter(function(c) { var d = new Date(c.created_at); return d.getMonth() === thisM && d.getFullYear() === thisY; });
+  var m1Total = newThisM.reduce(function(s, c) { return s + (PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299) * COMM_M1; }, 0);
+  var totalThisM = recTotal + m1Total;
+  var totalAll = myClients.reduce(function(s, c) { var p = PLANS_PRICE[c.plan ? c.plan.toLowerCase() : ''] || 299; return s + p * COMM_M1 + p * COMM_RECURRENT * (c.months_active || 1); }, 0);
+  document.getElementById('s-commission').textContent = totalAll.toFixed(0) + 'EUR';
+  document.getElementById('s-commission-sub').textContent = recTotal.toFixed(0) + 'EUR/mois recurring';
+  var html = '';
+  for (var i = 0; i < months.length; i++) {
+    var isCurrent = (i === 2);
+    var amt = isCurrent ? totalThisM : recTotal;
+    var cls = isCurrent ? 'pending' : 'paid';
+    var status = isCurrent ? 'In progress' : 'Paid';
+    var scol = isCurrent ? 'color:var(--amber)' : 'color:var(--accent)';
+    html += '<div class="comm-cell"><div class="comm-month">' + months[i].label + '</div>';
+    html += '<div class="comm-amount ' + cls + '">' + amt.toFixed(2) + 'EUR</div>';
+    html += '<div class="comm-status" style="' + scol + ';font-family:var(--font-m);font-size:.6rem;">' + status + '</div>';
+    if (isCurrent && m1Total > 0) html += '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);margin-top:4px;">incl. ' + m1Total.toFixed(2) + 'AUD M1</div>';
+    html += '</div>';
+  }
+  document.getElementById('commGrid').innerHTML = html;
+}
+
+async function loadAgentEvents() {
+  var r = await _sb.from('events').select('*').eq('agent_id', currentAgent.id).order('date', { ascending: true });
+  agAllEvents = r.data || [];
+  renderAgentCalendar();
+}
+
+function agChangeMonth(dir) {
+  if (dir === 0) { agCalYear = new Date().getFullYear(); agCalMonth = new Date().getMonth(); }
+  else {
+    agCalMonth += dir;
+    if (agCalMonth > 11) { agCalMonth = 0; agCalYear++; }
+    if (agCalMonth < 0) { agCalMonth = 11; agCalYear--; }
+  }
+  renderAgentCalendar();
+}
+
+function renderAgentCalendar() {
+  var MN = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+  document.getElementById('ag-cal-title').textContent = MN[agCalMonth] + ' ' + agCalYear;
+  var firstDay = new Date(agCalYear, agCalMonth, 1);
+  var lastDay = new Date(agCalYear, agCalMonth + 1, 0);
+  var startDow = (firstDay.getDay() + 6) % 7;
+  var todayStr = new Date().toISOString().slice(0, 10);
+  var grid = document.getElementById('agCalGrid');
+  var labels = Array.from(grid.querySelectorAll('.cal-day-label'));
+  grid.innerHTML = '';
+  labels.forEach(function(l) { grid.appendChild(l); });
+  var prevLast = new Date(agCalYear, agCalMonth, 0).getDate();
+  for (var i = startDow - 1; i >= 0; i--) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + (prevLast - i) + '</div>';
+    grid.appendChild(d);
+  }
+  for (var day = 1; day <= lastDay.getDate(); day++) {
+    var ds = agCalYear + '-' + String(agCalMonth + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+    var dayEvents = agAllEvents.filter(function(e) { return e.date === ds; });
+    var d = document.createElement('div');
+    d.className = 'cal-day' + (ds === todayStr ? ' today' : '') + (ds === agSelectedDate ? ' selected' : '');
+    d.onclick = (function(ds2) { return function() { agSelectDay(ds2); }; })(ds);
+    var html = '<div class="cal-day-num">' + day + '</div>';
+    for (var j = 0; j < Math.min(dayEvents.length, 2); j++) {
+      var ev = dayEvents[j];
+      var cls = 'cal-event-dot cal-event-' + (ev.type || 'autre') + (ev.status === 'done' ? ' cal-event-done' : '');
+      html += '<div class="' + cls + '">' + escapeHTML(ev.title) + '</div>';
+    }
+    if (dayEvents.length > 2) html += '<div style="font-family:var(--font-m);font-size:.5rem;color:var(--muted);">+' + (dayEvents.length - 2) + '</div>';
+    d.innerHTML = html;
+    grid.appendChild(d);
+  }
+  var total = startDow + lastDay.getDate();
+  var rem = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (var i = 1; i <= rem; i++) {
+    var d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.innerHTML = '<div class="cal-day-num">' + i + '</div>';
+    grid.appendChild(d);
+  }
+}
+
+function agSelectDay(dateStr) {
+  agSelectedDate = dateStr;
+  renderAgentCalendar();
+  var dayEvents = agAllEvents.filter(function(e) { return e.date === dateStr; });
+  var d = new Date(dateStr + 'T00:00:00');
+  document.getElementById('ag-sidebar-title').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  var sidebar = document.getElementById('ag-sidebar-events');
+  sidebar.innerHTML = '';
+  var ICONS = { rappel: 'Reminder', demo: 'Demo', relance: 'Follow-up', autre: 'Other' };
+  for (var i = 0; i < dayEvents.length; i++) {
+    var ev = dayEvents[i];
+    var isDone = ev.status === 'done';
+    var item = document.createElement('div');
+    item.className = 'cal-event-item' + (isDone ? ' cal-event-item-done' : '');
+    var title = document.createElement('div');
+    title.className = 'cal-event-item-title';
+    title.textContent = (ICONS[ev.type] || 'Other') + ' - ' + (ev.title || '');
+    item.appendChild(title);
+    if (ev.time || ev.description) {
+      var meta = document.createElement('div');
+      meta.className = 'cal-event-item-meta';
+      meta.textContent = (ev.time ? ev.time.slice(0, 5) + ' - ' : '') + (ev.description || '');
+      item.appendChild(meta);
+    }
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display:flex;gap:5px;margin-top:6px;';
+    var btnDone = document.createElement('button');
+    btnDone.className = 'btn-sm success';
+    btnDone.textContent = isDone ? 'Rouvrir' : 'Fait';
+    btnDone.onclick = (function(eid, est) { return function() { agToggleDone(eid, est); }; })(ev.id, ev.status);
+    btns.appendChild(btnDone);
+    var btnEdit = document.createElement('button');
+    btnEdit.className = 'btn-sm';
+    btnEdit.textContent = 'Edit';
+    btnEdit.onclick = (function(ev2) { return function() { agOpenEditEvent(ev2); }; })(ev);
+    btns.appendChild(btnEdit);
+    var btnDel = document.createElement('button');
+    btnDel.className = 'btn-sm danger';
+    btnDel.textContent = 'X';
+    btnDel.onclick = (function(eid) { return function() { agDeleteEvent(eid); }; })(ev.id);
+    btns.appendChild(btnDel);
+    item.appendChild(btns);
+    sidebar.appendChild(item);
+  }
+  var addBtn = document.createElement('button');
+  addBtn.className = 'btn-add';
+  addBtn.style.cssText = 'width:100%;margin-top:6px;';
+  addBtn.textContent = '+ Add';
+  addBtn.onclick = (function(ds) { return function() { openAgentEventModal(ds); }; })(dateStr);
+  sidebar.appendChild(addBtn);
+}
+
+function openAgentEventModal(dateStr) {
+  document.getElementById('ag-ev-id').value = '';
+  document.getElementById('ag-ev-title').value = '';
+  document.getElementById('ag-ev-date').value = dateStr || new Date().toISOString().slice(0, 10);
+  document.getElementById('ag-ev-time').value = '';
+  document.getElementById('ag-ev-type').value = 'rappel';
+  document.getElementById('ag-ev-desc').value = '';
+  document.getElementById('agEventTitle').textContent = '+ New event';
+  document.getElementById('agentEventModal').classList.add('show');
+}
+
+function agOpenEditEvent(ev) {
+  document.getElementById('ag-ev-id').value = ev.id;
+  document.getElementById('ag-ev-title').value = ev.title || '';
+  document.getElementById('ag-ev-date').value = ev.date || '';
+  document.getElementById('ag-ev-time').value = ev.time ? ev.time.slice(0, 5) : '';
+  document.getElementById('ag-ev-type').value = ev.type || 'rappel';
+  document.getElementById('ag-ev-desc').value = ev.description || '';
+  document.getElementById('agEventTitle').textContent = 'Edit evenement';
+  document.getElementById('agentEventModal').classList.add('show');
+}
+
+function closeAgentEventModal() { document.getElementById('agentEventModal').classList.remove('show'); }
+
+async function saveAgentEvent() {
+  var title = document.getElementById('ag-ev-title').value.trim();
+  var date = document.getElementById('ag-ev-date').value;
+  if (!title || !date) { showToast('Title and date required', 'ERR'); return; }
+  var id = document.getElementById('ag-ev-id').value;
+  var payload = {
+    title: title, date: date,
+    time: document.getElementById('ag-ev-time').value || null,
+    type: document.getElementById('ag-ev-type').value,
+    description: document.getElementById('ag-ev-desc').value.trim() || null,
+    agent_id: currentAgent.id, status: 'pending'
+  };
+  var btn = document.getElementById('agEventSaveBtn');
+  btn.disabled = true;
+  var r = id ? await _sb.from('events').update(payload).eq('id', id) : await _sb.from('events').insert([payload]);
+  if (!r.error) {
+    showToast(id ? 'Event updated' : 'Event created', 'OK');
+    closeAgentEventModal();
+    await loadAgentEvents();
+    if (agSelectedDate) agSelectDay(agSelectedDate);
+  } else {
+    showToast('Erreur', 'ERR');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Save';
+}
+
+async function agToggleDone(eventId, currentStatus) {
+  var newStatus = currentStatus === 'done' ? 'pending' : 'done';
+  await _sb.from('events').update({ status: newStatus }).eq('id', eventId);
+  var ev = agAllEvents.find(function(e) { return String(e.id) === String(eventId); });
+  if (ev) ev.status = newStatus;
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+}
+
+async function agDeleteEvent(eventId) {
+  if (!confirm('Delete this event?')) return;
+  await _sb.from('events').delete().eq('id', eventId);
+  agAllEvents = agAllEvents.filter(function(e) { return String(e.id) !== String(eventId); });
+  renderAgentCalendar();
+  if (agSelectedDate) agSelectDay(agSelectedDate);
+  showToast('Event deleted', 'OK');
+}
+
+async function checkSession() {
+  var r = await _sb.auth.getUser();
+  if (!r.data.user) return;
+  var r2 = await _sb.from('agents').select('*').eq('user_id', r.data.user.id).single();
+  if (r2.data) {
+    currentAgent = r2.data;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    await initApp();
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeSubmitModal();
+    closeAddProspectModal();
+    closeEditLeadModal();
+    closeAgentEventModal();
+  }
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') handleLogin();
+});
+document.addEventListener('DOMContentLoaded', checkSession);
+
+function copyKit(text, label) {
+  navigator.clipboard.writeText(text).then(function() {
+    showToast(label + ' copie !', 'OK');
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(label + ' copie !', 'OK');
+  });
+}
+
+/* KIT COMMERCIAL */
+var OBJECTIONS = [
+  {cat:'prix', q:"C'est trop cher", a:"<strong>Question retour :</strong> Trop cher par rapport a quoi ? A 299EUR/mois, un seul client reactive a 250EUR/visite couvre l'investissement. ROI x8 minimum.<em>Pitch garantie 60j : ils ne risquent rien</em>"},
+  {cat:'prix', q:"Je n'ai pas le budget", a:"<strong>Reformuler :</strong> Si ca genere plus que ca ne coute des le 1er mois, ce n'est plus une question de budget mais d'opportunite. Proposer l'audit gratuit (15 min).<em>Audit = pas d'engagement, juste des chiffres</em>"},
+  {cat:'prix', q:"Le ROI n'est pas garanti", a:"<strong>Si justement :</strong> 0 client reactive en 60 jours = 2e mois offert automatiquement. C'est dans le contrat, declenchement automatique.<em>Risk transfere chez nous, pas chez eux</em>"},
+  {cat:'temps', q:"Je n'ai pas le temps", a:"<strong>Precisement :</strong> C'est pour ca qu'on fait tout a votre place. Vous fournissez un export Excel/CSV, on gere tout. 15 minutes au debut, zero apres.<em>0 outil a maitriser, 0 maintenance</em>"},
+  {cat:'temps', q:"Pas le bon moment", a:"<strong>Question d'urgence :</strong> Combien de clients vont vous quitter dans les 60 prochains jours pendant qu'on attend ? Proposer l'audit gratuit.<em>'On verra' = ils continuent a perdre du CA</em>"},
+  {cat:'temps', q:"Ca va prendre 6 mois a mettre en place", a:"<strong>Faux :</strong> Operationnel en 5 a 7 jours ouvres. Export lundi, premier message vendredi, premiers RDV J+10.<em>Cas Sophie : signature lundi, +38 RDV a 6 semaines</em>"},
+  {cat:'risque', q:"Et si Meta bloque mon compte ?", a:"<strong>Differenciation :</strong> On utilise EXCLUSIVEMENT l'API officielle WhatsApp Business de Meta. Nous sommes <strong>certifies Tech Provider Meta</strong>. Zero risque de suspension.<em>Les outils tiers sont la vraie source de bans</em>"},
+  {cat:'risque', q:"C'est pas RGPD", a:"<strong>Inverser :</strong> On fait l'audit RGPD de la base AVANT d'envoyer. Re-consentement systematique. Opt-out en 1 message STOP.<em>Plus protege qu'avec leur emailing actuel</em>"},
+  {cat:'risque', q:"Mes clients vont etre agaces", a:"<strong>Cadrage :</strong> Les clients qui ont achete chez vous ATTENDENT un suivi. Un rappel utile au bon moment = satisfaction, pas agacement.<em>98% d'ouverture prouve qu'ils lisent volontiers</em>"},
+  {cat:'risque', q:"Si l'IA dit n'importe quoi ?", a:"<strong>Process :</strong> L'IA est entrainee sur leur ton, prestations, tarifs, FAQ. Ils VALIDENT chaque conversation avant le go-live. L'IA transfere les cas complexes.<em>Pas de reponse hasardeuse en production</em>"},
+  {cat:'confiance', q:"J'ai deja essaye l'emailing, ca marche pas", a:"<strong>Chiffres :</strong> Email = 22% d'ouverture, WhatsApp = 98%. Email percu comme pub, WhatsApp comme message personnel. Taux de reponse : 6 a 8x superieur.<em>Canal different, dynamique completement differente</em>"},
+  {cat:'confiance', q:"Je veux essayer avant de signedr", a:"<strong>Reponse :</strong> C'est exactement ce que l'audit gratuit propose : analyse de la base, potentiel chiffre, exemples de campagnes. Si ca ne plait pas, vous ne signedz rien.<em>Sans engagement = retirer la friction</em>"},
+  {cat:'confiance', q:"Et si vous disparaissez ?", a:"<strong>Honnetete :</strong> Data export disponible a tout moment. Aucun lock-in. Si on disparait, vous recuperez votre base + historique en 1 clic.<em>Transparence + reassurance technique</em>"},
+  {cat:'comparaison', q:"Pourquoi pas en interne ?", a:"<strong>Cout reel :</strong> En interne : 3 000EUR/mois + 3 mois d'apprentissage Meta API + maintenance + RGPD + copywriting. A 299EUR tout inclus, on est 10x moins cher.<em>Comparer le cout total, pas que le salaire</em>"},
+  {cat:'comparaison', q:"Vs une agence classique ?", a:"<strong>Specialisation :</strong> Une agence fait emailing + SEO + social + ads. Nous, on fait UNE chose : reactiver les dormants par WhatsApp. Meilleur ROI, operationnel en 5j vs 3 mois.<em>Specialiste > generaliste sur un sujet pointu</em>"},
+  {cat:'comparaison', q:"Quel ROI reel ?", a:"<strong>Chiffres :</strong> ROI mois 1 = x8 a x17. Sophie (osteo Lyon) : +38 RDV en 6 semaines. Thomas (garage) : 147 clients reactives, 42kEUR en 2 mois.<em>Toujours proposer l'audit pour leur chiffre</em>"}
+];
+
+var objCurrentCat = 'all';
+
+function renderObjections() {
+  var term = (document.getElementById('objSearch').value || '').toLowerCase().trim();
+  var list = OBJECTIONS.filter(function(o) {
+    var matchCat = objCurrentCat === 'all' || o.cat === objCurrentCat;
+    var matchSearch = !term || o.q.toLowerCase().includes(term) || o.a.toLowerCase().includes(term);
+    return matchCat && matchSearch;
+  });
+  var html = '';
+  if (!list.length) {
+    html = '<div class="obj-empty">No objection found.</div>';
+  } else {
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i];
+      html += '<div class="obj-card"><button class="obj-q" onclick="toggleObj(this)">';
+      html += '<span><span class="obj-cat-tag">' + o.cat + '</span>' + escapeHTML(o.q) + '</span>';
+      html += '<span class="obj-q-icon">+</span></button>';
+      html += '<div class="obj-a"><div class="obj-a-inner">' + o.a + '</div></div></div>';
+    }
+  }
+  document.getElementById('objList').innerHTML = html;
+}
+
+function toggleObj(btn) {
+  var card = btn.parentElement;
+  var ans = card.querySelector('.obj-a');
+  var isOpen = card.classList.contains('open');
+  document.querySelectorAll('.obj-card.open').forEach(function(c) {
+    c.classList.remove('open');
+    c.querySelector('.obj-a').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 40 + 'px';
+  }
+}
+
+function setObjCat(cat, el) {
+  objCurrentCat = cat;
+  document.querySelectorAll('.obj-pill').forEach(function(p) { p.classList.remove('active'); });
+  el.classList.add('active');
+  renderObjections();
+}
+
+function filterObjections() { renderObjections(); }
+
+document.querySelectorAll('.kit-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var tab = btn.dataset.tab;
+    document.querySelectorAll('.kit-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.kit-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelector('.kit-panel-' + tab).classList.add('active');
+  });
+});
+
+function copyScript(btn) {
+  var card = btn.closest('.script-card');
+  var txt = card.querySelector('.script-text').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      btn.textContent = 'Copied!'; btn.classList.add('ok');
+      setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); btn.textContent = 'Copied!'; btn.classList.add('ok'); setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyAndMark(btn, text) {
+  var original = btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    btn.textContent = 'Copied!'; btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+  }
+}
+
+function updateCalc() {
+  var s = parseInt(document.getElementById('calcStarter').value) || 0;
+  var b = parseInt(document.getElementById('calcBusiness').value) || 0;
+  var e = parseInt(document.getElementById('calcEnterprise').value) || 0;
+  var sprintActive = new Date() < new Date("2026-07-01"); var commRate = sprintActive ? 0.40 : 0.30; var m1 = s * 169 * commRate + b * 299 * commRate + e * 549 * commRate;
+  var rec = s * 169 * 0.10 + b * 299 * 0.10 + e * 549 * 0.10;
+  document.getElementById('calcM1').textContent = m1.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR';
+  document.getElementById('calcRec').textContent = rec.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'EUR/mois';
+}
+
+renderObjections();
+updateCalc();
+
+</script>
+</body>
+</html>
