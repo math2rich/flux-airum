@@ -18,12 +18,25 @@
   <meta name="geo.region" content="FR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/bebasneuepro/v3/TNTd-8N3h0OQFJ_Q9npQ9a8I2hpO7Rd7.woff2" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
   <link rel="canonical" href="https://www.fluxairum.com/">
   <link rel="alternate" hreflang="fr-FR" href="https://www.fluxairum.com/">
   <link rel="alternate" hreflang="x-default" href="https://www.fluxairum.com/">
-  <!-- Google tag (gtag.js) -->
+  <!-- Consent Mode v2 — analytics refusé par défaut jusqu'à consentement explicite -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage:   'denied',
+    ad_storage:          'denied',
+    ad_user_data:        'denied',
+    ad_personalization:  'denied',
+    wait_for_update:     500
+  });
+</script>
+  <!-- Google tag (gtag.js) — chargé mais inactif sans consentement -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QPDQ80BBE"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -35,7 +48,7 @@
   {
     "@context":"https://schema.org",
     "@graph":[
-      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'IA WhatsApp pour la réactivation de clients dormants des PME.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"169","highPrice":"549","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"3"},"featureList":["IA générative WhatsApp 24/7","Campagnes automatisées de réactivation","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure"]},
+      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'IA WhatsApp pour la réactivation de clients dormants des PME.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"169","highPrice":"790","priceCurrency":"EUR"},"featureList":["IA générative WhatsApp 24/7","Campagnes automatisées de réactivation","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure"]},
       {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH","AE"],"priceRange":"€€"},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"L'IA répond vraiment comme moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'IA est entraînée sur votre tone of voice, prestations, tarifs et FAQ pendant l'onboarding. Vous validez chaque conversation type avant le go-live."}},{"@type":"Question","name":"Y a-t-il des frais cachés ou un engagement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Zéro setup, zéro engagement. Vous payez uniquement votre abonnement mensuel — résiliable à tout moment avec 30 jours de préavis."}},{"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"La solution est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h."}}]}
     ]
@@ -75,7 +88,7 @@ img{max-width:100%;display:block;}
 
 /* ═══ BACKGROUND ═══════════════════════════════════════ */
 .bg-noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;}
-.bg-glow{position:fixed;top:-30vh;left:-20vw;width:70vw;height:70vw;background:radial-gradient(ellipse,rgba(37,211,102,.06) 0%,transparent 60%);z-index:0;filter:blur(100px);pointer-events:none;}
+.bg-glow{position:fixed;top:-30vh;left:-20vw;width:70vw;height:70vw;background:radial-gradient(ellipse,rgba(37,211,102,.055) 0%,rgba(37,211,102,.02) 35%,transparent 65%);z-index:0;pointer-events:none;}
 
 /* ═══ NAV ═══════════════════════════════════════ */
 .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;background:rgba(8,8,10,.7);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s;}
@@ -362,12 +375,41 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
   .contact-form-wrap{padding:24px 20px;}
   .problem-cell{padding:32px 24px;}
 }
+/* ── COOKIE BANNER ───────────────────────────────────── */
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:10000;background:var(--surface);border-top:1px solid var(--border);padding:16px 24px;transform:translateY(110%);transition:transform .35s ease;will-change:transform;}
+.cookie-banner.visible{transform:translateY(0);}
+.cookie-banner-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.cookie-banner-text{flex:1;min-width:180px;}
+.cookie-banner-text strong{display:block;font-size:.88rem;color:var(--text);margin-bottom:4px;}
+.cookie-banner-text p{font-size:.76rem;color:var(--muted);line-height:1.5;margin:0;}
+.cookie-banner-text a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(37,211,102,.3);}
+.cookie-banner-btns{display:flex;gap:10px;flex-shrink:0;}
+.cookie-btn{font-family:var(--font-body);font-size:.78rem;font-weight:600;padding:9px 20px;border-radius:6px;cursor:pointer;transition:.2s;letter-spacing:.3px;}
+.cookie-btn-accept{background:var(--accent);color:#000;border:none;}
+.cookie-btn-accept:hover{background:#1aa854;}
+.cookie-btn-decline{background:transparent;color:var(--muted);border:1px solid var(--border);}
+.cookie-btn-decline:hover{border-color:var(--text);color:var(--text);}
+@media(max-width:600px){.cookie-banner-inner{flex-direction:column;align-items:stretch;gap:14px;}.cookie-banner-btns{justify-content:flex-end;}}
 </style>
 </head>
 <body>
 
 <div class="bg-noise"></div>
 <div class="bg-glow"></div>
+
+<!-- ═══ COOKIE BANNER CNIL ═══ -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Consentement aux cookies" aria-modal="false">
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-text">
+      <strong data-fr="Votre confidentialité" data-en="Your privacy">Votre confidentialité</strong>
+      <p data-fr="Nous utilisons Google Analytics pour mesurer l'audience du site (aucune donnée revendue). &lt;a href='/privacy.html'&gt;Politique de confidentialité →&lt;/a&gt;" data-en="We use Google Analytics to measure site traffic (no data sold). &lt;a href='/privacy.html'&gt;Privacy policy →&lt;/a&gt;">Nous utilisons Google Analytics pour mesurer l'audience du site (aucune donnée revendue). <a href="/privacy.html">Politique de confidentialité →</a></p>
+    </div>
+    <div class="cookie-banner-btns">
+      <button id="cookie-accept" class="cookie-btn cookie-btn-accept" data-fr="Accepter" data-en="Accept">Accepter</button>
+      <button id="cookie-decline" class="cookie-btn cookie-btn-decline" data-fr="Refuser" data-en="Decline">Refuser</button>
+    </div>
+  </div>
+</div>
 <div id="nav-sentinel" style="position:absolute;top:0;left:0;width:1px;height:1px;"></div>
 <div class="scroll-bar" id="scrollBar"></div>
 <!-- ═══ NAV ═══ -->
@@ -428,8 +470,8 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
       <div class="stat-label" data-fr="Temps de réponse moyen de l'IA" data-en="Average AI response time">Temps de réponse moyen de l'IA</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">×13</div>
-      <div class="stat-label" data-fr="ROI moyen dès le 1er mois" data-en="Average ROI from month 1">ROI moyen dès le 1er mois</div>
+      <div class="stat-num">×4–13</div>
+      <div class="stat-label" data-fr="ROI selon votre panier moyen" data-en="ROI depending on your avg ticket">ROI selon votre panier moyen</div>
     </div>
     <div class="stat-item">
       <div class="stat-num">5–7j</div>
@@ -477,7 +519,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
       <div>
         <span class="section-tag reveal" data-fr="L'IA qui répond à votre place" data-en="The AI that replies for you">L'IA qui répond à votre place</span>
         <h2 class="section-title reveal" data-fr="Une IA qui<br>parle comme<br>vous." data-en="An AI that<br>speaks like<br>you.">Une IA qui<br>parle comme<br>vous.</h2>
-        <p class="section-sub reveal" data-fr="Entraînée sur votre métier, votre ton, vos tarifs et vos FAQ. Vos clients ne réalisent pas qu'ils parlent à une IA. Et ça ne les dérange pas — puisque ça marche." data-en="Trained on your business, tone, prices and FAQs. Your clients don't realize they're talking to AI. And they don't care — because it works.">Entraînée sur votre métier, votre ton, vos tarifs et vos FAQ. Vos clients ne réalisent pas qu'ils parlent à une IA. Et ça ne les dérange pas — puisque ça marche.</p>
+        <p class="section-sub reveal" data-fr="Entraînée sur votre métier, votre ton, vos tarifs et vos FAQ. Une IA assumée, transparente et conforme — qui répond si bien que vos clients ne font plus la différence." data-en="Trained on your business, tone, prices and FAQs. A transparent, compliant AI — that responds so well your clients no longer tell the difference.">Entraînée sur votre métier, votre ton, vos tarifs et vos FAQ. Une IA assumée, transparente et conforme — qui répond si bien que vos clients ne font plus la différence.</p>
         <div>
           <div class="ia-feature reveal">
             <div class="ia-feature-icon">🌙</div>
@@ -623,41 +665,38 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
 <section class="section" style="background:var(--surface);">
   <div class="wrap">
     <span class="section-tag reveal" data-fr="Projections sectorielles" data-en="Sector projections">Projections sectorielles</span>
-    <h2 class="section-title reveal" data-fr="Résultats projetés<br>par secteur." data-en="Projected results<br>by sector.">Résultats projetés<br>par secteur.</h2>
-    <p class="section-sub reveal" style="font-size:.82rem;color:var(--muted);" data-fr="Projections modélisées sur des bases sectorielles types. Les résultats réels varient selon votre base, votre secteur et la qualité de votre opt-in." data-en="Modelled projections based on typical sector data. Actual results vary based on your database, sector and opt-in quality.">Projections modélisées sur des bases sectorielles types. Les résultats réels varient selon votre base, votre secteur et la qualité de votre opt-in.</p>
+    <h2 class="section-title reveal" data-fr="Ce que votre secteur<br>peut viser." data-en="What your sector<br>can target.">Ce que votre secteur<br>peut viser.</h2>
+    <p class="section-sub reveal" style="font-size:.85rem;color:var(--muted);max-width:680px;" data-fr="Projections modélisées à partir de données sectorielles types — il ne s'agit pas de témoignages clients. Résultats réels variables selon votre base, secteur et qualité opt-in." data-en="Modelled projections based on typical sector data — these are not client testimonials. Actual results vary based on your database, sector and opt-in quality.">Projections modélisées à partir de données sectorielles types — il ne s'agit pas de témoignages clients. Résultats réels variables selon votre base, secteur et qualité opt-in.</p>
     <div class="testi-grid">
-      <div class="testi-card reveal">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote" data-fr="« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de notre base dormante. Mise en place transparente — on a juste fourni l'export Excel. »" data-en="“In 6 weeks, 38 extra appointments — only from our dormant database. Setup was seamless, we just provided the Excel export.”">« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de notre base dormante. Mise en place transparente — on a juste fourni l'export Excel. »</p>
-        <div class="testi-author">
-          <div class="testi-avatar">SC</div>
+      <div class=”testi-card reveal”>
+        <p class=”testi-quote” data-fr=”« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de la base dormante. Mise en place transparente — export Excel suffit. »” data-en=””In 6 weeks, 38 extra appointments from the dormant database only. Seamless setup — just an Excel export.””>« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de la base dormante. Mise en place transparente — export Excel suffit. »</p>
+        <div class=”testi-author”>
+          <div class=”testi-avatar”>OS</div>
           <div>
-            <div class="testi-name">Sophie C.</div>
-            <div class="testi-role" data-fr="Ostéopathe, Lyon" data-en="Osteopath, Lyon">Ostéopathe, Lyon</div>
+            <div class=”testi-name” data-fr=”Cabinet d'ostéopathie — Lyon” data-en=”Osteopathy practice — Lyon”>Cabinet d'ostéopathie — Lyon</div>
+            <div class=”testi-role” data-fr=”Projection sectorielle · Plan Business” data-en=”Sector projection · Business plan”>Projection sectorielle · Plan Business</div>
             <div class="testi-result" data-fr="+38 RDV en 6 semaines" data-en="+38 bookings in 6 weeks">+38 RDV en 6 semaines</div>
           </div>
         </div>
       </div>
-      <div class="testi-card reveal reveal-d1">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote" data-fr="« 1 200 clients dans notre logiciel dont on n'avait plus de nouvelles depuis plus d'un an. Fluxairum en a ramené 147 en 2 mois. ROI immédiat. »" data-en="“1,200 clients we hadn't heard from in over a year. Fluxairum brought 147 back in 2 months. Immediate ROI.”">« 1 200 clients dans notre logiciel dont on n'avait plus de nouvelles depuis plus d'un an. Fluxairum en a ramené 147 en 2 mois. ROI immédiat. »</p>
-        <div class="testi-author">
-          <div class="testi-avatar">TM</div>
+      <div class=”testi-card reveal reveal-d1”>
+        <p class=”testi-quote” data-fr=”« 1 200 clients dont 840 inactifs depuis plus d'un an. 147 relancés en 2 mois, panier moyen 287€. ROI dès le premier mois. »” data-en=””1,200 clients with 840 inactive over a year. 147 reactivated in 2 months, €287 avg ticket. ROI from month 1.””>« 1 200 clients dont 840 inactifs depuis plus d'un an. 147 relancés en 2 mois, panier moyen 287€. ROI dès le premier mois. »</p>
+        <div class=”testi-author”>
+          <div class=”testi-avatar”>GA</div>
           <div>
-            <div class="testi-name">Thomas M.</div>
-            <div class="testi-role" data-fr="Directeur, Garage Auto 69" data-en="Director, Auto Garage 69">Directeur, Garage Auto 69</div>
+            <div class=”testi-name” data-fr=”Garage automobile — Rhône” data-en=”Auto garage — Rhône”>Garage automobile — Rhône</div>
+            <div class=”testi-role” data-fr=”Projection sectorielle · Plan Enterprise” data-en=”Sector projection · Enterprise plan”>Projection sectorielle · Plan Enterprise</div>
             <div class="testi-result" data-fr="+147 clients réactivés en 2 mois" data-en="+147 clients reactivated in 2 months">+147 clients réactivés en 2 mois</div>
           </div>
         </div>
       </div>
-      <div class="testi-card reveal reveal-d2">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote" data-fr="« Nos avis Google sont passés de 24 à 91 en 3 mois grâce au suivi J+1. Et nos clientes régulières reviennent plus souvent. Double effet immédiat. »" data-en="“Our Google reviews went from 24 to 91 in 3 months thanks to D+1 follow-up. And our regulars come back more often. Immediate double effect.”">« Nos avis Google sont passés de 24 à 91 en 3 mois grâce au suivi J+1. Et nos clientes régulières reviennent plus souvent. Double effet immédiat. »</p>
-        <div class="testi-author">
-          <div class="testi-avatar">AL</div>
+      <div class=”testi-card reveal reveal-d2”>
+        <p class=”testi-quote” data-fr=”« Avis Google : 24 avant la campagne J+1, 91 trois mois après. Note passée de 4,1 à 4,8. Effet direct sur les demandes entrantes. »” data-en=””Google reviews: 24 before the D+1 campaign, 91 three months later. Rating went from 4.1 to 4.8. Direct impact on inbound inquiries.””>« Avis Google : 24 avant la campagne J+1, 91 trois mois après. Note passée de 4,1 à 4,8. Effet direct sur les demandes entrantes. »</p>
+        <div class=”testi-author”>
+          <div class=”testi-avatar”>IB</div>
           <div>
-            <div class="testi-name">Amélie L.</div>
-            <div class="testi-role" data-fr="Institut de beauté, Paris 11e" data-en="Beauty salon, Paris 11th">Institut de beauté, Paris 11e</div>
+            <div class=”testi-name” data-fr=”Institut de beauté — Paris” data-en=”Beauty salon — Paris”>Institut de beauté — Paris</div>
+            <div class=”testi-role” data-fr=”Projection sectorielle · Plan Business” data-en=”Sector projection · Business plan”>Projection sectorielle · Plan Business</div>
             <div class="testi-result" data-fr="+67 avis Google en 3 mois" data-en="+67 Google reviews in 3 months">+67 avis Google en 3 mois</div>
           </div>
         </div>
@@ -694,6 +733,8 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
       </div>
     </div>
 
+    <p class="reveal" style="font-family:var(--font-mono);font-size:.76rem;color:var(--muted);text-align:center;margin-bottom:24px;" data-fr="Agence WhatsApp équivalente : ~800€/mois + 2 000€ de setup. Fluxairum : tout inclus, sans setup." data-en="Equivalent WhatsApp agency: ~€800/mo + €2,000 setup. Fluxairum: all included, no setup.">Agence WhatsApp équivalente : ~800€/mois + 2 000€ de setup. Fluxairum : tout inclus, sans setup.</p>
+
     <div class="plans reveal">
       <!-- STARTER -->
       <div class="plan-card">
@@ -704,14 +745,15 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="<strong>IA générative 24/7</strong> entraînée sur votre métier" data-en="<strong>Generative AI 24/7</strong> trained on your business"><strong>IA générative 24/7</strong> entraînée sur votre métier</span></li>
-          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 500 contacts" data-en="up to 500 contacts">jusqu'à 500 contacts</span></li>
-          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="1 campagne de réactivation active" data-en="1 active reactivation campaign">1 campagne de réactivation active</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 500 clients dormants relancés" data-en="up to 500 dormant clients reactivated">jusqu'à 500 clients dormants relancés</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="1 campagne de réactivation clé en main" data-en="1 turnkey reactivation campaign">1 campagne de réactivation clé en main</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Copywriting + entraînement IA inclus" data-en="Copywriting + AI training included">Copywriting + entraînement IA inclus</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Rapport mensuel de performance" data-en="Monthly performance report">Rapport mensuel de performance</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="API Meta officielle · RGPD" data-en="Official Meta API · GDPR">API Meta officielle · RGPD</span></li>
         </ul>
         <div class="plan-cta">
-          <a href="https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00" class="plan-select-btn" data-plan="STARTER" target="_blank" rel="noopener">Démarrer →</a>
+          <!-- Stripe: https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00 -->
+          <a href="#contact" class="plan-select-btn" data-plan="STARTER" data-fr="Démarrer →" data-en="Get started →">Démarrer →</a>
         </div>
       </div>
       <!-- BUSINESS -->
@@ -724,14 +766,15 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="<strong>IA générative 24/7</strong> entraînée sur votre métier" data-en="<strong>Generative AI 24/7</strong> trained on your business"><strong>IA générative 24/7</strong> entraînée sur votre métier</span></li>
-          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 2 000 contacts" data-en="up to 2,000 contacts">jusqu'à 2 000 contacts</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 2 000 clients dormants relancés" data-en="up to 2,000 dormant clients reactivated">jusqu'à 2 000 clients dormants relancés</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="3 campagnes simultanées + Avis Google J+1" data-en="3 simultaneous campaigns + D+1 Google reviews">3 campagnes simultanées + Avis Google J+1</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Réactivation M+6 & fidélité M+12" data-en="Reactivation M+6 & loyalty M+12">Réactivation M+6 & fidélité M+12</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Copywriting + rapport mensuel" data-en="Copywriting + monthly report">Copywriting + rapport mensuel</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="API Meta officielle · RGPD" data-en="Official Meta API · GDPR">API Meta officielle · RGPD</span></li>
         </ul>
         <div class="plan-cta">
-          <a href="https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01" class="plan-select-btn" data-plan="BUSINESS" target="_blank" rel="noopener">Démarrer →</a>
+          <!-- Stripe: https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01 -->
+          <a href="#contact" class="plan-select-btn" data-plan="BUSINESS" data-fr="Démarrer →" data-en="Get started →">Démarrer →</a>
         </div>
       </div>
       <!-- ENTERPRISE -->
@@ -739,7 +782,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
         <div class="plan-badge" data-fr="Multi-sites · franchises · réseaux" data-en="Multi-site · franchises · networks">Multi-sites · franchises · réseaux</div>
         <div class="plan-name">Enterprise</div>
         <div class="plan-from" data-fr="À partir de" data-en="From">À partir de</div>
-        <div class="plan-price"><span data-eur="549€" data-aud="A$1 070" data-chf="590 CHF" data-aed="2 500 AED">549€</span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-eur="790€" data-aud="A$1 540" data-chf="850 CHF" data-aed="3 600 AED">790€</span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
@@ -814,6 +857,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
         <div class="contact-form-wrap">
           <form name="fluxairum-whatsapp-funnel" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
             <input type="hidden" name="bot-field" style="display:none">
+            <input type="hidden" name="roi_context" id="roi_context">
             <div class="input-group"><label for="company" data-fr="Nom de l'entreprise" data-en="Company name">Nom de l'entreprise</label><input type="text" id="company" name="company" placeholder="Ex : Cabinet Dupont, Garage Martin..." data-placeholder-fr="Ex : Cabinet Dupont, Garage Martin..." data-placeholder-en="e.g. Dupont Practice, Martin Garage..." required></div>
             <div class="input-group"><label for="email2" data-fr="Email professionnel" data-en="Work email">Email professionnel</label><input type="email" id="email2" name="email" required></div>
             <div class="input-group"><label for="phone" data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label><input type="tel" id="phone" name="phone" placeholder="+33..."></div>
@@ -823,12 +867,16 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
                 <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
                 <option value="STARTER" data-fr="STARTER — 169€/mois · sans engagement" data-en="STARTER — €169/mo · no commitment">STARTER — 169€/mois · sans engagement</option>
                 <option value="BUSINESS" data-fr="BUSINESS — 299€/mois · sans engagement" data-en="BUSINESS — €299/mo · no commitment">BUSINESS — 299€/mois · sans engagement</option>
-                <option value="ENTERPRISE" data-fr="ENTERPRISE — dès 549€/mois (sur devis)" data-en="ENTERPRISE — from €549/mo (custom quote)">ENTERPRISE — dès 549€/mois (sur devis)</option>
+                <option value="ENTERPRISE" data-fr="ENTERPRISE — dès 790€/mois (sur devis)" data-en="ENTERPRISE — from €790/mo (custom quote)">ENTERPRISE — dès 790€/mois (sur devis)</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
             <p class="form-note" data-fr="Appel de 15 min · Sans engagement · Réponse sous 2h" data-en="15 min call · No commitment · Reply within 2h">Appel de 15 min · Sans engagement · Réponse sous 2h</p>
           </form>
+          <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px;">
+            <button id="cal-toggle-btn" class="btn-ghost" style="width:100%;justify-content:center;" data-fr="📅 Voir les créneaux disponibles" data-en="📅 See available slots">📅 Voir les créneaux disponibles</button>
+            <div id="cal-embed-wrap" style="display:none;margin-top:16px;min-height:300px;border-radius:10px;overflow:hidden;"></div>
+          </div>
         </div>
       </div>
     </div>
