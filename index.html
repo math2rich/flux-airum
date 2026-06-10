@@ -256,7 +256,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
 .testi-card{background:var(--surface);padding:36px 28px;transition:background .2s;display:flex;flex-direction:column;}
 .testi-card:hover{background:var(--surface-2);}
-.testi-tag{display:inline-block;font-size:.65rem;font-family:var(--font-mono);color:var(--accent);border:1px solid rgba(37,211,102,.3);border-radius:4px;padding:3px 8px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
+.testi-tag{display:inline-block;font-size:.65rem;font-family:var(--font-mono);color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:3px 8px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+.testi-stat{font-family:var(--font-display);font-size:2.6rem;color:var(--accent);line-height:1;margin-bottom:8px;letter-spacing:-1px;}
+.testi-stat-label{font-size:.76rem;color:var(--muted);margin-bottom:18px;line-height:1.4;}
+.testi-divider{height:1px;background:var(--border);margin:0 0 18px;}
 .testi-quote{font-size:.92rem;color:#ccc;font-style:italic;line-height:1.65;margin-bottom:22px;flex:1;}
 .testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border);}
 .testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.88rem;color:#000;flex-shrink:0;letter-spacing:1px;}
@@ -661,37 +664,43 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
     <div class="testi-grid">
       <div class=”testi-card reveal”>
         <div class=”testi-tag” data-fr=”Projection sectorielle” data-en=”Sector projection”>Projection sectorielle</div>
-        <p class=”testi-quote” data-fr=”« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de la base dormante. Mise en place transparente — export Excel suffit. »” data-en=””In 6 weeks, 38 extra appointments from the dormant database only. Seamless setup — just an Excel export.””>« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de la base dormante. Mise en place transparente — export Excel suffit. »</p>
+        <div class=”testi-stat”>+38</div>
+        <div class=”testi-stat-label” data-fr=”rendez-vous supplémentaires en 6 semaines” data-en=”extra appointments in 6 weeks”>rendez-vous supplémentaires en 6 semaines</div>
+        <div class=”testi-divider”></div>
+        <p class=”testi-quote” data-fr=”« Campagne M+6 déclenchée sur 340 patients inactifs. Onboarding en 5 jours, ROI ×8,3 au premier mois. »” data-en=””M+6 campaign triggered on 340 inactive patients. 5-day onboarding, ×8.3 ROI in month one.””>« Campagne M+6 déclenchée sur 340 patients inactifs. Onboarding en 5 jours, ROI ×8,3 au premier mois. »</p>
         <div class=”testi-author”>
           <div class=”testi-avatar”>OS</div>
           <div>
             <div class=”testi-name” data-fr=”Cabinet d'ostéopathie — Lyon” data-en=”Osteopathy practice — Lyon”>Cabinet d'ostéopathie — Lyon</div>
-            <div class=”testi-role” data-fr=”Projection sectorielle · Plan Business” data-en=”Sector projection · Business plan”>Projection sectorielle · Plan Business</div>
-            <div class="testi-result" data-fr="+38 RDV en 6 semaines" data-en="+38 bookings in 6 weeks">+38 RDV en 6 semaines</div>
+            <div class=”testi-role” data-fr=”Plan Business · Projection sectorielle” data-en=”Business plan · Sector projection”>Plan Business · Projection sectorielle</div>
           </div>
         </div>
       </div>
       <div class=”testi-card reveal reveal-d1”>
         <div class=”testi-tag” data-fr=”Projection sectorielle” data-en=”Sector projection”>Projection sectorielle</div>
-        <p class=”testi-quote” data-fr=”« 1 200 clients dont 840 inactifs depuis plus d'un an. 147 relancés en 2 mois, panier moyen 287€. ROI dès le premier mois. »” data-en=””1,200 clients with 840 inactive over a year. 147 reactivated in 2 months, €287 avg ticket. ROI from month 1.””>« 1 200 clients dont 840 inactifs depuis plus d'un an. 147 relancés en 2 mois, panier moyen 287€. ROI dès le premier mois. »</p>
+        <div class=”testi-stat”>147</div>
+        <div class=”testi-stat-label” data-fr=”clients réactivés sur une base de 1 200 (12 mois inactifs)” data-en=”clients reactivated from a 1,200-base (12 months inactive)”>clients réactivés sur une base de 1 200 (12 mois inactifs)</div>
+        <div class=”testi-divider”></div>
+        <p class=”testi-quote” data-fr=”« Segmentation par type de véhicule et rappel d'échéance CT. Panier moyen 287€. ROI ×17,6 sur 2 mois. »” data-en=””Segmented by vehicle type and MOT reminder. €287 avg ticket. ×17.6 ROI over 2 months.””>« Segmentation par type de véhicule et rappel d'échéance CT. Panier moyen 287€. ROI ×17,6 sur 2 mois. »</p>
         <div class=”testi-author”>
           <div class=”testi-avatar”>GA</div>
           <div>
             <div class=”testi-name” data-fr=”Garage automobile — Rhône” data-en=”Auto garage — Rhône”>Garage automobile — Rhône</div>
-            <div class=”testi-role” data-fr=”Projection sectorielle · Plan Enterprise” data-en=”Sector projection · Enterprise plan”>Projection sectorielle · Plan Enterprise</div>
-            <div class="testi-result" data-fr="+147 clients réactivés en 2 mois" data-en="+147 clients reactivated in 2 months">+147 clients réactivés en 2 mois</div>
+            <div class=”testi-role” data-fr=”Plan Enterprise · Projection sectorielle” data-en=”Enterprise plan · Sector projection”>Plan Enterprise · Projection sectorielle</div>
           </div>
         </div>
       </div>
       <div class=”testi-card reveal reveal-d2”>
         <div class=”testi-tag” data-fr=”Projection sectorielle” data-en=”Sector projection”>Projection sectorielle</div>
-        <p class=”testi-quote” data-fr=”« Avis Google : 24 avant la campagne J+1, 91 trois mois après. Note passée de 4,1 à 4,8. Effet direct sur les demandes entrantes. »” data-en=””Google reviews: 24 before the D+1 campaign, 91 three months later. Rating went from 4.1 to 4.8. Direct impact on inbound inquiries.””>« Avis Google : 24 avant la campagne J+1, 91 trois mois après. Note passée de 4,1 à 4,8. Effet direct sur les demandes entrantes. »</p>
+        <div class=”testi-stat”>+67</div>
+        <div class=”testi-stat-label” data-fr=”avis Google en 3 mois — note 4,1 → 4,8” data-en=”Google reviews in 3 months — rating 4.1 → 4.8”>avis Google en 3 mois — note 4,1 → 4,8</div>
+        <div class=”testi-divider”></div>
+        <p class=”testi-quote” data-fr=”« Campagne J+1 post-visite. Avant : 24 avis. 3 mois plus tard : 91. Clientes régulières +31%, fréquence +0,8×/an. »” data-en=””D+1 post-visit campaign. Before: 24 reviews. 3 months later: 91. Regular clients +31%, frequency +0.8×/yr.””>« Campagne J+1 post-visite. Avant : 24 avis. 3 mois plus tard : 91. Clientes régulières +31%, fréquence +0,8×/an. »</p>
         <div class=”testi-author”>
           <div class=”testi-avatar”>IB</div>
           <div>
             <div class=”testi-name” data-fr=”Institut de beauté — Paris” data-en=”Beauty salon — Paris”>Institut de beauté — Paris</div>
-            <div class=”testi-role” data-fr=”Projection sectorielle · Plan Business” data-en=”Sector projection · Business plan”>Projection sectorielle · Plan Business</div>
-            <div class="testi-result" data-fr="+67 avis Google en 3 mois" data-en="+67 Google reviews in 3 months">+67 avis Google en 3 mois</div>
+            <div class=”testi-role” data-fr=”Plan Business · Projection sectorielle” data-en=”Business plan · Sector projection”>Plan Business · Projection sectorielle</div>
           </div>
         </div>
       </div>
