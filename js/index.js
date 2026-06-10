@@ -15,7 +15,7 @@ const PLANS_EUR = {
 const PLAN_PRICES = {
   STARTER:    { EUR: 169, AUD: 330,  CHF: 180, AED: 770  },
   BUSINESS:   { EUR: 299, AUD: 580,  CHF: 320, AED: 1360 },
-  ENTERPRISE: { EUR: 549, AUD: 1070, CHF: 590, AED: 2500 }
+  ENTERPRISE: { EUR: 790, AUD: 1540, CHF: 850, AED: 3600 }
 };
 
 const SYM = {
@@ -46,11 +46,19 @@ function formatPlanPrice(planKey, cur, lang) {
 
 let currentCurrency = 'EUR';
 let currentLang = 'fr';
-// Scroll progress bar
+// Scroll progress bar — rAF pour éviter le layout thrashing
+let _scrollTicking = false;
 window.addEventListener('scroll', function() {
-  var scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-  document.getElementById('scrollBar').style.width = scrolled + '%';
-});
+  if (!_scrollTicking) {
+    requestAnimationFrame(function() {
+      const scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      const sb = document.getElementById('scrollBar');
+      if (sb) sb.style.width = scrolled + '%';
+      _scrollTicking = false;
+    });
+    _scrollTicking = true;
+  }
+}, { passive: true });
 // ── FORMATAGE ─────────────────────────────────────────
 function fmtRaw(val) {
   const s = SYM[currentCurrency];
@@ -68,12 +76,19 @@ const perSecond = () => {
   const f = Math.max(1, parseInt(document.getElementById('slider-freq')?.value) || 1);
   return (c * 0.70 * v * f * FX_DISPLAY[currentCurrency]) / 365 / 24 / 3600;
 };
-setInterval(() => {
-  const elapsed = (Date.now() - pageLoadTime) / 1000;
-  const cost = perSecond() * elapsed;
-  const el = document.getElementById('cost-counter');
-  if (el) el.textContent = fmtRaw(cost);
-}, 500);
+// Cost counter — rAF throttlé à 500 ms pour éviter les repaints excessifs
+let _lastCostTick = 0;
+function _animateCostCounter() {
+  const now = Date.now();
+  if (now - _lastCostTick >= 500) {
+    const elapsed = (now - pageLoadTime) / 1000;
+    const el = document.getElementById('cost-counter');
+    if (el) el.textContent = fmtRaw(perSecond() * elapsed);
+    _lastCostTick = now;
+  }
+  requestAnimationFrame(_animateCostCounter);
+}
+requestAnimationFrame(_animateCostCounter);
 
 // ── ROI CALCULATOR ────────────────────────────────────
 function updateROI() {
@@ -321,3 +336,56 @@ try {
 } catch {}
 updateROI();
 setCurrency(savedCurrency);
+
+// ── COOKIE CONSENT ────────────────────────────────────
+(function() {
+  const KEY = 'fxa_consent';
+  const banner = document.getElementById('cookie-banner');
+  if (!banner) return;
+
+  function applyConsent(value) {
+    try { localStorage.setItem(KEY, value); } catch {}
+    banner.classList.remove('visible');
+    setTimeout(() => { banner.style.display = 'none'; }, 400);
+  }
+
+  const stored = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
+  if (stored === 'accepted') {
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    banner.style.display = 'none';
+    return;
+  }
+  if (stored === 'declined') { banner.style.display = 'none'; return; }
+
+  requestAnimationFrame(() => { banner.classList.add('visible'); });
+
+  document.getElementById('cookie-accept')?.addEventListener('click', () => {
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    applyConsent('accepted');
+  });
+  document.getElementById('cookie-decline')?.addEventListener('click', () => applyConsent('declined'));
+})();
+
+// ── ROI → FORMULAIRE CONTEXTE ─────────────────────────
+document.getElementById('roi-cta-btn')?.addEventListener('click', () => {
+  const clients = document.getElementById('slider-clients')?.value || '500';
+  const value   = document.getElementById('slider-value')?.value  || '150';
+  const freq    = document.getElementById('slider-freq')?.value   || '1';
+  const rate    = document.getElementById('slider-rate')?.value   || '15';
+  const recover = document.getElementById('res-recover')?.textContent || '';
+  const ctx = `${clients} clients · panier ${value}€ · ${freq}x/an · réactivation ${rate}% · récupérable estimé ${recover}/mois`;
+  const field = document.getElementById('roi_context');
+  if (field) field.value = ctx;
+});
+
+// ── CAL.COM LAZY LOAD ─────────────────────────────────
+document.getElementById('cal-toggle-btn')?.addEventListener('click', function() {
+  const wrap = document.getElementById('cal-embed-wrap');
+  if (!wrap) return;
+  if (wrap.style.display !== 'none') { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  if (!wrap.hasChildNodes()) {
+    const calUrl = 'https://cal.com/mathys-d-kjgwp3/15min';
+    wrap.innerHTML = `<iframe src="${calUrl}?embed=true&theme=dark&bgColor=0c0c0e&textColor=f5f5f7&brandColor=25D366" style="width:100%;height:600px;border:none;" loading="lazy" title="Réserver un créneau"></iframe>`;
+  }
+});
