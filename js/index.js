@@ -337,33 +337,48 @@ try {
 updateROI();
 setCurrency(savedCurrency);
 
-// ── COOKIE CONSENT ────────────────────────────────────
+// ── COOKIE CONSENT (mode strict CNIL) ─────────────────
+// Le script gtag.js N'EST PAS dans le HTML — il est injecté
+// dynamiquement ici, uniquement après clic "Accepter".
 (function() {
   const KEY = 'fxa_consent';
+  const GA_ID = 'G-7QPDQ80BBE';
   const banner = document.getElementById('cookie-banner');
-  if (!banner) return;
 
-  function applyConsent(value) {
-    try { localStorage.setItem(KEY, value); } catch {}
+  function loadGA4() {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    s.onload = function() {
+      gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    };
+  }
+
+  function hideBanner() {
+    if (!banner) return;
     banner.classList.remove('visible');
     setTimeout(() => { banner.style.display = 'none'; }, 400);
   }
 
   const stored = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
-  if (stored === 'accepted') {
-    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
-    banner.style.display = 'none';
-    return;
-  }
-  if (stored === 'declined') { banner.style.display = 'none'; return; }
 
-  requestAnimationFrame(() => { banner.classList.add('visible'); });
+  if (stored === 'accepted') { loadGA4(); if (banner) banner.style.display = 'none'; return; }
+  if (stored === 'declined') { if (banner) banner.style.display = 'none'; return; }
+
+  if (banner) requestAnimationFrame(() => banner.classList.add('visible'));
 
   document.getElementById('cookie-accept')?.addEventListener('click', () => {
-    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
-    applyConsent('accepted');
+    try { localStorage.setItem(KEY, 'accepted'); } catch {}
+    loadGA4();
+    hideBanner();
   });
-  document.getElementById('cookie-decline')?.addEventListener('click', () => applyConsent('declined'));
+  document.getElementById('cookie-decline')?.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, 'declined'); } catch {}
+    hideBanner();
+  });
 })();
 
 // ── ROI → FORMULAIRE CONTEXTE ─────────────────────────
