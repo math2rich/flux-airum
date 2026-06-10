@@ -24,32 +24,23 @@
   <link rel="canonical" href="https://www.fluxairum.com/">
   <link rel="alternate" hreflang="fr-FR" href="https://www.fluxairum.com/">
   <link rel="alternate" hreflang="x-default" href="https://www.fluxairum.com/">
-  <!-- Consent Mode v2 — analytics refusé par défaut jusqu'à consentement explicite -->
+  <!-- GA4 — script injecté dynamiquement UNIQUEMENT après consentement (mode strict CNIL) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {
-    analytics_storage:   'denied',
-    ad_storage:          'denied',
-    ad_user_data:        'denied',
-    ad_personalization:  'denied',
-    wait_for_update:     500
+    analytics_storage:  'denied',
+    ad_storage:         'denied',
+    ad_user_data:       'denied',
+    ad_personalization: 'denied'
   });
-</script>
-  <!-- Google tag (gtag.js) — chargé mais inactif sans consentement -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QPDQ80BBE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7QPDQ80BBE');
 </script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@graph":[
       {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'IA WhatsApp pour la réactivation de clients dormants des PME.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"169","highPrice":"790","priceCurrency":"EUR"},"featureList":["IA générative WhatsApp 24/7","Campagnes automatisées de réactivation","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure"]},
-      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH","AE"],"priceRange":"€€"},
+      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH","AE"]},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"L'IA répond vraiment comme moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'IA est entraînée sur votre tone of voice, prestations, tarifs et FAQ pendant l'onboarding. Vous validez chaque conversation type avant le go-live."}},{"@type":"Question","name":"Y a-t-il des frais cachés ou un engagement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Zéro setup, zéro engagement. Vous payez uniquement votre abonnement mensuel — résiliable à tout moment avec 30 jours de préavis."}},{"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"La solution est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h."}}]}
     ]
   }
@@ -265,7 +256,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
 .testi-card{background:var(--surface);padding:36px 28px;transition:background .2s;display:flex;flex-direction:column;}
 .testi-card:hover{background:var(--surface-2);}
-.testi-stars{font-size:.9rem;letter-spacing:3px;color:var(--accent);margin-bottom:16px;}
+.testi-tag{display:inline-block;font-size:.65rem;font-family:var(--font-mono);color:var(--accent);border:1px solid rgba(37,211,102,.3);border-radius:4px;padding:3px 8px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
 .testi-quote{font-size:.92rem;color:#ccc;font-style:italic;line-height:1.65;margin-bottom:22px;flex:1;}
 .testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border);}
 .testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.88rem;color:#000;flex-shrink:0;letter-spacing:1px;}
@@ -669,6 +660,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
     <p class="section-sub reveal" style="font-size:.85rem;color:var(--muted);max-width:680px;" data-fr="Projections modélisées à partir de données sectorielles types — il ne s'agit pas de témoignages clients. Résultats réels variables selon votre base, secteur et qualité opt-in." data-en="Modelled projections based on typical sector data — these are not client testimonials. Actual results vary based on your database, sector and opt-in quality.">Projections modélisées à partir de données sectorielles types — il ne s'agit pas de témoignages clients. Résultats réels variables selon votre base, secteur et qualité opt-in.</p>
     <div class="testi-grid">
       <div class=”testi-card reveal”>
+        <div class=”testi-tag” data-fr=”Projection sectorielle” data-en=”Sector projection”>Projection sectorielle</div>
         <p class=”testi-quote” data-fr=”« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de la base dormante. Mise en place transparente — export Excel suffit. »” data-en=””In 6 weeks, 38 extra appointments from the dormant database only. Seamless setup — just an Excel export.””>« En 6 semaines, 38 rendez-vous supplémentaires issus uniquement de la base dormante. Mise en place transparente — export Excel suffit. »</p>
         <div class=”testi-author”>
           <div class=”testi-avatar”>OS</div>
@@ -680,6 +672,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
         </div>
       </div>
       <div class=”testi-card reveal reveal-d1”>
+        <div class=”testi-tag” data-fr=”Projection sectorielle” data-en=”Sector projection”>Projection sectorielle</div>
         <p class=”testi-quote” data-fr=”« 1 200 clients dont 840 inactifs depuis plus d'un an. 147 relancés en 2 mois, panier moyen 287€. ROI dès le premier mois. »” data-en=””1,200 clients with 840 inactive over a year. 147 reactivated in 2 months, €287 avg ticket. ROI from month 1.””>« 1 200 clients dont 840 inactifs depuis plus d'un an. 147 relancés en 2 mois, panier moyen 287€. ROI dès le premier mois. »</p>
         <div class=”testi-author”>
           <div class=”testi-avatar”>GA</div>
@@ -691,6 +684,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:56px
         </div>
       </div>
       <div class=”testi-card reveal reveal-d2”>
+        <div class=”testi-tag” data-fr=”Projection sectorielle” data-en=”Sector projection”>Projection sectorielle</div>
         <p class=”testi-quote” data-fr=”« Avis Google : 24 avant la campagne J+1, 91 trois mois après. Note passée de 4,1 à 4,8. Effet direct sur les demandes entrantes. »” data-en=””Google reviews: 24 before the D+1 campaign, 91 three months later. Rating went from 4.1 to 4.8. Direct impact on inbound inquiries.””>« Avis Google : 24 avant la campagne J+1, 91 trois mois après. Note passée de 4,1 à 4,8. Effet direct sur les demandes entrantes. »</p>
         <div class=”testi-author”>
           <div class=”testi-avatar”>IB</div>
