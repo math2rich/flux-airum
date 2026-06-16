@@ -681,7 +681,7 @@ Des questions ? Je suis disponible.</div>
       <div><label class="field-label">Tel *</label><input type="tel" id="p-phone" class="field-input" placeholder="+33 6 ..."></div>
       <div><label class="field-label">Email</label><input type="email" id="p-email" class="field-input"></div>
       <div><label class="field-label">Secteur</label>
-        <select id="p-sector" class="field-select"><option value="pisciniste">Pisciniste</option><option value="paysagiste">Paysagiste</option><option value="autre">Autre</option></select>
+        <select id="p-sector" class="field-select"><option value="pisciniste">Pisciniste</option><option value="paysagiste">Paysagiste</option><option value="pompes_funebres">Pompes funebres</option><option value="autre">Autre</option></select>
       </div>
       <div><label class="field-label">Notes</label><textarea id="p-notes" class="field-textarea" placeholder="Interesse par BUSINESS, 300 contacts..."></textarea></div>
     </div>
@@ -698,7 +698,7 @@ Des questions ? Je suis disponible.</div>
       <div><label class="field-label">Email</label><input type="email" id="ap-email" class="field-input"></div>
       <div><label class="field-label">Ville</label><input type="text" id="ap-ville" class="field-input" placeholder="Bordeaux"></div>
       <div><label class="field-label">Secteur</label>
-        <select id="ap-secteur" class="field-select"><option value="pisciniste">Pisciniste</option><option value="paysagiste">Paysagiste</option><option value="autre">Autre</option></select>
+        <select id="ap-secteur" class="field-select"><option value="pisciniste">Pisciniste</option><option value="paysagiste">Paysagiste</option><option value="pompes_funebres">Pompes funebres</option><option value="autre">Autre</option></select>
       </div>
       <div><label class="field-label">Notes</label><textarea id="ap-notes" class="field-textarea" placeholder="Rappeler lundi matin..."></textarea></div>
     </div>
@@ -743,7 +743,8 @@ Des questions ? Je suis disponible.</div>
       </div>
       <div><label class="field-label">Type</label>
         <select id="ag-ev-type" class="field-select">
-          <option value="rappel">Rappel</option><option value="demo">Demo</option><option value="relance">Relance</option><option value="autre">Autre</option>
+          <option value="rappel">Rappel</option><option value="demo">Demo</option><option value="relance">Relance</option><option value="pompes_funebres">Pompes funebres</option>
+        <option value="autre">Autre</option>
         </select>
       </div>
       <div><label class="field-label">Notes</label><input type="text" id="ag-ev-desc" class="field-input" placeholder="Details..."></div>
@@ -1022,7 +1023,7 @@ function renderLeads() {
     var tel = l.telephone ? '<a href="tel:' + escapeHTML(l.telephone) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.72rem;text-decoration:none;">' + escapeHTML(l.telephone) + '</a>' : '—';
     var email = l.email ? '<a href="mailto:' + escapeHTML(l.email) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.65rem;text-decoration:none;">' + escapeHTML(l.email) + '</a>' : '—';
     var stars = l.google_rating ? '<span style="color:var(--amber);">' + '&#9733;'.repeat(Math.round(l.google_rating)) + '</span> ' + l.google_rating : '—';
-    var icon = l.secteur === 'pisciniste' ? 'Pisc.' : l.secteur === 'paysagiste' ? 'Pays.' : 'Aut.';
+    var icon = l.secteur === 'pisciniste' ? 'Pisc.' : l.secteur === 'paysagiste' ? 'Pays.' : l.secteur === 'pompes_funebres' ? 'P.Fun.' : 'Aut.';
     var site = l.website ? '<div class="lead-sub"><a href="' + escapeHTML(l.website) + '" target="_blank" style="color:var(--accent);text-decoration:none;">site</a></div>' : '';
     var notes = l.notes ? '<div class="lead-sub" style="color:var(--amber);">Note: ' + escapeHTML(l.notes.slice(0, 35)) + (l.notes.length > 35 ? '...' : '') + '</div>' : '';
     var lid = l.id;
