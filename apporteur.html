@@ -629,7 +629,17 @@ Des questions ? Je suis disponible.</div>
             <button class="pill" data-f="mail-pas-interesse" onclick="setFilter('mail-pas-interesse',this)">Mail - Pas int.</button>
           </div>
         </div>
-        <span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);" id="leads-count-bar"></span>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+          <span style="font-family:var(--font-m);font-size:.52rem;color:var(--sub);letter-spacing:1px;text-transform:uppercase;align-self:center;">Secteur :</span>
+          <button class="pill active" data-s="all" onclick="setSecteurFilter('all',this)">Tous</button>
+          <button class="pill" data-s="paysagiste" onclick="setSecteurFilter('paysagiste',this)">🌿 Paysagiste</button>
+          <button class="pill" data-s="pisciniste" onclick="setSecteurFilter('pisciniste',this)">🏊 Pisciniste</button>
+          <button class="pill" data-s="pompes_funebres" onclick="setSecteurFilter('pompes_funebres',this)">⚰️ Pompes funebres</button>
+          <button class="pill" data-s="autre" onclick="setSecteurFilter('autre',this)">Autre</button>
+        </div>
+      </div>
+      <span style="font-family:var(--font-m);font-size:.58rem;color:var(--muted);" id="leads-count-bar"></span>
       </div>
       <div style="overflow-x:auto;"><table>
         <thead><tr><th>Entreprise</th><th>Secteur</th><th>Ville</th><th>Tel</th><th>Email</th><th>Google</th><th>Statut</th><th>Changer</th><th></th></tr></thead>
@@ -905,6 +915,7 @@ var PLANS_PRICE = { starter: 169, business: 299, enterprise: 549 };
 var currentAgent = null;
 var allLeads = [];
 var activeFilter = 'all';
+var activeSecteur = 'all';
 var myProspects = [];
 var myClients = [];
 var agAllEvents = [];
@@ -1005,7 +1016,8 @@ function renderLeads() {
   var filtered = allLeads.filter(function(l) {
     var matchSearch = !term || [l.name, l.ville, l.telephone, l.email].some(function(v) { return v && v.toLowerCase().includes(term); });
     var matchFilter = activeFilter === 'all' ? true : (l.statut || 'nouveau') === activeFilter;
-    return matchSearch && matchFilter;
+    var matchSecteur = activeSecteur === 'all' ? true : (l.secteur || 'autre') === activeSecteur;
+    return matchSearch && matchFilter && matchSecteur;
   });
   document.getElementById('leads-count-bar').textContent = filtered.length + ' lead' + (filtered.length > 1 ? 's' : '');
   if (!filtered.length) {
@@ -1051,6 +1063,13 @@ function renderLeads() {
 }
 
 function filterLeads() { renderLeads(); }
+function setSecteurFilter(s, btn) {
+  activeSecteur = s;
+  document.querySelectorAll('.pill[data-s]').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderLeads();
+}
+
 function setFilter(f, btn) {
   activeFilter = f;
   document.querySelectorAll('.pill[data-f]').forEach(function(b) { b.classList.remove('active'); });
