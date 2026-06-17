@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA WhatsApp pour Pompes Funèbres · Fidélisation Familles · Fluxairum</title>
+<meta name="description" content="Fluxairum aide les pompes funèbres à entretenir la relation avec les familles — rappels Toussaint, renouvellements contrats, anniversaires — avec discrétion et respect.">
+<meta property="og:title" content="WhatsApp IA pour Pompes Funèbres · Fluxairum">
+<meta property="og:description" content="Relances respectueuses, contrats d'entretien renouvelés automatiquement. Résultats en 7 jours. Garantie 60 jours.">
+<meta property="og:url" content="https://www.fluxairum.com/pompes-funebres.html">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.fluxairum.com/pompes-funebres.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07080a;
+  --surface: #0d0e10;
+  --surface-2: #131417;
+  --border: #1c1d22;
+  --border-hi: #28292e;
+  --accent: #25D366;
+  --accent-dim: rgba(37,211,102,.07);
+  --accent-2: #1aa854;
+  --gold: #c9a84c;
+  --gold-dim: rgba(201,168,76,.08);
+  --red: #ff4d4d;
+  --muted: #6b6e75;
+  --sub: #32343a;
+  --text: #f0f0f2;
+  --font-d: 'Bebas Neue', sans-serif;
+  --font-m: 'DM Mono', monospace;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --r: 10px;
+  --nav-h: 64px;
+  --wrap: 1100px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* BG */
+.bg-noise { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.bg-glow { position: fixed; top: -30vh; left: 50%; transform: translateX(-50%); width: 900px; height: 500px; background: radial-gradient(ellipse, rgba(201,168,76,.04) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 1000; background: rgba(7,8,10,.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); display: flex; align-items: center; }
+.nav-inner { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: var(--font-d); font-size: 1.1rem; letter-spacing: 2px; text-decoration: none; color: var(--text); }
+.logo em { color: var(--accent); font-style: normal; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-link { font-size: .82rem; color: var(--muted); text-decoration: none; transition: color .15s; }
+.nav-link:hover { color: var(--text); }
+.nav-cta { background: var(--accent); color: #000; font-weight: 700; font-size: .78rem; padding: 8px 18px; border-radius: 6px; text-decoration: none; transition: filter .15s; }
+.nav-cta:hover { filter: brightness(1.1); }
+
+/* WRAP */
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+/* HERO */
+.hero { padding: calc(var(--nav-h) + 80px) 0 80px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-m); font-size: .6rem; color: var(--gold); background: var(--gold-dim); border: 1px solid rgba(201,168,76,.2); border-radius: 20px; padding: 5px 14px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 28px; }
+.hero h1 { font-family: var(--font-d); font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px; max-width: 780px; }
+.hero h1 .accent { color: var(--accent); }
+.hero h1 .gold { color: var(--gold); }
+.hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 560px; margin-bottom: 36px; }
+.hero-sub strong { color: var(--text); }
+.hero-cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+.btn-primary { background: var(--accent); color: #000; font-weight: 700; font-size: .88rem; padding: 13px 26px; border-radius: 8px; text-decoration: none; border: none; cursor: pointer; transition: filter .15s; display: inline-block; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; color: var(--muted); font-size: .85rem; padding: 12px 24px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border-hi); transition: all .15s; display: inline-block; }
+.btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+.hero-trust { display: flex; gap: 20px; flex-wrap: wrap; }
+.hero-trust span { font-family: var(--font-m); font-size: .62rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.hero-trust span::before { content: '✓'; color: var(--accent); }
+
+/* STATS BAND */
+.stats-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin: 60px 0; }
+.stat-item { background: var(--surface); padding: 32px 28px; }
+.stat-num { font-family: var(--font-d); font-size: 3rem; color: var(--gold); line-height: 1; margin-bottom: 10px; letter-spacing: 1px; }
+.stat-label { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+/* SECTION */
+.section { padding: 80px 0; }
+.section.alt { background: var(--surface); }
+.section-tag { display: inline-block; font-family: var(--font-m); font-size: .58rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+.section-title { font-family: var(--font-d); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 16px; }
+.section-sub { font-size: .95rem; color: var(--muted); line-height: 1.7; max-width: 560px; margin-bottom: 48px; }
+
+/* GRID */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
+.cell { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 28px 24px; transition: border-color .2s; }
+.cell:hover { border-color: var(--border-hi); }
+.cell-icon { font-size: 1.6rem; margin-bottom: 14px; }
+.cell-title { font-weight: 600; font-size: .95rem; margin-bottom: 10px; }
+.cell-desc { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+.cell-desc strong { color: var(--text); }
+
+/* DISTINCTION BOX */
+.distinction-box { background: linear-gradient(135deg, rgba(201,168,76,.06) 0%, transparent 60%); border: 1px solid rgba(201,168,76,.2); border-radius: var(--r); padding: 32px 36px; margin: 40px 0; }
+.distinction-box p { font-size: .92rem; color: var(--muted); line-height: 1.8; font-style: italic; }
+.distinction-box p strong { color: var(--gold); font-style: normal; }
+
+/* CHAT MOCKUP */
+.chat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.chat-mock { background: #0b141a; border-radius: 18px; border: 1px solid #1a2530; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.chat-header { background: #1f2c34; padding: 14px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #2a3a44; }
+.chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-d); font-size: .8rem; color: #000; flex-shrink: 0; }
+.chat-name { font-size: .85rem; font-weight: 600; color: #e9edef; }
+.chat-status { font-size: .62rem; color: #8696a0; }
+.chat-body { padding: 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg-in { background: #1a2f25; color: #e9edef; padding: 9px 13px; border-radius: 0 8px 8px 8px; font-size: .78rem; line-height: 1.55; max-width: 88%; align-self: flex-start; }
+.msg-out { background: #1f2c34; color: #cfd8dc; padding: 9px 13px; border-radius: 8px 0 8px 8px; font-size: .78rem; line-height: 1.55; max-width: 88%; align-self: flex-end; }
+.msg-time { font-size: .56rem; color: #8696a0; margin-top: 2px; }
+.msg-time.right { text-align: right; }
+.chat-label { text-align: center; padding: 10px; border-top: 1px solid #1a2530; font-family: var(--font-m); font-size: .56rem; color: var(--gold); letter-spacing: 1px; }
+
+/* PROCESS */
+.process-list { display: flex; flex-direction: column; gap: 2px; margin-top: 40px; }
+.process-step { display: flex; align-items: flex-start; gap: 20px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 28px; transition: border-color .2s; }
+.process-step:hover { border-color: var(--border-hi); }
+.process-num { font-family: var(--font-d); font-size: 2rem; color: var(--gold); line-height: 1; flex-shrink: 0; width: 40px; }
+.process-body { flex: 1; }
+.process-title { font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+.process-desc { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+
+/* PRICING */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+.pricing-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 28px 24px; text-align: center; }
+.pricing-card.featured { border-color: rgba(37,211,102,.4); background: linear-gradient(180deg, rgba(37,211,102,.05) 0%, var(--surface-2) 100%); }
+.pricing-name { font-family: var(--font-d); font-size: 1.6rem; letter-spacing: 1px; margin-bottom: 4px; }
+.pricing-cible { font-family: var(--font-m); font-size: .55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+.pricing-price { font-family: var(--font-d); font-size: 2.8rem; color: var(--text); line-height: 1; margin-bottom: 6px; }
+.pricing-price span { font-family: var(--font-b); font-size: .75rem; color: var(--muted); font-weight: 400; }
+.pricing-features { list-style: none; margin: 20px 0 24px; display: flex; flex-direction: column; gap: 8px; }
+.pricing-features li { font-size: .8rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; text-align: left; }
+.pricing-features li::before { content: '✓'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.pricing-cta { display: block; background: var(--accent); color: #000; font-weight: 700; font-size: .8rem; padding: 11px; border-radius: 6px; text-decoration: none; text-align: center; transition: filter .15s; }
+.pricing-cta:hover { filter: brightness(1.1); }
+.pricing-cta.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border-hi); }
+.pricing-cta.ghost:hover { color: var(--text); }
+
+/* GUARANTEE */
+.guarantee-box { background: var(--surface); border: 1px solid var(--border-hi); border-radius: var(--r); padding: 40px; display: flex; align-items: flex-start; gap: 28px; margin-top: 40px; }
+.guarantee-icon { font-size: 2.5rem; flex-shrink: 0; }
+.guarantee-title { font-family: var(--font-d); font-size: 1.6rem; letter-spacing: .5px; color: var(--accent); margin-bottom: 8px; }
+.guarantee-text { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+/* CONTACT */
+.contact-section { background: var(--surface); padding: 80px 0; }
+.contact-box { background: linear-gradient(135deg, rgba(37,211,102,.06) 0%, rgba(201,168,76,.03) 100%); border: 1px solid rgba(37,211,102,.2); border-radius: 16px; padding: 56px 48px; text-align: center; }
+.contact-box h2 { font-family: var(--font-d); font-size: 2.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+.contact-box p { font-size: .95rem; color: var(--muted); margin-bottom: 32px; }
+.contact-form { display: flex; gap: 10px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+.contact-form input { flex: 1; min-width: 200px; background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--text); padding: 12px 16px; font-family: var(--font-b); font-size: .88rem; outline: none; transition: border-color .15s; }
+.contact-form input:focus { border-color: var(--accent); }
+.contact-form input::placeholder { color: var(--muted); }
+
+/* FOOTER */
+footer { padding: 32px 0; border-top: 1px solid var(--border); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-logo { font-family: var(--font-d); font-size: .9rem; letter-spacing: 2px; }
+.footer-logo em { color: var(--accent); font-style: normal; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-family: var(--font-m); font-size: .58rem; color: var(--muted); text-decoration: none; letter-spacing: .5px; transition: color .15s; }
+.footer-links a:hover { color: var(--text); }
+.footer-copy { font-family: var(--font-m); font-size: .58rem; color: var(--sub); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid-3, .chat-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .stats-band { grid-template-columns: 1fr; }
+  .guarantee-box { flex-direction: column; }
+  .contact-box { padding: 36px 24px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-noise"></div>
+<div class="bg-glow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">FLUX<em>AIRUM</em></a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">À propos</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="#contact" class="nav-cta">Audit gratuit →</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-tag">⚰️ Pour les pompes funèbres</div>
+    <h1>Une famille accompagnée.<br><span class="gold">Un lien entretenu</span><br><span class="accent">pour des années.</span></h1>
+    <p class="hero-sub">Vos familles vous font confiance dans les moments les plus difficiles. Fluxairum vous aide à <strong>maintenir ce lien avec discrétion et respect</strong> — renouvellements de contrats, rappels Toussaint, anniversaires — sans que vous ayez à y penser.</p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-primary">Calculer mon potentiel gratuit →</a>
+      <a href="#usecases" class="btn-ghost">Voir des exemples concrets</a>
+    </div>
+    <div class="hero-trust">
+      <span>API Meta officielle</span>
+      <span>Ton sobre et respectueux garanti</span>
+      <span>Résultats en 7 jours</span>
+      <span>Garantie 60 jours</span>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="wrap">
+  <div class="stats-band">
+    <div class="stat-item">
+      <div class="stat-num">72%</div>
+      <div class="stat-label">des familles ne renouvellent pas leur contrat d'entretien sépulture faute d'une relance au bon moment</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">380€</div>
+      <div class="stat-label">valeur moyenne d'un contrat d'entretien annuel sépulture en France — une opportunité récurrente souvent négligée</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">de taux d'ouverture sur WhatsApp, contre 22% pour l'email — vos messages sont lus, pas filtrés en spam</div>
+    </div>
+  </div>
+</div>
+
+<!-- DISTINCTION -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag">Notre approche</span>
+    <h2 class="section-title">Un outil conçu<br>pour votre <span class="accent">métier.</span></h2>
+    <div class="distinction-box">
+      <p>Les pompes funèbres ne sont pas un secteur comme les autres. Les familles que vous accompagnez méritent une communication <strong>sobre, chaleureuse et sans jamais être intrusive</strong>. Fluxairum configure chaque message pour votre ton, votre vocabulaire, vos valeurs. Vos familles reçoivent un message qui ressemble à vous — pas à un robot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAS D'USAGE -->
+<section id="usecases" class="section alt">
+  <div class="wrap">
+    <span class="section-tag">Moments clés</span>
+    <h2 class="section-title">Quand Fluxairum<br><span class="accent">prend le relais.</span></h2>
+    <p class="section-sub">Quatre moments dans l'année où un message bien envoyé renforce la relation et génère du chiffre d'affaires additionnel.</p>
+    <div class="grid-2">
+      <div class="cell">
+        <div class="cell-icon">🍂</div>
+        <div class="cell-title">Toussaint — Rappel entretien sépulture</div>
+        <div class="cell-desc">Mi-octobre, toutes les familles de votre base reçoivent : <strong>« Bonjour [Prénom], la Toussaint approche. Souhaitez-vous que nous préparions la sépulture de [Défunt] pour le 1er novembre ? »</strong> Simple, respectueux, attendu.</div>
+      </div>
+      <div class="cell">
+        <div class="cell-icon">📋</div>
+        <div class="cell-title">Renouvellement contrat annuel</div>
+        <div class="cell-desc">30 jours avant l'échéance de chaque contrat d'entretien, un message personnalisé est envoyé automatiquement. Vos familles renouvellent sans que vous ayez à les relancer manuellement.</div>
+      </div>
+      <div class="cell">
+        <div class="cell-icon">🌸</div>
+        <div class="cell-title">Anniversaire du décès</div>
+        <div class="cell-desc">Un an, deux ans, cinq ans après — un message sobre et attentionné : <strong>« Nous pensons à vous et à [Défunt] en ce jour. N'hésitez pas à nous contacter si vous souhaitez fleurir la sépulture ou renouveler l'entretien. »</strong></div>
+      </div>
+      <div class="cell">
+        <div class="cell-icon">🌷</div>
+        <div class="cell-title">Fête des mères / Fête des pères</div>
+        <div class="cell-desc">Des dates qui touchent particulièrement les familles en deuil. Un message délicat peut proposer un arrangement floral, une bougie commémorative — des services additionnels à fort potentiel émotionnel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT MOCKUP -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag">Concrètement</span>
+    <h2 class="section-title">Des messages<br><span class="accent">qui ressemblent à vous.</span></h2>
+    <p class="section-sub">Voilà ce que vos familles reçoivent. Ton sobre, prénom personnalisé, nom du défunt — rien n'est générique.</p>
+    <div class="chat-grid">
+
+      <div class="chat-mock">
+        <div class="chat-header">
+          <div class="chat-avatar">PF</div>
+          <div>
+            <div class="chat-name">Pompes Funèbres Martin</div>
+            <div class="chat-status">Toussaint · Octobre</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg-in">Bonjour Madame Dupont,<br><br>La Toussaint approche. Nous pensons à vous et à M. Jean Dupont en ce moment particulier.<br><br>Souhaitez-vous que nous préparions la sépulture pour le 1er novembre ? Nous pouvons y déposer une composition florale de votre choix.</div>
+          <div class="msg-time">10:14 ✓✓</div>
+          <div class="msg-out">Oui s'il vous plaît, avec des chrysanthèmes blancs comme l'an dernier.</div>
+          <div class="msg-time right">10:31</div>
+          <div class="msg-in">Parfait, nous nous en occupons. Je vous confirme la date d'intervention sous 24h. Merci pour votre confiance.</div>
+          <div class="msg-time">10:33 ✓✓</div>
+        </div>
+        <div class="chat-label">Campagne Toussaint · Réponse en 17 minutes</div>
+      </div>
+
+      <div class="chat-mock">
+        <div class="chat-header">
+          <div class="chat-avatar">PF</div>
+          <div>
+            <div class="chat-name">Pompes Funèbres Martin</div>
+            <div class="chat-status">Renouvellement contrat · Novembre</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg-in">Bonjour M. Lecomte,<br><br>Votre contrat d'entretien pour la sépulture de Mme Marie Lecomte arrive à échéance le 15 décembre.<br><br>Souhaitez-vous le renouveler ? Nos tarifs 2025 restent identiques : 380€/an, tout compris.</div>
+          <div class="msg-time">09:02 ✓✓</div>
+          <div class="msg-out">Oui, on renouvelle. Comment je procède ?</div>
+          <div class="msg-time right">09:18</div>
+          <div class="msg-in">Merci M. Lecomte. Je vous envoie le devis par email dans l'heure. Vous pouvez signer en ligne ou passer à l'agence.</div>
+          <div class="msg-time">09:19 ✓✓</div>
+        </div>
+        <div class="chat-label">Contrat renouvelé · 380€ récupérés automatiquement</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section alt">
+  <div class="wrap">
+    <span class="section-tag">Mise en place</span>
+    <h2 class="section-title">Opérationnel<br><span class="accent">en 5 jours.</span></h2>
+    <div class="process-list">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <div class="process-body">
+          <div class="process-title">Audit de votre base familles</div>
+          <div class="process-desc">Vous nous envoyez votre liste de familles (Excel, CSV ou export logiciel métier). On identifie les contrats à renouveler, les anniversaires à venir, les Toussaint sans relance. En 30 minutes on sait exactement ce qu'on peut récupérer.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <div class="process-body">
+          <div class="process-title">Configuration de l'IA sur votre ton</div>
+          <div class="process-desc">On entraîne l'IA sur votre façon de communiquer — votre vocabulaire, votre niveau de formalité, le nom de votre agence. Chaque message passera votre validation avant d'être envoyé.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <div class="process-body">
+          <div class="process-title">Connexion WhatsApp Business officielle</div>
+          <div class="process-desc">Via l'API officielle Meta — aucun risque de suspension, aucun outil tiers. Votre numéro, votre nom d'agence, votre identité visuelle. Les familles voient votre établissement, pas Fluxairum.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <div class="process-body">
+          <div class="process-title">Premiers messages envoyés</div>
+          <div class="process-desc">J+7 : les premières campagnes partent. Vous recevez un rapport hebdomadaire : messages envoyés, réponses reçues, contrats renouvelés, chiffre d'affaires généré. Vous ne gérez rien.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="wrap">
+    <span class="section-tag">Tarifs</span>
+    <h2 class="section-title">Simple.<br><span class="accent">Sans surprise.</span></h2>
+    <p class="section-sub">Pas de frais de setup. Pas d'engagement. Résiliable à 30 jours. Garantie résultats.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-cible">Agence indépendante · ≤ 500 familles</div>
+        <div class="pricing-price">169€<span>/mois</span></div>
+        <ul class="pricing-features">
+          <li>Jusqu'à 500 contacts</li>
+          <li>Campagnes Toussaint + anniversaires</li>
+          <li>Relances renouvellements contrats</li>
+          <li>Rapport mensuel</li>
+          <li>Support email</li>
+        </ul>
+        <a href="#contact" class="pricing-cta ghost">Commencer →</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-name">Business</div>
+        <div class="pricing-cible">Groupe régional · ≤ 2 000 familles</div>
+        <div class="pricing-price">299€<span>/mois</span></div>
+        <ul class="pricing-features">
+          <li>Jusqu'à 2 000 contacts</li>
+          <li>Toutes les campagnes Starter</li>
+          <li>Réponses IA aux demandes entrantes</li>
+          <li>Intégration logiciel métier</li>
+          <li>Support prioritaire</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">Démarrer l'audit gratuit →</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-cible">Réseau multi-agences · 5 000+ familles</div>
+        <div class="pricing-price">549€+<span>/mois</span></div>
+        <ul class="pricing-features">
+          <li>Contacts illimités</li>
+          <li>Multi-agences, multi-comptes</li>
+          <li>API sur mesure</li>
+          <li>Manager dédié</li>
+          <li>SLA garanti</li>
+        </ul>
+        <a href="#contact" class="pricing-cta ghost">Nous contacter →</a>
+      </div>
+    </div>
+    <div class="guarantee-box">
+      <div class="guarantee-icon">🛡️</div>
+      <div>
+        <div class="guarantee-title">Garantie 60 jours</div>
+        <div class="guarantee-text">Si Fluxairum ne génère aucune réponse ou aucun contrat renouvelé dans les 60 premiers jours, votre 2e mois est offert automatiquement. Sans démarche, sans condition. Vous n'avez rien à demander.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Audit gratuit<br><span style="color:var(--accent);">en 15 minutes.</span></h2>
+      <p>On analyse votre base familles et on vous dit exactement combien de contrats sont récupérables — avant que vous vous engagiez.</p>
+      <div class="contact-form">
+        <input type="text" placeholder="Votre prénom">
+        <input type="tel" placeholder="Votre téléphone">
+        <button class="btn-primary" style="white-space:nowrap;">Calculer mon potentiel →</button>
+      </div>
+      <p style="font-family:var(--font-m);font-size:.58rem;color:var(--sub);margin-top:16px;">Sans engagement · Réponse sous 24h · RGPD conforme</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-logo">FLUX<em>AIRUM</em></div>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="paysagistes.html">Paysagistes</a>
+        <a href="piscinistes.html">Piscinistes</a>
+        <a href="privacy.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+      <div class="footer-copy">© 2025 Fluxairum · SIRET 940 394 026 000 14</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
