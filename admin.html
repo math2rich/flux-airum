@@ -326,6 +326,22 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 /* ── STRIPE INPUT ────────────────────────── */
 .stripe-row{display:flex;gap:6px;margin-top:10px;}
 .stripe-row input{flex:1;padding:6px 10px;font-size:.72rem;}
+
+/* ── LEAD DRAWER ── */
+.lead-drawer-overlay{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;}
+.lead-drawer-overlay.show{display:block;}
+.lead-drawer{position:fixed;top:0;right:0;height:100%;width:400px;max-width:95vw;background:var(--surface);border-left:1px solid var(--border-hi);z-index:4001;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;}
+.lead-drawer.show{transform:translateX(0);}
+.lead-drawer-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.lead-drawer-title{font-family:var(--font-m);font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);}
+.lead-drawer-body{padding:20px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
+.lead-drawer-field{display:flex;flex-direction:column;gap:5px;}
+.lead-drawer-label{font-family:var(--font-m);font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.lead-drawer-value{font-size:.85rem;color:var(--text);}
+.lead-drawer-value a{color:var(--accent);text-decoration:none;}
+.lead-drawer-notes{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);padding:10px 12px;font-family:var(--font-b);font-size:.85rem;outline:none;resize:vertical;min-height:100px;transition:border-color .15s;}
+.lead-drawer-notes:focus{border-color:var(--accent);}
+.lead-drawer-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -533,7 +549,7 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th><input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)" style="cursor:pointer;accent-color:var(--accent);"></th><th style="min-width:200px;">Entreprise</th><th>Secteur</th><th>Pays</th><th>Ville</th><th>Téléphone</th><th>Email</th><th>Site</th><th>Google</th><th>Statut</th><th>Agent</th><th>Changer</th><th></th></tr>
+            <tr><th><input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)" style="cursor:pointer;accent-color:var(--accent);"></th><th style="min-width:160px;">Entreprise</th><th>Secteur</th><th>Localisation</th><th>Téléphone</th><th>Email</th><th>★</th><th>Statut</th><th>Agent</th><th>Changer</th><th></th></tr>
           </thead>
           <tbody id="leadsBody">
             <tr><td colspan="8"><div class="table-empty">Chargement des leads...</div></td></tr>
@@ -811,7 +827,73 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">
+var currentDrawerLeadId = null;
+
+function openLeadDrawer(leadId) {
+  var l = allLeads.find(function(x){ return String(x.id) === String(leadId); });
+  if (!l) return;
+  currentDrawerLeadId = leadId;
+  document.getElementById('drawerLeadName').textContent = l.name || 'Lead';
+  var body = document.getElementById('drawerBody');
+  body.innerHTML = '';
+
+  var fields = [
+    { label: 'Secteur', val: (l.secteur || '—') },
+    { label: 'Ville', val: (l.ville || '—') },
+    { label: 'Région', val: (l.region || '—') },
+    { label: 'Pays', val: (l.pays || '—') },
+    { label: 'Téléphone', val: l.telephone ? '<a href="tel:' + l.telephone + '">' + l.telephone + '</a>' : '—' },
+    { label: 'Email', val: l.email ? '<a href="mailto:' + l.email + '">' + l.email + '</a>' : '—' },
+    { label: 'Site', val: l.website ? '<a href="' + l.website + '" target="_blank">↗ ' + l.website.replace(/https?:\/\//, '').slice(0,35) + '</a>' : '—' },
+    { label: 'Google', val: l.google_rating ? '★ ' + l.google_rating + ' (' + (l.google_reviews || 0) + ' avis)' : '—' },
+    { label: 'Statut', val: l.statut || 'nouveau' },
+    { label: 'Source', val: l.source || '—' },
+  ];
+
+  fields.forEach(function(f) {
+    var div = document.createElement('div');
+    div.className = 'lead-drawer-field';
+    div.innerHTML = '<div class="lead-drawer-label">' + f.label + '</div><div class="lead-drawer-value">' + f.val + '</div>';
+    body.appendChild(div);
+  });
+
+  var noteDiv = document.createElement('div');
+  noteDiv.className = 'lead-drawer-field';
+  noteDiv.innerHTML = '<div class="lead-drawer-label">Notes</div>';
+  var ta = document.createElement('textarea');
+  ta.className = 'lead-drawer-notes';
+  ta.id = 'drawerNotes';
+  ta.placeholder = 'Ajouter une note...';
+  ta.value = l.notes || '';
+  noteDiv.appendChild(ta);
+  body.appendChild(noteDiv);
+
+  document.getElementById('leadDrawerOverlay').classList.add('show');
+  document.getElementById('leadDrawer').classList.add('show');
+}
+
+function closeLeadDrawer() {
+  document.getElementById('leadDrawerOverlay').classList.remove('show');
+  document.getElementById('leadDrawer').classList.remove('show');
+  currentDrawerLeadId = null;
+}
+
+async function saveLeadNote() {
+  if (!currentDrawerLeadId) return;
+  var notes = document.getElementById('drawerNotes').value.trim() || null;
+  var r = await _sb.from('leads').update({ notes: notes }).eq('id', currentDrawerLeadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return String(l.id) === String(currentDrawerLeadId); });
+    if (lead) lead.notes = notes;
+    renderLeads();
+    showToast('Note enregistrée', '✓');
+  } else {
+    showToast('Erreur', '✕');
+  }
+}
+
+</script>
 <script>
 /* CONFIG */
 const SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
@@ -1157,14 +1239,12 @@ function renderLeads() {
     var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
     return '<tr data-lead-id="' + l.id + '">'
       + '<td><input type="checkbox" class="lead-check" value="' + l.id + '" onchange="updateBulkBar()" style="cursor:pointer;accent-color:var(--accent);"></td>'
-      + '<td><div class="client-name">' + escapeHTML(l.name || '—') + '</div>' + (l.notes ? '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--amber);margin-top:3px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escapeHTML(l.notes) + '">📝 ' + escapeHTML(l.notes.slice(0,55)) + (l.notes.length > 55 ? '...' : '') + '</div>' : '') + '</td>'
+      + '<td style="max-width:180px;"><div class="client-name" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;" onclick="openLeadDrawer(\''+l.id+'\')">' + escapeHTML(l.name || '—') + '</div>'      + (l.website ? '<div><a href="' + escapeHTML(l.website) + '" target="_blank" style="color:var(--accent);font-family:var(--font-m);font-size:.58rem;text-decoration:none;">↗ site</a></div>' : '')      + (l.notes ? '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--amber);margin-top:2px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escapeHTML(l.notes) + '">📝 ' + escapeHTML(l.notes.slice(0,40)) + (l.notes.length > 40 ? '...' : '') + '</div>' : '<div style="font-family:var(--font-m);font-size:.55rem;color:var(--sub);margin-top:2px;cursor:pointer;" onclick="openLeadDrawer(\''+l.id+'\')" >+ note</div>')      + '</td>'
       + '<td><span style="font-size:.75rem;">' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</span></td>'
-      + '<td style="font-size:.8rem;">' + paysFlag + ' <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + escapeHTML(l.pays || l.region || '—') + '</span></td>'
-      + '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);white-space:nowrap;">' + paysFlag + ' ' + escapeHTML((l.ville || l.region || l.pays || '—').slice(0,20)) + '</td>'
       + '<td>' + telCell + '</td>'
       + '<td>' + emailCell + '</td>'
-      + '<td>' + site + '</td>'
-      + '<td>' + stars + '</td>'
+      + '<td style="font-family:var(--font-m);font-size:.65rem;white-space:nowrap;">' + (l.google_rating ? '<span style="color:var(--amber);">★</span> ' + l.google_rating : '—') + '</td>'
       + '<td><span class="badge ' + sc + '">' + sl + '</span></td>'
       + '<td><select onchange="assignLeadToAgent(' + "'" + l.id + "'" + ', this.value)" class="agent-assign-select">' + buildAgentOptions(l.agent_id) + '</select></td>'
       + '<td><select onchange="updateLeadStatut(' + "'" + l.id + "'" + ', this.value)" class="statut-select">'
@@ -1860,6 +1940,72 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') { closeDrawer(); closeConfirmModal(); closeCreateModal(); closeAgentModal(); closeAgentClientModal(); closeAddLeadModal(); closeImportModal(); clearSelection(); closeEventModal(); }
 });
 document.addEventListener('DOMContentLoaded', init);
+
+var currentDrawerLeadId = null;
+
+function openLeadDrawer(leadId) {
+  var l = allLeads.find(function(x){ return String(x.id) === String(leadId); });
+  if (!l) return;
+  currentDrawerLeadId = leadId;
+  document.getElementById('drawerLeadName').textContent = l.name || 'Lead';
+  var body = document.getElementById('drawerBody');
+  body.innerHTML = '';
+
+  var fields = [
+    { label: 'Secteur', val: (l.secteur || '—') },
+    { label: 'Ville', val: (l.ville || '—') },
+    { label: 'Région', val: (l.region || '—') },
+    { label: 'Pays', val: (l.pays || '—') },
+    { label: 'Téléphone', val: l.telephone ? '<a href="tel:' + l.telephone + '">' + l.telephone + '</a>' : '—' },
+    { label: 'Email', val: l.email ? '<a href="mailto:' + l.email + '">' + l.email + '</a>' : '—' },
+    { label: 'Site', val: l.website ? '<a href="' + l.website + '" target="_blank">↗ ' + l.website.replace(/https?:\/\//, '').slice(0,35) + '</a>' : '—' },
+    { label: 'Google', val: l.google_rating ? '★ ' + l.google_rating + ' (' + (l.google_reviews || 0) + ' avis)' : '—' },
+    { label: 'Statut', val: l.statut || 'nouveau' },
+    { label: 'Source', val: l.source || '—' },
+  ];
+
+  fields.forEach(function(f) {
+    var div = document.createElement('div');
+    div.className = 'lead-drawer-field';
+    div.innerHTML = '<div class="lead-drawer-label">' + f.label + '</div><div class="lead-drawer-value">' + f.val + '</div>';
+    body.appendChild(div);
+  });
+
+  var noteDiv = document.createElement('div');
+  noteDiv.className = 'lead-drawer-field';
+  noteDiv.innerHTML = '<div class="lead-drawer-label">Notes</div>';
+  var ta = document.createElement('textarea');
+  ta.className = 'lead-drawer-notes';
+  ta.id = 'drawerNotes';
+  ta.placeholder = 'Ajouter une note...';
+  ta.value = l.notes || '';
+  noteDiv.appendChild(ta);
+  body.appendChild(noteDiv);
+
+  document.getElementById('leadDrawerOverlay').classList.add('show');
+  document.getElementById('leadDrawer').classList.add('show');
+}
+
+function closeLeadDrawer() {
+  document.getElementById('leadDrawerOverlay').classList.remove('show');
+  document.getElementById('leadDrawer').classList.remove('show');
+  currentDrawerLeadId = null;
+}
+
+async function saveLeadNote() {
+  if (!currentDrawerLeadId) return;
+  var notes = document.getElementById('drawerNotes').value.trim() || null;
+  var r = await _sb.from('leads').update({ notes: notes }).eq('id', currentDrawerLeadId);
+  if (!r.error) {
+    var lead = allLeads.find(function(l){ return String(l.id) === String(currentDrawerLeadId); });
+    if (lead) lead.notes = notes;
+    renderLeads();
+    showToast('Note enregistrée', '✓');
+  } else {
+    showToast('Erreur', '✕');
+  }
+}
+
 </script>
 </body>
 </html>
