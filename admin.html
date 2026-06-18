@@ -500,6 +500,9 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
             <button class="pill active" data-lf="all" onclick="setLeadFilter('all',this)">Tous</button>
             <button class="pill" data-lf="pisciniste" onclick="setLeadFilter('pisciniste',this)">🏊 Piscinistes</button>
             <button class="pill" data-lf="paysagiste" onclick="setLeadFilter('paysagiste',this)">🌿 Paysagistes</button>
+            <button class="pill" data-lf="pompes_funebres" onclick="setLeadFilter('pompes_funebres',this)">⚰️ Pompes funèbres</button>
+            <button class="pill" data-lf="autre" onclick="setLeadFilter('autre',this)">🏢 Autres</button>
+            <span style="width:1px;height:16px;background:var(--border);display:inline-block;margin:0 6px;vertical-align:middle;"></span>
             <button class="pill" data-lf="nouveau" onclick="setLeadFilter('nouveau',this)">⬜ Nouveau</button>
             <button class="pill" data-lf="contacte" onclick="setLeadFilter('contacte',this)">📞 Contacté</button>
             <button class="pill" data-lf="interesse" onclick="setLeadFilter('interesse',this)">🔥 Intéressé</button>
@@ -1117,7 +1120,8 @@ function renderLeads() {
     var matchSearch = !term || [l.name, l.ville, l.telephone, l.website].some(function(v){ return v && v.toLowerCase().includes(term); });
     var matchFilter;
     if (activeLeadFilter === 'all') matchFilter = true;
-    else if (activeLeadFilter === 'pisciniste' || activeLeadFilter === 'paysagiste') matchFilter = l.secteur === activeLeadFilter;
+    else if (activeLeadFilter === 'pisciniste' || activeLeadFilter === 'paysagiste' || activeLeadFilter === 'pompes_funebres') matchFilter = l.secteur === activeLeadFilter;
+    else if (activeLeadFilter === 'autre') matchFilter = !['pisciniste','paysagiste','pompes_funebres'].includes(l.secteur);
     else if (activeLeadFilter.startsWith('pays_')) matchFilter = (l.pays === activeLeadFilter.replace('pays_','')) || (activeLeadFilter === 'pays_France' && (!l.pays || l.source === 'google_maps' || l.source === 'apify_auto'));
     else matchFilter = (l.statut || 'nouveau') === activeLeadFilter;
     var matchRegion = !activeRegionFilter || (l.region && l.region.toLowerCase().includes(activeRegionFilter.toLowerCase()));
@@ -1145,7 +1149,7 @@ function renderLeads() {
     var tel = l.telephone || '—';
     var stars = l.google_rating ? '<span class="rating">' + '★'.repeat(Math.round(l.google_rating)) + '</span> <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + l.google_rating + ' (' + (l.google_reviews || 0) + ')</span>' : '—';
     var site = l.website ? '<a href="' + escapeHTML(l.website) + '" target="_blank" rel="noopener" style="color:var(--accent);font-size:.65rem;text-decoration:none;font-family:var(--font-m);">↗</a>' : '—';
-    var secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : '🏢';
+    var secteurIcon = l.secteur === 'pisciniste' ? '🏊' : l.secteur === 'paysagiste' ? '🌿' : l.secteur === 'pompes_funebres' ? '⚰️' : '🏢';
     var sc = STATUT_CLASS[l.statut] || 'badge-gray';
     var sl = STATUT_LABEL[l.statut] || 'Nouveau';
     var paysFlag = paysFlags[l.pays] || '🌍';
@@ -1153,7 +1157,7 @@ function renderLeads() {
     var telCell = tel !== '—' ? '<a href="tel:' + escapeHTML(tel) + '" style="color:var(--accent);font-family:var(--font-m);font-size:.7rem;text-decoration:none;">' + escapeHTML(tel) + '</a>' : '—';
     return '<tr data-lead-id="' + l.id + '">'
       + '<td><input type="checkbox" class="lead-check" value="' + l.id + '" onchange="updateBulkBar()" style="cursor:pointer;accent-color:var(--accent);"></td>'
-      + '<td><div class="client-name">' + escapeHTML(l.name || '—') + '</div></td>'
+      + '<td><div class="client-name">' + escapeHTML(l.name || '—') + '</div>' + (l.notes ? '<div style="font-family:var(--font-m);font-size:.58rem;color:var(--amber);margin-top:3px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escapeHTML(l.notes) + '">📝 ' + escapeHTML(l.notes.slice(0,55)) + (l.notes.length > 55 ? '...' : '') + '</div>' : '') + '</td>'
       + '<td><span style="font-size:.75rem;">' + secteurIcon + ' ' + escapeHTML(l.secteur || '—') + '</span></td>'
       + '<td style="font-size:.8rem;">' + paysFlag + ' <span style="font-family:var(--font-m);font-size:.65rem;color:var(--muted);">' + escapeHTML(l.pays || l.region || '—') + '</span></td>'
       + '<td style="font-family:var(--font-m);font-size:.7rem;color:var(--muted);">' + escapeHTML(l.ville || '—') + '</td>'
