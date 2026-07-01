@@ -19,6 +19,17 @@ exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'POST')   return { statusCode: 405, headers, body: 'Method Not Allowed' };
 
+  // ── 0. Auth ───────────────────────────────────────────────────────────────
+  const authHeader = event.headers.authorization || '';
+  const token = authHeader.replace('Bearer ', '').trim();
+  if (!token) {
+    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Non autorisé' }) };
+  }
+  const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
+  if (authErr || !user) {
+    return { statusCode: 403, headers, body: JSON.stringify({ error: 'Accès refusé' }) };
+  }
+
   try {
     // ── 1. Parse body ─────────────────────────────────────────────────────────
     const { clientId, to, text, mediaType, quotedText } = JSON.parse(event.body);

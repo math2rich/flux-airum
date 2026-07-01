@@ -418,10 +418,14 @@ return {
       }
 
       // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
-      // Vérifie la signature HMAC-SHA256 envoyée par Meta (warn seulement — non bloquant)
+      // Vérifie la signature HMAC-SHA256 envoyée par Meta
       const metaSig = event.headers['x-hub-signature-256'] || '';
       if (!verifyMetaSignature(event.body, metaSig, process.env.META_APP_SECRET)) {
-        console.warn('Meta webhook: signature invalide ou META_APP_SECRET non configuré');
+        if (process.env.META_APP_SECRET) {
+          console.error('Meta webhook: signature invalide — requête rejetée');
+          return { statusCode: 403, headers, body: 'Forbidden' };
+        }
+        console.warn('Meta webhook: META_APP_SECRET non configuré — validation sautée');
       }
 
       if (data.object !== 'whatsapp_business_account') {
