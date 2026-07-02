@@ -11,6 +11,9 @@ const headers = {
   'Content-Type': 'application/json',
 };
 
+// Mêmes emails admin que dans admin.html
+const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'GET') return { statusCode: 405, headers, body: 'Method Not Allowed' };
@@ -23,7 +26,7 @@ exports.handler = async (event) => {
   }
 
   const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
-  if (authErr || !user || user.email !== process.env.ADMIN_EMAIL) {
+  if (authErr || !user || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
     return { statusCode: 403, headers, body: JSON.stringify({ error: 'Accès refusé' }) };
   }
 
