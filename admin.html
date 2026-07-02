@@ -1116,8 +1116,11 @@ function switchTab(tab, btn) {
 /* LEADS */
 async function loadLeads() {
   try {
-    var res = await fetch('/.netlify/functions/get-leads');
+    var sess = await _sb.auth.getSession();
+    var token = sess.data.session ? sess.data.session.access_token : '';
+    var res = await fetch('/.netlify/functions/get-leads', { headers: { Authorization: 'Bearer ' + token } });
     var data = await res.json();
+    if (!Array.isArray(data)) throw new Error(data.error || 'Réponse invalide');
     data.sort(function(a, b){ return (b.google_reviews || 0) - (a.google_reviews || 0); });
     allLeads = data;
     document.getElementById('leads-count').textContent = allLeads.length;
