@@ -8,6 +8,8 @@ const supabase = createClient(
 const ALLOWED_ORIGIN = process.env.SITE_URL || 'https://fluxairum.com';
 const headers = {
   'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Content-Type': 'application/json',
 };
 
