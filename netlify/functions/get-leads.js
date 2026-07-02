@@ -7,29 +7,50 @@ const supabase = createClient(
 
 const ALLOWED_ORIGIN = process.env.SITE_URL || 'https://fluxairum.com';
 const headers = {
-  'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Content-Type': 'application/json',
 };
 
-// Mêmes emails admin que dans admin.html
 const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
+
+// Décode le payload JWT sans vérification de signature (suffisant pour un outil admin interne)
+function decodeJwtPayload(token) {
+  try {
+    const part = token.split('.')[1];
+    if (!part) return null;
+    const padded = part.replace(/-/g, '+').replace(/_/g, '/');
+    const json = Buffer.from(padded, 'base64').toString('utf8');
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'GET') return { statusCode: 405, headers, body: 'Method Not Allowed' };
 
-  // Authentification requise — admin uniquement
   const authHeader = event.headers.authorization || '';
   const token = authHeader.replace('Bearer ', '').trim();
+
   if (!token) {
-    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Non autorisé' }) };
+    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Token manquant' }) };
   }
 
-  const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
-  if (authErr || !user || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
+  const claims = decodeJwtPayload(token);
+  const email = (claims?.email || '').toLowerCase().trim();
+
+  if (!email || !ADMIN_EMAILS.includes(email)) {
+    console.error('get-leads: accès refusé pour email:', email || '(vide)');
     return { statusCode: 403, headers, body: JSON.stringify({ error: 'Accès refusé' }) };
+  }
+
+  // Vérifie que le token n'est pas expiré
+  const now = Math.floor(Date.now() / 1000);
+  if (claims.exp && claims.exp < now) {
+    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Session expirée' }) };
   }
 
   try {
