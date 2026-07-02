@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>IA WhatsApp pour Paysagistes · Réactivation Clients · Fluxairum</title>
   <meta name="description" content="Fluxairum transforme vos chantiers uniques en contrats annuels via WhatsApp automatisé. Relances saisonnières, devis dormants, avis Google. Résultats en 7 jours.">
   <meta property="og:title" content="Réactivez vos clients paysagistes par WhatsApp · Fluxairum">
@@ -285,7 +288,7 @@
           <div class="pay-roi-metric-sub" id="pay-res-rate-sub" data-fr="avec un taux de réactivation de 16%" data-en="with a 16% reactivation rate">avec un taux de réactivation de 16%</div>
         </div>
         <div class="pay-roi-metric">
-          <div class="pay-roi-metric-lbl" id="pay-res-roi-label" data-fr="ROI annuel net (plan RETENTION)" data-en="Net annual ROI (RETENTION plan)">ROI annuel net (plan RETENTION)</div>
+          <div class="pay-roi-metric-lbl" id="pay-res-roi-label" data-fr="ROI annuel net (plan BUSINESS)" data-en="Net annual ROI (BUSINESS plan)">ROI annuel net (plan BUSINESS)</div>
           <div class="pay-roi-metric-val" id="pay-res-roi">x2.7</div>
           <div class="pay-roi-metric-sub" id="pay-res-roi-sub" data-fr="après déduction de l'abonnement" data-en="after subscription deduction">après déduction de l'abonnement</div>
         </div>
@@ -348,9 +351,9 @@
             <div class="input-group">
               <label data-fr="Nombre de clients actifs" data-en="Active client count">Nombre de clients actifs</label>
               <select name="clients">
-                <option value="STARTER" data-fr="Moins de 150 clients → Plan STARTER (147€/mois)" data-en="Under 150 clients → STARTER Plan (€147/mo)">Moins de 150 clients → Plan STARTER (147€/mois)</option>
-                <option value="RETENTION" data-fr="150 à 750 clients → Plan RETENTION (490€/mois)" data-en="150 to 750 clients → RETENTION Plan (€490/mo)">150 à 750 clients → Plan RETENTION (490€/mois)</option>
-                <option value="AUTHORITY" data-fr="Plus de 750 clients → Plan AUTHORITY (1 190€/mois)" data-en="Over 750 clients → AUTHORITY Plan (€1,190/mo)">Plus de 750 clients → Plan AUTHORITY (1 190€/mois)</option>
+                <option value="STARTER" data-fr="Moins de 150 clients → Plan STARTER (169€/mois)" data-en="Under 150 clients → STARTER Plan (€169/mo)">Moins de 150 clients → Plan STARTER (169€/mois)</option>
+                <option value="BUSINESS" data-fr="150 à 750 clients → Plan BUSINESS (299€/mois)" data-en="150 to 750 clients → BUSINESS Plan (€299/mo)">150 à 750 clients → Plan BUSINESS (299€/mois)</option>
+                <option value="ENTERPRISE" data-fr="Plus de 750 clients → Plan ENTERPRISE (dès 549€/mois)" data-en="Over 750 clients → ENTERPRISE Plan (from €549/mo)">Plus de 750 clients → Plan ENTERPRISE (dès 549€/mois)</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
@@ -460,9 +463,9 @@
     var lostYear=Math.round(dormant*v*f);
     var recoverYear=Math.round(dormant*(r/100)*v*f);
     var planName,planCost;
-    if(c<=150){planName='STARTER';planCost=147;}
-    else if(c<=750){planName='RETENTION';planCost=490;}
-    else{planName='AUTHORITY';planCost=1190;}
+    if(c<=150){planName='STARTER';planCost=169;}
+    else if(c<=750){planName='BUSINESS';planCost=299;}
+    else{planName='ENTERPRISE';planCost=549;}
     var annualCost=planCost*12;
     var netROI=recoverYear>0?(recoverYear/annualCost).toFixed(1):'0';
     if($('pay-res-dormant'))$('pay-res-dormant').textContent=fmt(dormant);

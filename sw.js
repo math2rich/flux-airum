@@ -51,8 +51,8 @@ self.addEventListener('push', event => {
   event.waitUntil(
     self.registration.showNotification(data.title || 'Fluxairum', {
       body:     data.body  || 'Nouveau message',
-      icon:     '/web-app-manifest-192x192.png',
-      badge:    '/web-app-manifest-192x192.png',
+      icon:     '/icon-192.png',
+      badge:    '/icon-192.png',
       tag:      data.tag   || 'fluxairum-msg',
       renotify: true,
       data:     { url: '/dashboard.html' }

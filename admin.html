@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="noindex, nofollow">
   <title>Fluxairum | Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -827,80 +830,14 @@ td{padding:10px 14px;font-size:.82rem;vertical-align:middle;}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">
-var currentDrawerLeadId = null;
-
-function openLeadDrawer(leadId) {
-  var l = allLeads.find(function(x){ return String(x.id) === String(leadId); });
-  if (!l) return;
-  currentDrawerLeadId = leadId;
-  document.getElementById('drawerLeadName').textContent = l.name || 'Lead';
-  var body = document.getElementById('drawerBody');
-  body.innerHTML = '';
-
-  var fields = [
-    { label: 'Secteur', val: (l.secteur || '—') },
-    { label: 'Ville', val: (l.ville || '—') },
-    { label: 'Région', val: (l.region || '—') },
-    { label: 'Pays', val: (l.pays || '—') },
-    { label: 'Téléphone', val: l.telephone ? '<a href="tel:' + l.telephone + '">' + l.telephone + '</a>' : '—' },
-    { label: 'Email', val: l.email ? '<a href="mailto:' + l.email + '">' + l.email + '</a>' : '—' },
-    { label: 'Site', val: l.website ? '<a href="' + l.website + '" target="_blank">↗ ' + l.website.replace(/https?:\/\//, '').slice(0,35) + '</a>' : '—' },
-    { label: 'Google', val: l.google_rating ? '★ ' + l.google_rating + ' (' + (l.google_reviews || 0) + ' avis)' : '—' },
-    { label: 'Statut', val: l.statut || 'nouveau' },
-    { label: 'Source', val: l.source || '—' },
-  ];
-
-  fields.forEach(function(f) {
-    var div = document.createElement('div');
-    div.className = 'lead-drawer-field';
-    div.innerHTML = '<div class="lead-drawer-label">' + f.label + '</div><div class="lead-drawer-value">' + f.val + '</div>';
-    body.appendChild(div);
-  });
-
-  var noteDiv = document.createElement('div');
-  noteDiv.className = 'lead-drawer-field';
-  noteDiv.innerHTML = '<div class="lead-drawer-label">Notes</div>';
-  var ta = document.createElement('textarea');
-  ta.className = 'lead-drawer-notes';
-  ta.id = 'drawerNotes';
-  ta.placeholder = 'Ajouter une note...';
-  ta.value = l.notes || '';
-  noteDiv.appendChild(ta);
-  body.appendChild(noteDiv);
-
-  document.getElementById('leadDrawerOverlay').classList.add('show');
-  document.getElementById('leadDrawer').classList.add('show');
-}
-
-function closeLeadDrawer() {
-  document.getElementById('leadDrawerOverlay').classList.remove('show');
-  document.getElementById('leadDrawer').classList.remove('show');
-  currentDrawerLeadId = null;
-}
-
-async function saveLeadNote() {
-  if (!currentDrawerLeadId) return;
-  var notes = document.getElementById('drawerNotes').value.trim() || null;
-  var r = await _sb.from('leads').update({ notes: notes }).eq('id', currentDrawerLeadId);
-  if (!r.error) {
-    var lead = allLeads.find(function(l){ return String(l.id) === String(currentDrawerLeadId); });
-    if (lead) lead.notes = notes;
-    renderLeads();
-    showToast('Note enregistrée', '✓');
-  } else {
-    showToast('Erreur', '✕');
-  }
-}
-
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 <script>
 /* CONFIG */
 const SUPA_URL = 'https://vhmegqcazxdvobutmnit.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobWVncWNhenhkdm9idXRtbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NTYzNjEsImV4cCI6MjA4OTIzMjM2MX0.NgyAVWlqT_pkui4m5GO1Zz0_yNBgjKmgYTO0qogk-ZQ';
 const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
-const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com', 'matdedu@gmail.COM'];
-const PLANS_PRICE = { starter: 169, business: 299, enterprise: 549, retention: 490, authority: 1190 };
+const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
+const PLANS_PRICE = { starter: 169, business: 299, enterprise: 549 };
 
 let allClients = [], clientStats = {}, activeFilter = 'all', pendingAction = null;
 let allLeads = [], activeLeadFilter = 'all';
@@ -1022,7 +959,7 @@ function renderClients() {
     var waBadge = waOk
       ? '<span class="badge badge-green"><span class="badge-dot"></span>' + escapeHTML(c.phone_number || 'Connecté') + '</span>'
       : '<span class="badge badge-gray">Non connecté</span>';
-    var planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber', retention: 'badge-green', authority: 'badge-amber' };
+    var planColors = { starter: 'badge-gray', business: 'badge-green', enterprise: 'badge-amber' };
     var planBadge = plan ? '<span class="badge ' + (planColors[plan] || 'badge-gray') + '">' + plan.toUpperCase() + '</span>' : '<span class="badge badge-gray">—</span>';
     var stripeBadge = c.stripe_customer_id
       ? '<span class="badge badge-blue"><span class="badge-dot"></span>Stripe</span>'
@@ -1059,7 +996,7 @@ function openDrawer(clientId) {
   var waOk = c.waba_id && c.phone_number_id;
   var plan = c.plan ? c.plan.toLowerCase() : '';
   document.getElementById('drawerTitle').textContent = c.business_name || c.email || 'Client';
-  var planColor = (plan === 'business' || plan === 'retention') ? 'green' : (plan === 'enterprise' || plan === 'authority') ? 'amber' : '';
+  var planColor = plan === 'business' ? 'green' : plan === 'enterprise' ? 'amber' : '';
   document.getElementById('drawerBody').innerHTML =
     '<div class="detail-block"><div class="detail-block-title">Informations</div>'
     + '<div class="detail-row"><span class="detail-key">Entreprise</span><span class="detail-val">' + escapeHTML(c.business_name || '—') + '</span></div>'
