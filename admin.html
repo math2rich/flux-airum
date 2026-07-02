@@ -1115,17 +1115,25 @@ function switchTab(tab, btn) {
 
 /* LEADS */
 async function loadLeads() {
+  var tbody = document.getElementById('leadsBody');
   try {
+    tbody.innerHTML = '<tr><td colspan="11"><div class="table-empty">Chargement...</div></td></tr>';
     var sess = await _sb.auth.getSession();
     var token = sess.data.session ? sess.data.session.access_token : '';
+    if (!token) throw new Error('Session expirée — rechargez la page');
     var res = await fetch('/.netlify/functions/get-leads', { headers: { Authorization: 'Bearer ' + token } });
-    var data = await res.json();
-    if (!Array.isArray(data)) throw new Error(data.error || 'Réponse invalide');
+    var text = await res.text();
+    var data;
+    try { data = JSON.parse(text); } catch(e) { throw new Error('Réponse invalide (HTTP ' + res.status + ') : ' + text.slice(0, 120)); }
+    if (!Array.isArray(data)) throw new Error('HTTP ' + res.status + ' — ' + (data.error || JSON.stringify(data)));
     data.sort(function(a, b){ return (b.google_reviews || 0) - (a.google_reviews || 0); });
     allLeads = data;
     document.getElementById('leads-count').textContent = allLeads.length;
     renderLeads();
-  } catch(e) { console.error('loadLeads:', e); }
+  } catch(e) {
+    console.error('loadLeads:', e);
+    tbody.innerHTML = '<tr><td colspan="11"><div class="table-empty" style="color:var(--red);font-family:var(--font-m);font-size:.75rem;padding:32px;">⚠ ' + escapeHTML(e.message || String(e)) + '</div></td></tr>';
+  }
 }
 
 function buildAgentOptions(selectedId) {
