@@ -1469,6 +1469,7 @@ let user = null, currentClient = null, selectedPhone = null, currentTag = 'new';
 let allMessages = [], contactNotes = {};
 let sessionStart = Date.now();
 let activeTagFilter = 'all';
+let _authToken = '';
 const sfx = new Audio('https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3');
 
 /* ══════════════════ UTILS ══════════════════ */
@@ -1561,6 +1562,8 @@ async function loadClientData() {
   const { data: { user: u } } = await _sb.auth.getUser();
   if (!u) return window.location.href = '/login.html';
   user = u;
+  const { data: { session: _sess } } = await _sb.auth.getSession();
+  _authToken = _sess?.access_token || '';
 
   const { data: client } = await _sb.from('clients').select('*').eq('user_id', user.id).single();
 
@@ -1900,7 +1903,7 @@ async function handleSendMessage() {
 
   try {
     const res = await fetch('/api/send-message', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + _authToken },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: content, quotedText })
     });
     const json = await res.json();
@@ -1960,7 +1963,7 @@ async function confirmSendFile() {
     renderMessages(); renderContacts();
 
     const res = await fetch('/api/send-message', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + _authToken },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl, mediaType })
     });
     const json = await res.json();
@@ -2284,7 +2287,7 @@ async function sendVocalMessage(file) {
     renderMessages();
 
     const res = await fetch('/api/send-message', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + _authToken },
       body: JSON.stringify({ clientId: currentClient.id, to: selectedPhone, text: publicUrl, mediaType: 'audio' })
     });
     const json = await res.json();
