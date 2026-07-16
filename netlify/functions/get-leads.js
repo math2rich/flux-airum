@@ -17,19 +17,6 @@ const headers = {
 
 const ADMIN_EMAILS = ['contact@fluxairum.com', 'matdedu@gmail.com'];
 
-// Décode le payload JWT sans vérification de signature (suffisant pour un outil admin interne)
-function decodeJwtPayload(token) {
-  try {
-    const part = token.split('.')[1];
-    if (!part) return null;
-    const padded = part.replace(/-/g, '+').replace(/_/g, '/');
-    const json = Buffer.from(padded, 'base64').toString('utf8');
-    return JSON.parse(json);
-  } catch {
-    return null;
-  }
-}
-
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'GET') return { statusCode: 405, headers, body: 'Method Not Allowed' };
@@ -41,18 +28,17 @@ exports.handler = async (event) => {
     return { statusCode: 401, headers, body: JSON.stringify({ error: 'Token manquant' }) };
   }
 
-  const claims = decodeJwtPayload(token);
-  const email = (claims?.email || '').toLowerCase().trim();
+  // ★★★ FIX ★★★ — le payload JWT était lu sans jamais vérifier sa
+  // signature : n'importe qui pouvait forger un token contenant
+  // { email: "contact@fluxairum.com" } et passer le contrôle d'accès admin
+  // ci-dessous sans avoir de compte valide. supabase.auth.getUser() vérifie
+  // le token auprès du serveur Supabase Auth avant d'en lire les claims.
+  const { data: { user }, error: authErr } = await supabase.auth.getUser(token);
+  const email = (user?.email || '').toLowerCase().trim();
 
-  if (!email || !ADMIN_EMAILS.includes(email)) {
+  if (authErr || !user || !ADMIN_EMAILS.includes(email)) {
     console.error('get-leads: accès refusé pour email:', email || '(vide)');
     return { statusCode: 403, headers, body: JSON.stringify({ error: 'Accès refusé' }) };
-  }
-
-  // Vérifie que le token n'est pas expiré
-  const now = Math.floor(Date.now() / 1000);
-  if (claims.exp && claims.exp < now) {
-    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Session expirée' }) };
   }
 
   try {

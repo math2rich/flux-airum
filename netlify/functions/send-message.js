@@ -32,22 +32,27 @@ exports.handler = async (event) => {
 
   try {
     // ── 1. Parse body ─────────────────────────────────────────────────────────
-    const { clientId, to, text, mediaType, quotedText } = JSON.parse(event.body);
+    const { to, text, mediaType, quotedText } = JSON.parse(event.body);
 
-    if (!clientId || !to || !text) {
+    if (!to || !text) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Paramètres manquants' }) };
     }
 
     // ── 2. Fetch client ───────────────────────────────────────────────────────
+    // ★★★ FIX ★★★ — le client est retrouvé via l'utilisateur authentifié,
+    // jamais via un clientId fourni par le front. N'importe quel client
+    // connecté pouvait auparavant envoyer un clientId arbitraire et
+    // écrire/lire les conversations d'un autre client.
     const { data: client, error: clientError } = await supabase
       .from('clients')
       .select('*')
-      .eq('id', clientId)
+      .eq('user_id', user.id)
       .single();
 
     if (clientError || !client) {
       return { statusCode: 404, headers, body: JSON.stringify({ error: 'Client introuvable' }) };
     }
+    const clientId = client.id;
 
     // ── 3. Credentials check ──────────────────────────────────────────────────
     if (!client.access_token || !client.phone_number_id) {
