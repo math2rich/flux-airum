@@ -135,14 +135,6 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
 function verifyMetaSignature(body, signature, appSecret) {
   if (!signature || !appSecret) return false;
   const expected = 'sha256=' + crypto.createHmac('sha256', appSecret).update(body, 'utf8').digest('hex');
-
-  // ★ DEBUG TEMPORAIRE — à retirer une fois le problème résolu
-  console.log('[DEBUG] secret length:', appSecret.length);
-  console.log('[DEBUG] secret start/end:', JSON.stringify(appSecret.slice(0, 6)), '...', JSON.stringify(appSecret.slice(-6)));
-  console.log('[DEBUG] body length (chars):', body.length);
-  console.log('[DEBUG] signature reçue :', signature);
-  console.log('[DEBUG] signature attendue:', expected);
-
   try {
     return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
   } catch { return false; }
@@ -204,7 +196,7 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 }
 
 // ── NEW CLIENT — EMBEDDED SIGNUP ─────────────────────────────────────────────
-async function handleNewClient(code, email) {
+async function handleNewClient(code, email, frontWabaId, frontPhoneNumberId) {
   console.log('[NEW_CLIENT] Code reçu pour:', email);
 
   let tokenData;
@@ -226,21 +218,32 @@ async function handleNewClient(code, email) {
 
   const accessToken = tokenData.access_token;
 
-  let wabaId, phoneNumberId, phoneNumber, wabaName;
-  try {
-    const debugRes = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
-      params: {
-        input_token: accessToken,
-        access_token: `${process.env.META_APP_ID}|${process.env.META_APP_SECRET}`
-      }
-    });
+  // Source primaire : les IDs renvoyés par Meta via postMessage côté front
+  // pendant l'Embedded Signup (fiable pour un numéro NEUF comme EXISTANT).
+  let wabaId        = frontWabaId || null;
+  let phoneNumberId = frontPhoneNumberId || null;
+  let phoneNumber, wabaName;
 
-    const granularScopes = debugRes.data?.data?.granular_scopes || [];
-    const wabaScope = granularScopes.find(s => s.scope === 'whatsapp_business_management');
-    wabaId = wabaScope?.target_ids?.[0] || null;
-    console.log('[NEW_CLIENT] WABA ID:', wabaId);
-  } catch (err) {
-    console.error('[NEW_CLIENT] Erreur debug_token:', err.response?.data || err.message);
+  console.log('[NEW_CLIENT] IDs reçus du front — WABA:', wabaId, '| Phone:', phoneNumberId);
+
+  // Repli : si le front n'a pas capté l'info (popup bloqué, event manqué…),
+  // on retrouve le WABA via debug_token/granular_scopes.
+  if (!wabaId) {
+    try {
+      const debugRes = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
+        params: {
+          input_token: accessToken,
+          access_token: `${process.env.META_APP_ID}|${process.env.META_APP_SECRET}`
+        }
+      });
+
+      const granularScopes = debugRes.data?.data?.granular_scopes || [];
+      const wabaScope = granularScopes.find(s => s.scope === 'whatsapp_business_management');
+      wabaId = wabaScope?.target_ids?.[0] || null;
+      console.log('[NEW_CLIENT] WABA ID (fallback debug_token):', wabaId);
+    } catch (err) {
+      console.error('[NEW_CLIENT] Erreur debug_token:', err.response?.data || err.message);
+    }
   }
 
   if (wabaId) {
@@ -253,13 +256,34 @@ async function handleNewClient(code, email) {
       });
       wabaName = wabaRes.data?.name;
       const phones = wabaRes.data?.phone_numbers?.data;
-      if (phones?.length > 0) {
-        phoneNumberId = phones[0].id;
+      // Si on a déjà un phoneNumberId précis (venant du front), on préfère
+      // retrouver CE numéro-là dans la liste plutôt que de prendre phones[0] —
+      // un WABA existant peut contenir plusieurs numéros.
+      const match = phoneNumberId ? phones?.find(p => p.id === phoneNumberId) : null;
+      if (match) {
+        phoneNumber = match.display_phone_number;
+      } else if (phones?.length > 0) {
+        phoneNumberId = phoneNumberId || phones[0].id;
         phoneNumber   = phones[0].display_phone_number;
       }
       console.log('[NEW_CLIENT] WABA Name:', wabaName, '| Phone:', phoneNumber);
     } catch (err) {
       console.error('[NEW_CLIENT] Erreur récup WABA:', err.response?.data || err.message);
+    }
+  }
+
+  // Dernier repli : on a un phoneNumberId (du front) mais pas encore son
+  // display_phone_number (ex: échec de la résolution WABA ci-dessus).
+  if (phoneNumberId && !phoneNumber) {
+    try {
+      const phoneRes = await axios.get(`https://graph.facebook.com/v20.0/${phoneNumberId}`, {
+        params: { fields: 'display_phone_number,verified_name', access_token: accessToken }
+      });
+      phoneNumber = phoneRes.data?.display_phone_number;
+      wabaName = wabaName || phoneRes.data?.verified_name;
+      console.log('[NEW_CLIENT] Phone résolu directement:', phoneNumber);
+    } catch (err) {
+      console.error('[NEW_CLIENT] Erreur récup phone_number_id:', err.response?.data || err.message);
     }
   }
 
@@ -399,7 +423,7 @@ exports.handler = async (event) => {
 
       // ── CAS 1 : Nouveau client Embedded Signup ────────────────────────────
       if (data.type === 'NEW_CLIENT') {
-        const { code, email } = data;
+        const { code, email, wabaId, phoneNumberId } = data;
 
         if (!code || !email) {
           return {
@@ -409,7 +433,7 @@ exports.handler = async (event) => {
           };
         }
 
-        const result = await handleNewClient(code, email);
+        const result = await handleNewClient(code, email, wabaId, phoneNumberId);
 
         const clientInfo = await supabase.from('clients').select('business_name,phone_number').eq('email', email).single();
         sendWelcomeEmail(email, clientInfo.data?.business_name, clientInfo.data?.phone_number).catch(e => {
