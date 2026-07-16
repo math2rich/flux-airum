@@ -196,13 +196,9 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 }
 
 // ── NEW CLIENT — EMBEDDED SIGNUP ─────────────────────────────────────────────
-// Appelé depuis login.html quand un client connecte son WhatsApp Business
-// Flow : code OAuth → échange → token système permanent → stockage Supabase
 async function handleNewClient(code, email) {
   console.log('[NEW_CLIENT] Code reçu pour:', email);
 
-  // 1. Échanger le code OAuth contre un token d'accès
-  //    Cet appel doit être server-to-server (jamais côté client)
   let tokenData;
   try {
     const tokenRes = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
@@ -210,7 +206,7 @@ async function handleNewClient(code, email) {
         client_id    : process.env.META_APP_ID,
         client_secret: process.env.META_APP_SECRET,
         code         : code,
-        redirect_uri : process.env.META_REDIRECT_URI  // doit correspondre à l'URI configurée dans Meta
+        redirect_uri : process.env.META_REDIRECT_URI
       }
     });
     tokenData = tokenRes.data;
@@ -222,7 +218,6 @@ async function handleNewClient(code, email) {
 
   const accessToken = tokenData.access_token;
 
-  // 2. Récupérer le WABA ID et le Phone Number ID associés au token
   let wabaId, phoneNumberId, phoneNumber, wabaName;
   try {
     const debugRes = await axios.get('https://graph.facebook.com/v20.0/debug_token', {
@@ -233,16 +228,13 @@ async function handleNewClient(code, email) {
     });
 
     const granularScopes = debugRes.data?.data?.granular_scopes || [];
-    // Extraire le WABA ID depuis les scopes
     const wabaScope = granularScopes.find(s => s.scope === 'whatsapp_business_management');
     wabaId = wabaScope?.target_ids?.[0] || null;
     console.log('[NEW_CLIENT] WABA ID:', wabaId);
   } catch (err) {
     console.error('[NEW_CLIENT] Erreur debug_token:', err.response?.data || err.message);
-    // Non bloquant — on continue avec ce qu'on a
   }
 
-  // 3. Récupérer les infos du WABA et le numéro de téléphone
   if (wabaId) {
     try {
       const wabaRes = await axios.get(`https://graph.facebook.com/v20.0/${wabaId}`, {
@@ -263,8 +255,6 @@ async function handleNewClient(code, email) {
     }
   }
 
-  // 4. Upsert dans Supabase — table "clients"
-  //    Si le client existe déjà (même email), on met à jour le token
   const { data: clientData, error: upsertErr } = await supabase
     .from('clients')
     .upsert([{
@@ -287,7 +277,6 @@ async function handleNewClient(code, email) {
 
   console.log('[NEW_CLIENT] Client enregistré OK — id:', clientData.id);
 
-  // 5. (Optionnel) Abonner le numéro à l'app pour recevoir les webhooks
   if (phoneNumberId) {
     try {
       await axios.post(
@@ -297,15 +286,12 @@ async function handleNewClient(code, email) {
       );
       console.log('[NEW_CLIENT] Webhook subscribed OK');
     } catch (err) {
-      // Non bloquant
       console.warn('[NEW_CLIENT] Webhook subscribe warning:', err.response?.data || err.message);
     }
   }
 
   return { success: true, clientId: clientData.id, wabaId, phoneNumberId };
 }
-
-
 
 // ── ONESIGNAL PUSH NOTIFICATION ──────────────────────────────────────────────
 const ONESIGNAL_APP_ID     = process.env.ONESIGNAL_APP_ID;
@@ -388,7 +374,20 @@ exports.handler = async (event) => {
   // ── POST ───────────────────────────────────────────────────────────────────
   if (event.httpMethod === 'POST') {
     try {
-      const data = JSON.parse(event.body);
+      // ★★★ FIX ★★★
+      // Netlify/AWS Lambda encode parfois event.body en base64 selon le
+      // content-type de la requête entrante. Sans ce décodage :
+      //   1. JSON.parse(event.body) plante silencieusement (base64 ≠ JSON)
+      //      → capturé par le catch global → on renvoie 200 à Meta
+      //      → Meta ne réessaie jamais, rien n'atteint Supabase, aucune erreur visible
+      //   2. La signature HMAC calculée sur du base64 ne correspond JAMAIS
+      //      aux bytes bruts signés par Meta → rejet 403 silencieux
+      // C'est très probablement la cause de "je ne reçois plus les messages".
+      const rawBody = event.isBase64Encoded
+        ? Buffer.from(event.body, 'base64').toString('utf8')
+        : event.body;
+
+      const data = JSON.parse(rawBody);
 
       // ── CAS 1 : Nouveau client Embedded Signup ────────────────────────────
       if (data.type === 'NEW_CLIENT') {
@@ -402,25 +401,24 @@ exports.handler = async (event) => {
           };
         }
 
-const result = await handleNewClient(code, email);
+        const result = await handleNewClient(code, email);
 
-// Email de bienvenue (async, non bloquant)
-const clientInfo = await supabase.from('clients').select('business_name,phone_number').eq('email', email).single();
-sendWelcomeEmail(email, clientInfo.data?.business_name, clientInfo.data?.phone_number).catch(e => {
-  console.error('[WELCOME] erreur async:', e.message);
-});
+        const clientInfo = await supabase.from('clients').select('business_name,phone_number').eq('email', email).single();
+        sendWelcomeEmail(email, clientInfo.data?.business_name, clientInfo.data?.phone_number).catch(e => {
+          console.error('[WELCOME] erreur async:', e.message);
+        });
 
-return {
-  statusCode: 200,
-  headers,
-  body: JSON.stringify(result)
-};
+        return {
+          statusCode: 200,
+          headers,
+          body: JSON.stringify(result)
+        };
       }
 
       // ── CAS 2 : Événement WhatsApp Business (messages entrants, statuts) ──
-      // Vérifie la signature HMAC-SHA256 envoyée par Meta
-      const metaSig = event.headers['x-hub-signature-256'] || '';
-      if (!verifyMetaSignature(event.body, metaSig, process.env.META_APP_SECRET)) {
+      // ★★★ FIX ★★★ — on vérifie la signature sur rawBody, pas event.body
+      const metaSig = event.headers['x-hub-signature-256'] || event.headers['X-Hub-Signature-256'] || '';
+      if (!verifyMetaSignature(rawBody, metaSig, process.env.META_APP_SECRET)) {
         if (process.env.META_APP_SECRET) {
           console.error('Meta webhook: signature invalide — requête rejetée');
           return { statusCode: 403, headers, body: 'Forbidden' };
@@ -458,7 +456,6 @@ return {
 
       console.log('MSG TYPE:', msgType, '| FROM:', customerPhone);
 
-      // Récupérer le client ET son access_token
       const { data: client } = await supabase
         .from('clients')
         .select('id, access_token')
@@ -558,14 +555,14 @@ return {
       }
 
       // Push notification OneSignal
-if (messageContent) {
-  const senderName = customerPhone.replace(/^33/, '0') || customerPhone;
-  const preview = messageContent.length > 80 ? messageContent.slice(0, 80) + '…' : messageContent;
-  sendPushNotification(senderName, preview, client.id).catch(e => {
-    console.error('[ONESIGNAL] erreur async:', e.message);
-  });
-}
-      
+      if (messageContent) {
+        const senderName = customerPhone.replace(/^33/, '0') || customerPhone;
+        const preview = messageContent.length > 80 ? messageContent.slice(0, 80) + '…' : messageContent;
+        sendPushNotification(senderName, preview, client.id).catch(e => {
+          console.error('[ONESIGNAL] erreur async:', e.message);
+        });
+      }
+
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
 
     } catch (err) {
