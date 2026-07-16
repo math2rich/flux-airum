@@ -38,13 +38,23 @@ exports.handler = async (event) => {
     // Le client est retrouvé via l'utilisateur authentifié, jamais via un
     // clientId fourni par le front (évite d'envoyer un template au nom
     // d'un autre client).
-    const { data: client, error: clientErr } = await supabase
+    let { data: client, error: clientErr } = await supabase
       .from('clients')
       .select('id, phone_number_id, access_token')
       .eq('user_id', user.id)
-      .single();
+      .maybeSingle();
+
+    // Repli : certaines lignes clients (créées via l'Embedded Signup avant
+    // qu'un compte Supabase Auth existe) n'ont pas user_id renseigné.
+    if (!client && !clientErr && user.email) {
+      const fallback = await supabase.from('clients').select('id, phone_number_id, access_token').ilike('email', user.email).maybeSingle();
+      client = fallback.data;
+      clientErr = fallback.error;
+      if (client) await supabase.from('clients').update({ user_id: user.id }).eq('id', client.id);
+    }
 
     if (clientErr || !client) {
+      console.error('[send-template] Client introuvable — user_id:', user.id, 'email:', user.email, clientErr?.message || '');
       return { statusCode: 404, headers, body: JSON.stringify({ error: 'Client introuvable' }) };
     }
     if (!client.access_token || !client.phone_number_id) {

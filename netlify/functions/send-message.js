@@ -43,13 +43,27 @@ exports.handler = async (event) => {
     // jamais via un clientId fourni par le front. N'importe quel client
     // connecté pouvait auparavant envoyer un clientId arbitraire et
     // écrire/lire les conversations d'un autre client.
-    const { data: client, error: clientError } = await supabase
+    let { data: client, error: clientError } = await supabase
       .from('clients')
       .select('*')
       .eq('user_id', user.id)
-      .single();
+      .maybeSingle();
+
+    // Repli : certaines lignes clients (créées via l'Embedded Signup avant
+    // qu'un compte Supabase Auth existe) n'ont pas user_id renseigné —
+    // on retombe sur l'email du compte connecté.
+    if (!client && !clientError && user.email) {
+      const fallback = await supabase.from('clients').select('*').ilike('email', user.email).maybeSingle();
+      client = fallback.data;
+      clientError = fallback.error;
+      if (client && !client.user_id) {
+        console.warn('[send-message] Client trouvé par email (user_id absent) — réparation id:', client.id);
+        await supabase.from('clients').update({ user_id: user.id }).eq('id', client.id);
+      }
+    }
 
     if (clientError || !client) {
+      console.error('[send-message] Client introuvable — user_id:', user.id, 'email:', user.email, clientError?.message || '');
       return { statusCode: 404, headers, body: JSON.stringify({ error: 'Client introuvable' }) };
     }
     const clientId = client.id;
