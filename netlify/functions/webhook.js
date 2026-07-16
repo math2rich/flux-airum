@@ -199,14 +199,19 @@ async function downloadAndStore(mediaId, customerPhone, mimeType, accessToken) {
 async function handleNewClient(code, email, frontWabaId, frontPhoneNumberId) {
   console.log('[NEW_CLIENT] Code reçu pour:', email);
 
+  // ★★★ FIX ★★★ — pas de redirect_uri ici : le code vient du SDK JS
+  // (FB.login en popup avec config_id), pas d'une redirection OAuth
+  // classique. Meta valide le redirect_uri contre celui "utilisé dans la
+  // requête OAuth dialog" — comme il n'y en a pas eu, toute valeur envoyée
+  // (même correcte pour d'autres flows) fait échouer l'échange avec
+  // OAuthException code 100 / subcode 36008.
   let tokenData;
   try {
     const tokenRes = await axios.get('https://graph.facebook.com/v20.0/oauth/access_token', {
       params: {
         client_id    : process.env.META_APP_ID,
         client_secret: process.env.META_APP_SECRET,
-        code         : code,
-        redirect_uri : process.env.META_REDIRECT_URI
+        code         : code
       }
     });
     tokenData = tokenRes.data;
