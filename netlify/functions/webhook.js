@@ -261,6 +261,8 @@ async function handleNewClient(code, email, frontWabaId, frontPhoneNumberId) {
       });
       wabaName = wabaRes.data?.name;
       const phones = wabaRes.data?.phone_numbers?.data;
+      console.log('[NEW_CLIENT] Numéros disponibles sur ce WABA:', JSON.stringify(phones));
+
       // Si on a déjà un phoneNumberId précis (venant du front), on préfère
       // retrouver CE numéro-là dans la liste plutôt que de prendre phones[0] —
       // un WABA existant peut contenir plusieurs numéros.
@@ -268,10 +270,17 @@ async function handleNewClient(code, email, frontWabaId, frontPhoneNumberId) {
       if (match) {
         phoneNumber = match.display_phone_number;
       } else if (phones?.length > 0) {
-        phoneNumberId = phoneNumberId || phones[0].id;
-        phoneNumber   = phones[0].display_phone_number;
+        // ★★★ FIX ★★★ — sans ID précis du front, phones[0] n'est pas
+        // fiable : un WABA peut contenir le numéro de test Meta fourni par
+        // défaut (souvent affiché "+1 555…") EN PLUS du vrai numéro
+        // professionnel. On évite de prendre le numéro de test si un autre
+        // choix existe.
+        const isTestNumber = p => /^\+?1\s?555/.test(p.display_phone_number || '');
+        const picked = phones.find(p => !isTestNumber(p)) || phones[0];
+        phoneNumberId = phoneNumberId || picked.id;
+        phoneNumber   = picked.display_phone_number;
       }
-      console.log('[NEW_CLIENT] WABA Name:', wabaName, '| Phone:', phoneNumber);
+      console.log('[NEW_CLIENT] WABA Name:', wabaName, '| Phone choisi:', phoneNumber, '| phoneNumberId:', phoneNumberId);
     } catch (err) {
       console.error('[NEW_CLIENT] Erreur récup WABA:', err.response?.data || err.message);
     }
