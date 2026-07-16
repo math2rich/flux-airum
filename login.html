@@ -369,40 +369,73 @@ function launchWhatsAppSignup() {
   var spinner = document.getElementById('waSpinner');
   var waTxt = document.getElementById('waBtnText');
   if (!email) { showMsg('-> Saisissez votre email d abord', 'error'); return; }
+  if (typeof FB === 'undefined') {
+    console.error('[WA_SIGNUP] Le SDK Facebook (connect.facebook.net) ne s est pas chargé — bloqueur de pub / extension / réseau ?');
+    showMsg('-> Le module Facebook n a pas pu se charger. Désactivez votre bloqueur de pub et rechargez la page.', 'error');
+    return;
+  }
   hideMsg();
   waSessionInfo = null;
   waBtn.disabled = true;
   spinner.style.display = 'block';
   waTxt.textContent = 'Ouverture...';
-  FB.login(function(response) {
+
+  function reset() {
     spinner.style.display = 'none';
     waBtn.disabled = false;
     waTxt.textContent = 'Connecter votre entreprise WhatsApp';
-    if (!response.authResponse || !response.authResponse.code) {
-      showMsg('-> Connexion annulee. Reessayez.', 'error'); return;
-    }
-    showMsg('Connexion en cours...', 'success');
-    fetch('/.netlify/functions/webhook', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type: 'NEW_CLIENT',
-        code: response.authResponse.code,
-        email: email,
-        wabaId: waSessionInfo ? waSessionInfo.waba_id : null,
-        phoneNumberId: waSessionInfo ? waSessionInfo.phone_number_id : null,
-        businessId: waSessionInfo ? waSessionInfo.business_id : null
+  }
+
+  try {
+    FB.login(function(response) {
+      console.log('[WA_SIGNUP] FB.login response:', response);
+      reset();
+      if (!response.authResponse || !response.authResponse.code) {
+        console.warn('[WA_SIGNUP] Pas de code retourné — status:', response.status);
+        showMsg('-> Connexion annulee. Reessayez.', 'error'); return;
+      }
+      console.log('[WA_SIGNUP] Session info capturée via postMessage:', waSessionInfo);
+      showMsg('Connexion en cours...', 'success');
+      fetch('/.netlify/functions/webhook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'NEW_CLIENT',
+          code: response.authResponse.code,
+          email: email,
+          wabaId: waSessionInfo ? waSessionInfo.waba_id : null,
+          phoneNumberId: waSessionInfo ? waSessionInfo.phone_number_id : null,
+          businessId: waSessionInfo ? waSessionInfo.business_id : null
+        })
       })
-    })
-    .then(function(res){ return res.text(); })
-    .then(function() { showMsg('Compte WhatsApp connecte !', 'success'); })
-    .catch(function() { showMsg('-> Erreur serveur. Contactez contact@fluxairum.com', 'error'); });
-  }, {
-    config_id: '1521059322896750',
-    response_type: 'code',
-    override_default_response_type: true,
-    extras: { version: 'v4', featureName: 'whatsapp_embedded_signup', sessionInfoVersion: '3' }
-  });
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){
+          return { ok: res.ok, status: res.status, body: body };
+        });
+      })
+      .then(function(result) {
+        console.log('[WA_SIGNUP] Réponse serveur:', result.status, result.body);
+        if (!result.ok || result.body.error) {
+          showMsg('-> Erreur serveur : ' + (result.body.error || ('HTTP ' + result.status)) + '. Contactez contact@fluxairum.com', 'error');
+          return;
+        }
+        showMsg('Compte WhatsApp connecte !', 'success');
+      })
+      .catch(function(err) {
+        console.error('[WA_SIGNUP] Échec réseau vers /.netlify/functions/webhook:', err);
+        showMsg('-> Erreur serveur. Contactez contact@fluxairum.com', 'error');
+      });
+    }, {
+      config_id: '1521059322896750',
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: { version: 'v4', featureName: 'whatsapp_embedded_signup', sessionInfoVersion: '3' }
+    });
+  } catch (err) {
+    console.error('[WA_SIGNUP] FB.login a levé une exception:', err);
+    reset();
+    showMsg('-> Erreur d ouverture du module Facebook. Réessayez.', 'error');
+  }
 }
 </script>
 </body>
