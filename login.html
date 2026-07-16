@@ -341,11 +341,25 @@ async function updatePassword() {
 }
 
 /* WHATSAPP EMBEDDED SIGNUP */
+// Meta envoie le waba_id / phone_number_id (numéro neuf OU existant) via
+// postMessage AVANT que FB.login ne rappelle son callback. Le debug_token
+// (granular_scopes) utilisé côté serveur est une méthode de repli fragile
+// qui ne retrouve pas toujours le WABA — notamment sur le flow "numéro
+// existant". On capture donc ces infos ici et on les transmet au webhook.
+var waSessionInfo = null;
 window.addEventListener('message', function(event) {
   if (event.origin !== 'https://www.facebook.com') return;
   try {
     var data = JSON.parse(event.data);
-    if (data.type === 'WA_EMBEDDED_SIGNUP') {}
+    if (data.type === 'WA_EMBEDDED_SIGNUP' && data.data) {
+      if (data.event === 'FINISH' || data.event === 'FINISH_ONLY_WABA' || data.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') {
+        waSessionInfo = data.data;
+      } else if (data.event === 'CANCEL') {
+        console.warn('[WA_SIGNUP] Annulé par l utilisateur à l étape:', data.data.current_step);
+      } else if (data.event === 'ERROR') {
+        console.error('[WA_SIGNUP] Erreur Meta:', data.data);
+      }
+    }
   } catch(e) {}
 });
 
@@ -356,6 +370,7 @@ function launchWhatsAppSignup() {
   var waTxt = document.getElementById('waBtnText');
   if (!email) { showMsg('-> Saisissez votre email d abord', 'error'); return; }
   hideMsg();
+  waSessionInfo = null;
   waBtn.disabled = true;
   spinner.style.display = 'block';
   waTxt.textContent = 'Ouverture...';
@@ -370,7 +385,14 @@ function launchWhatsAppSignup() {
     fetch('/.netlify/functions/webhook', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'NEW_CLIENT', code: response.authResponse.code, email: email })
+      body: JSON.stringify({
+        type: 'NEW_CLIENT',
+        code: response.authResponse.code,
+        email: email,
+        wabaId: waSessionInfo ? waSessionInfo.waba_id : null,
+        phoneNumberId: waSessionInfo ? waSessionInfo.phone_number_id : null,
+        businessId: waSessionInfo ? waSessionInfo.business_id : null
+      })
     })
     .then(function(res){ return res.text(); })
     .then(function() { showMsg('Compte WhatsApp connecte !', 'success'); })

@@ -11,7 +11,7 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
 /* ═══════════════════════════════════════════
@@ -23,11 +23,11 @@
   --accent-dim:   rgba(37,211,102,.10);
   --accent-border:rgba(37,211,102,.30);
 
-  --font-display: 'Syncopate', sans-serif;
-  --font-mono:    'Inter',sans-serif;
-  --font-body:    'Inter', sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono:    'DM Mono', ui-monospace, monospace;
+  --font-body:    'DM Sans', system-ui, sans-serif;
 
-  --r: 4px;
+  --r: 8px;
   --sidebar-w: 288px;
 }
 
@@ -184,6 +184,27 @@ body {
   font-size: .85rem;
 }
 .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── Notification Toggle ─── */
+.notif-toggle {
+  width: 28px; height: 28px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: .2s;
+  font-size: .8rem;
+  position: relative;
+}
+.notif-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.notif-toggle.active { border-color: var(--accent-border); color: var(--accent); background: var(--accent-dim); }
+.notif-toggle.active::after {
+  content: ''; position: absolute; top: 3px; right: 3px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--surface-2);
+}
 
 .lang-btn {
   font-family: var(--font-body);
@@ -1173,6 +1194,7 @@ body {
   <div class="sidebar-header">
     <div class="logo">FLUX<span>AIRUM</span></div>
     <div class="header-controls">
+      <button class="notif-toggle" onclick="toggleNotifications()" id="notifBtn" title="Notifications push">🔔</button>
       <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Mode jour/nuit">🌙</button>
       <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
       <span class="session-timer" id="sessionTimer">00:00</span>
@@ -1588,20 +1610,59 @@ async function loadClientData() {
 }
 
 // ── ONESIGNAL ─────────────────────────────────
+function withOneSignal(cb) {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(cb);
+}
+
 async function initPushNotifications() {
   try {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
+    withOneSignal(async function(OneSignal) {
       const permission = await OneSignal.Notifications.permission;
       if (!permission) {
         setTimeout(async () => {
           await OneSignal.Notifications.requestPermission();
+          syncNotifButtonState();
         }, 3000);
       }
+      OneSignal.User.PushSubscription.addEventListener('change', syncNotifButtonState);
+      syncNotifButtonState();
     });
   } catch (e) {
     console.warn('OneSignal init error:', e.message);
   }
+}
+
+function syncNotifButtonState() {
+  withOneSignal(async function(OneSignal) {
+    const btn = document.getElementById('notifBtn');
+    if (!btn) return;
+    const granted = await OneSignal.Notifications.permission;
+    const optedIn = OneSignal.User.PushSubscription.optedIn;
+    btn.classList.toggle('active', !!(granted && optedIn));
+  });
+}
+
+async function toggleNotifications() {
+  withOneSignal(async function(OneSignal) {
+    try {
+      const granted = await OneSignal.Notifications.permission;
+      if (!granted) {
+        if ('Notification' in window && Notification.permission === 'denied') {
+          alert('Notifications bloquées par le navigateur — autorisez-les dans les réglages du site, puis rechargez la page.');
+          return;
+        }
+        await OneSignal.Notifications.requestPermission();
+      } else if (OneSignal.User.PushSubscription.optedIn) {
+        await OneSignal.User.PushSubscription.optOut();
+      } else {
+        await OneSignal.User.PushSubscription.optIn();
+      }
+    } catch (e) {
+      console.warn('toggleNotifications error:', e.message);
+    }
+    syncNotifButtonState();
+  });
 }
 
 async function loadAllMessages() {
