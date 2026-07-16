@@ -343,7 +343,12 @@ async function sendPushNotification(title, message, clientId) {
       'https://api.onesignal.com/notifications',
       {
         app_id:             ONESIGNAL_APP_ID,
-        included_segments:  ['All'],
+        // ★★★ FIX ★★★ — ciblait 'All' auparavant : TOUS les clients
+        // recevaient les notifs de TOUS les autres (fuite cross-tenant).
+        // Le dashboard associe désormais chaque abonnement push à son
+        // client via OneSignal.login(clientId) — on cible cet external_id.
+        include_external_user_ids: [String(clientId)],
+        channel_for_external_user_ids: 'push',
         headings:           { en: title, fr: title },
         contents:           { en: message, fr: message },
         data:               { clientId },
@@ -591,13 +596,24 @@ exports.handler = async (event) => {
         }
       }
 
-      // Push notification OneSignal
+      // Push notification OneSignal — sauf conversation mise en muet
       if (messageContent) {
-        const senderName = customerPhone.replace(/^33/, '0') || customerPhone;
-        const preview = messageContent.length > 80 ? messageContent.slice(0, 80) + '…' : messageContent;
-        sendPushNotification(senderName, preview, client.id).catch(e => {
-          console.error('[ONESIGNAL] erreur async:', e.message);
-        });
+        const { data: convNote } = await supabase
+          .from('contact_notes')
+          .select('muted')
+          .eq('client_id', client.id)
+          .eq('customer_phone', customerPhone)
+          .maybeSingle();
+
+        if (convNote?.muted) {
+          console.log('[ONESIGNAL] Conversation en muet — notif ignorée:', customerPhone);
+        } else {
+          const senderName = customerPhone.replace(/^33/, '0') || customerPhone;
+          const preview = messageContent.length > 80 ? messageContent.slice(0, 80) + '…' : messageContent;
+          sendPushNotification(senderName, preview, client.id).catch(e => {
+            console.error('[ONESIGNAL] erreur async:', e.message);
+          });
+        }
       }
 
       return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };

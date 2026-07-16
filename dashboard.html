@@ -881,6 +881,30 @@ body {
 }
 .assign-box h3 { font-family: var(--font-body); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 
+/* ═══ TEMPLATE MODAL ═══ */
+.template-modal {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.template-box {
+  background: var(--surface); border: 1px solid var(--border-hi);
+  border-radius: var(--r); width: 100%; max-width: 380px; max-height: 80vh;
+  padding: 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8); overflow: hidden;
+}
+.template-box h3 { font-family: var(--font-body); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.template-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+.template-item {
+  text-align: left; padding: 10px 12px; border-radius: var(--r);
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); cursor: pointer; transition: .15s;
+}
+.template-item:hover, .template-item.active { border-color: var(--accent); background: var(--accent-dim); }
+.template-item-name { font-family: var(--font-body); font-size: .68rem; font-weight: 700; }
+.template-item-body { font-family: var(--font-body); font-size: .62rem; color: var(--text-muted); margin-top: 3px; }
+.template-params { display: flex; flex-direction: column; gap: 6px; }
+
 /* ═══ REMINDER BADGE in contact list ═══ */
 .reminder-dot {
   width: 7px; height: 7px; border-radius: 50%;
@@ -1187,6 +1211,7 @@ body {
       <button onclick="toggleArchive()" id="btnArchive" class="action-link link-map" style="font-size:.6rem;">📦 Archiver</button>
       <button onclick="openReminderModal()" class="action-link link-map" style="font-size:.6rem;">⏰ Rappel</button>
       <button onclick="openAssignModal()" class="action-link link-map" style="font-size:.6rem;">👤 Assigner</button>
+      <button onclick="toggleMute()" id="btnMute" class="action-link link-map" style="font-size:.6rem;">🔕 Muet</button>
     </div>
   </div>
   <div style="padding:12px 16px;border-top:1px solid var(--border);">
@@ -1239,6 +1264,7 @@ body {
     <div style="display:flex;align-items:center;gap:6px;">
       <button onclick="openStatsModal()" class="btn-info" title="Stats">📊</button>
       <button onclick="openSearchModal()" class="btn-info" title="Recherche globale (Ctrl+K)">🔍</button>
+      <button id="btnTemplates" onclick="openTemplatesModal()" class="btn-info" title="Templates WhatsApp" style="display:none;">📋</button>
       <button id="btnContactInfo" onclick="openPanel()" class="btn-info" style="display:none;">i</button>
     </div>
   </header>
@@ -1397,6 +1423,32 @@ body {
     <div style="display:flex;gap:8px;">
       <button onclick="closeAssignModal()" class="btn-ghost" style="flex:1;">Annuler</button>
       <button onclick="saveAssign()" class="btn-primary" style="flex:2;"><span>Assigner</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATES -->
+<div class="template-modal" id="templatesModal" onclick="if(event.target===this)closeTemplatesModal()">
+  <div class="template-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>📋 Templates WhatsApp</h3>
+      <button onclick="closeTemplatesModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">×</button>
+    </div>
+    <div id="templatesListView">
+      <p style="font-family:var(--font-body);font-size:.62rem;color:var(--text-muted);margin-bottom:10px;">
+        Passé 24h sans réponse du contact, seul un template pré-approuvé par Meta peut relancer la conversation.
+      </p>
+      <div class="template-list" id="templatesList">
+        <div style="font-family:var(--font-body);font-size:.65rem;color:var(--text-sub);padding:8px 0;">Chargement…</div>
+      </div>
+    </div>
+    <div id="templatesParamsView" style="display:none;">
+      <button onclick="backToTemplatesList()" class="btn-ghost" style="margin-bottom:8px;font-size:.6rem;">← Retour</button>
+      <div class="template-params" id="templatesParamsFields"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button onclick="closeTemplatesModal()" class="btn-ghost" style="flex:1;">Annuler</button>
+        <button id="btnSendTemplate" onclick="submitTemplate()" class="btn-primary" style="flex:2;"><span>Envoyer</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -1623,6 +1675,14 @@ function withOneSignal(cb) {
 async function initPushNotifications() {
   try {
     withOneSignal(async function(OneSignal) {
+      // Associe cet abonnement push à l'entreprise connectée. Sans ça, le
+      // serveur envoyait les notifs à TOUS les abonnés OneSignal du site,
+      // tous clients confondus (included_segments:'All') — un client voyait
+      // les messages entrants d'un autre. Voir sendPushNotification côté
+      // webhook.js qui cible désormais cet external_id.
+      if (currentClient?.id) {
+        await OneSignal.login(String(currentClient.id));
+      }
       const permission = await OneSignal.Notifications.permission;
       if (!permission) {
         setTimeout(async () => {
@@ -1738,6 +1798,7 @@ async function selectContact(phone) {
   document.getElementById('sendBtn').disabled = false;
   document.getElementById('vocalBtn').disabled = false;
   document.getElementById('btnContactInfo').style.display = 'flex';
+  document.getElementById('btnTemplates').style.display = 'flex';
   document.getElementById('emptyState').style.display = 'none';
   document.getElementById('messagesContainer').style.display = 'flex';
 
@@ -1843,6 +1904,8 @@ function openPanel() {
   selectTag(info?.tag || 'new');
   const archiveBtn = document.getElementById('btnArchive');
   if (archiveBtn) archiveBtn.textContent = info?.archived ? '📂 Désarchiver' : '📦 Archiver';
+  const muteBtn = document.getElementById('btnMute');
+  if (muteBtn) muteBtn.textContent = info?.muted ? '🔔 Réactiver' : '🔕 Muet';
   document.getElementById('contactPanel').classList.add('open');
   document.getElementById('overlay').classList.add('show');
 }
@@ -2176,6 +2239,130 @@ async function toggleArchive() {
     renderContacts();
     document.getElementById('btnArchive').textContent = isArchived ? '📦 Archiver' : '📂 Désarchiver';
     showToast(isArchived ? 'Conversation restaurée' : 'Conversation archivée', '📦');
+  }
+}
+
+/* ══════════════════ MUET ══════════════════ */
+async function toggleMute() {
+  if (!selectedPhone) return;
+  const info = contactNotes[selectedPhone];
+  const isMuted = info?.muted || false;
+  const { error } = await _sb.from('contact_notes').upsert({
+    client_id: currentClient.id,
+    customer_phone: selectedPhone,
+    muted: !isMuted,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'client_id,customer_phone' });
+
+  if (!error) {
+    await loadContactNotes();
+    renderContacts();
+    document.getElementById('btnMute').textContent = isMuted ? '🔕 Muet' : '🔔 Réactiver';
+    showToast(isMuted ? 'Notifications réactivées' : 'Conversation mise en muet', '🔕');
+  } else { showToast(t('error'), '❌'); }
+}
+
+/* ══════════════════ TEMPLATES ══════════════════ */
+let templatesCache = null;
+let selectedTemplate = null;
+
+async function openTemplatesModal() {
+  if (!selectedPhone) return;
+  document.getElementById('templatesModal').style.display = 'flex';
+  document.getElementById('templatesListView').style.display = 'block';
+  document.getElementById('templatesParamsView').style.display = 'none';
+
+  if (templatesCache) { renderTemplatesList(); return; }
+
+  const list = document.getElementById('templatesList');
+  list.innerHTML = '<div style="font-family:var(--font-body);font-size:.65rem;color:var(--text-sub);padding:8px 0;">Chargement…</div>';
+
+  try {
+    const res = await fetch('/api/list-templates', { headers: { Authorization: 'Bearer ' + _authToken } });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Erreur');
+    templatesCache = json.templates || [];
+    renderTemplatesList();
+  } catch (e) {
+    list.innerHTML = `<div style="font-family:var(--font-body);font-size:.65rem;color:var(--red,#e53e3e);padding:8px 0;">${escapeHTML(e.message)}</div>`;
+  }
+}
+
+function closeTemplatesModal() {
+  document.getElementById('templatesModal').style.display = 'none';
+  selectedTemplate = null;
+}
+
+function renderTemplatesList() {
+  const list = document.getElementById('templatesList');
+  if (!templatesCache || templatesCache.length === 0) {
+    list.innerHTML = '<div style="font-family:var(--font-body);font-size:.65rem;color:var(--text-sub);padding:8px 0;">Aucun template approuvé. Créez-en un dans Meta Business Manager.</div>';
+    return;
+  }
+  list.innerHTML = templatesCache.map((tpl, i) => {
+    const bodyComp = (tpl.components || []).find(c => c.type === 'BODY');
+    const preview = bodyComp?.text || '';
+    return `<button class="template-item" onclick="pickTemplate(${i})">
+      <div class="template-item-name">${escapeHTML(tpl.name)} <span style="color:var(--text-sub);font-weight:400;">(${escapeHTML(tpl.language)})</span></div>
+      <div class="template-item-body">${escapeHTML(preview)}</div>
+    </button>`;
+  }).join('');
+}
+
+function pickTemplate(i) {
+  selectedTemplate = templatesCache[i];
+  const bodyComp = (selectedTemplate.components || []).find(c => c.type === 'BODY');
+  const text = bodyComp?.text || '';
+  const paramCount = (text.match(/\{\{\d+\}\}/g) || []).length;
+
+  const fieldsEl = document.getElementById('templatesParamsFields');
+  if (paramCount === 0) {
+    fieldsEl.innerHTML = `<div style="font-family:var(--font-body);font-size:.65rem;color:var(--text-muted);">${escapeHTML(text)}</div>`;
+  } else {
+    fieldsEl.innerHTML = Array.from({ length: paramCount }, (_, idx) => `
+      <div>
+        <div class="panel-label">Variable {{${idx + 1}}}</div>
+        <input type="text" class="panel-input template-param-input" placeholder="Valeur pour {{${idx + 1}}}">
+      </div>`).join('');
+  }
+
+  document.getElementById('templatesListView').style.display = 'none';
+  document.getElementById('templatesParamsView').style.display = 'block';
+}
+
+function backToTemplatesList() {
+  document.getElementById('templatesListView').style.display = 'block';
+  document.getElementById('templatesParamsView').style.display = 'none';
+  selectedTemplate = null;
+}
+
+async function submitTemplate() {
+  if (!selectedTemplate || !selectedPhone) return;
+  const btn = document.getElementById('btnSendTemplate');
+  const bodyParams = Array.from(document.querySelectorAll('.template-param-input')).map(i => i.value.trim());
+
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/send-template', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + _authToken },
+      body: JSON.stringify({
+        to: selectedPhone,
+        templateName: selectedTemplate.name,
+        language: selectedTemplate.language,
+        bodyParams
+      })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Erreur');
+    showToast('Template envoyé', '📋');
+    closeTemplatesModal();
+    await loadAllMessages();
+    renderMessages();
+  } catch (e) {
+    showToast(e.message, '❌');
+  } finally {
+    btn.disabled = false;
   }
 }
 
