@@ -135,6 +135,12 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
 function verifyMetaSignature(body, signature, appSecret) {
   if (!signature || !appSecret) return false;
   const expected = 'sha256=' + crypto.createHmac('sha256', appSecret).update(body, 'utf8').digest('hex');
+
+  // ★ DEBUG TEMPORAIRE — à retirer une fois le problème résolu
+  console.log('[DEBUG] secret length:', appSecret.length);
+  console.log('[DEBUG] signature reçue :', signature);
+  console.log('[DEBUG] signature attendue:', expected);
+
   try {
     return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
   } catch { return false; }
