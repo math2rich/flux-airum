@@ -138,6 +138,8 @@ function verifyMetaSignature(body, signature, appSecret) {
 
   // ★ DEBUG TEMPORAIRE — à retirer une fois le problème résolu
   console.log('[DEBUG] secret length:', appSecret.length);
+  console.log('[DEBUG] secret start/end:', JSON.stringify(appSecret.slice(0, 6)), '...', JSON.stringify(appSecret.slice(-6)));
+  console.log('[DEBUG] body length (chars):', body.length);
   console.log('[DEBUG] signature reçue :', signature);
   console.log('[DEBUG] signature attendue:', expected);
 
