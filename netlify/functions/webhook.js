@@ -587,24 +587,34 @@ exports.handler = async (event) => {
       if (insertErr) console.error('Insert error:', insertErr.message);
       else console.log('Inséré OK — type:', msgType);
 
-      // Auto-réponse IA (texte uniquement)
+      // Préférences de conversation (mute + bot désactivé) — un seul appel,
+      // réutilisé pour le bot ET la notif push ci-dessous.
+      let convNote = null;
       if (messageContent) {
+        const { data } = await supabase
+          .from('contact_notes')
+          .select('muted, bot_disabled')
+          .eq('client_id', client.id)
+          .eq('customer_phone', customerPhone)
+          .maybeSingle();
+        convNote = data;
+      }
+
+      // Auto-réponse IA (texte uniquement) — sauf désactivée pour cette
+      // conversation (toggle manuel dans le dashboard, ou auto-désactivée
+      // après une relance sans réponse, voir relance.js).
+      if (messageContent && !convNote?.bot_disabled) {
         try {
           await generateAndSendBotReply(client.id, customerPhone, messageContent, message.id, accessToken, phoneId);
         } catch (err) {
           console.error('[BOT] Échec auto-réponse:', err.message);
         }
+      } else if (convNote?.bot_disabled) {
+        console.log('[BOT] Désactivé pour cette conversation:', customerPhone);
       }
 
       // Push notification OneSignal — sauf conversation mise en muet
       if (messageContent) {
-        const { data: convNote } = await supabase
-          .from('contact_notes')
-          .select('muted')
-          .eq('client_id', client.id)
-          .eq('customer_phone', customerPhone)
-          .maybeSingle();
-
         if (convNote?.muted) {
           console.log('[ONESIGNAL] Conversation en muet — notif ignorée:', customerPhone);
         } else {

@@ -38,6 +38,16 @@ async function sbUpdate(table, qs, payload) {
   }
 }
 
+async function sbUpsert(table, payload, onConflict) {
+  try {
+    await axios.post(`${SB()}/${table}?on_conflict=${onConflict}`, payload, {
+      headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+    });
+  } catch (e) {
+    console.error('sbUpsert error:', e.response?.data || e.message);
+  }
+}
+
 // Heure Paris en tenant compte de l'heure d'été / hiver
 function getParisHour() {
   const now = new Date();
@@ -178,6 +188,20 @@ exports.handler = async () => {
           relance_count:   1,
           updated_at:      new Date().toISOString(),
         }
+      );
+
+      // Le contact n'a pas répondu malgré la relance : on désactive le bot
+      // pour cette conversation, un humain doit reprendre la main plutôt
+      // que de laisser l'IA continuer à relancer seule.
+      await sbUpsert(
+        'contact_notes',
+        {
+          client_id:      memory.client_id,
+          customer_phone: memory.customer_phone,
+          bot_disabled:   true,
+          updated_at:     new Date().toISOString(),
+        },
+        'client_id,customer_phone'
       );
 
       console.log('[RELANCE] ✓ envoyé →', memory.customer_phone, '|', message.slice(0, 60));

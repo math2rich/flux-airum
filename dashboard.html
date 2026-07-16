@@ -1212,6 +1212,7 @@ body {
       <button onclick="openReminderModal()" class="action-link link-map" style="font-size:.6rem;">⏰ Rappel</button>
       <button onclick="openAssignModal()" class="action-link link-map" style="font-size:.6rem;">👤 Assigner</button>
       <button onclick="toggleMute()" id="btnMute" class="action-link link-map" style="font-size:.6rem;">🔕 Muet</button>
+      <button onclick="toggleBotForConversation()" id="btnBotConv" class="action-link link-map" style="font-size:.6rem;">🤖 Désactiver le bot</button>
     </div>
   </div>
   <div style="padding:12px 16px;border-top:1px solid var(--border);">
@@ -1906,6 +1907,8 @@ function openPanel() {
   if (archiveBtn) archiveBtn.textContent = info?.archived ? '📂 Désarchiver' : '📦 Archiver';
   const muteBtn = document.getElementById('btnMute');
   if (muteBtn) muteBtn.textContent = info?.muted ? '🔔 Réactiver' : '🔕 Muet';
+  const botConvBtn = document.getElementById('btnBotConv');
+  if (botConvBtn) botConvBtn.textContent = info?.bot_disabled ? '🤖 Réactiver le bot' : '🤖 Désactiver le bot';
   document.getElementById('contactPanel').classList.add('open');
   document.getElementById('overlay').classList.add('show');
 }
@@ -2364,6 +2367,26 @@ async function submitTemplate() {
   } finally {
     btn.disabled = false;
   }
+}
+
+/* ══════════════════ BOT PAR CONVERSATION ══════════════════ */
+async function toggleBotForConversation() {
+  if (!selectedPhone) return;
+  const info = contactNotes[selectedPhone];
+  const isDisabled = info?.bot_disabled || false;
+  const { error } = await _sb.from('contact_notes').upsert({
+    client_id: currentClient.id,
+    customer_phone: selectedPhone,
+    bot_disabled: !isDisabled,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'client_id,customer_phone' });
+
+  if (!error) {
+    await loadContactNotes();
+    renderContacts();
+    document.getElementById('btnBotConv').textContent = isDisabled ? '🤖 Désactiver le bot' : '🤖 Réactiver le bot';
+    showToast(isDisabled ? 'Bot réactivé pour cette conversation' : 'Bot désactivé pour cette conversation', '🤖');
+  } else { showToast(t('error'), '❌'); }
 }
 
 /* ══════════════════ RAPPELS ══════════════════ */
