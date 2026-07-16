@@ -410,6 +410,7 @@ exports.handler = async (event) => {
       console.log('WEBHOOK_VERIFIED');
       return { statusCode: 200, headers, body: challenge };
     }
+    console.warn('[GET] Vérification refusée — mode:', mode, '| token reçu:', token ? `"${token}" (len ${token.length})` : '(absent)', '| VERIFY_TOKEN configuré:', !!process.env.VERIFY_TOKEN);
     return { statusCode: 403, headers, body: 'Forbidden' };
   }
 
@@ -469,6 +470,7 @@ exports.handler = async (event) => {
       }
 
       if (data.object !== 'whatsapp_business_account') {
+        console.warn('[POST] data.object inattendu:', data.object, '| payload:', JSON.stringify(data).slice(0, 300));
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
 
@@ -476,6 +478,7 @@ exports.handler = async (event) => {
 
       // Statuts de livraison/lecture
       if (value?.statuses) {
+        console.log('[POST] Statuts reçus:', value.statuses.map(s => `${s.id}:${s.status}`).join(', '));
         for (const status of value.statuses) {
           const { id: waMessageId, status: waStatus } = status;
           if (['delivered', 'read', 'failed'].includes(waStatus)) {
@@ -488,6 +491,7 @@ exports.handler = async (event) => {
       }
 
       if (!value?.messages) {
+        console.warn('[POST] Ni statuses ni messages dans le payload — value:', JSON.stringify(value)?.slice(0, 300));
         return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
       }
 
