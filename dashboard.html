@@ -2386,7 +2386,10 @@ async function toggleBotForConversation() {
     renderContacts();
     document.getElementById('btnBotConv').textContent = isDisabled ? '🤖 Désactiver le bot' : '🤖 Réactiver le bot';
     showToast(isDisabled ? 'Bot réactivé pour cette conversation' : 'Bot désactivé pour cette conversation', '🤖');
-  } else { showToast(t('error'), '❌'); }
+  } else {
+    console.error('toggleBotForConversation error:', error.message, '|', error.details, '|', error.hint, '|', error.code);
+    showToast(t('error'), '❌');
+  }
 }
 
 /* ══════════════════ RAPPELS ══════════════════ */
