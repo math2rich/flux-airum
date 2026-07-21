@@ -323,14 +323,20 @@ async function handleNewClient(code, email, frontWabaId, frontPhoneNumberId) {
 
   console.log('[NEW_CLIENT] Client enregistré OK — id:', clientData.id);
 
-  if (phoneNumberId) {
+  // ★★★ FIX ★★★ — l'edge /subscribed_apps existe sur le WABA, pas sur le
+  // numéro de téléphone. L'appel précédent postait sur phoneNumberId et
+  // échouait systématiquement (Graph error 100/33 "does not exist or does
+  // not support this operation"), donc Meta n'envoyait jamais aucun
+  // événement au webhook — c'est la cause de "je ne reçois plus les
+  // messages" pour tout client connecté via l'Embedded Signup.
+  if (wabaId) {
     try {
       await axios.post(
-        `https://graph.facebook.com/v20.0/${phoneNumberId}/subscribed_apps`,
+        `https://graph.facebook.com/v20.0/${wabaId}/subscribed_apps`,
         {},
         { headers: { Authorization: `Bearer ${accessToken}` } }
       );
-      console.log('[NEW_CLIENT] Webhook subscribed OK');
+      console.log('[NEW_CLIENT] Webhook subscribed OK — WABA:', wabaId);
     } catch (err) {
       console.warn('[NEW_CLIENT] Webhook subscribe warning:', err.response?.data || err.message);
     }
