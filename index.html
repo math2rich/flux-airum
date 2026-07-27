@@ -55,6 +55,12 @@
 /* Scroll progress indicator */
 .scroll-bar{position:fixed;top:var(--nav-h);left:0;height:2px;background:var(--accent);z-index:1001;width:0%;transition:width .1s linear;pointer-events:none;}
 
+/* Market detection banner + justification line (pricing section) */
+.market-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border-hi);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:.82rem;}
+.market-banner-switch{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:.75rem;font-weight:600;cursor:pointer;white-space:nowrap;}
+.market-banner-dismiss{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.9rem;margin-left:auto;padding:4px 8px;}
+.market-justification{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:18px;}
+
 /* Nav extras unique to index */
 .nav-sep{width:1px;height:20px;background:var(--border-hi);margin:0 4px;}
 .btn-login-nav{font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;background:transparent;color:var(--muted);padding:8px 14px;border-radius:6px;text-decoration:none;border:1px solid var(--border-hi);transition:.2s;display:inline-flex;align-items:center;gap:6px;}
@@ -531,6 +537,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
     <h2 class="section-title reveal" data-fr="Sélectionnez<br>votre formule." data-en="Pick<br>your plan.">Sélectionnez<br>votre formule.</h2>
     <p class="section-sub reveal" data-fr="IA générative, copywriting, configuration, rapport mensuel. Zéro engagement. Les coûts de messages Meta sont facturés directement par Meta à votre compte WhatsApp Business." data-en="Generative AI, copywriting, setup, monthly report. Zero commitment. Meta message costs are billed directly by Meta to your WhatsApp Business account.">IA générative, copywriting, configuration, rapport mensuel. Zéro engagement. Les coûts de messages Meta sont facturés directement par Meta à votre compte WhatsApp Business.</p>
 
+    <div id="market-banner" class="market-banner" style="display:none;">
+      <span data-banner-text></span>
+      <button type="button" data-banner-switch class="market-banner-switch"></button>
+      <button type="button" data-banner-dismiss class="market-banner-dismiss" aria-label="Fermer">✕</button>
+    </div>
+
+    <p id="market-justification" class="market-justification" style="display:none;"></p>
+
     <div class="reveal" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
       <div class="currency-toggle">
         <button id="btn-eur" class="cur-btn active">€ EUR</button>
@@ -549,7 +563,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
       <div class="plan-card">
         <div class="plan-badge" data-fr="Solo · TPE · cabinet individuel" data-en="Solo · micro-business · individual practice">Solo · TPE · cabinet individuel</div>
         <div class="plan-name">Starter</div>
-        <div class="plan-price"><span data-plan="STARTER"></span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-plan="STARTER">249€</span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
@@ -570,7 +584,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         <div class="plan-tag" data-fr="Le plus populaire" data-en="Most popular">Le plus populaire</div>
         <div class="plan-badge" data-fr="Cabinets · PME · professions libérales" data-en="Practices · SMEs · independent pros">Cabinets · PME · professions libérales</div>
         <div class="plan-name">Business</div>
-        <div class="plan-price"><span data-plan="BUSINESS"></span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-plan="BUSINESS">490€</span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
@@ -591,7 +605,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         <div class="plan-badge" data-fr="Multi-sites · franchises · réseaux" data-en="Multi-site · franchises · networks">Multi-sites · franchises · réseaux</div>
         <div class="plan-name">Enterprise</div>
         <div class="plan-from" data-fr="À partir de" data-en="From">À partir de</div>
-        <div class="plan-price"><span data-plan="ENTERPRISE"></span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-plan="ENTERPRISE">dès 990€</span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
@@ -675,9 +689,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
               <label for="plan_selected" data-fr="Configuration souhaitée" data-en="Desired plan">Configuration souhaitée</label>
               <select id="plan_selected" name="plan_selected">
                 <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
-                <option value="STARTER" data-plan="STARTER"></option>
-                <option value="BUSINESS" data-plan="BUSINESS"></option>
-                <option value="ENTERPRISE" data-plan="ENTERPRISE"></option>
+                <option value="STARTER" data-plan="STARTER">STARTER — 249€/mois · sans engagement</option>
+                <option value="BUSINESS" data-plan="BUSINESS">BUSINESS — 490€/mois · sans engagement</option>
+                <option value="ENTERPRISE" data-plan="ENTERPRISE">ENTERPRISE — dès 990€/mois (sur devis)</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>

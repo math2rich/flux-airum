@@ -188,7 +188,14 @@ function updateCostCounter() {
 // Le sélecteur de devise n'expose que les marchés activés (EU, CH). Golfe et
 // Australie existent dans pricing.js mais restent masqués tant qu'ils ne sont
 // pas activés — voir js/pricing.js pour les garde-fous de lancement.
-function setMarket(marketCode) {
+//
+// setMarket(code) : appelé par un clic utilisateur (bouton devise ou bannière) —
+// persiste toujours comme choix manuel (90 jours), qui écrase la détection.
+// setMarket(code, { silent: true }) : appelé au chargement pour le marché
+// résolu par géodétection — ne persiste pas, pour que la détection reste
+// réévaluée tant que l'utilisateur n'a rien choisi lui-même.
+function setMarket(marketCode, opts) {
+  opts = opts || {};
   if (!FXA_PRICING.markets[marketCode] || !FXA_PRICING.markets[marketCode].enabled) {
     marketCode = FXA_PRICING.defaultMarket;
   }
@@ -200,14 +207,64 @@ function setMarket(marketCode) {
     if (btn) btn.className = 'cur-btn' + (curKey === c ? ' active' : '');
   });
 
-  try {
-    localStorage.setItem('fxa_market', JSON.stringify({ market: marketCode, ts: Date.now() }));
-  } catch (e) {}
+  if (!opts.silent) {
+    try {
+      localStorage.setItem('fxa_market', JSON.stringify({ market: marketCode, ts: Date.now() }));
+    } catch (e) {}
+    const banner = document.getElementById('market-banner');
+    if (banner) banner.style.display = 'none';
+  }
 
+  renderMarketJustification();
   if (!roiValueTouched) resetRoiDefaultsForMarket();
   renderPlanPrices();
   updateROI();
   document.dispatchEvent(new CustomEvent('fxa:marketchange', { detail: { market: marketCode } }));
+}
+
+function renderMarketJustification() {
+  const el = document.getElementById('market-justification');
+  if (!el) return;
+  const justification = FXA_PRICING.markets[currentMarket].justification;
+  if (!justification) { el.style.display = 'none'; return; }
+  el.textContent = justification[currentLang];
+  el.style.display = '';
+}
+
+// ── BANNIÈRE ANTI-ARBITRAGE FR/CH ──────────────────────
+// Ne s'affiche que si un choix manuel existant diffère du marché détecté par
+// géolocalisation — jamais de redirection automatique, juste une suggestion
+// discrète et fermable. Le prospect genevois qui atterrit sur la grille
+// française doit pouvoir se corriger en un clic, sans qu'on décide pour lui.
+function maybeShowMarketBanner(geoMarket) {
+  if (!geoMarket || geoMarket === currentMarket) return;
+  if (!FXA_PRICING.markets[geoMarket] || !FXA_PRICING.markets[geoMarket].enabled) return;
+  try {
+    if (localStorage.getItem('fxa_market_banner_dismissed') === geoMarket) return;
+  } catch (e) {}
+
+  const banner = document.getElementById('market-banner');
+  if (!banner) return;
+  const market = FXA_PRICING.markets[geoMarket];
+  const label = market.label[currentLang];
+  const textEl = banner.querySelector('[data-banner-text]');
+  const switchBtn = banner.querySelector('[data-banner-switch]');
+  const dismissBtn = banner.querySelector('[data-banner-dismiss]');
+
+  if (textEl) textEl.textContent = currentLang === 'fr'
+    ? `Vous semblez nous consulter depuis ${label} — voir les tarifs ${market.currency}`
+    : `Looks like you're visiting from ${label} — view ${market.currency} pricing`;
+  if (switchBtn) {
+    switchBtn.textContent = currentLang === 'fr' ? `Voir en ${market.currency}` : `Switch to ${market.currency}`;
+    switchBtn.onclick = () => setMarket(geoMarket);
+  }
+  if (dismissBtn) {
+    dismissBtn.onclick = () => {
+      banner.style.display = 'none';
+      try { localStorage.setItem('fxa_market_banner_dismissed', geoMarket); } catch (e) {}
+    };
+  }
+  banner.style.display = 'flex';
 }
 
 // ── LANGUAGE SWITCHER ─────────────────────────────────
@@ -353,16 +410,28 @@ updateClocks();
 setInterval(updateClocks, 30000);
 
 // ── INIT ──────────────────────────────────────────────
-let savedMarket = FXA_PRICING.defaultMarket;
+// Priorité : choix manuel persistant (90 jours) > marché géodétecté à l'edge
+// (window.__FXA_GEO_COUNTRY, injecté par netlify/edge-functions/geo-market.js)
+// > EU par défaut. Si un choix manuel existe et diffère de la géodétection,
+// on affiche la bannière plutôt que de forcer un changement.
+let manualMarket = null;
 try {
   const stored = JSON.parse(localStorage.getItem('fxa_market') || 'null');
   const ninetyDays = 90 * 24 * 3600 * 1000;
   if (stored && stored.market && (Date.now() - stored.ts) < ninetyDays && FXA_PRICING.markets[stored.market]?.enabled) {
-    savedMarket = stored.market;
+    manualMarket = stored.market;
   }
 } catch (e) {}
+
+const geoCountry = window.__FXA_GEO_COUNTRY || '';
+const geoMarket = FXA_PRICING.resolveMarketForCountry(geoCountry);
+
 renderPlanPrices();
-setMarket(savedMarket);
+setMarket(manualMarket || geoMarket, { silent: !manualMarket });
+
+if (manualMarket && manualMarket !== geoMarket) {
+  maybeShowMarketBanner(geoMarket);
+}
 
 // ── COOKIE CONSENT (mode strict CNIL) ─────────────────
 // Le script gtag.js N'EST PAS dans le HTML — il est injecté
