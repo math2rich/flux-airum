@@ -99,6 +99,22 @@ exports.handler = async () => {
       continue;
     }
 
+    // Garde-fou conformité : ne jamais relancer un contact opté-out ou pour
+    // qui le bot a été désactivé entre-temps — voir netlify/functions/lib/opt-out.js.
+    const notes = await sbGet(
+      'contact_notes',
+      `client_id=eq.${lead.client_id}&customer_phone=eq.${encodeURIComponent(lead.customer_phone)}&select=bot_disabled&limit=1`
+    );
+    if (notes[0]?.bot_disabled) {
+      console.log('[FOLLOWUP-CHECK] Ignoré (bot_disabled/opt-out) —', lead.customer_phone);
+      await sbUpdate(
+        'leads_followup',
+        `client_id=eq.${lead.client_id}&customer_phone=eq.${encodeURIComponent(lead.customer_phone)}`,
+        { followup_sent: true, status: 'skipped_opted_out', updated_at: new Date().toISOString() }
+      );
+      continue;
+    }
+
     const message = buildFollowupMessage(lead.last_product_discussed);
 
     try {

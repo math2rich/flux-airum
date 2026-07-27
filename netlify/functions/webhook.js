@@ -3,6 +3,7 @@ const axios = require('axios');
 const ws = require('ws');
 const crypto = require('crypto');
 const { callModel, cacheableSystem } = require('./lib/model-router');
+const { isOptOutMessage } = require('./lib/opt-out');
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -742,6 +743,39 @@ exports.handler = async (event) => {
 
       if (insertErr) console.error('Insert error:', insertErr.message);
       else console.log('Inséré OK — type:', msgType);
+
+      // Opt-out — détection par mots-clés (FR/EN/AR), JAMAIS confiée au LLM.
+      // Court-circuite tout le pipeline conversationnel AVANT le moindre
+      // appel au modèle : on désactive le bot pour ce contact, on envoie un
+      // accusé de réception statique (pas généré par l'IA), et on s'arrête
+      // là. Réutilise contact_notes.bot_disabled (colonne existante) — voir
+      // aussi relance.js, qui doit vérifier ce même flag avant tout envoi
+      // de campagne.
+      if (messageContent && isOptOutMessage(messageContent)) {
+        console.log('[OPT-OUT] Détecté —', customerPhone, '| message:', messageContent);
+        const { error: optOutErr } = await supabase
+          .from('contact_notes')
+          .upsert({
+            client_id:      client.id,
+            customer_phone: customerPhone,
+            bot_disabled:   true,
+            updated_at:     new Date().toISOString(),
+          }, { onConflict: 'client_id,customer_phone' });
+        if (optOutErr) console.error('[OPT-OUT] contact_notes upsert error:', optOutErr.message);
+
+        try {
+          await axios.post(
+            `https://graph.facebook.com/v21.0/${phoneId}/messages`,
+            { messaging_product: 'whatsapp', recipient_type: 'individual', to: customerPhone, type: 'text',
+              text: { body: 'Vous ne recevrez plus de messages automatiques de notre part. Répondez-nous à tout moment si vous changez d\'avis.' } },
+            { headers: { Authorization: `Bearer ${accessToken}` } }
+          );
+        } catch (err) {
+          console.error('[OPT-OUT] Échec accusé de réception:', err.response?.data || err.message);
+        }
+
+        return { statusCode: 200, headers, body: 'EVENT_RECEIVED' };
+      }
 
       // Préférences de conversation (mute + bot désactivé) — un seul appel,
       // réutilisé pour le bot ET la notif push ci-dessous.

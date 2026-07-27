@@ -155,6 +155,20 @@ exports.handler = async () => {
       continue;
     }
 
+    // Garde-fou conformité : ne jamais envoyer à un contact opté-out ou pour
+    // qui le bot a été désactivé (bascule manuelle dashboard, ou détection
+    // d'opt-out dans webhook.js — voir lib/opt-out.js). Un contact_disabled
+    // qui n'a pas répondu à une relance ne doit jamais en recevoir une autre
+    // automatiquement.
+    const notes = await sbGet(
+      'contact_notes',
+      `client_id=eq.${memory.client_id}&customer_phone=eq.${encodeURIComponent(memory.customer_phone)}&select=bot_disabled&limit=1`
+    );
+    if (notes[0]?.bot_disabled) {
+      console.log('[RELANCE] Ignoré (bot_disabled/opt-out) —', memory.customer_phone);
+      continue;
+    }
+
     // Nom du bot/business
     const bots = await sbGet('bots', `client_id=eq.${client.id}&active=eq.true&limit=1`);
     const bizName = bots[0]?.biz_name || client.business_name || 'notre équipe';
