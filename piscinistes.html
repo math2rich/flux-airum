@@ -465,9 +465,9 @@
     var lostYear=Math.round(dormant*v*f);
     var recoverYear=Math.round(dormant*(r/100)*v*f);
     var planName,planCost;
-    if(c<=150){planName='STARTER';planCost=169;}
-    else if(c<=500){planName='BUSINESS';planCost=299;}
-    else{planName='ENTERPRISE';planCost=549;}
+    if(c<=150){planName='STARTER';planCost=249;}
+    else if(c<=500){planName='BUSINESS';planCost=490;}
+    else{planName='ENTERPRISE';planCost=990;}
     var annualCost=planCost*12;
     var netROI=recoverYear>0?(recoverYear/annualCost).toFixed(1):'0';
     if($('pis-res-dormant'))$('pis-res-dormant').textContent=fmt(dormant);

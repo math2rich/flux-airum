@@ -616,7 +616,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Intégrations sur mesure" data-en="Custom integrations">Intégrations sur mesure</span></li>
         </ul>
         <div class="plan-cta">
-          <a href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum" class="plan-select-btn" data-plan="ENTERPRISE" target="_blank" rel="noopener">Demander un devis →</a>
+          <a href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum" id="enterprise-wa-link" class="plan-select-btn" data-plan="ENTERPRISE" target="_blank" rel="noopener">Demander un devis →</a>
         </div>
       </div>
     </div>
@@ -682,6 +682,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
           <form name="fluxairum-whatsapp-funnel" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
             <input type="hidden" name="bot-field" style="display:none">
             <input type="hidden" name="roi_context" id="roi_context">
+            <input type="hidden" name="market_selected" id="market_selected">
             <div class="input-group"><label for="company" data-fr="Nom de l'entreprise" data-en="Company name">Nom de l'entreprise</label><input type="text" id="company" name="company" placeholder="Ex : Cabinet Dupont, Garage Martin..." data-placeholder-fr="Ex : Cabinet Dupont, Garage Martin..." data-placeholder-en="e.g. Dupont Practice, Martin Garage..." required></div>
             <div class="input-group"><label for="email2" data-fr="Email professionnel" data-en="Work email">Email professionnel</label><input type="email" id="email2" name="email" required></div>
             <div class="input-group"><label for="phone" data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label><input type="tel" id="phone" name="phone" placeholder="+33..."></div>

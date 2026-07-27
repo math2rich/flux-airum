@@ -216,6 +216,7 @@ function setMarket(marketCode, opts) {
   }
 
   renderMarketJustification();
+  syncMarketToContactChannels();
   if (!roiValueTouched) resetRoiDefaultsForMarket();
   renderPlanPrices();
   updateROI();
@@ -229,6 +230,24 @@ function renderMarketJustification() {
   if (!justification) { el.style.display = 'none'; return; }
   el.textContent = justification[currentLang];
   el.style.display = '';
+}
+
+// Transmet le marché actif au formulaire de contact et au lien wa.me
+// Enterprise, pour que le devis/l'audit soit traité dans le bon contexte
+// tarifaire (Prompt 6).
+function syncMarketToContactChannels() {
+  const marketField = document.getElementById('market_selected');
+  if (marketField) marketField.value = currentMarket;
+
+  const waLink = document.getElementById('enterprise-wa-link');
+  if (waLink) {
+    const market = FXA_PRICING.markets[currentMarket];
+    const suffix = currentMarket === FXA_PRICING.defaultMarket
+      ? ''
+      : ` (marché ${market.label.fr})`;
+    const text = `Bonjour, je souhaite un devis Enterprise Fluxairum${suffix}`;
+    waLink.href = 'https://wa.me/33649454532?text=' + encodeURIComponent(text);
+  }
 }
 
 // ── BANNIÈRE ANTI-ARBITRAGE FR/CH ──────────────────────
