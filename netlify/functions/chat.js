@@ -1,5 +1,6 @@
 const { createClient } = require('@supabase/supabase-js');
 const ws = require('ws');
+const { callModel, cacheableSystem } = require('./lib/model-router');
 
 /* ── CONFIG ────────────────────────────────────────────── */
 const SUPA_URL      = process.env.SUPABASE_URL      || 'https://vhmegqcazxdvobutmnit.supabase.co';
@@ -100,38 +101,22 @@ Ne te présente jamais comme une IA.`;
 
   if (sanitized.length === 0) return json(400, headers, { error: 'empty_messages' });
 
-  // 8. Appel Anthropic
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return json(500, headers, { error: 'misconfigured' });
+  // 8. Appel modèle — chemin conversationnel (Sonnet 5, avec repli Haiku).
+  //    Le system prompt est stable par bot (ton de voix, prestations, CTA)
+  //    donc marqué cacheable — voir netlify/functions/lib/model-router.js.
+  if (!process.env.ANTHROPIC_API_KEY) return json(500, headers, { error: 'misconfigured' });
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type':      'application/json',
-        'x-api-key':         apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model:      'claude-haiku-4-5-20251001',
-        max_tokens: 350,
-        system:     systemPrompt,
-        messages:   sanitized,
-      }),
+    const result = await callModel({
+      task: 'conversational',
+      system: cacheableSystem(systemPrompt),
+      messages: sanitized,
+      maxTokens: 350,
     });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      console.error('Anthropic error:', res.status, errText);
-      return json(502, headers, { error: 'ai_service_error' });
-    }
-
-    const data = await res.json();
-    const text = data.content?.[0]?.text || '';
-    return json(200, headers, { text });
+    return json(200, headers, { text: result.text });
 
   } catch (err) {
     console.error('chat.js error:', err);
-    return json(500, headers, { error: 'internal_error' });
+    return json(502, headers, { error: 'ai_service_error' });
   }
 };

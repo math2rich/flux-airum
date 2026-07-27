@@ -2,6 +2,7 @@ const { createClient } = require('@supabase/supabase-js');
 const axios = require('axios');
 const ws = require('ws');
 const crypto = require('crypto');
+const { callModel, cacheableSystem } = require('./lib/model-router');
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -63,73 +64,209 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
   while (normalized.length > 0 && normalized[0].role !== 'user') normalized.shift();
   if (normalized.length === 0) return;
 
-  // 3. System prompt
-  const systemPrompt = bot.system_prompt?.trim() ||
-    `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector || 'professionnel'}. Style : ${bot.tone || 'professionnel et bienveillant'}. ${bot.biz_info || ''} Réponds en français, de façon concise (3 phrases max). Ne te présente jamais comme une IA.`;
+  // 2b. Catalogue produit actif de ce client — injecté dans le system prompt
+  //     pour que l'IA ne référence que des retailer_id réellement existants
+  //     (jamais un ID inventé) quand elle utilise le tag [SHOW_PRODUCT: ...].
+  const { data: catalogItems } = await supabase
+    .from('catalog_items')
+    .select('retailer_id, name, category, price, currency')
+    .eq('client_id', clientId)
+    .eq('active', true)
+    .limit(50);
 
-  // 4. Appel Claude Haiku
+  const catalogBlock = (catalogItems && catalogItems.length)
+    ? '\n\nCatalogue produits disponible (utilise EXACTEMENT ces retailer_id) :\n' +
+      catalogItems.map(p => `- ${p.name}${p.category ? ` (${p.category})` : ''} — ${p.price ?? '?'} ${p.currency || ''} — retailer_id: ${p.retailer_id}`).join('\n')
+    : '';
+
+  // 3. System prompt — complété par les instructions sur les tags structurés
+  //    [SHOW_PRODUCT: ...] et [HESITATION: ...], jamais visibles du client :
+  //    ils sont parsés et retirés du texte avant l'envoi WhatsApp (étape 5).
+  const systemPrompt = (bot.system_prompt?.trim() ||
+    `Tu es l'assistant virtuel de "${bot.biz_name}", un ${bot.sector || 'professionnel'}. Style : ${bot.tone || 'professionnel et bienveillant'}. ${bot.biz_info || ''} Réponds en français, de façon concise (3 phrases max). Ne te présente jamais comme une IA.`)
+    + catalogBlock
+    + `
+
+INSTRUCTIONS TECHNIQUES (jamais visibles par le client, ne les mentionne jamais) :
+- Si le client demande à voir un produit précis du catalogue ci-dessus, termine ta réponse par le tag [SHOW_PRODUCT: retailer_id] en utilisant EXACTEMENT le retailer_id correspondant. N'utilise ce tag que si tu es sûr du produit demandé.
+- Si le client hésite ou refuse clairement une proposition concrète que tu viens de faire (un vrai "non merci", "je réfléchis", "pas maintenant" — pas juste une question), termine ta réponse par le tag [HESITATION: nom_du_produit_concerné] (ou [HESITATION: null] si aucun produit précis n'était concerné).
+- N'utilise jamais ces tags pour autre chose, et jamais plus d'un de chaque par réponse.`;
+
+  // 4. Appel modèle — chemin conversationnel (Sonnet 5, avec repli Haiku
+  //    automatique en cas d'erreur/timeout — voir lib/model-router.js).
+  //    System prompt marqué cacheable : stable par client tant que le bot
+  //    et le catalogue ne changent pas entre deux messages.
   let aiText = null;
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model:      'claude-haiku-4-5-20251001',
-        max_tokens: 300,
-        system:     systemPrompt,
-        messages:   normalized,
-      }),
+    const result = await callModel({
+      task: 'conversational',
+      system: cacheableSystem(systemPrompt),
+      messages: normalized,
+      maxTokens: 300,
     });
-
-    if (!res.ok) { console.error('[BOT] Claude error:', res.status, await res.text()); return; }
-
-    const aiData = await res.json();
-    aiText = aiData.content?.[0]?.text?.trim();
+    aiText = result.text?.trim();
   } catch (err) {
-    console.error('[BOT] Fetch Claude error:', err.message);
+    console.error('[BOT] Model router error:', err.message);
     return;
   }
 
   if (!aiText) return;
 
-  // 5. Envoie via Meta
+  // 5. Parse des tags structurés générés par l'IA — jamais envoyés au client.
+  //    [SHOW_PRODUCT: retailer_id] → déclenche l'envoi d'une fiche produit
+  //    catalogue Meta en plus du texte (voir 5c / sendCatalogItem).
+  //    [HESITATION: produit_ou_null] → mémorise une hésitation/refus client
+  //    pour relance différée (voir leads_followup / followup-check.js).
+  const showProductMatch = aiText.match(/\[SHOW_PRODUCT:\s*([^\]]+)\]/i);
+  const hesitationMatch  = aiText.match(/\[HESITATION:\s*([^\]]+)\]/i);
+
+  const cleanText = aiText
+    .replace(/\[SHOW_PRODUCT:\s*[^\]]+\]/gi, '')
+    .replace(/\[HESITATION:\s*[^\]]+\]/gi, '')
+    .trim();
+
+  // 5a. Hésitation détectée → upsert leads_followup, relance programmée à J+3
+  if (hesitationMatch) {
+    const rawProduct  = hesitationMatch[1].trim();
+    const lastProduct = /^null$/i.test(rawProduct) ? null : rawProduct;
+    const now         = new Date();
+    const followupFor = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
+
+    const { error: followupErr } = await supabase
+      .from('leads_followup')
+      .upsert({
+        client_id:              clientId,
+        customer_phone:         customerPhone,
+        last_product_discussed: lastProduct,
+        hesitation_detected_at: now.toISOString(),
+        followup_scheduled_for: followupFor.toISOString(),
+        followup_sent:          false,
+        status:                 'hesitating',
+        updated_at:             now.toISOString(),
+      }, { onConflict: 'client_id,customer_phone' });
+
+    if (followupErr) console.error('[BOT] leads_followup upsert error:', followupErr.message);
+    else console.log('[BOT] Hésitation détectée — relance programmée:', followupFor.toISOString(), '| produit:', lastProduct);
+  }
+
+  // 5b. Envoi du texte nettoyé via Meta — comportement inchangé si l'IA n'a
+  //     utilisé aucun tag (cleanText === aiText). Rien n'est envoyé si le
+  //     texte ne contenait qu'un tag (ex: réponse = "[HESITATION: null]").
   let waMessageId = null;
+  if (cleanText) {
+    try {
+      const waRes = await axios.post(
+        `https://graph.facebook.com/v21.0/${phoneNumberId}/messages`,
+        { messaging_product: 'whatsapp', recipient_type: 'individual', to: customerPhone, type: 'text', text: { body: cleanText } },
+        { headers: { Authorization: `Bearer ${accessToken}` } }
+      );
+      waMessageId = waRes.data?.messages?.[0]?.id || null;
+    } catch (err) {
+      console.error('[BOT] Meta send error:', err.response?.data || err.message);
+      return;
+    }
+
+    // 6. Stocke la réponse avec created_at explicite pour garantir l'ordre
+    const fallbackId = `bot-${inboundWaId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const { data: stored, error: storeErr } = await supabase
+      .from('messages')
+      .insert({
+        client_id:      clientId,
+        customer_phone: customerPhone,
+        direction:      'outbound',
+        content:        cleanText,
+        wa_message_id:  waMessageId || fallbackId,
+        media_url:      null,
+        media_type:     null,
+        is_read:        false,
+        created_at:     new Date().toISOString(),
+      })
+      .select('id')
+      .single();
+
+    if (storeErr) console.error('[BOT] Store error:', storeErr.message, '|', storeErr.details, '|', storeErr.hint);
+    else console.log('[BOT] OK — stored id:', stored?.id, '| history was:', msgs.length - 1, 'msgs');
+  }
+
+  // 5c. Produit demandé → on vérifie qu'il existe bien (actif) dans le
+  //     catalogue de ce client avant d'envoyer, pour ne jamais transmettre à
+  //     Meta un retailer_id halluciné par l'IA.
+  if (showProductMatch) {
+    const retailerId = showProductMatch[1].trim();
+    const catalogId   = process.env.META_CATALOG_ID;
+
+    if (!catalogId) {
+      console.warn('[CATALOG] META_CATALOG_ID non configuré — envoi produit ignoré');
+    } else {
+      const { data: item, error: itemErr } = await supabase
+        .from('catalog_items')
+        .select('name')
+        .eq('client_id', clientId)
+        .eq('retailer_id', retailerId)
+        .eq('active', true)
+        .maybeSingle();
+
+      if (itemErr) console.error('[CATALOG] Lookup error:', itemErr.message);
+
+      if (!item) {
+        console.warn('[CATALOG] retailer_id inconnu/inactif pour ce client — envoi ignoré:', retailerId);
+      } else {
+        const catalogWaId = await sendCatalogItem(phoneNumberId, accessToken, customerPhone, catalogId, retailerId);
+
+        const fallbackCatalogId = `bot-catalog-${inboundWaId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        const { error: catalogStoreErr } = await supabase
+          .from('messages')
+          .insert({
+            client_id:      clientId,
+            customer_phone: customerPhone,
+            direction:      'outbound',
+            content:        `[Fiche produit envoyée : ${item.name}]`,
+            wa_message_id:  catalogWaId || fallbackCatalogId,
+            media_url:      null,
+            media_type:     null,
+            is_read:        false,
+            created_at:     new Date().toISOString(),
+          });
+
+        if (catalogStoreErr) console.error('[CATALOG] Store error:', catalogStoreErr.message);
+        else console.log('[CATALOG] Fiche produit envoyée:', retailerId, '→', customerPhone);
+      }
+    }
+  }
+}
+
+// ── ENVOI CATALOGUE PRODUIT WHATSAPP (Meta Commerce) ─────────────────────────
+// Envoie un message WhatsApp de type "produit unique" (interactive/product),
+// qui affiche l'image, le titre et le prix directement dans la conversation.
+// Nécessite un catalogue Meta Commerce Manager connecté au compte WhatsApp
+// Business (catalogId) et un produit existant dans ce catalogue, identifié
+// par son retailer_id (voir table catalog_items). Retourne l'id du message
+// WhatsApp envoyé (ou null en cas d'échec), au même format que l'envoi texte
+// ci-dessus, pour permettre son enregistrement dans la table `messages`.
+async function sendCatalogItem(phoneNumberId, accessToken, to, catalogId, retailerId) {
   try {
     const waRes = await axios.post(
       `https://graph.facebook.com/v21.0/${phoneNumberId}/messages`,
-      { messaging_product: 'whatsapp', recipient_type: 'individual', to: customerPhone, type: 'text', text: { body: aiText } },
+      {
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        to,
+        type: 'interactive',
+        interactive: {
+          type: 'product',
+          action: {
+            catalog_id: catalogId,
+            product_retailer_id: retailerId,
+          },
+        },
+      },
       { headers: { Authorization: `Bearer ${accessToken}` } }
     );
-    waMessageId = waRes.data?.messages?.[0]?.id || null;
+    return waRes.data?.messages?.[0]?.id || null;
   } catch (err) {
-    console.error('[BOT] Meta send error:', err.response?.data || err.message);
-    return;
+    console.error('[CATALOG] Envoi produit error:', err.response?.data || err.message);
+    return null;
   }
-
-  // 6. Stocke la réponse avec created_at explicite pour garantir l'ordre
-  const fallbackId = `bot-${inboundWaId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const { data: stored, error: storeErr } = await supabase
-    .from('messages')
-    .insert({
-      client_id:      clientId,
-      customer_phone: customerPhone,
-      direction:      'outbound',
-      content:        aiText,
-      wa_message_id:  waMessageId || fallbackId,
-      media_url:      null,
-      media_type:     null,
-      is_read:        false,
-      created_at:     new Date().toISOString(),
-    })
-    .select('id')
-    .single();
-
-  if (storeErr) console.error('[BOT] Store error:', storeErr.message, '|', storeErr.details, '|', storeErr.hint);
-  else console.log('[BOT] OK — stored id:', stored?.id, '| history was:', msgs.length - 1, 'msgs');
 }
 
 function verifyMetaSignature(body, signature, appSecret) {

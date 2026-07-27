@@ -13,6 +13,9 @@
 [functions."check-webhook-subs"]
   schedule = "0 6 * * *"
 
+[functions."followup-check"]
+  schedule = "0 8 * * *"
+
 # ── SECURITY HEADERS ────────────────────────────────────────────────────────
 [[headers]]
   for = "/*"
