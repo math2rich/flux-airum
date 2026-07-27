@@ -43,8 +43,8 @@
   {
     "@context":"https://schema.org",
     "@graph":[
-      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'IA WhatsApp pour la réactivation de clients dormants des PME.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"169","highPrice":"790","priceCurrency":"EUR"},"featureList":["IA générative WhatsApp 24/7","Campagnes automatisées de réactivation","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure"]},
-      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","AU","BE","CH","AE"]},
+      {"@type":"SoftwareApplication","name":"Fluxairum","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plateforme d'IA WhatsApp pour la réactivation de clients dormants des PME.","url":"https://www.fluxairum.com","offers":{"@type":"AggregateOffer","lowPrice":"249","highPrice":"990","priceCurrency":"EUR"},"featureList":["IA générative WhatsApp 24/7","Campagnes automatisées de réactivation","Conformité RGPD","Avis Google automatique","Copywriting sur-mesure"]},
+      {"@type":"Organization","name":"Fluxairum","url":"https://www.fluxairum.com","telephone":"+33649454532","email":"contact@fluxairum.com","founder":{"@type":"Person","name":"Mathys Dumillier"},"areaServed":["FR","BE","LU","MC","CH"]},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"L'IA répond vraiment comme moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'IA est entraînée sur votre tone of voice, prestations, tarifs et FAQ pendant l'onboarding. Vous validez chaque conversation type avant le go-live."}},{"@type":"Question","name":"Y a-t-il des frais cachés ou un engagement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Zéro setup, zéro engagement. Vous payez uniquement votre abonnement mensuel — résiliable à tout moment avec 30 jours de préavis."}},{"@type":"Question","name":"Combien de temps avant les premiers résultats ?","acceptedAnswer":{"@type":"Answer","text":"La solution est opérationnelle sous 5 à 7 jours ouvrés. Les premières réponses arrivent généralement dans les 48h."}}]}
     ]
   }
@@ -445,9 +445,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
           <div class="roi-metric-sub" id="roi-rate-sub" data-fr="avec un taux de réactivation de 15%" data-en="with a 15% reactivation rate">avec un taux de réactivation de 15%</div>
         </div>
         <div class="roi-metric">
-          <div class="roi-metric-lbl" id="roi-plan-label" data-fr="ROI net / mois (plan STARTER)" data-en="Net ROI / month (STARTER plan)">ROI net / mois (plan STARTER)</div>
-          <div class="roi-metric-val" id="res-roi">x3.9</div>
-          <div class="roi-metric-sub" id="roi-plan-sub" data-fr="après déduction de l'abonnement 169€/mois — recommandé pour ≤ 500 contacts" data-en="after deducting the 169€/month subscription — for ≤ 500 contacts">après déduction de l'abonnement 169€/mois — recommandé pour ≤ 500 contacts</div>
+          <div class="roi-metric-lbl" id="roi-plan-label" data-fr="Seuil de rentabilité (plan STARTER)" data-en="Break-even point (STARTER plan)">Seuil de rentabilité (plan STARTER)</div>
+          <div class="roi-metric-val" id="res-breakeven">2 clients</div>
+          <div class="roi-metric-sub" id="roi-plan-sub" data-fr="réactivés couvrent l'abonnement 249€/mois — recommandé pour ≤ 500 contacts" data-en="reactivated cover the 249€/month subscription — for ≤ 500 contacts">réactivés couvrent l'abonnement 249€/mois — recommandé pour ≤ 500 contacts</div>
+          <div class="roi-metric-secondary" id="roi-secondary-line" style="margin-top:8px;font-size:.72rem;color:var(--muted);font-family:var(--font-mono);"></div>
+        </div>
+        <div class="roi-metric" id="roi-setup-line" style="display:none;">
+          <div class="roi-metric-lbl" data-fr="Setup Golfe amorti / mois" data-en="Gulf setup, amortized / mo">Setup Golfe amorti / mois</div>
+          <div class="roi-metric-val" id="res-setup-amortized">—</div>
+          <div class="roi-metric-sub" data-fr="Frais d'onboarding unique (Arabic AI Training & Compliance), étalé sur 12 mois — non masqué" data-en="One-time onboarding fee (Arabic AI Training & Compliance), spread over 12 months — never hidden">Frais d'onboarding unique (Arabic AI Training & Compliance), étalé sur 12 mois — non masqué</div>
         </div>
         <div class="roi-cta">
           <a href="#contact" class="btn-primary btn-block" id="roi-cta-btn" data-fr="Récupérer ces revenus →" data-en="Recover this revenue →">Récupérer ces revenus →</a>
@@ -528,9 +534,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
     <div class="reveal" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
       <div class="currency-toggle">
         <button id="btn-eur" class="cur-btn active">€ EUR</button>
-        <button id="btn-aud" class="cur-btn">A$ AUD</button>
         <button id="btn-chf" class="cur-btn">CHF</button>
-        <button id="btn-aed" class="cur-btn">AED</button>
       </div>
       <div class="commit-banner">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -545,7 +549,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
       <div class="plan-card">
         <div class="plan-badge" data-fr="Solo · TPE · cabinet individuel" data-en="Solo · micro-business · individual practice">Solo · TPE · cabinet individuel</div>
         <div class="plan-name">Starter</div>
-        <div class="plan-price"><span data-eur="169€" data-aud="A$330" data-chf="180 CHF" data-aed="770 AED">169€</span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-plan="STARTER"></span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
@@ -566,12 +570,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         <div class="plan-tag" data-fr="Le plus populaire" data-en="Most popular">Le plus populaire</div>
         <div class="plan-badge" data-fr="Cabinets · PME · professions libérales" data-en="Practices · SMEs · independent pros">Cabinets · PME · professions libérales</div>
         <div class="plan-name">Business</div>
-        <div class="plan-price"><span data-eur="299€" data-aud="A$580" data-chf="320 CHF" data-aed="1 360 AED">299€</span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-plan="BUSINESS"></span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="<strong>IA générative 24/7</strong> entraînée sur votre métier" data-en="<strong>Generative AI 24/7</strong> trained on your business"><strong>IA générative 24/7</strong> entraînée sur votre métier</span></li>
-          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 2 000 clients dormants relancés" data-en="up to 2,000 dormant clients reactivated">jusqu'à 2 000 clients dormants relancés</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="jusqu'à 2 500 clients dormants relancés" data-en="up to 2,500 dormant clients reactivated">jusqu'à 2 500 clients dormants relancés</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="3 campagnes simultanées + Avis Google J+1" data-en="3 simultaneous campaigns + D+1 Google reviews">3 campagnes simultanées + Avis Google J+1</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Réactivation M+6 & fidélité M+12" data-en="Reactivation M+6 & loyalty M+12">Réactivation M+6 & fidélité M+12</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Copywriting + rapport mensuel" data-en="Copywriting + monthly report">Copywriting + rapport mensuel</span></li>
@@ -587,7 +591,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         <div class="plan-badge" data-fr="Multi-sites · franchises · réseaux" data-en="Multi-site · franchises · networks">Multi-sites · franchises · réseaux</div>
         <div class="plan-name">Enterprise</div>
         <div class="plan-from" data-fr="À partir de" data-en="From">À partir de</div>
-        <div class="plan-price"><span data-eur="549€" data-aud="A$1 070" data-chf="590 CHF" data-aed="2 500 AED">549€</span>&nbsp;<span>/ mois HT</span></div>
+        <div class="plan-price"><span data-plan="ENTERPRISE"></span>&nbsp;<span>/ mois HT</span></div>
         <div class="plan-engagement" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
@@ -671,9 +675,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
               <label for="plan_selected" data-fr="Configuration souhaitée" data-en="Desired plan">Configuration souhaitée</label>
               <select id="plan_selected" name="plan_selected">
                 <option value="A discuter" data-fr="Je souhaite des conseils" data-en="I need advice">Je souhaite des conseils</option>
-                <option value="STARTER" data-fr="STARTER — 169€/mois · sans engagement" data-en="STARTER — €169/mo · no commitment">STARTER — 169€/mois · sans engagement</option>
-                <option value="BUSINESS" data-fr="BUSINESS — 299€/mois · sans engagement" data-en="BUSINESS — €299/mo · no commitment">BUSINESS — 299€/mois · sans engagement</option>
-                <option value="ENTERPRISE" data-fr="ENTERPRISE — dès 549€/mois (sur devis)" data-en="ENTERPRISE — from €549/mo (custom quote)">ENTERPRISE — dès 549€/mois (sur devis)</option>
+                <option value="STARTER" data-plan="STARTER"></option>
+                <option value="BUSINESS" data-plan="BUSINESS"></option>
+                <option value="ENTERPRISE" data-plan="ENTERPRISE"></option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
@@ -767,6 +771,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
   </div>
 </footer>
 
+<script src="/js/pricing.js" defer></script>
 <script src="/js/index.js" defer></script>
 
 </body>

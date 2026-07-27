@@ -1,51 +1,15 @@
 // ═══════════════════════════════════════════════════════
-// PRICING CONFIG — 3 plans alignés sur le site
-// STARTER  ≤  500 contacts → 169€
-// BUSINESS ≤ 2000 contacts → 299€
-// ENTERPRISE > 2000        → dès 549€
+// FLUXAIRUM · INDEX.JS
+// Surcouche spécifique à index.html : simulateur ROI, compteur de coût,
+// sélecteur de marché/devise. Les prix viennent de js/pricing.js
+// (window.FXA_PRICING) — jamais de valeur en dur ici.
 // ═══════════════════════════════════════════════════════
 
-const PLANS_EUR = {
-  STARTER:    { eur: 169, max: 500,  label: 'STARTER',    fromText: false },
-  BUSINESS:   { eur: 299, max: 2000, label: 'BUSINESS',   fromText: false },
-  ENTERPRISE: { eur: 549, max: Infinity, label: 'ENTERPRISE', fromText: true }
-};
-
-// Prix par devise/plan (alignés avec ce qui est affiché dans la section pricing index.html)
-const PLAN_PRICES = {
-  STARTER:    { EUR: 169, AUD: 330,  CHF: 180, AED: 770  },
-  BUSINESS:   { EUR: 299, AUD: 580,  CHF: 320, AED: 1360 },
-  ENTERPRISE: { EUR: 790, AUD: 1540, CHF: 850, AED: 3600 }
-};
-
-const SYM = {
-  EUR: { pre: '',    suf: '€',    mo_fr: '/mois', mo_en: '/month' },
-  AUD: { pre: 'A$', suf: '',     mo_fr: '/mois', mo_en: '/month' },
-  CHF: { pre: '',   suf: ' CHF', mo_fr: '/mois', mo_en: '/month' },
-  AED: { pre: '',   suf: ' AED', mo_fr: '/mois', mo_en: '/month' }
-};
-
-// FX pour conversion d'affichage des montants (panier moyen, revenus, etc.)
-const FX_DISPLAY = { EUR: 1, AUD: 1.65, CHF: 1.03, AED: 3.67 };
-
-function planForContacts(contacts) {
-  if (contacts <= PLANS_EUR.STARTER.max)  return 'STARTER';
-  if (contacts <= PLANS_EUR.BUSINESS.max) return 'BUSINESS';
-  return 'ENTERPRISE';
-}
-
-function formatPlanPrice(planKey, cur, lang) {
-  const price = PLAN_PRICES[planKey][cur];
-  const s = SYM[cur];
-  const str = s.pre + price.toLocaleString('fr-FR') + s.suf;
-  if (planKey === 'ENTERPRISE') {
-    return (lang === 'fr' ? 'dès ' : 'from ') + str;
-  }
-  return str;
-}
-
-let currentCurrency = 'EUR';
+let currentMarket = FXA_PRICING.defaultMarket;
+let currentCurrency = FXA_PRICING.markets[currentMarket].currency;
 let currentLang = 'fr';
+let roiValueTouched = false; // l'utilisateur a-t-il modifié le panier moyen à la main ?
+
 // Scroll progress bar — rAF pour éviter le layout thrashing
 let _scrollTicking = false;
 window.addEventListener('scroll', function() {
@@ -59,22 +23,39 @@ window.addEventListener('scroll', function() {
     _scrollTicking = true;
   }
 }, { passive: true });
+
 // ── FORMATAGE ─────────────────────────────────────────
-function fmtRaw(val) {
-  const s = SYM[currentCurrency];
-  const formatted = val.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return s.pre + formatted + s.suf;
-}
 function fmtNum(n) { return Math.round(n).toLocaleString('fr-FR'); }
-function moSuffix() { return currentLang === 'fr' ? SYM[currentCurrency].mo_fr : SYM[currentCurrency].mo_en; }
+function fmtMoney(n) { return FXA_PRICING.formatAmount(currentMarket, n); }
+function moSuffix() { return currentLang === 'fr' ? '/mois' : '/month'; }
+
+// ── RENDU DES PRIX (cartes tarifs + <select> du formulaire) ───────────
+function renderPlanPrices() {
+  const market = FXA_PRICING.markets[currentMarket];
+  document.querySelectorAll('[data-plan]').forEach(el => {
+    const planId = el.getAttribute('data-plan');
+    const plan = market.plans[planId];
+    if (!plan) return;
+    if (el.tagName === 'OPTION') {
+      const price = FXA_PRICING.formatPlanPrice(currentMarket, planId, currentLang);
+      const engagement = plan.quoteOnly
+        ? (currentLang === 'fr' ? '/mois (sur devis)' : '/mo (custom quote)')
+        : (currentLang === 'fr' ? '/mois · sans engagement' : '/mo · no commitment');
+      el.textContent = planId + ' — ' + price + engagement;
+    } else {
+      el.textContent = fmtMoney(plan.price);
+    }
+  });
+}
 
 // ── COST COUNTER ──────────────────────────────────────
 let pageLoadTime = Date.now();
 const perSecond = () => {
   const c = Math.max(1, parseInt(document.getElementById('slider-clients')?.value) || 500);
-  const v = Math.max(1, parseInt(document.getElementById('slider-value')?.value) || 150);
+  const v = Math.max(1, parseInt(document.getElementById('slider-value')?.value) || FXA_PRICING.markets[currentMarket].roiDefaults.avgTicket);
   const f = Math.max(1, parseInt(document.getElementById('slider-freq')?.value) || 1);
-  return (c * 0.70 * v * f * FX_DISPLAY[currentCurrency]) / 365 / 24 / 3600;
+  const dormantShare = FXA_PRICING.markets[currentMarket].roiDefaults.dormantShare;
+  return (c * dormantShare * v * f) / 365 / 24 / 3600;
 };
 // Cost counter — rAF throttlé à 500 ms pour éviter les repaints excessifs
 let _lastCostTick = 0;
@@ -83,7 +64,7 @@ function _animateCostCounter() {
   if (now - _lastCostTick >= 500) {
     const elapsed = (now - pageLoadTime) / 1000;
     const el = document.getElementById('cost-counter');
-    if (el) el.textContent = fmtRaw(perSecond() * elapsed);
+    if (el) el.textContent = fmtMoney(perSecond() * elapsed);
     _lastCostTick = now;
   }
   requestAnimationFrame(_animateCostCounter);
@@ -91,63 +72,101 @@ function _animateCostCounter() {
 requestAnimationFrame(_animateCostCounter);
 
 // ── ROI CALCULATOR ────────────────────────────────────
+// Prompt 4 : dépend du marché actif, sélectionne le plan recommandé selon le
+// nombre de contacts, amortit le setup Golfe sur 12 mois, et met en avant le
+// seuil de rentabilité plutôt qu'un multiplicateur qui devient dérisoire au
+// prix réel du plan.
+function resetRoiDefaultsForMarket() {
+  const defaults = FXA_PRICING.markets[currentMarket].roiDefaults;
+  const sv = document.getElementById('slider-value');
+  if (sv) sv.value = defaults.avgTicket;
+}
+
 function updateROI() {
   const sc = document.getElementById('slider-clients');
   if (!sc) return;
+  const market = FXA_PRICING.markets[currentMarket];
   const clients = Math.max(1, parseInt(sc.value) || 0);
-  const valueEUR = Math.max(1, parseInt(document.getElementById('slider-value').value) || 0);
+  const value = Math.max(1, parseInt(document.getElementById('slider-value').value) || 0);
   const freq = Math.max(1, parseInt(document.getElementById('slider-freq').value) || 1);
   const rate = Math.max(0, parseInt(document.getElementById('slider-rate').value) || 0);
-
-  const valueCurr = Math.round(valueEUR * FX_DISPLAY[currentCurrency]);
-  const s = SYM[currentCurrency];
+  const dormantShare = market.roiDefaults.dormantShare;
 
   document.getElementById('val-clients').textContent = fmtNum(clients);
-  document.getElementById('val-value').textContent = s.pre + valueCurr.toLocaleString('fr-FR') + s.suf;
+  document.getElementById('val-value').textContent = fmtMoney(value);
   document.getElementById('val-freq').textContent = freq + (currentLang === 'fr' ? 'x/an' : 'x/yr');
   document.getElementById('val-rate').textContent = rate + '%';
 
-  const dormant = Math.round(clients * 0.70);
-  const lostEUR = Math.round(dormant * valueEUR * freq / 12);
-  const recoverEUR = Math.round(dormant * (rate / 100) * valueEUR * freq / 12);
-  const lostDisplay = Math.round(lostEUR * FX_DISPLAY[currentCurrency]);
-  const recoverDisplay = Math.round(recoverEUR * FX_DISPLAY[currentCurrency]);
-
-  // Recommandation : 1 des 3 plans réels selon nb de contacts
-  const planKey = planForContacts(clients);
-  const planPriceNumeric = PLAN_PRICES[planKey][currentCurrency];
-  const planStr = formatPlanPrice(planKey, currentCurrency, currentLang);
-  const netROI = recoverDisplay > 0 ? (recoverDisplay / planPriceNumeric).toFixed(1) : '0';
-
-  const contactsLabel = planKey === 'STARTER'  ? '≤ 500'
-                       : planKey === 'BUSINESS' ? '501 – 2 000'
-                       : '2 000+';
+  const dormant = Math.round(clients * dormantShare);
+  const lost = Math.round(dormant * value * freq / 12);
+  const recover = Math.round(dormant * (rate / 100) * value * freq / 12);
 
   document.getElementById('res-dormant').textContent = fmtNum(dormant);
-  document.getElementById('res-lost').textContent = s.pre + lostDisplay.toLocaleString('fr-FR') + s.suf;
-  document.getElementById('res-recover').textContent = s.pre + recoverDisplay.toLocaleString('fr-FR') + s.suf;
-  document.getElementById('res-roi').textContent = 'x' + netROI;
+  document.getElementById('res-lost').textContent = fmtMoney(lost);
+  document.getElementById('res-recover').textContent = fmtMoney(recover);
 
-  const lbl = document.getElementById('roi-plan-label');
-  if (lbl) lbl.textContent = currentLang === 'fr'
-    ? `ROI net / mois (plan ${planKey})`
-    : `Net ROI / month (${planKey} plan)`;
-
-  const planSub = document.getElementById('roi-plan-sub');
-  if (planSub) planSub.textContent = currentLang === 'fr'
-    ? `après déduction de l'abonnement ${planStr}/mois — recommandé pour ${contactsLabel} contacts`
-    : `after deducting the ${planStr}/month subscription — for ${contactsLabel} contacts`;
+  // Plan recommandé selon le nombre de contacts (500 / 2 500 / au-delà — tous marchés)
+  const planKey = FXA_PRICING.planForContacts(currentMarket, clients);
+  const plan = market.plans[planKey];
+  const planStr = FXA_PRICING.formatPlanPrice(currentMarket, planKey, currentLang);
+  const contactsLabel = planKey === 'STARTER'  ? '≤ 500'
+                       : planKey === 'BUSINESS' ? '501 – 2 500'
+                       : '2 500+';
 
   const rateSub = document.getElementById('roi-rate-sub');
   if (rateSub) rateSub.textContent = currentLang === 'fr'
     ? `avec un taux de réactivation de ${rate}%`
     : `with a ${rate}% reactivation rate`;
 
+  // Setup Golfe amorti sur 12 mois — ligne dédiée, jamais masquée quand elle s'applique
+  const setupLine = document.getElementById('roi-setup-line');
+  const monthlyCost = plan.price + (plan.setupFee > 0 ? plan.setupFee / 12 : 0);
+  if (plan.setupFee > 0) {
+    if (setupLine) setupLine.style.display = '';
+    const amortized = plan.setupFee / 12;
+    const el = document.getElementById('res-setup-amortized');
+    if (el) el.textContent = fmtMoney(amortized) + moSuffix();
+  } else if (setupLine) {
+    setupLine.style.display = 'none';
+  }
+
+  // ── Seuil de rentabilité (métrique principale) ──────
+  // X clients réactivés (à la valeur moyenne de visite) couvrent l'abonnement.
+  const breakevenClients = Math.max(1, Math.ceil(monthlyCost / value));
+  const breakevenEl = document.getElementById('res-breakeven');
+  if (breakevenEl) breakevenEl.textContent = breakevenClients + (currentLang === 'fr' ? ' client' + (breakevenClients > 1 ? 's' : '') : ' client' + (breakevenClients > 1 ? 's' : ''));
+
+  const lbl = document.getElementById('roi-plan-label');
+  if (lbl) lbl.textContent = currentLang === 'fr'
+    ? `Seuil de rentabilité (plan ${planKey})`
+    : `Break-even point (${planKey} plan)`;
+
+  const planSub = document.getElementById('roi-plan-sub');
+  if (planSub) planSub.textContent = currentLang === 'fr'
+    ? `réactivés couvrent l'abonnement ${planStr}${moSuffix()} — recommandé pour ${contactsLabel} contacts`
+    : `reactivated cover the ${planStr}${moSuffix()} subscription — for ${contactsLabel} contacts`;
+
+  // Secondaire : multiplicateur net, ou message honnête si non rentable
+  const netROI = monthlyCost > 0 ? recover / monthlyCost : 0;
+  const oneClientShare = monthlyCost > 0 ? Math.round((value / monthlyCost) * 100) : 0;
+  const secondary = document.getElementById('roi-secondary-line');
+  if (secondary) {
+    if (netROI < 1) {
+      secondary.textContent = currentLang === 'fr'
+        ? `Avec ces paramètres, l'abonnement n'est pas encore couvert — ajustez le taux de réactivation ou parlez-nous de votre base.`
+        : `With these settings, the subscription isn't covered yet — adjust the reactivation rate or talk to us about your database.`;
+    } else {
+      secondary.textContent = currentLang === 'fr'
+        ? `1 client réactivé = ${oneClientShare}% de l'abonnement · multiplicateur net actuel : x${netROI.toFixed(1)}`
+        : `1 reactivated client = ${oneClientShare}% of the subscription · current net multiplier: x${netROI.toFixed(1)}`;
+    }
+  }
+
   const ctaBtn = document.getElementById('roi-cta-btn');
-  if (ctaBtn && recoverDisplay > 0) {
+  if (ctaBtn && recover > 0) {
     ctaBtn.textContent = currentLang === 'fr'
-      ? `RÉCUPÉRER MES ${s.pre}${recoverDisplay.toLocaleString('fr-FR')}${s.suf}/MOIS`
-      : `RECOVER MY ${s.pre}${recoverDisplay.toLocaleString('fr-FR')}${s.suf}/MONTH`;
+      ? `RÉCUPÉRER MES ${fmtMoney(recover)}/MOIS`
+      : `RECOVER MY ${fmtMoney(recover)}/MONTH`;
   } else if (ctaBtn) {
     ctaBtn.textContent = currentLang === 'fr' ? 'RÉCUPÉRER CES REVENUS' : 'RECOVER THIS REVENUE';
   }
@@ -155,40 +174,47 @@ function updateROI() {
 
 ['slider-clients','slider-value','slider-freq','slider-rate'].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('input', () => { updateROI(); updateCostCounter(); });
+  if (el) el.addEventListener('input', () => {
+    if (id === 'slider-value') roiValueTouched = true;
+    updateROI(); updateCostCounter();
+  });
 });
 
 function updateCostCounter() {
   pageLoadTime = Date.now();
 }
 
-// ── CURRENCY SWITCH ───────────────────────────────────
-function setCurrency(cur) {
-  currentCurrency = cur;
-  ['eur','aud','chf','aed'].forEach(c => {
+// ── MARCHÉ / DEVISE ────────────────────────────────────
+// Le sélecteur de devise n'expose que les marchés activés (EU, CH). Golfe et
+// Australie existent dans pricing.js mais restent masqués tant qu'ils ne sont
+// pas activés — voir js/pricing.js pour les garde-fous de lancement.
+function setMarket(marketCode) {
+  if (!FXA_PRICING.markets[marketCode] || !FXA_PRICING.markets[marketCode].enabled) {
+    marketCode = FXA_PRICING.defaultMarket;
+  }
+  currentMarket = marketCode;
+  currentCurrency = FXA_PRICING.markets[marketCode].currency;
+  const curKey = currentCurrency.toLowerCase();
+  ['eur', 'chf'].forEach(c => {
     const btn = document.getElementById('btn-' + c);
-    if (btn) btn.className = 'cur-btn' + (cur === c.toUpperCase() ? ' active' : '');
+    if (btn) btn.className = 'cur-btn' + (curKey === c ? ' active' : '');
   });
 
-  // Met à jour les prix figés des 3 plans (data-eur/aud/chf/aed)
-  // — utilisés sur la section pricing principale, séparés du configurateur dynamique.
-  const attr = 'data-' + cur.toLowerCase();
-  document.querySelectorAll('[data-eur]').forEach(el => {
-    const v = el.getAttribute(attr);
-    if (v !== null) el.textContent = v;
-  });
+  try {
+    localStorage.setItem('fxa_market', JSON.stringify({ market: marketCode, ts: Date.now() }));
+  } catch (e) {}
 
-  // Persiste le choix devise pour les visites suivantes
-  try { localStorage.setItem('fxa_currency', cur); } catch {}
-
+  if (!roiValueTouched) resetRoiDefaultsForMarket();
+  renderPlanPrices();
   updateROI();
+  document.dispatchEvent(new CustomEvent('fxa:marketchange', { detail: { market: marketCode } }));
 }
 
 // ── LANGUAGE SWITCHER ─────────────────────────────────
 const SKIP_IDS = new Set([
   'val-clients','val-value','val-freq','val-rate',
-  'res-dormant','res-lost','res-recover','res-roi',
-  'roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn',
+  'res-dormant','res-lost','res-recover','res-breakeven','res-setup-amortized',
+  'roi-plan-label','roi-plan-sub','roi-rate-sub','roi-cta-btn','roi-secondary-line',
   'cost-counter'
 ]);
 
@@ -217,7 +243,7 @@ if (langBtn) {
       if (val) opt.textContent = val;
     });
 
-    setCurrency(currentCurrency);
+    renderPlanPrices();
     updateROI();
   });
 }
@@ -250,11 +276,9 @@ if (hamburger && mobileNav) {
 const langBtnMobileEl = document.getElementById('lang-btn-mobile');
 if (langBtnMobileEl && langBtn) langBtnMobileEl.addEventListener('click', () => langBtn.click());
 
-// ── CURRENCY BUTTONS ──────────────────────────────────
-['EUR', 'AUD', 'CHF', 'AED'].forEach(cur => {
-  const btn = document.getElementById('btn-' + cur.toLowerCase());
-  if (btn) btn.addEventListener('click', () => setCurrency(cur));
-});
+// ── CURRENCY / MARKET BUTTONS ──────────────────────────
+document.getElementById('btn-eur')?.addEventListener('click', () => setMarket('EU'));
+document.getElementById('btn-chf')?.addEventListener('click', () => setMarket('CH'));
 
 // ── FAQ ───────────────────────────────────────────────
 function toggleFaq(btn) {
@@ -329,13 +353,16 @@ updateClocks();
 setInterval(updateClocks, 30000);
 
 // ── INIT ──────────────────────────────────────────────
-let savedCurrency = 'EUR';
+let savedMarket = FXA_PRICING.defaultMarket;
 try {
-  const stored = localStorage.getItem('fxa_currency');
-  if (stored && ['EUR','AUD','CHF','AED'].includes(stored)) savedCurrency = stored;
-} catch {}
-updateROI();
-setCurrency(savedCurrency);
+  const stored = JSON.parse(localStorage.getItem('fxa_market') || 'null');
+  const ninetyDays = 90 * 24 * 3600 * 1000;
+  if (stored && stored.market && (Date.now() - stored.ts) < ninetyDays && FXA_PRICING.markets[stored.market]?.enabled) {
+    savedMarket = stored.market;
+  }
+} catch (e) {}
+renderPlanPrices();
+setMarket(savedMarket);
 
 // ── COOKIE CONSENT (mode strict CNIL) ─────────────────
 // Le script gtag.js N'EST PAS dans le HTML — il est injecté
@@ -384,11 +411,11 @@ setCurrency(savedCurrency);
 // ── ROI → FORMULAIRE CONTEXTE ─────────────────────────
 document.getElementById('roi-cta-btn')?.addEventListener('click', () => {
   const clients = document.getElementById('slider-clients')?.value || '500';
-  const value   = document.getElementById('slider-value')?.value  || '150';
+  const value   = document.getElementById('slider-value')?.value  || String(FXA_PRICING.markets[currentMarket].roiDefaults.avgTicket);
   const freq    = document.getElementById('slider-freq')?.value   || '1';
   const rate    = document.getElementById('slider-rate')?.value   || '15';
   const recover = document.getElementById('res-recover')?.textContent || '';
-  const ctx = `${clients} clients · panier ${value}€ · ${freq}x/an · réactivation ${rate}% · récupérable estimé ${recover}/mois`;
+  const ctx = `${clients} clients · panier ${value}${FXA_PRICING.markets[currentMarket].symbol} · ${freq}x/an · réactivation ${rate}% · récupérable estimé ${recover}/mois`;
   const field = document.getElementById('roi_context');
   if (field) field.value = ctx;
 });
