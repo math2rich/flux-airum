@@ -27,16 +27,22 @@ async function generateAndSendBotReply(clientId, customerPhone, inboundContent, 
 
   if (botErr || !bot) return;
 
-  // 2. Historique — filtre SQL par client + phone, trié par id pour éviter
-  //    tout problème si created_at est NULL sur certaines lignes
-  const { data: history } = await supabase
+  // 2. Historique — filtre SQL par client + phone. Tri décroissant + limite
+  //    pour prendre les 30 DERNIERS messages (pas les 30 plus anciens), puis
+  //    ré-inversion pour rétablir l'ordre chronologique attendu par l'API :
+  //    passé 30 messages dans une conversation, un tri croissant limité
+  //    resterait figé sur le tout début et le bot ne verrait plus jamais les
+  //    messages récents.
+  const { data: historyDesc } = await supabase
     .from('messages')
     .select('content, direction, created_at')
     .eq('client_id', clientId)
     .eq('customer_phone', customerPhone)
     .not('content', 'is', null)
-    .order('created_at', { ascending: true, nullsFirst: false })
+    .order('created_at', { ascending: false, nullsFirst: false })
     .limit(30);
+
+  const history = (historyDesc || []).slice().reverse();
 
   let msgs = (history || [])
     .map(m => ({
@@ -103,7 +109,7 @@ INSTRUCTIONS TECHNIQUES (jamais visibles par le client, ne les mentionne jamais)
       task: 'conversational',
       system: cacheableSystem(systemPrompt),
       messages: normalized,
-      maxTokens: 300,
+      maxTokens: 500,
     });
     aiText = result.text?.trim();
   } catch (err) {
