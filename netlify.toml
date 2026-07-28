@@ -62,19 +62,25 @@
     Cross-Origin-Opener-Policy = "same-origin"
 
 [[headers]]
-  for = "/apporteur.html"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/apporteur_en.html"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
   for = "/payment-required.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# ── PAGES RETIRÉES ────────────────────────────────────────────────────────────
+# Programme apporteur d'affaires arrêté, plus aucun partenaire actif — les deux
+# pages sont retirées. Redirection plutôt qu'un 404 sec pour un partenaire qui
+# aurait encore l'ancien lien.
+[[redirects]]
+  from = "/apporteur.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apporteur_en.html"
+  to = "/"
+  status = 301
+  force = true
 
 # ── AUTH PROTECTION ──────────────────────────────────────────────────────────
 [[redirects]]

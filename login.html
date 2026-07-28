@@ -236,8 +236,6 @@ async function smartRedirect(user) {
   if (ADMIN_EMAILS.indexOf(email) !== -1) {
     window.location.href = '/admin.html'; return;
   }
-  var rAgent = await _supabase.from('agents').select('id').eq('user_id', user.id).maybeSingle();
-  if (rAgent.data) { window.location.href = '/apporteur.html'; return; }
   window.location.href = '/dashboard.html';
 }
 
