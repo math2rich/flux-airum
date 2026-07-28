@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluxairum-v4';
+const CACHE_NAME = 'fluxairum-v5';
 
 const urlsToCache = [
   '/',
@@ -39,9 +39,21 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache-first pour les assets locaux (HTML, JS, images…)
+  // Network-first pour les assets locaux (HTML, JS, images…). Le serveur
+  // envoie déjà Cache-Control: public, max-age=0, must-revalidate — un
+  // cache-first ici l'ignore complètement et rend chaque déploiement
+  // invisible pour tout visiteur qui a déjà une version en cache, parfois
+  // indéfiniment (JS et HTML d'âges différents mélangés, la cause d'une
+  // panne signalée le 2026-07-28 après un déploiement pourtant réussi).
+  // Le cache ne sert plus que de repli hors-ligne.
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request))
+    fetch(event.request)
+      .then(res => {
+        const resClone = res.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
 
