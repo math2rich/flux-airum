@@ -7,7 +7,7 @@
 //
 // Taux de référence relevés le 2026-07-27 (à revérifier avant republication) :
 //   USD/KWD 0.310 (flottant, trimestriel) · USD/SAR 3.75 (peg) ·
-//   USD/AED 3.6725 (peg) · EUR/CHF 0.925 (flottant, trimestriel)
+//   USD/AED 3.6725 (peg) · USD/QAR 3.64 (peg) · EUR/CHF 0.925 (flottant, trimestriel)
 // ═══════════════════════════════════════════════════════════════════
 
 window.FXA_PRICING = {
@@ -58,16 +58,21 @@ window.FXA_PRICING = {
       roiDefaults: { avgTicket: 160, visitsPerYear: 1, dormantShare: 0.70 }
     },
 
-    // Golfe : grille prête, NON vendue. Lancement conditionné aux résultats du
-    // harnais d'évaluation arabe (Prompt 10 du runbook) — voir plan §1 et §7.
-    // Ne jamais passer enabled à true avant ce test.
+    // Golfe : activé le 2026-07-28 — décision business d'accepter le risque
+    // résiduel après 5 runs du harnais d'évaluation arabe (eval/gulf-arabic).
+    // Aucun run n'a été totalement propre (taux d'invention résiduel ~2,5-10%
+    // par modèle, jamais le même cas d'un run à l'autre — bruit stochastique du
+    // modèle/juge, pas un bug de prompt corrigible). Garde-fous anti-invention
+    // ajoutés dans businesses.json + netlify/functions/webhook.js + chat.js
+    // avant cette décision, à titre d'atténuation — pas de garantie absolue.
+    // Voir eval/gulf-arabic/results.json pour l'historique des runs.
     GULF: {
       code: 'GULF',
       label: { fr: 'Golfe (Arabie saoudite, Koweït, Émirats)', en: 'Gulf (Saudi Arabia, Kuwait, UAE)' },
       currency: 'USD', symbol: '$', symbolPosition: 'prefix',
       taxNote: null,
-      enabled: false,
-      launchGate: 'Bloqué par le harnais d’évaluation arabe (Prompt 10) — zéro tolérance sur les tarifs/créneaux inventés en arabe.',
+      enabled: true,
+      launchGate: null, // gate levé le 2026-07-28 (risque résiduel accepté — voir commentaire ci-dessus)
       justification: {
         fr: 'Entraînement IA au dialecte du Golfe, vérification Meta Business locale, conformité PDPL/DPPR, onboarding bilingue arabe/anglais.',
         en: 'Gulf-dialect AI training, local Meta Business verification, PDPL/DPPR compliance, bilingual Arabic/English onboarding.'
@@ -84,7 +89,8 @@ window.FXA_PRICING = {
       equivalents: {
         SAR: { STARTER: 1090, BUSINESS: 2210, ENTERPRISE: 4460 },
         KWD: { STARTER: 90,   BUSINESS: 183,  ENTERPRISE: 369  },
-        AED: { STARTER: 1065, BUSINESS: 2165, ENTERPRISE: 4370 }
+        AED: { STARTER: 1065, BUSINESS: 2165, ENTERPRISE: 4370 },
+        QAR: { STARTER: 1055, BUSINESS: 2150, ENTERPRISE: 4330 }
       },
       roiDefaults: { avgTicket: 220, visitsPerYear: 1, dormantShare: 0.70 }
     },
@@ -122,7 +128,7 @@ window.FXA_PRICING = {
 
   // Taux indicatifs — jamais utilisés pour un prix de plan, uniquement pour les
   // équivalents Golfe (déjà figés ci-dessus) et les montants du simulateur ROI.
-  fxIndicative: { EUR_CHF: 0.925, USD_KWD: 0.310, USD_SAR: 3.75, USD_AED: 3.6725 },
+  fxIndicative: { EUR_CHF: 0.925, USD_KWD: 0.310, USD_SAR: 3.75, USD_AED: 3.6725, USD_QAR: 3.64 },
 
   // ── Résolution de marché ────────────────────────────────────────────
   resolveMarketForCountry: function (countryCode) {
