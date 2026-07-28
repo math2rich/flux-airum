@@ -95,14 +95,14 @@
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
-  // ─── WORLD CLOCKS ──────────────────────────────────────────────────
+  // ─── WORLD CLOCKS — par zone continentale (Europe, Golfe) ───────────
+  // France et Suisse partagent le même fuseau (CET/CEST) : une seule
+  // horloge Europe suffit. Australie retirée (marché non lancé — plan §5).
   function updateClocks() {
     const now = new Date();
     const zones = [
-      { id: 'clock-fr', tz: 'Europe/Paris' },
-      { id: 'clock-au', tz: 'Australia/Sydney' },
-      { id: 'clock-ch', tz: 'Europe/Zurich' },
-      { id: 'clock-ae', tz: 'Asia/Dubai' }
+      { id: 'clock-eu',   tz: 'Europe/Paris' },
+      { id: 'clock-gulf', tz: 'Asia/Riyadh'  }
     ];
     zones.forEach(({ id, tz }) => {
       try {
@@ -115,7 +115,7 @@
       } catch (e) {}
     });
   }
-  if (document.getElementById('clock-fr')) {
+  if (document.getElementById('clock-eu')) {
     updateClocks();
     setInterval(updateClocks, 30000);
   }

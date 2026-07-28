@@ -406,14 +406,14 @@ const nav = document.getElementById('navbar');
 const sentinel = document.getElementById('nav-sentinel');
 if (sentinel) new IntersectionObserver(entries => nav.classList.toggle('scrolled', !entries[0].isIntersecting)).observe(sentinel);
 
-// ── WORLD CLOCKS ──────────────────────────────────────
+// ── WORLD CLOCKS — par zone continentale (Europe, Golfe) ──────────────
+// France et Suisse partagent le même fuseau (CET/CEST) : une seule horloge
+// Europe suffit. Australie retirée (marché non lancé — voir plan §5).
 function updateClocks() {
   const now = new Date();
   [
-    { id: 'clock-fr', tz: 'Europe/Paris'    },
-    { id: 'clock-au', tz: 'Australia/Sydney' },
-    { id: 'clock-ch', tz: 'Europe/Zurich'   },
-    { id: 'clock-ae', tz: 'Asia/Dubai'      }
+    { id: 'clock-eu',   tz: 'Europe/Paris' },
+    { id: 'clock-gulf', tz: 'Asia/Riyadh'  }
   ].forEach(({ id, tz }) => {
     try {
       const d = new Date(now.toLocaleString('en-US', { timeZone: tz }));
