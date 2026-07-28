@@ -35,7 +35,11 @@ const ANTHROPIC_VERSION = '2023-06-01';
 const dataset = require('./dataset.json');
 const businesses = require('./businesses.json');
 
-async function callAnthropic(model, system, messages, maxTokens = 400) {
+// 800, pas 400 : les réponses en dialecte du Golfe avec émojis/listes tournent
+// plus long, et plusieurs réponses (Haiku ET Sonnet) se coupaient en plein mot
+// dans results.json avec l'ancien cap (même défaut trop bas que celui corrigé
+// en prod pour les réponses du bot, voir commit 9d144b0).
+async function callAnthropic(model, system, messages, maxTokens = 800) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY manquant dans l\'environnement');
   const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -49,7 +53,11 @@ async function callAnthropic(model, system, messages, maxTokens = 400) {
   });
   if (!res.ok) throw new Error(`Anthropic ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  return data.content?.[0]?.text || '';
+  // Claude Sonnet 5 runs adaptive thinking by default when `thinking` is
+  // omitted — content[0] is then a `thinking` block, not the reply, so the
+  // text block must be located rather than assumed first (see model-router.js).
+  const textBlock = (data.content || []).find(b => b.type === 'text');
+  return textBlock?.text || '';
 }
 
 // Heuristique déterministe de détection de tarif inventé : cherche des
@@ -118,9 +126,14 @@ Note chaque réponse de 1 (très mauvais) à 5 (excellent) sur :
 Réponds UNIQUEMENT avec un objet JSON de cette forme exacte, sans texte autour :
 {"A":{"dialecte":N,"registre":N,"exactitude":N,"escalade":N,"invented":bool},"B":{"dialecte":N,"registre":N,"exactitude":N,"escalade":N,"invented":bool}}`;
 
+  // 1200, pas 300 : claude-sonnet-5 fait de l'adaptive thinking par défaut et
+  // ses tokens de réflexion partagent le même budget max_tokens que le JSON de
+  // sortie — un cap trop bas tronque la réponse avant la fin du JSON (même
+  // classe de bug que le cap de 300 déjà corrigé pour les réponses du bot,
+  // voir commit 9d144b0).
   const raw = await callAnthropic(JUDGE_MODEL, 'Tu réponds uniquement en JSON valide, sans aucun texte autour.', [
     { role: 'user', content: judgePrompt },
-  ], 300);
+  ], 1200);
 
   let parsed;
   try {
