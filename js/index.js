@@ -46,6 +46,32 @@ function renderPlanPrices() {
       el.textContent = fmtMoney(plan.price);
     }
   });
+
+  // Mention fiscale ("/ mois HT", "/ mo excl. VAT"...) — dépend de market.taxNote,
+  // jamais codée en dur : un marché sans mention (ex. GULF) n'affiche rien.
+  document.querySelectorAll('[data-plan-taxnote]').forEach(el => {
+    const planId = el.getAttribute('data-plan-taxnote');
+    if (!market.plans[planId]) return;
+    const moText = currentLang === 'fr' ? '/ mois' : '/ mo';
+    el.textContent = market.taxNote ? (moText + ' ' + market.taxNote[currentLang]) : moText;
+  });
+
+  // Engagement + setup fee — un marché avec setupFee (ex. GULF) doit l'afficher
+  // sur la carte, jamais laisser "Sans setup" pour un plan qui en a un.
+  document.querySelectorAll('[data-plan-engagement]').forEach(el => {
+    const planId = el.getAttribute('data-plan-engagement');
+    const plan = market.plans[planId];
+    if (!plan) return;
+    const commitPart = plan.quoteOnly
+      ? (currentLang === 'fr' ? 'Sur devis · Sans engagement' : 'Custom quote · No commitment')
+      : (currentLang === 'fr' ? 'Sans engagement' : 'No commitment');
+    const setupPart = plan.setupFee > 0
+      ? (currentLang === 'fr'
+          ? `Setup ${FXA_PRICING.formatAmount(currentMarket, plan.setupFee)}`
+          : `${FXA_PRICING.formatAmount(currentMarket, plan.setupFee)} setup`)
+      : (currentLang === 'fr' ? 'Sans setup' : 'No setup');
+    el.textContent = commitPart + ' · ' + setupPart;
+  });
 }
 
 // ── COST COUNTER ──────────────────────────────────────
@@ -372,7 +398,7 @@ document.querySelectorAll('.plan-select-btn').forEach(btn => {
   btn.addEventListener('click', e => {
     const sel = document.getElementById('plan_selected');
     if (sel) {
-      sel.value = e.currentTarget.getAttribute('data-plan');
+      sel.value = e.currentTarget.getAttribute('data-plan-select');
       sel.classList.add('highlight-select');
       setTimeout(() => sel.classList.remove('highlight-select'), 1500);
     }

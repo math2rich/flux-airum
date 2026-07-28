@@ -569,8 +569,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
       <div class="plan-card">
         <div class="plan-badge" data-fr="Solo · TPE · cabinet individuel" data-en="Solo · micro-business · individual practice">Solo · TPE · cabinet individuel</div>
         <div class="plan-name">Starter</div>
-        <div class="plan-price"><span data-plan="STARTER">249€</span>&nbsp;<span>/ mois HT</span></div>
-        <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
+        <div class="plan-price"><span data-plan="STARTER">249€</span>&nbsp;<span data-plan-taxnote="STARTER">/ mois HT</span></div>
+        <div class="plan-engagement" data-plan-engagement="STARTER" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="<strong>IA générative 24/7</strong> entraînée sur votre métier" data-en="<strong>Generative AI 24/7</strong> trained on your business"><strong>IA générative 24/7</strong> entraînée sur votre métier</span></li>
@@ -582,7 +582,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         </ul>
         <div class="plan-cta">
           <!-- Stripe: https://buy.stripe.com/dRm14n8IO9Ak5ZV2uuaIM00 -->
-          <a href="#contact" class="plan-select-btn" data-plan="STARTER" data-fr="Démarrer →" data-en="Get started →">Démarrer →</a>
+          <a href="#contact" class="plan-select-btn" data-plan-select="STARTER" data-fr="Démarrer →" data-en="Get started →">Démarrer →</a>
         </div>
       </div>
       <!-- BUSINESS -->
@@ -590,8 +590,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         <div class="plan-tag" data-fr="Le plus populaire" data-en="Most popular">Le plus populaire</div>
         <div class="plan-badge" data-fr="Cabinets · PME · professions libérales" data-en="Practices · SMEs · independent pros">Cabinets · PME · professions libérales</div>
         <div class="plan-name">Business</div>
-        <div class="plan-price"><span data-plan="BUSINESS">490€</span>&nbsp;<span>/ mois HT</span></div>
-        <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
+        <div class="plan-price"><span data-plan="BUSINESS">490€</span>&nbsp;<span data-plan-taxnote="BUSINESS">/ mois HT</span></div>
+        <div class="plan-engagement" data-plan-engagement="BUSINESS" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="<strong>IA générative 24/7</strong> entraînée sur votre métier" data-en="<strong>Generative AI 24/7</strong> trained on your business"><strong>IA générative 24/7</strong> entraînée sur votre métier</span></li>
@@ -603,7 +603,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         </ul>
         <div class="plan-cta">
           <!-- Stripe: https://buy.stripe.com/14A00j0ci8wg1JF4CCaIM01 -->
-          <a href="#contact" class="plan-select-btn" data-plan="BUSINESS" data-fr="Démarrer →" data-en="Get started →">Démarrer →</a>
+          <a href="#contact" class="plan-select-btn" data-plan-select="BUSINESS" data-fr="Démarrer →" data-en="Get started →">Démarrer →</a>
         </div>
       </div>
       <!-- ENTERPRISE -->
@@ -611,8 +611,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
         <div class="plan-badge" data-fr="Multi-sites · franchises · réseaux" data-en="Multi-site · franchises · networks">Multi-sites · franchises · réseaux</div>
         <div class="plan-name">Enterprise</div>
         <div class="plan-from" data-fr="À partir de" data-en="From">À partir de</div>
-        <div class="plan-price"><span data-plan="ENTERPRISE">dès 990€</span>&nbsp;<span>/ mois HT</span></div>
-        <div class="plan-engagement" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
+        <div class="plan-price"><span data-plan="ENTERPRISE">dès 990€</span>&nbsp;<span data-plan-taxnote="ENTERPRISE">/ mois HT</span></div>
+        <div class="plan-engagement" data-plan-engagement="ENTERPRISE" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="<strong>IA multi-sites</strong> · 1 modèle par site" data-en="<strong>Multi-site AI</strong> · 1 model per location"><strong>IA multi-sites</strong> · 1 modèle par site</span></li>
@@ -622,7 +622,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Intégrations sur mesure" data-en="Custom integrations">Intégrations sur mesure</span></li>
         </ul>
         <div class="plan-cta">
-          <a href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum" id="enterprise-wa-link" class="plan-select-btn" data-plan="ENTERPRISE" target="_blank" rel="noopener">Demander un devis →</a>
+          <a href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Enterprise%20Fluxairum" id="enterprise-wa-link" class="plan-select-btn" data-plan-select="ENTERPRISE" target="_blank" rel="noopener">Demander un devis →</a>
         </div>
       </div>
     </div>
