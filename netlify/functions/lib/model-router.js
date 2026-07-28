@@ -126,8 +126,13 @@ async function callModel({ task, system, messages, maxTokens = 350, timeoutMs = 
       ` cost_usd=${cost}`
   );
 
+  // Claude Sonnet 5 runs adaptive thinking by default when `thinking` is
+  // omitted (unlike Sonnet 4.6) — content[0] is then a `thinking` block, not
+  // the reply, so the text block must be located rather than assumed first.
+  const textBlock = (data.content || []).find(b => b.type === 'text');
+
   return {
-    text: data.content?.[0]?.text || '',
+    text: textBlock?.text || '',
     model: usedModel,
     fellBack,
     latencyMs,
