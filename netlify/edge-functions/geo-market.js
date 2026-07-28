@@ -2,8 +2,11 @@
 // Détection de marché — résolue à l'edge, avant le premier rendu de la
 // page, pour éviter tout flash de contenu sur la section tarifs.
 // Injecte window.__FXA_GEO_COUNTRY dans le <head>, lu par js/index.js
+// (index.html) et js/pricing-display.js (pages verticales avec cartes tarifs)
 // (voir FXA_PRICING.resolveMarketForCountry). Un choix manuel de
 // l'utilisateur (localStorage) prend toujours le pas côté client.
+// path ci-dessous : uniquement les pages qui affichent des cartes tarifs —
+// pas la peine sur le blog/légal/dashboard.
 // ═══════════════════════════════════════════════════════════════════
 
 export default async (request, context) => {
@@ -29,4 +32,6 @@ export default async (request, context) => {
   });
 };
 
-export const config = { path: '/' };
+export const config = {
+  path: ['/', '/dentistes.html', '/ecommerce.html', '/agents-immobiliers.html', '/pompes-funebres.html']
+};

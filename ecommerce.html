@@ -338,12 +338,21 @@
   <div class="wrap">
     <span class="section-tag reveal">Tarifs</span>
     <h2 class="section-title reveal">Simple.<br><span class="accent">Sans surprise.</span></h2>
-    <p class="section-sub reveal">Abonnement mensuel sans engagement. Frais de setup unique à la signature.</p>
+    <p class="section-sub reveal">Abonnement mensuel. <span id="commit-banner-text">Sans frais de setup.</span></p>
+
+    <div id="market-banner" class="market-banner" style="display:none;">
+      <span data-banner-text></span>
+      <button type="button" data-banner-switch class="market-banner-switch"></button>
+      <button type="button" data-banner-dismiss class="market-banner-dismiss" aria-label="Fermer">✕</button>
+    </div>
+    <p id="market-justification" class="market-justification" style="display:none;"></p>
+
     <div class="ec-pricing">
       <div class="ec-plan reveal">
         <div class="ec-plan-name">Starter</div>
         <div class="ec-plan-cible">Solo, TPE · ≤ 500 contacts/mois</div>
-        <div class="ec-plan-price">249€<span>/mois</span></div>
+        <div class="ec-plan-price"><span data-plan="STARTER">249€</span><span data-plan-taxnote="STARTER">/mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="STARTER"></div>
         <ul class="ec-plan-features">
           <li>Réponses automatiques 24h/24</li>
           <li>Relance clients dormants</li>
@@ -353,13 +362,14 @@
           <li>Rapport mensuel</li>
           <li>Support humain de secours (transfert automatique si l'IA est bloquée après 2 tentatives)</li>
         </ul>
-        <a href="#contact" class="btn-ghost" style="text-align:center;">Commencer →</a>
+        <a href="#contact" class="btn-ghost plan-select-btn" data-plan="STARTER" style="text-align:center;">Commencer →</a>
       </div>
       <div class="ec-plan featured reveal">
         <div class="ec-plan-badge">⭐ Recommandé</div>
         <div class="ec-plan-name">Pro</div>
         <div class="ec-plan-cible">PME · ≤ 2 500 contacts/mois</div>
-        <div class="ec-plan-price">490€<span>/mois</span></div>
+        <div class="ec-plan-price"><span data-plan="BUSINESS">490€</span><span data-plan-taxnote="BUSINESS">/mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="BUSINESS"></div>
         <ul class="ec-plan-features">
           <li>Tout le plan Starter</li>
           <li class="p">Catalogue produit dans WhatsApp (photo + prix + stock en conversation)</li>
@@ -368,12 +378,13 @@
           <li class="p">Intégration catalogue produits</li>
           <li class="p">Rapport hebdomadaire</li>
         </ul>
-        <a href="#contact" class="btn-primary" style="text-align:center;display:block;">Démarrer l'audit gratuit →</a>
+        <a href="#contact" class="btn-primary plan-select-btn" data-plan="BUSINESS" style="text-align:center;display:block;">Démarrer l'audit gratuit →</a>
       </div>
       <div class="ec-plan reveal">
         <div class="ec-plan-name">Scale</div>
         <div class="ec-plan-cible">Multi-boutiques · 5 000+ contacts</div>
-        <div class="ec-plan-price">990€<span>/mois</span></div>
+        <div class="ec-plan-price"><span data-plan="ENTERPRISE">990€</span><span data-plan-taxnote="ENTERPRISE">/mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="ENTERPRISE"></div>
         <ul class="ec-plan-features">
           <li>Tout le plan Pro</li>
           <li class="p">Assistant pré-vente conversationnel (l'IA guide activement vers les bons produits)</li>
@@ -384,7 +395,7 @@
           <li class="p">Manager dédié</li>
           <li class="p">SLA garanti</li>
         </ul>
-        <a href="#contact" class="btn-ghost" style="text-align:center;">Nous contacter →</a>
+        <a href="#contact" class="btn-ghost plan-select-btn" data-plan="ENTERPRISE" style="text-align:center;">Nous contacter →</a>
       </div>
     </div>
   </div>
@@ -420,16 +431,17 @@
       <div>
         <div class="contact-form-wrap">
           <form name="fluxairum-ecommerce" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="fluxairum-ecommerce">
             <input type="hidden" name="bot-field" style="display:none">
             <div class="input-group"><label>Votre prénom</label><input type="text" name="prenom" placeholder="Sophie..." required></div>
             <div class="input-group"><label>Email professionnel</label><input type="email" name="email" required></div>
             <div class="input-group"><label>URL de votre boutique</label><input type="url" name="boutique" placeholder="https://..."></div>
             <div class="input-group">
               <label>Nombre de clients actifs</label>
-              <select name="clients">
-                <option value="STARTER">Moins de 500 contacts → Plan Starter (249€/mois)</option>
-                <option value="PRO">500 à 2 500 contacts → Plan Pro (490€/mois)</option>
-                <option value="SCALE">Plus de 2 500 contacts → Plan Scale (dès 990€/mois)</option>
+              <select name="clients" id="plan_selected">
+                <option value="STARTER">Moins de 500 contacts → Plan Starter</option>
+                <option value="BUSINESS">500 à 2 500 contacts → Plan Pro</option>
+                <option value="ENTERPRISE">Plus de 2 500 contacts → Plan Scale</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block">Démarrer mes 14 jours gratuits →</button>
@@ -519,5 +531,7 @@
 </footer>
 
 <script src="/js/shared.js" defer></script>
+<script src="/js/pricing.js" defer></script>
+<script src="/js/pricing-display.js" defer></script>
 </body>
 </html>

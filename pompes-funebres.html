@@ -267,12 +267,21 @@
   <div class="wrap">
     <span class="section-tag reveal">Tarifs</span>
     <h2 class="section-title reveal">Simple.<br><span class="accent">Sans surprise.</span></h2>
-    <p class="section-sub reveal">Pas de frais de setup. Pas d'engagement. Résiliable à 30 jours. Garantie résultats.</p>
+    <p class="section-sub reveal"><span id="commit-banner-text">Pas de frais de setup. Pas d'engagement.</span> · Garantie résultats.</p>
+
+    <div id="market-banner" class="market-banner" style="display:none;">
+      <span data-banner-text></span>
+      <button type="button" data-banner-switch class="market-banner-switch"></button>
+      <button type="button" data-banner-dismiss class="market-banner-dismiss" aria-label="Fermer">✕</button>
+    </div>
+    <p id="market-justification" class="market-justification" style="display:none;"></p>
+
     <div class="plans reveal">
       <div class="plan-card">
         <div class="plan-badge">Agence indépendante · ≤ 500 familles</div>
         <div class="plan-name">STARTER</div>
-        <div class="plan-price">249€<span> / mois</span></div>
+        <div class="plan-price"><span data-plan="STARTER">249€</span><span data-plan-taxnote="STARTER"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="STARTER"></div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Jusqu'à <strong>500 contacts</strong></span></li>
@@ -287,7 +296,8 @@
         <span class="plan-tag">Recommandé</span>
         <div class="plan-badge">Groupe régional · ≤ 2 500 familles</div>
         <div class="plan-name">BUSINESS</div>
-        <div class="plan-price">490€<span> / mois</span></div>
+        <div class="plan-price"><span data-plan="BUSINESS">490€</span><span data-plan-taxnote="BUSINESS"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="BUSINESS"></div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Jusqu'à <strong>2 500 contacts</strong></span></li>
@@ -301,7 +311,8 @@
       <div class="plan-card">
         <div class="plan-badge">Réseau multi-agences · 5 000+ familles</div>
         <div class="plan-name">ENTERPRISE</div>
-        <div class="plan-price">990€<span> / mois</span></div>
+        <div class="plan-price"><span data-plan="ENTERPRISE">990€</span><span data-plan-taxnote="ENTERPRISE"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="ENTERPRISE"></div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Contacts illimités</span></li>
@@ -349,9 +360,9 @@
             <div class="input-group">
               <label>Nombre de familles actives</label>
               <select name="familles" id="plan_selected">
-                <option value="STARTER">Moins de 500 familles → Plan STARTER (249€/mois)</option>
-                <option value="BUSINESS">500 à 2 500 familles → Plan BUSINESS (490€/mois)</option>
-                <option value="ENTERPRISE">Plus de 2 500 familles → Plan ENTERPRISE (dès 990€/mois)</option>
+                <option value="STARTER">Moins de 500 familles → Plan STARTER</option>
+                <option value="BUSINESS">500 à 2 500 familles → Plan BUSINESS</option>
+                <option value="ENTERPRISE">Plus de 2 500 familles → Plan ENTERPRISE</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block">Réserver mon audit gratuit →</button>
@@ -440,5 +451,7 @@
 </footer>
 
 <script src="/js/shared.js" defer></script>
+<script src="/js/pricing.js" defer></script>
+<script src="/js/pricing-display.js" defer></script>
 </body>
 </html>

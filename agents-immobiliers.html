@@ -310,12 +310,21 @@
   <div class="wrap">
     <span class="section-tag reveal">Tarifs</span>
     <h2 class="section-title reveal">Simple.<br><span class="accent">Sans surprise.</span></h2>
-    <p class="section-sub reveal">Pas de frais de setup. Pas d'engagement. Résiliable à 30 jours. Garantie résultats 60 jours.</p>
+    <p class="section-sub reveal"><span id="commit-banner-text">Pas de frais de setup. Pas d'engagement.</span> · Garantie résultats 60 jours.</p>
+
+    <div id="market-banner" class="market-banner" style="display:none;">
+      <span data-banner-text></span>
+      <button type="button" data-banner-switch class="market-banner-switch"></button>
+      <button type="button" data-banner-dismiss class="market-banner-dismiss" aria-label="Fermer">✕</button>
+    </div>
+    <p id="market-justification" class="market-justification" style="display:none;"></p>
+
     <div class="plans reveal">
       <div class="plan-card">
         <div class="plan-badge">Agent indépendant · ≤ 300 contacts</div>
         <div class="plan-name">STARTER</div>
-        <div class="plan-price">249€<span> / mois</span></div>
+        <div class="plan-price"><span data-plan="STARTER">249€</span><span data-plan-taxnote="STARTER"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="STARTER"></div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Relance acheteurs dormants automatique</span></li>
@@ -330,7 +339,8 @@
         <span class="plan-tag">Recommandé</span>
         <div class="plan-badge">Agence · ≤ 1 000 contacts</div>
         <div class="plan-name">AGENCE</div>
-        <div class="plan-price">490€<span> / mois</span></div>
+        <div class="plan-price"><span data-plan="BUSINESS">490€</span><span data-plan-taxnote="BUSINESS"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="BUSINESS"></div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Tout le plan Starter</span></li>
@@ -340,12 +350,13 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Rapport hebdomadaire</span></li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Support prioritaire</span></li>
         </ul>
-        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-plan="AGENCE">Démarrer l'audit gratuit →</a></div>
+        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-plan="BUSINESS">Démarrer l'audit gratuit →</a></div>
       </div>
       <div class="plan-card">
         <div class="plan-badge">Réseau d'agences · 2 500+ contacts</div>
         <div class="plan-name">RÉSEAU</div>
-        <div class="plan-price">990€<span> / mois</span></div>
+        <div class="plan-price"><span data-plan="ENTERPRISE">990€</span><span data-plan-taxnote="ENTERPRISE"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="ENTERPRISE"></div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Contacts illimités</span></li>
@@ -355,7 +366,7 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>API sur mesure</span></li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Manager dédié · SLA garanti</span></li>
         </ul>
-        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-plan="RÉSEAU">Nous contacter →</a></div>
+        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-plan="ENTERPRISE">Nous contacter →</a></div>
       </div>
     </div>
     <div class="immo-guarantee reveal">
@@ -394,9 +405,9 @@
             <div class="input-group">
               <label>Nombre de prospects actifs dans votre CRM</label>
               <select name="volume" id="plan_selected">
-                <option value="STARTER">Moins de 300 contacts → Plan STARTER (249€/mois)</option>
-                <option value="AGENCE">300 à 1 000 contacts → Plan AGENCE (490€/mois)</option>
-                <option value="RÉSEAU">Plus de 1 000 contacts → Plan RÉSEAU (dès 990€/mois)</option>
+                <option value="STARTER">Moins de 300 contacts → Plan STARTER</option>
+                <option value="BUSINESS">300 à 1 000 contacts → Plan AGENCE</option>
+                <option value="ENTERPRISE">Plus de 1 000 contacts → Plan RÉSEAU</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block">Réserver mon audit gratuit →</button>
@@ -486,5 +497,7 @@
 </footer>
 
 <script src="/js/shared.js" defer></script>
+<script src="/js/pricing.js" defer></script>
+<script src="/js/pricing-display.js" defer></script>
 </body>
 </html>

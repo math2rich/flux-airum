@@ -156,37 +156,6 @@
   window.openModal = openModal;
   window.closeModalForce = closeModal;
 
-  // ─── CURRENCY SWITCHER (only on pages with pricing) ────────────────
-  const currencyButtons = ['eur', 'aud', 'chf', 'aed'].map(c => document.getElementById('btn-' + c)).filter(Boolean);
-  if (currencyButtons.length > 0) {
-    let currentCurrency = 'EUR';
-    try {
-      const stored = localStorage.getItem('fxa_currency');
-      if (stored && ['EUR', 'AUD', 'CHF', 'AED'].includes(stored)) currentCurrency = stored;
-    } catch (e) {}
-
-    function setCurrency(cur) {
-      currentCurrency = cur;
-      ['eur', 'aud', 'chf', 'aed'].forEach(c => {
-        const b = document.getElementById('btn-' + c);
-        if (b) b.className = 'cur-btn' + (cur === c.toUpperCase() ? ' active' : '');
-      });
-      const attr = 'data-' + cur.toLowerCase();
-      document.querySelectorAll('[data-eur]').forEach(el => {
-        const v = el.getAttribute(attr);
-        if (v !== null) el.textContent = v;
-      });
-      try { localStorage.setItem('fxa_currency', cur); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('fxa:currencychange', { detail: { currency: cur } }));
-    }
-    ['EUR', 'AUD', 'CHF', 'AED'].forEach(cur => {
-      const btn = document.getElementById('btn-' + cur.toLowerCase());
-      if (btn) btn.addEventListener('click', () => setCurrency(cur));
-    });
-    setCurrency(currentCurrency);
-    window.__fxaCurrency = () => currentCurrency;
-  }
-
   // ─── PLAN SELECT → FORM (if both exist on same page) ───────────────
   document.querySelectorAll('.plan-select-btn').forEach(btn => {
     btn.addEventListener('click', () => {

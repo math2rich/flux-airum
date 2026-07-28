@@ -195,13 +195,21 @@
     <span class="section-tag reveal" data-fr="Investissement recommandé" data-en="Recommended investment">Investissement recommandé</span>
     <h2 class="section-title reveal" data-fr="Le plan adapté<br>aux <span class='accent'>cabinets dentaires.</span>" data-en="The plan built<br>for <span class='accent'>dental practices.</span>">Le plan adapté<br>aux <span class="accent">cabinets dentaires.</span></h2>
     <p class="section-sub reveal" data-fr="La majorité des cabinets dentaires indépendants commencent par <strong>BUSINESS</strong> — idéal pour 300 à 750 patients actifs. Les cabinets de groupe choisissent <strong>ENTERPRISE</strong> pour une couverture complète." data-en="Most independent dental practices start with <strong>BUSINESS</strong> — ideal for 300 to 750 active patients. Group practices choose <strong>ENTERPRISE</strong> for full coverage.">La majorité des cabinets dentaires indépendants commencent par <strong>BUSINESS</strong> — idéal pour 300 à 750 patients actifs. Les cabinets de groupe choisissent <strong>ENTERPRISE</strong> pour une couverture complète.</p>
+
+    <div id="market-banner" class="market-banner" style="display:none;">
+      <span data-banner-text></span>
+      <button type="button" data-banner-switch class="market-banner-switch"></button>
+      <button type="button" data-banner-dismiss class="market-banner-dismiss" aria-label="Fermer">✕</button>
+    </div>
+    <p id="market-justification" class="market-justification" style="display:none;"></p>
+
     <div class="plans reveal" style="grid-template-columns:1fr 1fr;max-width:840px;margin:36px auto 0;">
       <div class="plan-card featured">
         <span class="plan-tag" data-fr="Recommandé" data-en="Recommended">Recommandé</span>
         <div class="plan-badge" data-fr="Cabinet indépendant" data-en="Independent practice">Cabinet indépendant</div>
         <div class="plan-name">BUSINESS</div>
-        <div class="plan-price"><span>490€</span><span> / mois</span></div>
-        <div class="plan-engagement" data-fr="Sans engagement · Sans setup" data-en="No commitment · No setup">Sans engagement · Sans setup</div>
+        <div class="plan-price"><span data-plan="BUSINESS">490€</span><span data-plan-taxnote="BUSINESS"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="BUSINESS">Sans engagement · Sans setup</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Jusqu'à <strong>750 patients</strong>" data-en="Up to <strong>750 patients</strong>">Jusqu'à <strong>750 patients</strong></span></li>
@@ -210,14 +218,14 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Copywriting 100% dentaire" data-en="100% dental copywriting">Copywriting 100% dentaire</span></li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Rapport mensuel détaillé" data-en="Detailed monthly report">Rapport mensuel détaillé</span></li>
         </ul>
-        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-fr="Choisir ce plan →" data-en="Choose this plan →">Choisir ce plan →</a></div>
+        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-plan="BUSINESS" data-fr="Choisir ce plan →" data-en="Choose this plan →">Choisir ce plan →</a></div>
       </div>
       <div class="plan-card">
         <div class="plan-badge" data-fr="Cabinet de groupe" data-en="Group practice">Cabinet de groupe</div>
         <div class="plan-name">ENTERPRISE</div>
         <div class="plan-from" data-fr="À partir de" data-en="From">À partir de</div>
-        <div class="plan-price"><span>990€</span><span> / mois</span></div>
-        <div class="plan-engagement" data-fr="Sur devis · Sans engagement" data-en="Custom quote · No commitment">Sur devis · Sans engagement</div>
+        <div class="plan-price"><span data-plan="ENTERPRISE">990€</span><span data-plan-taxnote="ENTERPRISE"> / mois</span></div>
+        <div class="plan-engagement" data-plan-engagement="ENTERPRISE">Sur devis · Sans engagement</div>
         <div class="plan-divider"></div>
         <ul class="plan-features">
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Jusqu'à <strong>2 000 patients</strong>" data-en="Up to <strong>2,000 patients</strong>">Jusqu'à <strong>2 000 patients</strong></span></li>
@@ -226,7 +234,7 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Intégration logiciel métier" data-en="Practice management integration">Intégration logiciel métier</span></li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-fr="Point stratégique mensuel" data-en="Monthly strategy review">Point stratégique mensuel</span></li>
         </ul>
-        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-fr="Choisir ce plan →" data-en="Choose this plan →">Choisir ce plan →</a></div>
+        <div class="plan-cta"><a href="#contact" class="plan-select-btn" data-plan="ENTERPRISE" data-fr="Choisir ce plan →" data-en="Choose this plan →">Choisir ce plan →</a></div>
       </div>
     </div>
     <p class="form-note" style="margin-top:22px;"><a href="index.html#pricing" style="color:var(--accent);text-decoration:none;" data-fr="Voir tous les plans (STARTER inclus) →" data-en="See all plans (STARTER included) →">Voir tous les plans (STARTER inclus) →</a></p>
@@ -268,10 +276,10 @@
             <div class="input-group"><label data-fr="Téléphone (optionnel)" data-en="Phone (optional)">Téléphone (optionnel)</label><input type="tel" name="phone" placeholder="+33 ..."></div>
             <div class="input-group">
               <label data-fr="Nombre de patients actifs" data-en="Number of active patients">Nombre de patients actifs</label>
-              <select name="patients">
-                <option value="STARTER" data-fr="Moins de 150 patients → Plan STARTER (249€/mois)" data-en="Under 150 patients → STARTER Plan (€249/mo)">Moins de 150 patients → Plan STARTER (249€/mois)</option>
-                <option value="BUSINESS" data-fr="150 à 750 patients → Plan BUSINESS (490€/mois)" data-en="150 to 750 patients → BUSINESS Plan (€490/mo)">150 à 750 patients → Plan BUSINESS (490€/mois)</option>
-                <option value="ENTERPRISE" data-fr="Plus de 750 patients → Plan ENTERPRISE (dès 990€/mois)" data-en="Over 750 patients → ENTERPRISE Plan (from €990/mo)">Plus de 750 patients → Plan ENTERPRISE (dès 990€/mois)</option>
+              <select name="patients" id="plan_selected">
+                <option value="STARTER" data-fr="Moins de 150 patients → Plan STARTER" data-en="Under 150 patients → STARTER Plan">Moins de 150 patients → Plan STARTER</option>
+                <option value="BUSINESS" data-fr="150 à 750 patients → Plan BUSINESS" data-en="150 to 750 patients → BUSINESS Plan">150 à 750 patients → Plan BUSINESS</option>
+                <option value="ENTERPRISE" data-fr="Plus de 750 patients → Plan ENTERPRISE" data-en="Over 750 patients → ENTERPRISE Plan">Plus de 750 patients → Plan ENTERPRISE</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-block" data-fr="Réserver mon audit gratuit →" data-en="Book my free audit →">Réserver mon audit gratuit →</button>
@@ -361,6 +369,8 @@
 </footer>
 
 <script src="/js/shared.js" defer></script>
+<script src="/js/pricing.js" defer></script>
+<script src="/js/pricing-display.js" defer></script>
 
 </body>
 </html>
