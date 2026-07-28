@@ -72,6 +72,40 @@ function renderPlanPrices() {
       : (currentLang === 'fr' ? 'Sans setup' : 'No setup');
     el.textContent = commitPart + ' · ' + setupPart;
   });
+
+  // Bandeau "Sans engagement · 0€ de setup..." — vrai seulement pour les
+  // marchés où tous les plans ont setupFee=0 (EU/CH/AU). Pour un marché comme
+  // GULF où le setup varie par plan, ne pas répéter un montant unique ici :
+  // il est déjà affiché plan par plan ci-dessus.
+  const allFree = Object.values(market.plans).every(p => p.setupFee === 0);
+  const banner = document.getElementById('commit-banner-text');
+  if (banner) {
+    banner.textContent = allFree
+      ? (currentLang === 'fr'
+          ? `Sans engagement · ${fmtMoney(0)} de setup · Résiliable à tout moment`
+          : `No commitment · ${fmtMoney(0)} setup · Cancel anytime`)
+      : (currentLang === 'fr'
+          ? 'Sans engagement · Résiliable à tout moment'
+          : 'No commitment · Cancel anytime');
+  }
+
+  // Comparaison "agence équivalente" — son argument ("eux facturent un setup,
+  // nous non") ne tient que si le marché courant a bien setupFee=0 partout.
+  // Pour GULF (setup réel), la masquer plutôt que d'afficher un "sans setup"
+  // qui contredirait les cartes juste au-dessus.
+  const comparison = document.getElementById('agency-comparison-text');
+  if (comparison) {
+    if (allFree) {
+      comparison.style.display = '';
+      const agencyMonthly = FXA_PRICING.formatAmount(currentMarket, 800);
+      const agencySetup = FXA_PRICING.formatAmount(currentMarket, 2000);
+      comparison.textContent = currentLang === 'fr'
+        ? `Agence WhatsApp équivalente : ~${agencyMonthly}/mois + ${agencySetup} de setup. Fluxairum : tout inclus, sans setup.`
+        : `Equivalent WhatsApp agency: ~${agencyMonthly}/mo + ${agencySetup} setup. Fluxairum: all included, no setup.`;
+    } else {
+      comparison.style.display = 'none';
+    }
+  }
 }
 
 // ── COST COUNTER ──────────────────────────────────────
