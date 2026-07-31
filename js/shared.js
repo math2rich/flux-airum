@@ -190,4 +190,105 @@
     });
   });
 
+  // ─── COOKIE CONSENT + GA4 (RGPD/CNIL) ───────────────────────────────
+  // index.html a sa propre copie de cette logique dans index.js (elle ne
+  // charge pas shared.js) — ce bloc couvre toutes les autres pages.
+  (function () {
+    const KEY = 'fxa_consent';
+    const GA_ID = 'G-7QPDQ80BBE';
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+
+    function loadGA4() {
+      if (window.__fxaGA4Loaded) return;
+      window.__fxaGA4Loaded = true;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      s.onload = function () {
+        gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      };
+    }
+
+    function injectBanner() {
+      if (document.getElementById('cookie-banner')) return;
+      const div = document.createElement('div');
+      div.id = 'cookie-banner';
+      div.className = 'cookie-banner';
+      div.setAttribute('role', 'dialog');
+      div.setAttribute('aria-label', 'Consentement aux cookies');
+      div.setAttribute('aria-modal', 'false');
+      div.innerHTML =
+        '<div class="cookie-banner-inner">' +
+          '<div class="cookie-banner-text">' +
+            '<strong data-fr="Votre confidentialité" data-en="Your privacy">Votre confidentialité</strong>' +
+            '<p data-fr="Nous utilisons Google Analytics pour mesurer l\'audience du site (aucune donnée revendue). &lt;a href=\'/privacy.html\'&gt;Politique de confidentialité →&lt;/a&gt;" data-en="We use Google Analytics to measure site traffic (no data sold). &lt;a href=\'/privacy.html\'&gt;Privacy policy →&lt;/a&gt;">Nous utilisons Google Analytics pour mesurer l\'audience du site (aucune donnée revendue). <a href="/privacy.html">Politique de confidentialité →</a></p>' +
+          '</div>' +
+          '<div class="cookie-banner-btns">' +
+            '<button id="cookie-accept" class="cookie-btn cookie-btn-accept" data-fr="Accepter" data-en="Accept">Accepter</button>' +
+            '<button id="cookie-decline" class="cookie-btn cookie-btn-decline" data-fr="Refuser" data-en="Decline">Refuser</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(div);
+      applyLang();
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+      banner.classList.remove('visible');
+      setTimeout(() => { banner.style.display = 'none'; }, 400);
+    }
+
+    injectBanner();
+    const banner = document.getElementById('cookie-banner');
+
+    let stored;
+    try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+
+    if (stored === 'accepted') {
+      loadGA4();
+      if (banner) banner.style.display = 'none';
+    } else if (stored === 'declined') {
+      if (banner) banner.style.display = 'none';
+    } else if (banner) {
+      requestAnimationFrame(() => banner.classList.add('visible'));
+    }
+
+    document.getElementById('cookie-accept')?.addEventListener('click', () => {
+      try { localStorage.setItem(KEY, 'accepted'); } catch (e) {}
+      loadGA4();
+      hideBanner();
+    });
+    document.getElementById('cookie-decline')?.addEventListener('click', () => {
+      try { localStorage.setItem(KEY, 'declined'); } catch (e) {}
+      hideBanner();
+    });
+
+    // ─── CONVERSION EVENTS ─────────────────────────────────────────────
+    function trackEvent(name, params) {
+      if (typeof gtag === 'function') gtag('event', name, params || {});
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="wa.me"]');
+      if (a) trackEvent('whatsapp_click', { link_url: a.href, page_path: location.pathname });
+    });
+    document.querySelectorAll('form[data-netlify="true"]').forEach(form => {
+      form.addEventListener('submit', () => {
+        trackEvent('form_submit', { form_name: form.getAttribute('name') || 'unknown', page_path: location.pathname });
+      });
+    });
+    window.__fxaTrackEvent = trackEvent;
+  })();
+
 })();

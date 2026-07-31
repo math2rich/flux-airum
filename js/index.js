@@ -554,6 +554,21 @@ if (manualMarket && manualMarket !== geoMarket) {
     try { localStorage.setItem(KEY, 'declined'); } catch {}
     hideBanner();
   });
+
+  // ─── CONVERSION EVENTS ─────────────────────────────────────────────
+  function trackEvent(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="wa.me"]');
+    if (a) trackEvent('whatsapp_click', { link_url: a.href, page_path: location.pathname });
+  });
+  document.querySelectorAll('form[data-netlify="true"]').forEach(form => {
+    form.addEventListener('submit', () => {
+      trackEvent('form_submit', { form_name: form.getAttribute('name') || 'unknown', page_path: location.pathname });
+    });
+  });
+  window.__fxaTrackEvent = trackEvent;
 })();
 
 // ── ROI → FORMULAIRE CONTEXTE ─────────────────────────

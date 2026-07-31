@@ -157,21 +157,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
 .guarantee-title{font-family:var(--font-display);font-size:1.3rem;text-transform:uppercase;color:var(--text);margin-bottom:4px;letter-spacing:1px;}
 .guarantee-desc{font-size:.84rem;color:var(--muted);line-height:1.5;}
 
-/* COOKIE BANNER (CNIL) */
-.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:10000;background:var(--surface);border-top:1px solid var(--border);padding:16px 24px;transform:translateY(110%);transition:transform .35s ease;will-change:transform;}
-.cookie-banner.visible{transform:translateY(0);}
-.cookie-banner-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
-.cookie-banner-text{flex:1;min-width:180px;}
-.cookie-banner-text strong{display:block;font-size:.88rem;color:var(--text);margin-bottom:4px;}
-.cookie-banner-text p{font-size:.76rem;color:var(--muted);line-height:1.5;margin:0;}
-.cookie-banner-text a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(37,211,102,.3);}
-.cookie-banner-btns{display:flex;gap:10px;flex-shrink:0;}
-.cookie-btn{font-family:var(--font-body);font-size:.78rem;font-weight:600;padding:9px 20px;border-radius:6px;cursor:pointer;transition:.2s;letter-spacing:.3px;}
-.cookie-btn-accept{background:var(--accent);color:#000;border:none;}
-.cookie-btn-accept:hover{background:#1aa854;}
-.cookie-btn-decline{background:transparent;color:var(--muted);border:1px solid var(--border);}
-.cookie-btn-decline:hover{border-color:var(--text);color:var(--text);}
-
 /* RESPONSIVE (index-specific) */
 @media(max-width:1024px){
   .ia-split,.roi-wrap{grid-template-columns:1fr;}
@@ -182,10 +167,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--acce
   .hero{padding:calc(var(--nav-h) + 40px) 20px 60px;}
   .hero h1{font-size:clamp(2.6rem,11vw,4.5rem);}
   .problem-grid{grid-template-columns:1fr;}
-}
-@media(max-width:600px){
-  .cookie-banner-inner{flex-direction:column;align-items:stretch;gap:14px;}
-  .cookie-banner-btns{justify-content:flex-end;}
 }
 @media(max-width:480px){
   .hero h1{font-size:clamp(2.2rem,11vw,3.6rem);}
