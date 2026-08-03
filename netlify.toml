@@ -104,6 +104,109 @@
   force = false
   conditions = {Cookie = ["!nf_jwt"]}
 
+# ── CANONICAL URLS ───────────────────────────────────────────────────────────
+# Netlify sert silencieusement /about (sans extension) avec le même contenu que
+# /about.html, sans redirection (comportement "pretty URLs" par défaut). Comme
+# tous les liens internes, le sitemap et les balises canonical du site utilisent
+# systématiquement le suffixe .html, on force une redirection 301 explicite vers
+# cette forme pour éviter tout contenu dupliqué (Google/LLM) sur la forme sans
+# extension si elle est découverte/liée depuis l'extérieur.
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/benchmarks"
+  to = "/benchmarks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/benchmarks-en"
+  to = "/benchmarks-en.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-act"
+  to = "/ai-act.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mentions-legales"
+  to = "/mentions-legales.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/paysagistes"
+  to = "/paysagistes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/piscinistes"
+  to = "/piscinistes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dentistes"
+  to = "/dentistes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/osteopathes"
+  to = "/osteopathes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sages-femmes"
+  to = "/sages-femmes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pompes-funebres"
+  to = "/pompes-funebres.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ecommerce"
+  to = "/ecommerce.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/franchises"
+  to = "/franchises.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents-immobiliers"
+  to = "/agents-immobiliers.html"
+  status = 301
+  force = true
+
 # ── ROUTING ──────────────────────────────────────────────────────────────────
 
 [[redirects]]
