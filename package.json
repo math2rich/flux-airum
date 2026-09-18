@@ -1,9 +1,0 @@
-{
-  "name": "fluxairum",
-  "version": "1.0.0",
-  "dependencies": {
-    "@supabase/supabase-js": "^2.39.8",
-    "axios": "^1.6.7",
-    "ws": "^8.18.0"
-  }
-}

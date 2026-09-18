@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /.netlify/
-
-Sitemap: https://www.fluxairum.com/sitemap.xml
+Sitemap: https://fluxairum.com/sitemap.xml

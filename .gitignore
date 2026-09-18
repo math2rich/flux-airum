@@ -1,29 +1,3 @@
-# Variables d'environnement
-.env
-.env.local
-.env.production
-.env.staging
-.env.development
-
-# Clés et certificats
-*.key
-*.pem
-*.p12
-*.cert
-
-# Secrets locaux
-config.local.js
-secrets.json
-
-# Node
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Netlify local
-.netlify/
-
 # OS
 .DS_Store
 Thumbs.db
@@ -34,9 +8,5 @@ Thumbs.db
 *.swp
 *.swo
 
-# Claude Code
-.claude/
-
-# Résultats locaux du harnais d'éval arabe (contiennent des sorties de
-# conversation générées, pas du code — voir eval/gulf-arabic/run-eval.js)
-eval/gulf-arabic/results.json
+# Claude Code (local, spécifique à la machine)
+.claude/settings.local.json

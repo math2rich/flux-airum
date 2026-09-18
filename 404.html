@@ -1,42 +1,49 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>404 — Page introuvable | Fluxairum</title>
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap"></noscript>
-<style>
-:root{--bg:#ffffff;--surface:#f7f8fa;--border:#e2e5ea;--accent:#25D366;--text:#111827;--muted:#6b7280;--sub:#9ca3af;--font-display:'Bebas Neue',sans-serif;--font-mono:'DM Mono',monospace;--font-body:'DM Sans',sans-serif;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;}
-.bg-noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;}
-.bg-glow{position:fixed;top:-30vh;left:-20vw;width:70vw;height:70vw;background:radial-gradient(ellipse,rgba(37,211,102,.055) 0%,rgba(37,211,102,.02) 35%,transparent 65%);z-index:-1;pointer-events:none;}
-.code{font-family:var(--font-display);font-size:clamp(5rem,15vw,12rem);color:rgba(37,211,102,.18);line-height:1;margin-bottom:16px;}
-h1{font-family:var(--font-display);font-size:clamp(1rem,3vw,1.6rem);text-transform:uppercase;margin-bottom:12px;letter-spacing:-1px;color:var(--text);}
-p{color:var(--muted);font-size:1rem;margin-bottom:32px;max-width:400px;}
-.btn{font-family:var(--font-body);background:var(--accent);color:#000;padding:14px 28px;text-transform:uppercase;font-weight:600;text-decoration:none;display:inline-block;border-radius:8px;font-size:.85rem;letter-spacing:1px;transition:all .25s;border:1px solid var(--accent);}.btn:hover{background:#1aa854;border-color:#1aa854;}
-.links{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
-.links a{font-family:var(--font-body);font-size:.72rem;color:var(--muted);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:4px;transition:.2s;}
-.links a:hover{color:var(--accent);border-color:var(--accent);}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — Fluxairum</title>
+<meta name="robots" content="noindex, follow">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1A1917">
+
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semicondensed-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-400.woff2" crossorigin>
+<style>@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/barlow-semicondensed-600.woff2") format("woff2")}@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/barlow-semicondensed-700.woff2") format("woff2")}@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/ibm-plex-sans-400.woff2") format("woff2")}@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/ibm-plex-sans-500.woff2") format("woff2")}@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/ibm-plex-sans-600.woff2") format("woff2")}:root{--beton:#EDEBE4;--asphalte:#1A1917;--amber:#E8A33D;--amber-dark:#C9862B;--amber-ink:#8F5416;--line:rgba(26,25,23,0.16);--line-light:rgba(237,235,228,0.22);--font-display:"Barlow Semi Condensed",Arial Narrow,sans-serif;--font-body:"IBM Plex Sans",Arial,sans-serif;--container-w:1120px}*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--beton);color:var(--asphalte);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:0.01em;line-height:1.08;margin:0 0 0.5em}h1{font-size:clamp(2.4rem,5vw + 1rem,4.4rem)}h2{font-size:clamp(1.7rem,2.6vw + 1rem,2.6rem)}h3{font-size:1.15rem;letter-spacing:0.02em}p{margin:0 0 1em}p:last-child{margin-bottom:0}a{color:inherit}a.link-inline{color:var(--amber-ink);text-decoration-thickness:1.5px}.container{max-width:var(--container-w);margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}.hazard-stripe{height:8px;background-image:repeating-linear-gradient(135deg,var(--amber) 0 14px,var(--asphalte) 14px 28px)}.site-header{background:var(--asphalte);color:var(--beton);border-bottom:1px solid var(--line-light)}.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:0.9rem}.brand{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:0.03em;text-decoration:none;color:var(--beton);white-space:nowrap}.brand svg{flex:none}.main-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:1.1rem 1.4rem;margin:0;padding:0;font-size:0.92rem}.main-nav a{text-decoration:none;color:var(--beton);border-bottom:2px solid transparent;padding-bottom:2px}.main-nav a:hover,.main-nav a:focus-visible{border-bottom-color:var(--amber)}.btn{display:inline-block;font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:0.03em;font-size:0.95rem;text-decoration:none;padding:0.85em 1.6em;border:2px solid transparent;border-radius:2px}.btn-primary{background:var(--amber);color:var(--asphalte)}.btn-primary:hover,.btn-primary:focus-visible{background:var(--amber-dark)}.btn-outline{background:transparent;border-color:var(--amber);color:var(--beton)}.btn-outline:hover,.btn-outline:focus-visible{background:rgba(232,163,61,0.12)}.cta-group{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}.hero{background:var(--asphalte);color:var(--beton);padding-block:clamp(3.5rem,8vw,6.5rem)}.eyebrow{font-family:var(--font-display);text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-size:0.9rem;margin-bottom:1rem}.hero .lead{max-width:46rem;font-size:1.15rem;color:rgba(237,235,228,0.88)}.section{padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--line)}.section--dark{background:var(--asphalte);color:var(--beton);border-top-color:var(--line-light)}.section--dark .section-intro{color:rgba(237,235,228,0.8)}.section-intro{max-width:42rem;font-size:1.05rem;color:rgba(26,25,23,0.75);margin-bottom:2.5rem}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.service-block{padding:2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.service-block h3{color:var(--amber-ink)}.service-block .example{margin-top:1.2rem;padding-top:1.2rem;border-top:1px dashed var(--line);font-size:0.95rem}.case-content{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:2rem}.case-disclaimer{max-width:42rem;font-size:0.95rem;padding:0.9rem 1.1rem;border-left:3px solid var(--amber);background:rgba(232,163,61,0.08)}.section--dark .case-disclaimer{background:rgba(232,163,61,0.12)}.case-text h3{margin-top:1.5rem}.case-text h3:first-child{margin-top:0}.sms-mockup{max-width:300px;margin-inline:auto}.sms-bubble{background:var(--beton);color:var(--asphalte);border-radius:4px 14px 14px 14px;padding:1rem 1.15rem;font-size:0.95rem;box-shadow:none;border:1px solid rgba(237,235,228,0.3)}.sms-caption{margin-top:0.75rem;font-size:0.85rem;color:rgba(237,235,228,0.7);text-align:center}.trust-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(2rem,5vw,3.5rem);align-items:start}.photo-placeholder{aspect-ratio:4 / 5;width:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,rgba(26,25,23,0.06) 0 10px,rgba(26,25,23,0.1) 10px 20px);border:1px solid var(--line);font-family:var(--font-display);text-transform:uppercase;letter-spacing:0.08em;color:rgba(26,25,23,0.65);text-align:center;padding:1rem}.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(2rem,5vw,4rem);margin-top:2rem}.phone-label{text-transform:uppercase;letter-spacing:0.1em;font-size:0.85rem;color:var(--amber);margin-bottom:0.5rem}.phone-link{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3vw,2.4rem);text-decoration:none;color:var(--beton);border-bottom:3px solid var(--amber)}.form-row{margin-bottom:1.1rem;display:flex;flex-direction:column;gap:0.4rem}.form-row label{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(237,235,228,0.75)}.form-row input,.form-row textarea{font:inherit;padding:0.75em 0.9em;border:1px solid var(--line-light);background:rgba(237,235,228,0.06);color:var(--beton);border-radius:2px}.form-row input:focus,.form-row textarea:focus{outline:2px solid var(--amber);outline-offset:1px}.contact-form textarea{resize:vertical}.site-footer{background:var(--asphalte);color:rgba(237,235,228,0.75);font-size:0.9rem;padding-block:2.5rem;border-top:1px solid var(--line-light)}.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}.site-footer a{color:var(--beton)}.simple-page{padding-block:clamp(3rem,7vw,5rem)}.simple-page h2{margin-top:2rem;font-size:1.4rem}.simple-page .container{max-width:760px}@media (max-width:860px){.service-grid{grid-template-columns:1fr}.case-content{grid-template-columns:1fr}.sms-mockup{max-width:100%}.trust-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.photo-placeholder{max-width:260px;margin-inline:auto}}@media (max-width:600px){.site-header .container{flex-direction:column;align-items:flex-start;gap:0.8rem}.main-nav ul{gap:0.7rem 1rem;font-size:0.85rem}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 </head>
 <body>
-<div class="bg-noise"></div>
-<div class="bg-glow"></div>
-<div class="code">404</div>
-<h1>Cette page n'existe pas.</h1>
-<p>La page que vous cherchez a peut-être été déplacée ou n'a jamais existé. Mais vos clients dormants, eux, existent toujours.</p>
-<a href="/" class="btn">RETOUR À L'ACCUEIL →</a>
-<div class="links">
-  <a href="/blog.html">Blog</a>
-  <a href="/about.html">À propos</a>
-  <a href="/benchmarks.html">Benchmarks</a>
-  <a href="/#contact">Contact</a>
-</div>
+
+<div class="hazard-stripe" role="presentation"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#E8A33D"/><g fill="#1A1917"><rect x="25.71" y="16.00" width="9.71" height="9.71"/><rect x="35.43" y="16.00" width="9.71" height="9.71"/><rect x="45.14" y="16.00" width="9.71" height="9.71"/><rect x="54.86" y="16.00" width="9.71" height="9.71"/><rect x="64.57" y="16.00" width="9.71" height="9.71"/><rect x="25.71" y="25.71" width="9.71" height="9.71"/><rect x="25.71" y="35.43" width="9.71" height="9.71"/><rect x="25.71" y="45.14" width="9.71" height="9.71"/><rect x="35.43" y="45.14" width="9.71" height="9.71"/><rect x="45.14" y="45.14" width="9.71" height="9.71"/><rect x="54.86" y="45.14" width="9.71" height="9.71"/><rect x="25.71" y="54.86" width="9.71" height="9.71"/><rect x="25.71" y="64.57" width="9.71" height="9.71"/><rect x="25.71" y="74.29" width="9.71" height="9.71"/></g></svg>
+      <span>Fluxairum</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="simple-page">
+    <div class="container">
+      <h1>Page introuvable</h1>
+      <p>La page que vous cherchez n'existe pas ou a été déplacée.</p>
+      <p><a class="link-inline" href="/">Retour à l'accueil</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p>Fluxairum — Automatisation et développement</p>
+    <p><a href="/mentions-legales.html">Mentions légales</a></p>
+  </div>
+</footer>
+
 </body>
 </html>
