@@ -648,3 +648,38 @@ a.link-inline { color: var(--accent-text); text-decoration-thickness: 1.5px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* scroll reveal — .reveal-init is only ever added by JS right before observing,
+   so content stays fully visible by default if the script fails to load or run */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-init.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-grid .reveal-init:nth-child(2) { transition-delay: 0.08s; }
+.service-grid .reveal-init:nth-child(3) { transition-delay: 0.16s; }
+.service-grid .reveal-init:nth-child(4) { transition-delay: 0.24s; }
+
+.process .reveal-init:nth-child(3) { transition-delay: 0.08s; }
+.process .reveal-init:nth-child(5) { transition-delay: 0.16s; }
+.process .reveal-init:nth-child(7) { transition-delay: 0.24s; }
+
+.faq .reveal-init:nth-child(2) { transition-delay: 0.06s; }
+.faq .reveal-init:nth-child(3) { transition-delay: 0.12s; }
+.faq .reveal-init:nth-child(4) { transition-delay: 0.18s; }
+.faq .reveal-init:nth-child(5) { transition-delay: 0.24s; }
+
+.trust-grid .reveal-init:nth-child(2) { transition-delay: 0.1s; }
+
+@media print {
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
