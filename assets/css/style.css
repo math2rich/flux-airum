@@ -515,21 +515,14 @@ a.link-inline { color: var(--accent-text); text-decoration-thickness: 1.5px; }
   align-items: start;
 }
 
-.photo-placeholder {
-  aspect-ratio: 4 / 5;
+.profile-photo {
+  aspect-ratio: 1 / 1;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  border: 1px dashed var(--border-strong);
+  height: auto;
+  display: block;
+  object-fit: cover;
   border-radius: var(--radius);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  text-align: center;
-  padding: 1rem;
+  border: 1px solid var(--border);
 }
 
 /* contact */
@@ -635,7 +628,7 @@ a.link-inline { color: var(--accent-text); text-decoration-thickness: 1.5px; }
   .terminal { max-width: 100%; }
   .trust-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
-  .photo-placeholder { max-width: 260px; margin-inline: auto; }
+  .profile-photo { max-width: 260px; margin-inline: auto; }
 }
 
 @media (max-width: 600px) {
