@@ -13,6 +13,55 @@
     X-Robots-Tag = "noindex, follow"
 
 [[headers]]
-  for = "/merci.html"
+  for = "/merci"
   [headers.values]
     X-Robots-Tag = "noindex, follow"
+
+# ── CLEAN URLS: redirect legacy .html paths to their extensionless canonical ──
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mentions-legales.html"
+  to = "/mentions-legales"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/confidentialite.html"
+  to = "/confidentialite"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/merci.html"
+  to = "/merci"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reponse-client-automatique.html"
+  to = "/reponse-client-automatique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-devis-automatique.html"
+  to = "/relance-devis-automatique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gestion-avis-google.html"
+  to = "/gestion-avis-google"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatisation-facturation.html"
+  to = "/automatisation-facturation"
+  status = 301
+  force = true
