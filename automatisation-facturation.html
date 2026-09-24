@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Facturation automatique — Artisans Saint-Étienne | Fluxairum</title>
-<meta name="description" content="Facturation automatique après intervention pour artisans et BTP de Saint-Étienne et de la Loire, avec suivi de paiement. À partir de 800 €.">
+<title>Automatisation admin — Devis & factures | Fluxairum</title>
+<meta name="description" content="Automatisation des tâches administratives (devis, factures, plannings) pour PME et entreprises du bâtiment, partout en France. À partir de 800 €.">
 <link rel="canonical" href="https://www.fluxairum.com/automatisation-facturation">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -15,7 +15,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Automatisation de la facturation — Saint-Étienne | Fluxairum">
+<meta property="og:title" content="Automatisation admin — Devis & factures | Fluxairum">
 <meta property="og:description" content="Moins de saisie, moins d'oublis : les tâches administratives répétitives se déclenchent seules, au bon moment.">
 <meta property="og:url" content="https://www.fluxairum.com/automatisation-facturation">
 <meta property="og:image" content="https://www.fluxairum.com/assets/img/og-image.png">
@@ -33,21 +33,19 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "Automatisation de la facturation",
-  "name": "Automatisation de la facturation et des tâches administratives",
-  "description": "Système sur-mesure qui génère et envoie la facture à la fin de chaque intervention, avec suivi de paiement et relance automatique.",
+  "serviceType": "Automatisation des tâches administratives",
+  "name": "Automatisation admin — devis, factures et plannings",
+  "description": "Système sur-mesure qui génère et envoie devis et factures à la fin de chaque intervention, sans ressaisie.",
   "provider": {
     "@type": "ProfessionalService",
     "name": "Fluxairum",
     "telephone": "+33649454532",
     "url": "https://www.fluxairum.com/"
   },
-  "areaServed": [
-    { "@type": "City", "name": "Saint-Étienne" },
-    { "@type": "City", "name": "Saint-Chamond" },
-    { "@type": "City", "name": "Firminy" },
-    { "@type": "City", "name": "Roanne" }
-  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "France"
+  },
   "offers": {
     "@type": "Offer",
     "priceCurrency": "EUR",
@@ -71,10 +69,10 @@
     },
     {
       "@type": "Question",
-      "name": "Que se passe-t-il si un client ne paie pas ?",
+      "name": "Et le suivi des impayés ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Une relance automatique part après le délai que vous définissez. Au-delà, la décision de relance manuelle ou de mise en demeure reste la vôtre — l'outil vous alerte, il ne remplace pas ce choix."
+        "text": "C'est un sujet à part entière, traité en détail sur la page dédiée à la gestion des impayés — cette page-ci couvre la génération et l'envoi des devis et factures."
       }
     }
   ]
@@ -95,10 +93,10 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="/#ce-que-je-fais">Ce que je fais</a></li>
-        <li><a href="/reponse-client-automatique">Réponse client</a></li>
         <li><a href="/relance-devis-automatique">Relance de devis</a></li>
-        <li><a href="/gestion-avis-google">Avis Google</a></li>
-        <li><a href="/automatisation-facturation" aria-current="page">Facturation</a></li>
+        <li><a href="/gestion-impayes">Gestion des impayés</a></li>
+        <li><a href="/gestion-avis-google">Avis clients</a></li>
+        <li><a href="/automatisation-facturation" aria-current="page">Automatisation admin</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -110,9 +108,9 @@
 
   <section class="hero">
     <div class="container">
-      <p class="tag">Service — Saint-Étienne, Loire</p>
-      <h1>Automatisation de la facturation</h1>
-      <p class="lead">Moins de saisie, moins d'oublis : les tâches administratives répétitives se déclenchent seules, au bon moment — pour les artisans qui n'ont pas de temps à perdre en gestion.</p>
+      <p class="tag">Service — Réseau national, France</p>
+      <h1>Automatisation admin</h1>
+      <p class="lead">Moins de saisie, moins d'oublis : devis, factures et plannings se déclenchent seuls, au bon moment — pour les PME et entreprises du bâtiment qui n'ont pas de temps à perdre en gestion.</p>
       <div class="cta-group">
         <a class="btn btn-primary" href="tel:+33649454532">Appeler 06 49 45 45 32</a>
         <a class="btn btn-whatsapp" href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20d%27automatisation%20de%20facturation." rel="noopener" target="_blank">
@@ -131,13 +129,13 @@
       <div class="case-content">
         <div class="case-text">
           <h3>Le problème</h3>
-          <p>Après une intervention, il faut penser à générer la facture, l'envoyer, suivre si elle a été payée, relancer si besoin. Sur une semaine chargée de chantiers, ces tâches s'accumulent, se font en retard, ou s'oublient — avec un impact direct sur votre trésorerie.</p>
+          <p>Après une intervention, il faut penser à générer le devis ou la facture, l'envoyer, mettre à jour le planning. Sur une semaine chargée de chantiers, ces tâches s'accumulent, se font en retard, ou s'oublient — au détriment du suivi administratif.</p>
           <h3>La solution</h3>
-          <p>Dès qu'une intervention est marquée comme terminée, la facture est générée automatiquement à partir de vos tarifs et envoyée au client. Le paiement est suivi, et une relance part automatiquement si la facture reste impayée après le délai que vous avez défini.</p>
+          <p>Dès qu'une intervention est marquée comme terminée, le document (devis ou facture) est généré automatiquement à partir de vos tarifs et envoyé au client, sans ressaisie. Le planning se met à jour au même moment.</p>
           <ul class="diff-list">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Facture générée automatiquement à la fin de chaque intervention
+              Devis et factures générés automatiquement à la fin de chaque intervention
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -145,7 +143,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Suivi de paiement et relance automatique en cas d'impayé
+              Planning mis à jour automatiquement à chaque intervention
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -162,7 +160,7 @@
             <div class="terminal-body">
               <p class="cmd">generate_invoice --intervention="Plomberie #482"</p>
               <p class="out">Facture n°2026-0142 générée (350,00 €) et envoyée au client.</p>
-              <p class="ok">[OK] Facture envoyée, suivi de paiement activé</p>
+              <p class="ok">[OK] Facture envoyée, planning mis à jour</p>
             </div>
           </div>
           <p class="section-intro" style="margin:0.9rem auto 0;max-width:380px;text-align:center;font-size:0.85rem;">Rendu simplifié d'une facture générée après intervention.</p>
@@ -173,8 +171,8 @@
 
   <section class="section" id="local">
     <div class="container">
-      <h2>Pour les artisans et le BTP de la Loire</h2>
-      <p class="section-intro">Pensé pour les artisans et entreprises du BTP de Saint-Étienne, Saint-Chamond, Firminy, Roanne et de la Loire, qui enchaînent les interventions sans avoir le temps de gérer la facturation en parallèle. Intervention directe, sans intermédiaire.</p>
+      <h2>Pour les entreprises du bâtiment, partout en France</h2>
+      <p class="section-intro">Pensé pour les PME et entreprises du bâtiment qui enchaînent les interventions sans avoir le temps de gérer l'administratif en parallèle — où que vous soyez en France, via le réseau de représentants locaux.</p>
       <p><a class="link-inline" href="/#etude-de-cas">Voir un exemple concret d'automatisation →</a></p>
       <p><a class="link-inline" href="https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0" target="_blank" rel="noopener">Voir la fiche Google (avis et coordonnées) →</a></p>
     </div>
@@ -189,8 +187,8 @@
           <div class="faq-answer">Le système génère et envoie les factures ; l'export vers votre logiciel de comptabilité ou votre expert-comptable est mis en place selon votre outil actuel, pour éviter la double saisie.</div>
         </details>
         <details class="faq-item reveal">
-          <summary>Que se passe-t-il si un client ne paie pas ?</summary>
-          <div class="faq-answer">Une relance automatique part après le délai que vous définissez. Au-delà, la décision de relance manuelle ou de mise en demeure reste la vôtre — l'outil vous alerte, il ne remplace pas ce choix.</div>
+          <summary>Et le suivi des impayés ?</summary>
+          <div class="faq-answer">C'est un sujet à part entière, traité en détail sur la page dédiée à <a class="link-inline" href="/gestion-impayes">la gestion des impayés</a> — cette page-ci couvre la génération et l'envoi des devis et factures.</div>
         </details>
         <details class="faq-item reveal">
           <summary>Combien ça coûte ?</summary>
@@ -230,7 +228,7 @@
           </div>
           <div class="form-row">
             <label for="sujet">Sujet</label>
-            <textarea id="sujet" name="sujet" rows="4" required>Automatisation de la facturation — </textarea>
+            <textarea id="sujet" name="sujet" rows="4" required>Automatisation admin — </textarea>
           </div>
           <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
           <p class="form-consent">En envoyant ce formulaire, vous acceptez que Fluxairum utilise votre nom et votre téléphone pour répondre à votre demande. Aucune autre utilisation n'en est faite — voir la <a class="link-inline" href="/confidentialite">politique de confidentialité</a>.</p>

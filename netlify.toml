@@ -65,3 +65,9 @@
   to = "/automatisation-facturation"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/gestion-impayes.html"
+  to = "/gestion-impayes"
+  status = 301
+  force = true
