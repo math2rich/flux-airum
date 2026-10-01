@@ -1,390 +1,286 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fluxairum — Automatisation & développement BTP, France</title>
-<meta name="description" content="Consultant automatisation pour PME et entreprises du bâtiment, partout en France via un réseau de représentants locaux. À partir de 800 €.">
+<title>Automatisation pour entreprises du bâtiment | Fluxairum</title>
+<meta name="description" content="Relance de devis, factures impayées, avis Google, réponses aux clients : l'automatisation pour les entreprises du bâtiment, depuis Saint-Étienne.">
 <link rel="canonical" href="https://www.fluxairum.com/">
-
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96x96.png">
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
-
+<meta name="theme-color" content="#1F3A5A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Fluxairum — Automatisation et développement, partout en France">
-<meta property="og:description" content="Des outils simples, sans abonnement complexe, qui suppriment les tâches répétitives et sécurisent le suivi client — pour les PME et entreprises du bâtiment, via un réseau de représentants locaux.">
+<meta property="og:site_name" content="Fluxairum">
+<meta property="og:title" content="Automatisation pour entreprises du bâtiment | Fluxairum">
+<meta property="og:description" content="Relance de devis, factures impayées, avis Google, réponses aux clients : l'automatisation pour les entreprises du bâtiment, depuis Saint-Étienne.">
 <meta property="og:url" content="https://www.fluxairum.com/">
-<meta property="og:image" content="https://www.fluxairum.com/assets/img/og-image.png">
+<meta property="og:image" content="https://www.fluxairum.com/assets/og/accueil.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Fluxairum">
+<meta property="og:image:alt" content="Automatisation pour les entreprises du bâtiment">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fluxairum — Automatisation et développement, partout en France">
-<meta name="twitter:description" content="Des outils simples, sans abonnement complexe, qui suppriment les tâches répétitives et sécurisent le suivi client.">
-<meta name="twitter:image" content="https://www.fluxairum.com/assets/img/og-image.png">
-
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bebas-neue-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-400.woff2" crossorigin>
-<script defer src="/assets/js/reveal.min.js"></script>
-<style>@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/bebas-neue-400.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/dm-sans-400.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/dm-sans-500.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/dm-sans-700.woff2") format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/dm-mono-400.woff2") format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/dm-mono-500.woff2") format("woff2")}:root{--bg:#FFFFFF;--surface:#F5F6F8;--surface-2:#ECEEF1;--border:rgba(11,15,23,0.08);--border-strong:rgba(11,15,23,0.16);--text:#0B0F17;--muted:#4B5563;--accent:#25D366;--accent-text:#15803D;--accent-ink:#0B1F13;--font-display:"Bebas Neue",Impact,sans-serif;--font-body:"DM Sans",system-ui,sans-serif;--font-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--container-w:1120px;--radius:10px}*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;position:relative}.bg-noise{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px}.bg-glow{position:absolute;top:-25vh;left:-15vw;width:70vw;height:70vw;background:radial-gradient(ellipse,rgba(37,211,102,0.09) 0%,rgba(37,211,102,0.03) 35%,transparent 65%);z-index:0;pointer-events:none}h1,h2,h3{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:0.02em;line-height:1.02;margin:0 0 0.5em}h1{font-size:clamp(2.8rem,6vw + 1rem,5.2rem)}h2{font-size:clamp(2rem,3vw + 1rem,3rem)}h3{font-family:var(--font-body);font-weight:700;font-size:1.1rem;text-transform:none;letter-spacing:0}p{margin:0 0 1em}p:last-child{margin-bottom:0}a{color:inherit}a.link-inline{color:var(--accent-text);text-decoration-thickness:1.5px}.container{max-width:var(--container-w);margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem);position:relative;z-index:1}.tag{display:inline-flex;align-items:center;gap:0.4em;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-text);font-size:0.85rem;margin-bottom:1rem}.tag::before{content:"//";opacity:0.6}.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);border-bottom:1px solid var(--border)}.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:0.85rem}.brand{display:flex;align-items:center;gap:0.55rem;font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.04em;text-decoration:none;color:var(--text);white-space:nowrap}.brand img{display:block;width:28px;height:28px}.brand em{color:var(--accent-text);font-style:normal}.main-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem;margin:0;padding:0}.main-nav a{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;color:var(--muted);font-size:0.78rem;padding:0.5em 0.75em;border-radius:6px;border:1px solid transparent}.main-nav a:hover,.main-nav a:focus-visible{color:var(--text);border-color:var(--border-strong)}.btn{display:inline-flex;align-items:center;gap:0.55em;font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:0.04em;font-size:0.85rem;text-decoration:none;padding:0.9em 1.5em;border:1px solid transparent;border-radius:8px}.btn svg{flex:none;width:1.1em;height:1.1em}.btn{transition:filter 0.2s ease,transform 0.15s ease,border-color 0.2s ease,color 0.2s ease}.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0)}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover,.btn-primary:focus-visible{filter:brightness(1.08)}.btn-outline{background:transparent;border-color:var(--border-strong);color:var(--text)}.btn-outline:hover,.btn-outline:focus-visible{border-color:var(--accent);color:var(--accent-text)}.btn-whatsapp{background:#25D366;color:#0B1F13}.btn-whatsapp:hover,.btn-whatsapp:focus-visible{filter:brightness(1.08)}.cta-group{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}.hero{padding-block:clamp(4rem,9vw,7rem);background-image:linear-gradient(rgba(11,15,23,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,15,23,0.05) 1px,transparent 1px);background-size:42px 42px;border-bottom:1px solid var(--border)}.hero .lead{max-width:44rem;font-size:1.15rem;color:var(--muted)}.section{padding-block:clamp(3.5rem,7vw,6rem);border-top:1px solid var(--border)}.section-intro{max-width:42rem;font-size:1.05rem;color:var(--muted);margin-bottom:2.5rem}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}.service-block{padding:2rem;background:var(--surface);transition:background 0.2s ease}.service-block:hover{background:var(--surface-2)}.service-block h3{color:var(--text);transition:color 0.2s ease}.service-block:hover h3{color:var(--accent-text)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px dashed var(--border-strong)}.flow-step{font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.03em;padding:0.4em 0.65em;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg);color:var(--muted);white-space:nowrap}.flow-step--result{color:var(--accent-text);border-color:var(--accent);background:var(--bg)}.flow-line{flex:1 1 18px;min-width:18px;height:2px;border-radius:1px;background-image:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);background-size:24px 100%;animation:flow-move 0.9s linear infinite}@keyframes flow-move{to{background-position:-24px 0}}@media (prefers-reduced-motion:reduce){.flow-line{animation:none}}.process{display:flex;align-items:stretch;margin-top:2rem}.process-step{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;transition:transform 0.25s ease,border-color 0.25s ease}.process-step:hover{transform:translateY(-3px);border-color:var(--border-strong)}.process-num{display:block;font-family:var(--font-mono);color:var(--accent-text);font-size:0.85rem;margin-bottom:0.7rem}.process-step p{font-size:0.95rem;color:var(--muted)}.process-line{flex:0 0 28px;align-self:center}@media (max-width:760px){.process{flex-direction:column}.process-line{width:2px;min-width:2px;height:28px;align-self:flex-start;margin-left:1.6rem;background-image:repeating-linear-gradient(180deg,var(--accent) 0 6px,transparent 6px 12px);background-size:100% 24px;animation:flow-move-v 0.9s linear infinite}}@keyframes flow-move-v{to{background-position:0 -24px}}@media (prefers-reduced-motion:reduce){.process-line{animation:none}}.diff-list{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:0.75rem}.diff-list li{display:flex;align-items:flex-start;gap:0.65rem;font-size:0.98rem}.diff-list svg{flex:none;width:1.15em;height:1.15em;margin-top:0.2em;color:var(--accent-text)}.faq{margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem}.faq-item{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;transition:border-color 0.2s ease}.faq-item:hover{border-color:var(--border-strong)}.faq-item summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;font-family:var(--font-body);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:1rem}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:"+";font-family:var(--font-mono);font-size:1.3rem;color:var(--accent-text);transition:transform 0.2s ease;flex:none}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-answer{padding:0 1.4rem 1.3rem;color:var(--muted)}.case-content{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:2rem}.case-disclaimer{max-width:42rem;font-size:0.95rem;padding:0.9rem 1.1rem;border-left:3px solid var(--accent);background:rgba(37,211,102,0.07);border-radius:0 6px 6px 0;color:var(--muted)}.case-text h3{margin-top:1.5rem}.case-text h3:first-child{margin-top:0}.terminal{border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden;background:#05070B;max-width:380px;margin-inline:auto;box-shadow:0 12px 30px rgba(11,15,23,0.12);transition:box-shadow 0.25s ease,transform 0.25s ease}.terminal:hover{box-shadow:0 18px 40px rgba(11,15,23,0.18);transform:translateY(-2px)}.terminal-bar{display:flex;align-items:center;gap:0.4rem;padding:0.6rem 0.8rem;background:#10141C;border-bottom:1px solid rgba(255,255,255,0.08)}.terminal-bar .dot{width:9px;height:9px;border-radius:50%}.terminal-bar .dot--r{background:#FF5F57}.terminal-bar .dot--y{background:#FEBC2E}.terminal-bar .dot--g{background:#28C840}.terminal-bar .label{font-family:var(--font-mono);font-size:0.72rem;color:#7C8797;margin-left:0.4rem}.terminal-body{padding:1.1rem 1.2rem 1.3rem;font-family:var(--font-mono);font-size:0.82rem;line-height:1.7}.terminal-body .cmd{color:#7C8797}.terminal-body .cmd::before{content:"$ ";color:#25D366}.terminal-body .out{color:#F3F5F7;white-space:pre-wrap}.terminal-body .ok{color:#25D366}.trust-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(2rem,5vw,3.5rem);align-items:start}.profile-photo{aspect-ratio:1 / 1;width:100%;height:auto;display:block;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border)}.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(2rem,5vw,4rem);margin-top:2rem}.contact-methods{display:flex;flex-direction:column;gap:1.6rem}.phone-label{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;font-size:0.8rem;color:var(--accent-text);margin-bottom:0.5rem}.phone-link{display:inline-block;font-family:var(--font-display);font-size:clamp(2rem,3.4vw,2.7rem);letter-spacing:0.02em;text-decoration:none;color:var(--text);border-bottom:2px solid var(--accent)}.whatsapp-link{display:inline-flex;align-items:center;gap:0.5em;font-family:var(--font-mono);font-size:1.05rem;text-decoration:none;color:var(--text);border-bottom:2px solid var(--accent);padding-bottom:0.1em}.whatsapp-link svg{flex:none;width:1.3em;height:1.3em;color:var(--accent-text)}.form-row{margin-bottom:1.1rem;display:flex;flex-direction:column;gap:0.4rem}.form-row label{font-family:var(--font-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}.form-row input,.form-row textarea{font:inherit;padding:0.75em 0.9em;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);border-radius:8px}.form-row input:focus,.form-row textarea:focus{outline:2px solid var(--accent);outline-offset:1px}.contact-form textarea{resize:vertical}.form-consent{margin-top:0.9rem;font-size:0.8rem;color:var(--muted)}.hp-field{position:absolute;left:-9999px}.site-footer{color:var(--muted);font-family:var(--font-mono);font-size:0.82rem;padding-block:2.5rem;border-top:1px solid var(--border)}.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}.site-footer a{color:var(--text)}.simple-page{padding-block:clamp(3rem,7vw,5rem)}.simple-page h2{margin-top:2rem;font-size:1.4rem;font-family:var(--font-body);font-weight:700;text-transform:none;letter-spacing:0}.simple-page .container{max-width:760px}.simple-page .updated{font-family:var(--font-mono);color:var(--accent-text);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:2rem}.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;margin:1.2rem 0}.info-card p{margin-bottom:0.35rem}.info-card p:last-child{margin-bottom:0}@media (max-width:860px){.service-grid{grid-template-columns:1fr}.case-content{grid-template-columns:1fr}.terminal{max-width:100%}.trust-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.profile-photo{max-width:260px;margin-inline:auto}}@media (max-width:760px){.site-header .container{flex-wrap:wrap}.main-nav ul{gap:0.3rem}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.reveal-init{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}.reveal-init.is-visible{opacity:1;transform:translateY(0)}.service-grid .reveal-init:nth-child(2){transition-delay:0.08s}.service-grid .reveal-init:nth-child(3){transition-delay:0.16s}.service-grid .reveal-init:nth-child(4){transition-delay:0.24s}.process .reveal-init:nth-child(3){transition-delay:0.08s}.process .reveal-init:nth-child(5){transition-delay:0.16s}.process .reveal-init:nth-child(7){transition-delay:0.24s}.faq .reveal-init:nth-child(2){transition-delay:0.06s}.faq .reveal-init:nth-child(3){transition-delay:0.12s}.faq .reveal-init:nth-child(4){transition-delay:0.18s}.faq .reveal-init:nth-child(5){transition-delay:0.24s}.trust-grid .reveal-init:nth-child(2){transition-delay:0.1s}@media print{.reveal-init{opacity:1 !important;transform:none !important;transition:none !important}}html.is-scrolling .service-block,html.is-scrolling .service-block h3,html.is-scrolling .process-step,html.is-scrolling .terminal,html.is-scrolling .faq-item,html.is-scrolling .btn,html.is-scrolling .main-nav a,html.is-scrolling .whatsapp-link,html.is-scrolling .phone-link,html.is-scrolling .form-row input,html.is-scrolling .form-row textarea{transition:none !important}html.is-scrolling .flow-line,html.is-scrolling .process-line{animation-play-state:paused !important}</style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Fluxairum",
-  "description": "Consultant en automatisation et développement pour PME et entreprises du bâtiment, intervention dans toute la France via un réseau de représentants locaux.",
-  "url": "https://www.fluxairum.com/",
-  "telephone": "+33649454532",
-  "email": "contact@fluxairum.com",
-  "priceRange": "€€",
-  "sameAs": [
-    "https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "FR"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "France"
-  },
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "EUR",
-    "price": "800",
-    "description": "Tarif de départ pour un projet d'automatisation ou de développement sur-mesure, ajusté après l'échange initial."
-  },
-  "founder": {
-    "@type": "Person",
-    "name": "Mathys Dumillier",
-    "image": "https://www.fluxairum.com/assets/img/mathys.webp"
-  },
-  "image": "https://www.fluxairum.com/assets/img/og-image.png"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Combien de temps prend un projet ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Selon la complexité, entre quelques jours et quatre semaines entre le premier échange et la mise en service. Un projet simple (réponse automatique, relance de devis) peut être livré en quelques jours ; un système plus complet, comme l'automatisation interne complète, prend davantage de temps."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Combien ça coûte ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Les projets démarrent à partir de 800 €. Chaque projet a un tarif fixe, défini après l'échange initial en fonction du temps de développement réel — pas d'abonnement mensuel obligatoire. Vous payez l'outil, pas un droit d'accès permanent."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Est-ce que je deviens dépendant de vous techniquement ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non. Le code et les accès vous appartiennent. Ce qui est mis en place est documenté, pour que vous — ou un autre développeur si besoin — puissiez le reprendre à tout moment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Et si mes besoins changent après la mise en service ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Les ajustements mineurs sont inclus dans les premières semaines suivant la livraison. Au-delà, les évolutions sont facturées séparément, toujours avec un devis clair avant intervention."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Faut-il des compétences techniques de mon côté ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non. L'objectif est justement de vous décharger de la partie technique — vous utilisez l'outil au quotidien, je m'occupe de tout le reste."
-      }
-    }
-  ]
-}
-</script>
+<meta name="twitter:title" content="Automatisation pour entreprises du bâtiment | Fluxairum">
+<meta name="twitter:description" content="Relance de devis, factures impayées, avis Google, réponses aux clients : l'automatisation pour les entreprises du bâtiment, depuis Saint-Étienne.">
+<meta name="twitter:image" content="https://www.fluxairum.com/assets/og/accueil.png">
+<style>@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/barlow-400.woff2") format("woff2")}@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/barlow-700.woff2") format("woff2")}:root{--paper:#FAF8F4;--white:#FFFFFF;--sand:#F1ECE3;--line:#DCD5C8;--ink:#1B222C;--ink-2:#4A525D;--brand:#1F3A5A;--brand-soft:#E9EEF4;--accent:#C2410C;--accent-dark:#9A3412;--accent-soft:#FBE9DC;--font:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--w:1120px;--r:6px}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.6 var(--font);overflow-wrap:break-word}img,svg{display:block;max-width:100%;height:auto}h1,h2,h3,h4{font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.05rem)}h2{font-size:clamp(1.5rem,1.2rem + 1.15vw,2.05rem);margin-top:0}h3{font-size:1.25rem;margin-top:1.6em}p,ul,ol,table,figure,blockquote{margin:0 0 1.1em}ul,ol{padding-left:1.3em}li{margin-bottom:.35em}strong{font-weight:700}a{color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--accent-dark);text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}.prose{max-width:46rem}.wrap.prose{max-width:var(--w)}.wrap.prose>*{max-width:46rem}.prose>h2{margin-top:2.4em}.prose>h2:first-child{margin-top:0}.muted{color:var(--ink-2)}.nw{white-space:nowrap}.small{font-size:.95rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--white);padding:.6em 1em;z-index:10}.skip:focus{left:8px;top:8px}.site-header{background:var(--white);border-bottom:1px solid var(--line)}.site-header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:68px}.brand{display:inline-flex;align-items:center;gap:.55rem;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.3rem;letter-spacing:.01em}.brand:hover{color:var(--ink)}.brand svg{width:28px;height:28px}.nav{display:flex;gap:1.35rem;margin-left:auto;align-items:center}.nav a{color:var(--ink);text-decoration:none;font-size:1.02rem}.nav a:hover,.nav a[aria-current="page"]{color:var(--accent-dark);text-decoration:underline;text-underline-offset:.3em}.header-tel{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}.header-cta{padding:.55em 1em}.menu{display:none;margin-left:auto}.menu summary{list-style:none;cursor:pointer;font-weight:700;padding:.45em .8em;border:1px solid var(--line);border-radius:var(--r)}.menu summary::-webkit-details-marker{display:none}.menu[open] summary{background:var(--sand)}.menu-panel{position:absolute;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);padding:.5rem 20px 1.2rem;z-index:5}.menu-panel a{display:block;padding:.6em 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--sand)}.menu-panel .btn{margin-top:.9rem;text-align:center}.btn{display:inline-block;background:var(--accent);color:var(--white);font-weight:700;text-decoration:none;padding:.8em 1.25em;border-radius:var(--r);border:2px solid var(--accent);line-height:1.2}.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--white)}.btn-line{background:transparent;color:var(--brand);border-color:var(--brand)}.btn-line:hover{background:var(--brand);border-color:var(--brand);color:var(--white)}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.6rem 0 1rem}.crumbs{font-size:.92rem;color:var(--ink-2);padding-top:1.1rem}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.35rem}.crumbs li{margin:0}.crumbs li + li::before{content:"›";margin-right:.35rem;color:var(--ink-2)}.crumbs a{color:var(--ink-2)}.hero{padding:2.6rem 0 3rem}.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;align-items:center}.kicker{font-weight:700;color:var(--accent-dark);margin-bottom:.7rem;font-size:1rem}.lead{font-size:1.25rem;color:var(--ink);max-width:40rem}.section{padding:3.5rem 0}.section-sand{background:var(--sand)}.section-head{max-width:46rem;margin-bottom:1.8rem}.section-head p{color:var(--ink-2)}.page-head{padding-top:1.4rem;padding-bottom:1rem}.page-head h1{max-width:52rem}.meta{color:var(--ink-2);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-bottom:1.2rem}.article-layout{padding-top:1rem;padding-bottom:3.5rem}.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;padding:0;list-style:none}.links li{margin:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem}.links li:hover{border-color:var(--brand)}.links a{font-weight:700;font-size:1.12rem}.links p{margin:.4rem 0 0;color:var(--ink-2);font-size:1rem}.rows{list-style:none;padding:0;border-top:1px solid var(--line)}.rows>li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.4rem 2rem;padding:1.3rem 0;border-bottom:1px solid var(--line);margin:0}.rows h3{margin:0;font-size:1.2rem}.rows p{margin:0 0 .4rem}.steps{list-style:none;padding:0;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.4rem}.steps>li{counter-increment:step;margin:0;padding-top:.9rem;border-top:3px solid var(--brand)}.steps>li::before{content:counter(step);display:block;font-weight:700;color:var(--accent-dark);font-size:1.05rem;margin-bottom:.2rem}.steps h3{margin:0 0 .35rem;font-size:1.15rem}.steps p{margin:0;color:var(--ink-2);font-size:1.02rem}.timeline{list-style:none;padding:0;margin:0 0 1.4rem;border-left:2px solid var(--line)}.timeline>li{position:relative;padding:0 0 1.25rem 1.4rem;margin:0}.timeline>li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--brand)}.timeline>li.stop::before{background:var(--accent);border-color:var(--accent)}.timeline .day{font-weight:700;display:block}.timeline p{margin:.2rem 0 0;color:var(--ink-2)}.note{background:var(--accent-soft);border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:0 var(--r) var(--r) 0;margin:1.6rem 0}.note p:last-child,.note ul:last-child{margin-bottom:0}.note-legal{background:var(--brand-soft);border-left-color:var(--brand)}.note-title{font-weight:700;display:block;margin-bottom:.3rem}.toc{background:var(--sand);border-radius:var(--r);padding:1.1rem 1.3rem;margin:1.4rem 0 2rem}.toc p{font-weight:700;margin:0 0 .4rem}.toc ol{margin:0}.toc li{margin-bottom:.2rem}.table-wrap{overflow-x:auto;margin:0 0 1.4rem}table{border-collapse:collapse;width:100%;background:var(--white);font-size:1rem}th,td{text-align:left;vertical-align:top;padding:.7rem .8rem;border:1px solid var(--line)}th{background:var(--sand);font-weight:700}.sim{margin:0}.prose .sim{margin:1.6rem 0}.sim-label{display:inline-block;font-size:.85rem;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);padding:.15em .6em;border-radius:4px;margin-bottom:.6rem}.phone{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:1rem .9rem 1.1rem;max-width:22rem;box-shadow:0 1px 0 var(--line)}.phone-top{text-align:center;font-size:.85rem;color:var(--ink-2);border-bottom:1px solid var(--sand);padding-bottom:.55rem;margin-bottom:.8rem}.phone-top strong{display:block;color:var(--ink);font-size:.95rem}.bubble{padding:.6rem .8rem;border-radius:16px;font-size:.98rem;line-height:1.45;margin:0 0 .3rem;max-width:88%;white-space:pre-line}.bubble.out{background:var(--brand);color:var(--white);margin-left:auto;border-bottom-right-radius:5px}.bubble.in{background:#ECE7DE;color:var(--ink);border-bottom-left-radius:5px}.bubble-meta{font-size:.8rem;color:var(--ink-2);margin:0 0 .8rem}.bubble-meta.right{text-align:right}.phone-foot{font-size:.9rem;color:var(--ink-2);margin:.6rem 0 0;border-top:1px solid var(--sand);padding-top:.6rem}.sim-caption{font-size:.92rem;color:var(--ink-2);margin-top:.6rem;max-width:22rem}.mailbox{background:var(--white);border:1px solid var(--line);border-radius:var(--r);max-width:36rem}.mailbox-head{margin:0;padding:.7rem 1rem;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink-2)}.mailbox-head strong{color:var(--ink)}.mailbox-body{padding:1rem;white-space:pre-line;font-size:1rem}.tpl{background:var(--white);border:1px solid var(--line);border-radius:var(--r);margin:1.2rem 0 1.6rem}.tpl-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--sand);border-radius:var(--r) var(--r) 0 0}.tpl-kind{font-size:.82rem;font-weight:700;background:var(--brand);color:var(--white);padding:.12em .55em;border-radius:4px}.tpl-title{font-weight:700}.tpl-meta{font-size:.88rem;color:var(--ink-2)}.tpl-copy{margin-left:auto;font:700 .92rem var(--font);background:var(--white);color:var(--brand);border:1px solid var(--brand);border-radius:4px;padding:.3em .8em;cursor:pointer}.tpl-copy:hover{background:var(--brand);color:var(--white)}.tpl-body{padding:1rem 1.1rem 1.1rem;white-space:pre-wrap;font-size:1.02rem;line-height:1.55}.tpl-subject{padding:.7rem 1.1rem 0;font-size:1rem}.f{background:var(--accent-soft);color:var(--accent-dark);border-radius:3px;padding:0 .15em}.bubble.out .f{background:rgba(255,255,255,.16);color:var(--white)}.author{display:flex;gap:1rem;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.2rem 0;margin:2.5rem 0 1rem}.author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.author p{margin:0;font-size:1rem;color:var(--ink-2)}.author strong{color:var(--ink)}.cta-box{background:var(--brand);color:var(--white);border-radius:var(--r);padding:1.6rem 1.6rem 1.3rem;margin:2.4rem 0}.cta-box h2,.cta-box h3{color:var(--white);margin-top:0}.cta-box p{color:#DCE4EE}.cta-box a:not(.btn){color:var(--white)}.cta-box .btn-line{color:var(--white);border-color:var(--white)}.cta-box .btn-line:hover{background:var(--white);color:var(--brand)}.profile{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.4rem;align-items:start}.profile img{border-radius:var(--r);width:100%;height:auto}.faq h3{font-size:1.15rem;margin:1.6em 0 .35em}.faq h3:first-child{margin-top:0}.faq p{color:var(--ink-2)}.contact{padding:3.5rem 0;background:var(--white);border-top:1px solid var(--line)}.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:start}.contact-ways{list-style:none;padding:0;margin:1.2rem 0}.contact-ways li{margin-bottom:1rem}.contact-ways span{display:block;font-size:.92rem;color:var(--ink-2)}.contact-ways a{font-weight:700;font-size:1.2rem}.big-tel{font-size:1.6rem !important;color:var(--ink);text-decoration:none}form.contact-form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}.field{margin-bottom:1rem}.field label{display:block;font-weight:700;margin-bottom:.3rem;font-size:1rem}.field input,.field textarea{width:100%;font:400 1.05rem var(--font);color:var(--ink);background:var(--white);border:1px solid #BDB4A5;border-radius:4px;padding:.65em .75em}.field input:focus,.field textarea:focus{outline:3px solid var(--brand-soft);border-color:var(--brand)}.hp{position:absolute;left:-9999px}.consent{font-size:.9rem;color:var(--ink-2);margin:.9rem 0 0}button.btn{font:700 1.05rem var(--font);cursor:pointer}.site-footer{background:var(--ink);color:#C9CED6;padding:3rem 0 2rem;font-size:1rem}.site-footer a{color:#FFFFFF;text-decoration:none}.site-footer a:hover{text-decoration:underline;color:#FFFFFF}.footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}.footer-grid .ft{font-weight:700;color:#FFFFFF;margin:0 0 .8rem;letter-spacing:.02em}.footer-grid ul{list-style:none;padding:0;margin:0}.footer-grid li{margin-bottom:.5rem}.footer-legal{border-top:1px solid #39424E;margin-top:2.2rem;padding-top:1.2rem;font-size:.92rem}.footer-legal p{margin:0 0 .3rem}.price{font-weight:700}.checklist{list-style:none;padding:0}.checklist li{padding-left:1.6rem;position:relative}.checklist li::before{content:"";position:absolute;left:0;top:.45em;width:.8rem;height:.45rem;border-left:3px solid var(--brand);border-bottom:3px solid var(--brand);transform:rotate(-45deg)}.nolist{list-style:none;padding:0}.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;align-items:start}.center-404{padding-top:4rem;padding-bottom:4rem}@media (max-width:1080px){.header-tel{display:none}}@media (max-width:900px){.nav,.header-cta{display:none}.menu{display:block}.hero-grid,.contact-grid,.two-col,.profile{grid-template-columns:minmax(0,1fr);gap:2rem}.profile img{max-width:12rem}.rows>li{grid-template-columns:minmax(0,1fr)}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack{background:transparent}table.stack thead{position:absolute;left:-9999px}table.stack tr{background:var(--white);border:1px solid var(--line);border-radius:var(--r);margin-bottom:.8rem}table.stack td{border:0;border-top:1px solid var(--sand);padding:.55rem .9rem}table.stack td:first-child{border-top:0;font-weight:700}table.stack td::before{content:attr(data-label);display:block;font-size:.82rem;font-weight:700;color:var(--ink-2)}}@media (max-width:560px){body{font-size:1.0625rem}.footer-grid{grid-template-columns:minmax(0,1fr)}.actions .btn{width:100%;text-align:center}.section,.contact{padding:2.6rem 0}.tpl-copy{margin-left:0}}@media print{.site-header,.site-footer,.contact,.cta-box,.tpl-copy,.crumbs,.actions{display:none !important}body{background:#FFFFFF;font-size:11pt}.tpl{border:1px solid #999999;break-inside:avoid}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://www.fluxairum.com/#entreprise","name":"Fluxairum","description":"Automatisation pour les entreprises du bâtiment : relance de devis, gestion des impayés, demandes d'avis, réponse client et facturation. Basé à Saint-Étienne (Loire), interventions partout en France.","url":"https://www.fluxairum.com/","logo":"https://www.fluxairum.com/assets/icons/icon-512.png","image":"https://www.fluxairum.com/assets/og/accueil.png","telephone":"+33649454532","email":"contact@fluxairum.com","priceRange":"À partir de 800 €","address":{"@type":"PostalAddress","addressLocality":"Saint-Étienne","addressRegion":"Auvergne-Rhône-Alpes","addressCountry":"FR"},"areaServed":[{"@type":"AdministrativeArea","name":"Loire","containedInPlace":{"@type":"Country","name":"France"}},{"@type":"Country","name":"France"}],"founder":{"@id":"https://www.fluxairum.com/a-propos#mathys"},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0","sameAs":["https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0"]},{"@type":"Person","@id":"https://www.fluxairum.com/a-propos#mathys","name":"Mathys Dumillier","jobTitle":"Consultant en automatisation pour les entreprises du bâtiment","image":"https://www.fluxairum.com/assets/img/mathys.webp","url":"https://www.fluxairum.com/a-propos","worksFor":{"@id":"https://www.fluxairum.com/#entreprise"}},{"@type":"WebSite","@id":"https://www.fluxairum.com/#site","name":"Fluxairum","url":"https://www.fluxairum.com/","inLanguage":"fr-FR","publisher":{"@id":"https://www.fluxairum.com/#entreprise"}}]}</script>
 </head>
 <body>
-
-<div class="bg-noise" role="presentation"></div>
-<div class="bg-glow" role="presentation"></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
-  <div class="container">
-    <a class="brand" href="/">
-      <img src="/assets/icons/favicon-96x96.png" width="28" height="28" alt="">
-      <span>FLUX<em>AIRUM</em></span>
-    </a>
-    <nav class="main-nav" aria-label="Navigation principale">
-      <ul>
-        <li><a href="#ce-que-je-fais">Ce que je fais</a></li>
-        <li><a href="/relance-devis-automatique">Devis</a></li>
-        <li><a href="/gestion-impayes">Impayés</a></li>
-        <li><a href="/gestion-avis-google">Avis</a></li>
-        <li><a href="/automatisation-facturation">Admin</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="#C2410C" d="M7 3h21l-3.6 7H7z"/><path fill="#1F3A5A" d="M7 10h7.2v13.6L7 29.5z"/><path fill="#1F3A5A" d="M14.2 14.2h6.2l3.1 5.6h-9.3z"/></svg><span>Fluxairum</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/automatisation-taches-repetitives">Prestations</a>
+      <a href="/relance-devis-automatique">Relance de devis</a>
+      <a href="/gestion-impayes">Impayés</a>
+      <a href="/guides">Guides</a>
+      <a href="/a-propos">À propos</a>
     </nav>
+    <a class="header-tel" href="tel:+33649454532">06&nbsp;49&nbsp;45&nbsp;45&nbsp;32</a>
+    <a class="btn header-cta" href="/contact">Me contacter</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Menu mobile">
+        <a href="/automatisation-taches-repetitives">Prestations</a>
+        <a href="/relance-devis-automatique">Relance de devis</a>
+        <a href="/gestion-impayes">Impayés</a>
+        <a href="/guides">Guides</a>
+        <a href="/a-propos">À propos</a>
+        <a href="tel:+33649454532">Appeler le 06&nbsp;49&nbsp;45&nbsp;45&nbsp;32</a>
+        <a class="btn" href="/contact">Me contacter</a>
+      </nav>
+    </details>
   </div>
 </header>
+<main id="contenu">
 
-<main>
-
-  <section class="hero" id="hero">
-    <div class="container">
-      <p class="tag">Consultant automatisation &amp; développement — Réseau national</p>
-      <h1>Automatisation et développement pour les entreprises du bâtiment, partout en France.</h1>
-      <p class="lead">Des outils simples qui suppriment les tâches répétitives et sécurisent le suivi client, sans abonnement complexe — pour les PME et entreprises du bâtiment, via un réseau de représentants locaux.</p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="tel:+33649454532">Appeler 06 49 45 45 32</a>
-        <a class="btn btn-outline" href="https://cal.com/mathys-d-kjgwp3/15min" rel="noopener" target="_blank">Réserver un échange</a>
-      </div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Saint-Étienne · Loire · partout en France</p>
+      <h1>Automatisation pour les entreprises du bâtiment</h1>
+      <p class="lead">Relancer un devis, réclamer une facture, demander un avis, répondre au client qui écrit à 21&nbsp;h&nbsp;: ces tâches reviennent chaque semaine et passent toujours après le chantier. Je mets en place des outils simples qui s'en chargent pour vous.</p>
+      <p class="actions"><a class="btn" href="tel:+33649454532">Appeler le 06&nbsp;49&nbsp;45&nbsp;45&nbsp;32</a> <a class="btn btn-line" href="https://cal.com/mathys-d-kjgwp3/15min" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
+      <p class="muted small">Projets à partir de 800&nbsp;€, prix fixe annoncé avant de commencer. Pas d'abonnement obligatoire&nbsp;: l'outil et les accès vous appartiennent.</p>
     </div>
-  </section>
+    
+<figure class="sim">
+  <span class="sim-label">Simulation</span>
+  <div class="phone">
+    <p class="phone-top"><strong>M. Martin</strong>Devis n° <span class="nw">2026-041</span> · mur de clôture</p>
+    <p class="bubble out">Bonjour M. Martin, c'est Julien, de l'entreprise Durand. Avez-vous des questions sur le devis du mur de clôture&nbsp;? Je peux passer jeudi si besoin.</p><p class="bubble-meta right">Relance automatique, J+7, 10&nbsp;h&nbsp;30</p>
+    <p class="bubble in">Bonjour, oui on valide. Je vous rappelle ce soir pour la date.</p><p class="bubble-meta">10&nbsp;h&nbsp;42</p>
+    <p class="phone-foot">Le client a répondu&nbsp;: les relances s'arrêtent et Julien est prévenu.</p>
+  </div>
+  <figcaption class="sim-caption">Simulation avec des noms fictifs&nbsp;: voici ce que reçoit un client relancé automatiquement.</figcaption>
+</figure>
+  </div>
+</section>
 
-  <section class="section" id="ce-que-je-fais" aria-labelledby="services-title">
-    <div class="container">
-      <h2 id="services-title">Ce que je fais</h2>
-      <p class="section-intro">Quatre familles de tâches répétitives pour les PME et entreprises du bâtiment, partout en France — chacune illustrée par un exemple concret.</p>
-      <div class="service-grid">
-        <article class="service-block reveal">
-          <h3>Relance de devis</h3>
-          <p>Un devis envoyé sans relance a de fortes chances de rester sans réponse. La relance automatique, au bon moment, transforme les devis en chantiers signés.</p>
-          <div class="flow">
-            <span class="flow-step">Devis BTP sans réponse</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step">Relance envoyée</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step flow-step--result">Devis signé</span>
-          </div>
-          <p style="margin-top:1rem"><a class="link-inline" href="/relance-devis-automatique">En savoir plus sur la relance de devis automatique →</a></p>
-        </article>
-        <article class="service-block reveal">
-          <h3>Gestion des impayés</h3>
-          <p>Une facture qui traîne sans relance devient vite un manque à gagner. Le suivi et la relance automatique des impayés, au bon rythme, sécurisent votre trésorerie sans y passer du temps.</p>
-          <div class="flow">
-            <span class="flow-step">Facture échue</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step">Relance automatique</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step flow-step--result">Paiement reçu</span>
-          </div>
-          <p style="margin-top:1rem"><a class="link-inline" href="/gestion-impayes">En savoir plus sur la gestion des impayés →</a></p>
-        </article>
-        <article class="service-block reveal">
-          <h3>Avis clients</h3>
-          <p>Demander un avis au bon moment, relancer les clients inactifs, entretenir la relation sans y penser chaque semaine.</p>
-          <div class="flow">
-            <span class="flow-step">Fin de chantier</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step">Demande d'avis</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step flow-step--result">Avis obtenu</span>
-          </div>
-          <p style="margin-top:1rem"><a class="link-inline" href="/gestion-avis-google">En savoir plus sur la gestion des avis clients →</a></p>
-        </article>
-        <article class="service-block reveal">
-          <h3>Automatisation admin</h3>
-          <p>Moins de saisie, moins d'oublis : devis, factures et plannings se déclenchent seuls, au bon moment.</p>
-          <div class="flow">
-            <span class="flow-step">Intervention terminée</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step">Facture générée</span>
-            <span class="flow-line" aria-hidden="true"></span>
-            <span class="sr-only">puis</span>
-            <span class="flow-step flow-step--result">Envoi automatique</span>
-          </div>
-          <p style="margin-top:1rem"><a class="link-inline" href="/automatisation-facturation">En savoir plus sur l'automatisation admin →</a></p>
-        </article>
-      </div>
+<section class="section section-sand" id="prestations">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ce que j'automatise</h2>
+      <p>Cinq tâches que l'on retrouve dans toutes les entreprises du bâtiment, de l'artisan seul à la PME avec plusieurs équipes.</p>
     </div>
-  </section>
+    <ul class="rows">
+      <li><h3>Relance de devis</h3><div><p>Le devis part, puis plus rien. Votre client reçoit un mail à J+3 et un SMS à J+7, puis vous êtes prévenu pour l'appeler. Dès qu'il répond, les relances s'arrêtent.</p><a href="/relance-devis-automatique">La relance de devis automatique en détail</a></div></li>
+      <li><h3>Factures impayées</h3><div><p>Chaque facture est suivie. Passé l'échéance, les relances partent à J+1, J+7 et J+15, et vous décidez seul de la suite&nbsp;: mise en demeure ou pas.</p><a href="/gestion-impayes">La gestion des impayés en détail</a></div></li>
+      <li><h3>Avis Google</h3><div><p>À la fin de chaque chantier, chaque client reçoit une demande d'avis avec le lien direct vers votre fiche. Tous les clients, pas seulement ceux qui ont l'air contents.</p><a href="/gestion-avis-google">La demande d'avis Google en détail</a></div></li>
+      <li><h3>Devis et factures</h3><div><p>L'intervention est terminée&nbsp;: la facture est préparée à partir de vos tarifs, sans ressaisie, et part après votre validation.</p><a href="/automatisation-facturation">L'automatisation des devis et factures</a></div></li>
+      <li><h3>Messages hors horaires</h3><div><p>Un client écrit le soir ou pendant que vous êtes sur le toit&nbsp;: il reçoit tout de suite un accusé de réception clair, et vous le rappelez quand vous êtes disponible.</p><a href="/reponse-client-automatique">La réponse client automatique en détail</a></div></li>
+    </ul>
+    <p>Vous ne trouvez pas votre tâche&nbsp;? <a href="/automatisation-taches-repetitives">Voir toutes les tâches répétitives que l'on peut automatiser</a>.</p>
+    <p>Relance de devis par métier&nbsp;: <a href="/relance-devis-macon">maçon</a>, <a href="/relance-devis-electricien">électricien</a>, <a href="/relance-devis-plombier-chauffagiste">plombier-chauffagiste</a>, <a href="/relance-devis-paysagiste">paysagiste</a>, <a href="/relance-devis-couvreur">couvreur</a>, <a href="/relance-devis-pisciniste">pisciniste</a>.</p>
+  </div>
+</section>
 
-  <section class="section" id="comment-ca-marche" aria-labelledby="process-title">
-    <div class="container">
-      <h2 id="process-title">Comment ça se passe</h2>
-      <p class="section-intro">Du premier échange à la mise en service, quatre étapes, sans jargon ni engagement caché.</p>
-      <div class="process">
-        <div class="process-step reveal">
-          <span class="process-num">01</span>
-          <h3>Échange initial</h3>
-          <p>15 minutes par téléphone ou WhatsApp pour identifier la tâche répétitive la plus coûteuse en temps dans votre activité.</p>
-        </div>
-        <span class="flow-line process-line" aria-hidden="true"></span>
-        <div class="process-step reveal">
-          <span class="process-num">02</span>
-          <h3>Proposition claire</h3>
-          <p>Sous 48h, un périmètre précis et un tarif fixe, à partir de 800 €. Pas d'abonnement caché, pas de frais surprise.</p>
-        </div>
-        <span class="flow-line process-line" aria-hidden="true"></span>
-        <div class="process-step reveal">
-          <span class="process-num">03</span>
-          <h3>Développement</h3>
-          <p>L'outil est construit et testé sur vos cas réels avant toute mise en service.</p>
-        </div>
-        <span class="flow-line process-line" aria-hidden="true"></span>
-        <div class="process-step reveal">
-          <span class="process-num">04</span>
-          <h3>Mise en service &amp; suivi</h3>
-          <p>Vous êtes formé à l'usage, et je reste disponible pour ajuster si besoin après la livraison.</p>
-        </div>
-      </div>
+<section class="section" id="methode">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Comment ça se passe</h2>
+      <p>Quatre étapes entre le premier appel et l'outil en service.</p>
     </div>
-  </section>
+    <ol class="steps">
+      <li><h3>Un appel de 15 minutes</h3><p>Par téléphone ou WhatsApp. On repère la tâche qui vous coûte le plus de temps ou d'argent.</p></li>
+      <li><h3>Une proposition à prix fixe</h3><p>Sous 48&nbsp;h&nbsp;: ce qui sera fait, le délai et le prix, à partir de 800&nbsp;€. Rien n'est facturé en plus sans votre accord.</p></li>
+      <li><h3>Le développement</h3><p>L'outil est construit et testé sur vos vrais devis et factures avant d'envoyer quoi que ce soit à vos clients.</p></li>
+      <li><h3>La mise en service</h3><p>Je vous montre comment vous en servir, et j'ajuste les messages ou les délais les premières semaines.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <section class="section" id="etude-de-cas" aria-labelledby="case-title">
-    <div class="container">
-      <h2 id="case-title">Étude de cas — notification de départ toupie béton</h2>
-      <p class="case-disclaimer">Ce système est un concept que j'ai développé et qui est prêt à être déployé. Je n'ai pas encore de client utilisant cette solution précise : il est présenté ici comme un exemple concret de ce que je peux construire parmi d'autres, pas comme une référence client existante.</p>
-      <div class="case-content">
-        <div class="case-text">
-          <h3>Le problème</h3>
-          <p>Sur un chantier, personne ne sait précisément quand la toupie va arriver. Le chef de chantier appelle la centrale pour prendre des nouvelles, mobilise une équipe trop tôt, ou découvre le camion à l'arrivée sans préparation.</p>
-          <h3>La solution</h3>
-          <p>Dès que le camion quitte la centrale, un SMS automatique part vers le conducteur de travaux avec le numéro du camion, la formulation du béton, le volume livré et l'heure d'arrivée estimée sur le chantier.</p>
-        </div>
-        <div>
-          <div class="terminal reveal">
-            <div class="terminal-bar">
-              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-              <span class="label">sms-centrale.log</span>
-            </div>
-            <div class="terminal-body">
-              <p class="cmd">send_sms --to=+336XXXXXXXX</p>
-              <p class="out">Info Centrale : Votre camion n° 48 en C25/30 (6,5 m³) a quitté la centrale. Arrivée estimée sur votre chantier à 10 h 22.</p>
-              <p class="ok">[OK] Message envoyé</p>
-            </div>
-          </div>
-          <p class="section-intro" style="margin:0.9rem auto 0;max-width:380px;text-align:center;font-size:0.85rem;">Rendu simplifié du SMS reçu par le conducteur de travaux.</p>
-        </div>
-      </div>
+<section class="section section-sand" id="exemple-relance">
+  <div class="wrap two-col">
+    <div>
+      <h2>Exemple&nbsp;: un devis relancé, jour par jour</h2>
+      <p>Voici la séquence que je mets en place le plus souvent pour un devis. Les délais et les messages se règlent avec vous.</p>
+      
+<ol class="timeline">
+  <li><span class="day">J0</span><p>Vous envoyez le devis comme d'habitude. L'outil enregistre la date, le client et le montant.</p></li>
+  <li><span class="day">J+3</span><p>Un mail court demande si le devis est bien arrivé et s'il y a des questions.</p></li>
+  <li><span class="day">J+7</span><p>Un SMS signé de votre prénom propose de passer ou d'appeler.</p></li>
+  <li><span class="day">J+12</span><p>Vous recevez un rappel&nbsp;: «&nbsp;Appeler M. Martin, devis du mur de clôture&nbsp;». L'appel reste le vôtre.</p></li>
+  <li class="stop"><span class="day">Réponse du client</span><p>Mail, SMS, appel ou devis signé&nbsp;: la séquence s'arrête et vous êtes prévenu.</p></li>
+</ol>
+      <p><a href="/relance-client-automatique">Comment fonctionne une relance client automatique</a>, ce que reçoit le client et ce que l'outil ne fait pas.</p>
     </div>
-  </section>
-
-  <section class="section" id="a-propos" aria-labelledby="trust-title">
-    <div class="container trust-grid">
-      <img class="profile-photo reveal" src="/assets/img/mathys.webp" alt="Mathys Dumillier, consultant en automatisation et développement" width="640" height="640" loading="lazy">
-      <div class="reveal">
-        <h2 id="trust-title">Un réseau national, pas une plateforme</h2>
-        <p>Présent dans plusieurs régions de France grâce à un réseau de représentants locaux qui vous mettent en relation avec moi.</p>
-        <p>Chaque projet est conçu, développé et maintenu par la même personne — pas de ticket support anonyme, pas d'abonnement à durée indéterminée : des outils simples, qui vous appartiennent.</p>
-        <ul class="diff-list">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            Un seul interlocuteur, du premier appel à la maintenance — pas de commercial, pas de chef de projet
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            Pas d'abonnement obligatoire — vous êtes propriétaire du code et des accès
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            Réponse sous 24h par téléphone ou WhatsApp, pas de ticket qui traîne
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            Outils sur-mesure adaptés à votre activité, pas un produit générique reconfiguré
-          </li>
-        </ul>
-        <p><a class="link-inline" href="https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0" target="_blank" rel="noopener">Voir la fiche Google (avis et coordonnées) →</a></p>
-        <p><a class="link-inline" href="/mentions-legales">Consulter les mentions légales</a></p>
-      </div>
+    <div>
+      <h2>Autre exemple&nbsp;: l'arrivée de la toupie</h2>
+      <p>Sur un chantier, personne ne sait quand la toupie va arriver. Le chef d'équipe appelle la centrale, l'équipe attend ou est prête trop tôt.</p>
+      <p>Avec ce système, un SMS part vers le conducteur de travaux dès que le camion quitte la centrale&nbsp;: numéro du camion, béton, volume et heure d'arrivée estimée.</p>
+      
+<figure class="sim">
+  <span class="sim-label">Simulation</span>
+  <div class="phone">
+    <p class="phone-top"><strong>Centrale béton</strong>SMS automatique</p>
+    <p class="bubble in">Camion n° 48 parti à 9&nbsp;h&nbsp;52. Béton C25/30, 6,5&nbsp;m³. Arrivée estimée sur votre chantier vers 10&nbsp;h&nbsp;20.</p><p class="bubble-meta">9&nbsp;h&nbsp;52</p>
+    
+  </div>
+  <figcaption class="sim-caption">Simulation. J'ai conçu ce système pour montrer ce qu'on peut automatiser au-delà des relances. Aucune centrale ne l'utilise aujourd'hui.</figcaption>
+</figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="container">
-      <h2 id="faq-title">Questions fréquentes</h2>
-      <div class="faq">
-        <details class="faq-item reveal">
-          <summary>Combien de temps prend un projet ?</summary>
-          <div class="faq-answer">Selon la complexité, entre quelques jours et quatre semaines entre le premier échange et la mise en service. Un projet simple (réponse automatique, relance de devis) peut être livré en quelques jours ; un système plus complet, comme l'automatisation interne complète, prend davantage de temps.</div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Combien ça coûte ?</summary>
-          <div class="faq-answer">Les projets démarrent à partir de 800 €. Chaque projet a un tarif fixe, défini après l'échange initial en fonction du temps de développement réel — pas d'abonnement mensuel obligatoire. Vous payez l'outil, pas un droit d'accès permanent.</div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Est-ce que je deviens dépendant de vous techniquement ?</summary>
-          <div class="faq-answer">Non. Le code et les accès vous appartiennent. Ce qui est mis en place est documenté, pour que vous — ou un autre développeur si besoin — puissiez le reprendre à tout moment.</div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Et si mes besoins changent après la mise en service ?</summary>
-          <div class="faq-answer">Les ajustements mineurs sont inclus dans les premières semaines suivant la livraison. Au-delà, les évolutions sont facturées séparément, toujours avec un devis clair avant intervention.</div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Faut-il des compétences techniques de mon côté ?</summary>
-          <div class="faq-answer">Non. L'objectif est justement de vous décharger de la partie technique — vous utilisez l'outil au quotidien, je m'occupe de tout le reste.</div>
-        </details>
-      </div>
+<section class="section" id="qui">
+  <div class="wrap profile">
+    <img src="/assets/img/mathys.webp" alt="Mathys Dumillier, fondateur de Fluxairum" width="640" height="640" loading="lazy">
+    <div class="prose">
+      <h2>Qui est derrière Fluxairum</h2>
+      <p>Je m'appelle Mathys Dumillier. Je suis basé à Saint-Étienne et je développe des outils d'automatisation pour les entreprises du bâtiment.</p>
+      <p>Je démarre&nbsp;: aucun client n'utilise encore mes outils au quotidien. Vous ne trouverez donc ici ni témoignage ni chiffre de résultat, et tous les exemples du site sont des simulations. Ce sur quoi je m'engage, c'est la façon de travailler&nbsp;:</p>
+      <ul class="checklist">
+        <li>un seul interlocuteur, du premier appel à la maintenance&nbsp;;</li>
+        <li>un prix fixe annoncé avant de commencer&nbsp;;</li>
+        <li>un outil qui vous appartient, sans abonnement obligatoire&nbsp;;</li>
+        <li>une réponse sous 24&nbsp;h, par téléphone ou WhatsApp.</li>
+      </ul>
+      <p>Dans la Loire, on peut se rencontrer. Ailleurs en France, un réseau de représentants locaux fait le lien avec moi. <a href="/a-propos">Ma façon de travailler, en détail</a> · <a href="/automatisation-btp-loire">L'automatisation pour les entreprises du bâtiment dans la Loire</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0" rel="noopener" target="_blank">Ma fiche Google</a></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="contact" aria-labelledby="contact-title">
-    <div class="container">
-      <h2 id="contact-title">Parlons de votre projet</h2>
-      <div class="contact-grid">
-        <div class="contact-methods">
-          <div>
-            <p class="phone-label">Par téléphone</p>
-            <a class="phone-link" href="tel:+33649454532">06 49 45 45 32</a>
-          </div>
-          <div>
-            <p class="phone-label">Par WhatsApp</p>
-            <a class="whatsapp-link" href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20d%27automatisation." rel="noopener" target="_blank">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.09L2 22l5.1-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Zm0 18.15c-1.62 0-3.13-.44-4.43-1.2l-.32-.19-3.03.8.81-2.95-.21-.3A8.15 8.15 0 1 1 20.15 12 8.16 8.16 0 0 1 12 20.15Z"/><path d="M16.57 13.9c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.21-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.89 2.41 1.02 2.58c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-              06 49 45 45 32
-            </a>
-          </div>
-        </div>
-        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci">
-          <input type="hidden" name="form-name" value="contact">
-          <p class="hp-field" aria-hidden="true"><label>Ne pas remplir si humain : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="form-row">
-            <label for="nom">Nom</label>
-            <input id="nom" name="nom" type="text" autocomplete="name" required>
-          </div>
-          <div class="form-row">
-            <label for="telephone">Téléphone</label>
-            <input id="telephone" name="telephone" type="tel" autocomplete="tel" required>
-          </div>
-          <div class="form-row">
-            <label for="sujet">Sujet</label>
-            <textarea id="sujet" name="sujet" rows="4" required></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
-          <p class="form-consent">En envoyant ce formulaire, vous acceptez que Fluxairum utilise votre nom et votre téléphone pour répondre à votre demande. Aucune autre utilisation n'en est faite — voir la <a class="link-inline" href="/confidentialite">politique de confidentialité</a>.</p>
-        </form>
-      </div>
+<section class="section section-sand" id="guides">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Guides pour relancer sans y passer vos soirées</h2>
+      <p>Des modèles prêts à copier, à utiliser avec ou sans outil.</p>
     </div>
-  </section>
+    
+<ul class="links">
+  <li><a href="/relance-facture-impayee">Relance de facture impayée&nbsp;: modèles de mail, SMS et lettre</a><p>Le calendrier J+1, J+7, J+15, les modèles, et ce que dit la loi.</p></li>
+  <li><a href="/comment-relancer-un-devis">Comment relancer un devis sans passer pour insistant</a><p>Le bon moment, le bon canal, les phrases à éviter.</p></li>
+  <li><a href="/modele-sms-relance-devis">Modèle de SMS de relance de devis</a><p>Huit SMS courts pour chaque situation.</p></li>
+  <li><a href="/modele-mail-relance-devis">Modèle de mail de relance de devis</a><p>Six mails avec leur objet, du premier rappel à la clôture.</p></li>
+</ul>
+  </div>
+</section>
 
+<section class="section" id="questions">
+  <div class="wrap prose">
+    <h2>Questions fréquentes</h2>
+    
+<div class="faq">
+  <h3>Combien de temps prend un projet&nbsp;?</h3>
+  <p>Quelques jours pour une relance de devis ou une réponse automatique. Jusqu'à quatre semaines pour un système plus complet, entre le premier appel et la mise en service.</p>
+  <h3>Combien ça coûte&nbsp;?</h3>
+  <p>À partir de 800&nbsp;€. Le prix est fixe et annoncé après l'appel de 15 minutes, selon le temps de développement. Pas d'abonnement obligatoire&nbsp;: vous payez l'outil, pas un droit d'accès. Si l'outil envoie des SMS, les frais d'envoi dépendent du fournisseur choisi et sont chiffrés dans la proposition.</p>
+  <h3>Est-ce que je deviens dépendant de vous&nbsp;?</h3>
+  <p>Non. Le code et les accès vous appartiennent, et ce qui est mis en place est documenté&nbsp;: un autre développeur peut le reprendre si besoin.</p>
+  <h3>Faut-il changer de logiciel de devis&nbsp;?</h3>
+  <p>Non. L'idée est de partir de ce que vous utilisez déjà&nbsp;: logiciel de devis, tableur, PDF envoyés par mail, agenda. Si votre logiciel ne se connecte à rien, on cherche ensemble une solution simple.</p>
+  <h3>Faut-il des compétences techniques&nbsp;?</h3>
+  <p>Non. Vous utilisez l'outil au quotidien, je m'occupe de la partie technique.</p>
+</div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-titre">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contact-titre">Quelle tâche vous prend le plus de temps&nbsp;?</h2>
+      <p>Dites-le-moi en deux lignes ou au téléphone. En 15 minutes, on voit si une automatisation vaut le coup chez vous. Si ce n'est pas le cas, je vous le dis.</p>
+      <ul class="contact-ways">
+        <li><span>Par téléphone</span><a class="big-tel" href="tel:+33649454532">06&nbsp;49&nbsp;45&nbsp;45&nbsp;32</a></li>
+        <li><span>Par WhatsApp</span><a href="https://wa.me/33649454532?text=Bonjour%2C%20je%20souhaite%20discuter%20d'un%20projet%20d'automatisation." rel="noopener" target="_blank">Écrire sur WhatsApp</a></li>
+        <li><span>Choisir un créneau</span><a href="https://cal.com/mathys-d-kjgwp3/15min" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></li>
+      </ul>
+      <p class="small muted">Projets à partir de 800&nbsp;€, prix fixe annoncé avant de commencer. Réponse sous 24&nbsp;h.</p>
+    </div>
+    <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci">
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="page" value="/">
+      <p class="hp" aria-hidden="true"><label>Ne pas remplir&nbsp;: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="sujet">Votre besoin en quelques mots</label><textarea id="sujet" name="sujet" rows="4" required></textarea></div>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="consent">Vos nom et téléphone servent uniquement à vous répondre. Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
+    </form>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <p>Fluxairum — Automatisation et développement<br>Mathys Dumillier · Auto-entrepreneur · SIRET 940 394 026 000 14</p>
-    <p><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></p>
+  <div class="wrap">
+    <div class="footer-grid">
+    <div>
+      <p class="ft">Prestations</p>
+      <ul>
+        <li><a href="/automatisation-taches-repetitives">Toutes les tâches automatisables</a></li>
+        <li><a href="/relance-devis-automatique">Relance de devis automatique</a></li>
+        <li><a href="/gestion-impayes">Gestion des impayés</a></li>
+        <li><a href="/gestion-avis-google">Demande d'avis Google</a></li>
+        <li><a href="/automatisation-facturation">Devis et factures automatiques</a></li>
+        <li><a href="/reponse-client-automatique">Réponse client automatique</a></li>
+        <li><a href="/relance-client-automatique">Relance client automatique</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft">Guides</p>
+      <ul>
+        <li><a href="/relance-facture-impayee">Relance de facture impayée</a></li>
+        <li><a href="/comment-relancer-un-devis">Relancer un devis sans insister</a></li>
+        <li><a href="/modele-sms-relance-devis">Modèle de SMS de relance de devis</a></li>
+        <li><a href="/modele-mail-relance-devis">Modèle de mail de relance de devis</a></li>
+        <li><a href="/guides">Tous les guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft">Relance de devis par métier</p>
+      <ul>
+        <li><a href="/relance-devis-macon">Maçon</a></li>
+        <li><a href="/relance-devis-electricien">Électricien</a></li>
+        <li><a href="/relance-devis-plombier-chauffagiste">Plombier-chauffagiste</a></li>
+        <li><a href="/relance-devis-paysagiste">Paysagiste</a></li>
+        <li><a href="/relance-devis-couvreur">Couvreur</a></li>
+        <li><a href="/relance-devis-pisciniste">Pisciniste</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft">Fluxairum</p>
+      <ul>
+        <li><a href="/a-propos">À propos</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/automatisation-btp-loire">Automatisation dans la Loire</a></li>
+        <li><a href="https://www.google.com/maps/place/?q=place_id:ChIJ8ay9DrrRQwwRtDIrOVheUg0" rel="noopener" target="_blank">Fiche Google</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/confidentialite">Confidentialité</a></li>
+      </ul>
+    </div>
+    </div>
+    <div class="footer-legal">
+      <p>Fluxairum · Mathys Dumillier · Auto-entrepreneur · SIRET 940&nbsp;394&nbsp;026&nbsp;000 14 · Saint-Étienne (Loire)</p>
+      <p><a href="tel:+33649454532">06&nbsp;49&nbsp;45&nbsp;45&nbsp;32</a> · <a href="mailto:contact@fluxairum.com">contact@fluxairum.com</a></p>
+    </div>
   </div>
 </footer>
 

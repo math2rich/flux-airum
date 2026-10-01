@@ -1,3 +1,6 @@
+# Fichier généré par tools/build.mjs : ne pas modifier à la main.
+# Redirections des anciennes URL : src/redirects.mjs
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -6,6 +9,11 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=(), bluetooth=(), magnetometer=(), accelerometer=(), gyroscope=()"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/404.html"
@@ -17,7 +25,80 @@
   [headers.values]
     X-Robots-Tag = "noindex, follow"
 
-# ── CLEAN URLS: redirect legacy .html paths to their extensionless canonical ──
+# Sources du générateur : jamais servies
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# URL propres : /page.html -> /page
+[[redirects]]
+  from = "/a-propos.html"
+  to = "/a-propos"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatisation-btp-loire.html"
+  to = "/automatisation-btp-loire"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatisation-facturation.html"
+  to = "/automatisation-facturation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatisation-taches-repetitives.html"
+  to = "/automatisation-taches-repetitives"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comment-relancer-un-devis.html"
+  to = "/comment-relancer-un-devis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/confidentialite.html"
+  to = "/confidentialite"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gestion-avis-google.html"
+  to = "/gestion-avis-google"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gestion-impayes.html"
+  to = "/gestion-impayes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides.html"
+  to = "/guides"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/index.html"
   to = "/"
@@ -31,20 +112,26 @@
   force = true
 
 [[redirects]]
-  from = "/confidentialite.html"
-  to = "/confidentialite"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/merci.html"
   to = "/merci"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/reponse-client-automatique.html"
-  to = "/reponse-client-automatique"
+  from = "/modele-mail-relance-devis.html"
+  to = "/modele-mail-relance-devis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/modele-sms-relance-devis.html"
+  to = "/modele-sms-relance-devis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-client-automatique.html"
+  to = "/relance-client-automatique"
   status = 301
   force = true
 
@@ -55,19 +142,201 @@
   force = true
 
 [[redirects]]
-  from = "/gestion-avis-google.html"
+  from = "/relance-devis-couvreur.html"
+  to = "/relance-devis-couvreur"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-devis-electricien.html"
+  to = "/relance-devis-electricien"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-devis-macon.html"
+  to = "/relance-devis-macon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-devis-paysagiste.html"
+  to = "/relance-devis-paysagiste"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-devis-pisciniste.html"
+  to = "/relance-devis-pisciniste"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-devis-plombier-chauffagiste.html"
+  to = "/relance-devis-plombier-chauffagiste"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/relance-facture-impayee.html"
+  to = "/relance-facture-impayee"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reponse-client-automatique.html"
+  to = "/reponse-client-automatique"
+  status = 301
+  force = true
+
+# Anciennes URL avec un équivalent
+[[redirects]]
+  from = "/about.html"
+  to = "/a-propos"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/confidentialite"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/guides"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/guides"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/paysagistes.html"
+  to = "/relance-devis-paysagiste"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/piscinistes.html"
+  to = "/relance-devis-pisciniste"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/avis-google-whatsapp-j1.html"
   to = "/gestion-avis-google"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/automatisation-facturation.html"
-  to = "/automatisation-facturation"
+  from = "/blog/sequence-reactivation-5-messages.html"
+  to = "/relance-client-automatique"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/gestion-impayes.html"
-  to = "/gestion-impayes"
+  from = "/blog/automatisation-whatsapp-paysagiste.html"
+  to = "/relance-devis-paysagiste"
   status = 301
+  force = true
+
+# Anciennes URL supprimées définitivement
+[[redirects]]
+  from = "/blog/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/benchmarks.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/benchmarks-en.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/ai-act.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/dentistes.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/osteopathes.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/sages-femmes.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/pompes-funebres.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/agents-immobiliers.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/ecommerce.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/franchises.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/admin.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/login.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/dashboard.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/payment-required.html"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/llms.txt"
+  to = "/404.html"
+  status = 410
   force = true

@@ -1,51 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.fluxairum.com/</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.fluxairum.com/a-propos</loc>
+    <lastmod>2026-10-01</lastmod>
   </url>
   <url>
-    <loc>https://www.fluxairum.com/relance-devis-automatique</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.fluxairum.com/gestion-impayes</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.fluxairum.com/gestion-avis-google</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.fluxairum.com/automatisation-btp-loire</loc>
+    <lastmod>2026-10-01</lastmod>
   </url>
   <url>
     <loc>https://www.fluxairum.com/automatisation-facturation</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-10-01</lastmod>
   </url>
   <url>
-    <loc>https://www.fluxairum.com/reponse-client-automatique</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://www.fluxairum.com/automatisation-taches-repetitives</loc>
+    <lastmod>2026-10-01</lastmod>
   </url>
   <url>
-    <loc>https://www.fluxairum.com/mentions-legales</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://www.fluxairum.com/comment-relancer-un-devis</loc>
+    <lastmod>2026-10-01</lastmod>
   </url>
   <url>
     <loc>https://www.fluxairum.com/confidentialite</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/contact</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/gestion-avis-google</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/gestion-impayes</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/guides</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/mentions-legales</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/modele-mail-relance-devis</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/modele-sms-relance-devis</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-client-automatique</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-automatique</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-couvreur</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-electricien</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-macon</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-paysagiste</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-pisciniste</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-devis-plombier-chauffagiste</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/relance-facture-impayee</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fluxairum.com/reponse-client-automatique</loc>
+    <lastmod>2026-10-01</lastmod>
   </url>
 </urlset>
