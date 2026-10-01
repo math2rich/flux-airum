@@ -28,7 +28,7 @@ export default {
   </div>
 </section>
 
-<section class="section section-sand">
+<section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Devis sans réponse</h2></div>
     ${linkList([
@@ -49,7 +49,7 @@ export default {
   </div>
 </section>
 
-<section class="section section-sand">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <h2>La relance de devis, métier par métier</h2>

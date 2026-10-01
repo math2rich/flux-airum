@@ -20,8 +20,6 @@ export const SITE = {
 
 export const NAV = [
   { href: '/automatisation-taches-repetitives', label: 'Prestations' },
-  { href: '/relance-devis-automatique', label: 'Relance de devis' },
-  { href: '/gestion-impayes', label: 'Impayés' },
   { href: '/guides', label: 'Guides' },
   { href: '/a-propos', label: 'À propos' },
 ];
@@ -30,34 +28,22 @@ export const FOOTER = [
   {
     title: 'Prestations',
     links: [
-      ['/automatisation-taches-repetitives', 'Toutes les tâches automatisables'],
-      ['/relance-devis-automatique', 'Relance de devis automatique'],
-      ['/gestion-impayes', 'Gestion des impayés'],
-      ['/gestion-avis-google', "Demande d'avis Google"],
-      ['/automatisation-facturation', 'Devis et factures automatiques'],
-      ['/reponse-client-automatique', 'Réponse client automatique'],
-      ['/relance-client-automatique', 'Relance client automatique'],
+      ['/relance-devis-automatique', 'Relance de devis'],
+      ['/gestion-impayes', 'Factures impayées'],
+      ['/gestion-avis-google', 'Avis Google'],
+      ['/automatisation-facturation', 'Devis et factures'],
+      ['/reponse-client-automatique', 'Réponse client'],
+      ['/automatisation-taches-repetitives', 'Toutes les prestations'],
     ],
   },
   {
     title: 'Guides',
     links: [
-      ['/relance-facture-impayee', 'Relance de facture impayée'],
-      ['/comment-relancer-un-devis', 'Relancer un devis sans insister'],
-      ['/modele-sms-relance-devis', 'Modèle de SMS de relance de devis'],
-      ['/modele-mail-relance-devis', 'Modèle de mail de relance de devis'],
+      ['/relance-facture-impayee', 'Relancer une facture impayée'],
+      ['/comment-relancer-un-devis', 'Relancer un devis'],
+      ['/modele-sms-relance-devis', 'Modèles de SMS'],
+      ['/modele-mail-relance-devis', 'Modèles de mail'],
       ['/guides', 'Tous les guides'],
-    ],
-  },
-  {
-    title: 'Relance de devis par métier',
-    links: [
-      ['/relance-devis-macon', 'Maçon'],
-      ['/relance-devis-electricien', 'Électricien'],
-      ['/relance-devis-plombier-chauffagiste', 'Plombier-chauffagiste'],
-      ['/relance-devis-paysagiste', 'Paysagiste'],
-      ['/relance-devis-couvreur', 'Couvreur'],
-      ['/relance-devis-pisciniste', 'Pisciniste'],
     ],
   },
   {
@@ -65,10 +51,8 @@ export const FOOTER = [
     links: [
       ['/a-propos', 'À propos'],
       ['/contact', 'Contact'],
-      ['/automatisation-btp-loire', 'Automatisation dans la Loire'],
+      ['/automatisation-btp-loire', 'Dans la Loire'],
       [SITE.gbp, 'Fiche Google'],
-      ['/mentions-legales', 'Mentions légales'],
-      ['/confidentialite', 'Confidentialité'],
     ],
   },
 ];

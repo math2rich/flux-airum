@@ -39,7 +39,7 @@ export default {
   </div>
 </section>
 
-<section class="section section-sand">
+<section class="section">
   <div class="wrap two-col">
     <div>
       <h2>Ce qui se passe ensuite</h2>

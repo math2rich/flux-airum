@@ -2,7 +2,7 @@
 import { SITE, NAV, FOOTER } from './site.mjs';
 import { esc, waLink } from './components.mjs';
 
-const BRAND_MARK = `<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="#C2410C" d="M7 3h21l-3.6 7H7z"/><path fill="#1F3A5A" d="M7 10h7.2v13.6L7 29.5z"/><path fill="#1F3A5A" d="M14.2 14.2h6.2l3.1 5.6h-9.3z"/></svg>`;
+const BRAND_MARK = `<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path fill="#C2410C" d="M7 3h21l-3.6 7H7z"/><path fill="#1F3A5A" d="M7 10h7.2v13.6L7 29.5z"/><path fill="#1F3A5A" d="M14.2 14.2h6.2l3.1 5.6h-9.3z"/></svg>`;
 
 const COPY_JS = `(function(){var b=document.querySelectorAll('[data-copy]');for(var i=0;i<b.length;i++){b[i].hidden=false;b[i].addEventListener('click',function(){var btn=this,el=document.getElementById(btn.getAttribute('data-copy'));if(!el)return;var t=el.innerText.replace(/\\u00a0/g,' ').trim();function ok(){btn.textContent='Copié';setTimeout(function(){btn.textContent='Copier'},2000)}function sel(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Texte sélectionné : Ctrl+C'}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,sel)}else{sel()}})}})();`;
 
@@ -27,7 +27,6 @@ function header(page) {
     <nav class="nav" aria-label="Navigation principale">
       ${links}
     </nav>
-    <a class="header-tel" href="tel:${SITE.phone}">${SITE.phoneDisplay}</a>
     <a class="btn header-cta" href="/contact">Me contacter</a>
     <details class="menu">
       <summary>Menu</summary>
@@ -54,24 +53,22 @@ function breadcrumbs(page) {
 </nav>`;
 }
 
+// Bandeau de contact compact en bas des pages ; le formulaire est sur /contact.
 export function contactBlock(page) {
   const title = page.contactTitle || 'Parlons de votre projet';
-  const intro = page.contactIntro || 'Un appel de 15 minutes suffit pour voir si une automatisation vaut le coup chez vous. Si ce n\'est pas le cas, je vous le dis.';
+  const intro = page.contactIntro || 'Un appel de 15 minutes suffit pour voir si une automatisation vaut le coup chez vous.';
   const msg = page.waMessage || "Bonjour, je souhaite discuter d'un projet d'automatisation.";
   return `
-<section class="contact" id="contact" aria-labelledby="contact-titre">
-  <div class="wrap contact-grid">
+<section class="band" id="contact" aria-labelledby="contact-titre">
+  <div class="wrap">
     <div>
       <h2 id="contact-titre">${title}</h2>
       <p>${intro}</p>
-      <ul class="contact-ways">
-        <li><span>Par téléphone</span><a class="big-tel" href="tel:${SITE.phone}">${SITE.phoneDisplay}</a></li>
-        <li><span>Par WhatsApp</span><a href="${esc(waLink(msg))}" rel="noopener" target="_blank">Écrire sur WhatsApp</a></li>
-        <li><span>Choisir un créneau</span><a href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></li>
-      </ul>
-      <p class="small muted">Projets à partir de ${SITE.priceFrom}, prix fixe annoncé avant de commencer. Réponse sous 24 h.</p>
     </div>
-    ${contactForm(page)}
+    <div>
+      <a class="band-tel" href="tel:${SITE.phone}">${SITE.phoneDisplay}</a>
+      <p class="band-links"><a href="${esc(waLink(msg))}" rel="noopener" target="_blank">Écrire sur WhatsApp</a><a href="${SITE.cal}" rel="noopener" target="_blank">Réserver un créneau</a><a href="/contact">Laisser un message</a></p>
+    </div>
   </div>
 </section>`;
 }
@@ -100,11 +97,17 @@ function footer() {
   return `
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">${cols}
+    <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/">${BRAND_MARK}<span>Fluxairum</span></a>
+      <p>Automatisation pour les entreprises du bâtiment. ${SITE.city}, Loire et partout en France.</p>
+      <p><a href="tel:${SITE.phone}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>
+    </div>${cols}
     </div>
     <div class="footer-legal">
-      <p>Fluxairum · ${SITE.person} · Auto-entrepreneur · SIRET ${SITE.siret} · ${SITE.city} (${SITE.dept})</p>
-      <p><a href="tel:${SITE.phone}">${SITE.phoneDisplay}</a> · <a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      <span>Fluxairum · ${SITE.person} · Auto-entrepreneur · SIRET ${SITE.siret}</span>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
     </div>
   </div>
 </footer>`;
@@ -238,7 +241,7 @@ export function renderPage(page, { css }) {
     page.noindex ? '<meta name="robots" content="noindex, follow">' : '',
     page.canonical === false ? '' : `<link rel="canonical" href="${url}">`,
     '<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>',
-    '<link rel="preload" href="/assets/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="preload" href="/assets/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="icon" href="/favicon.ico" sizes="32x32">',
     '<link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',

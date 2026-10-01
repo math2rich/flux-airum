@@ -7,7 +7,7 @@ export function tradePage(t) {
   return {
     slug: `relance-devis-${t.slug}`,
     kind: 'trade',
-    navParent: '/relance-devis-automatique',
+    navParent: '/automatisation-taches-repetitives',
     keyword: `relance devis ${t.keywordTrade || t.name}`,
     title: t.title,
     description: t.description,
@@ -20,12 +20,11 @@ export function tradePage(t) {
     ogKicker: `Pour ${t.plural}`,
     body: `
 <section class="page-head wrap">
-  <p class="kicker">Relance de devis · pour ${t.plural}</p>
   <h1>Relance de devis pour ${t.name}</h1>
   <div class="prose"><p class="lead">${t.lead}</p></div>
 </section>
 
-<section class="section section-sand">
+<section class="section">
   <div class="wrap two-col">
     <div>
       <h2>${t.problemTitle}</h2>
