@@ -18,11 +18,11 @@ export default tradePage({
   problemNote: "Pour un électricien, la relance doit être rapide et utile : elle explique le devis plutôt que de demander une réponse.",
   sequenceTitle: 'Une relance rapide, qui explique le devis',
   sequence: [
-    { day: 'J+2 : un SMS', text: 'Le devis est-il bien arrivé ? Proposition de l\'expliquer en 5 minutes au téléphone.' },
-    { day: 'J+5 : un mail', text: 'Un récapitulatif en trois points de ce que comprend votre devis, et de ce qui le distingue.' },
-    { day: 'J+10 : un rappel pour vous', text: 'Appeler le client, si rien n\'a bougé.' },
+    { day: 'J+3 : un SMS', text: 'Le devis est-il bien arrivé ? Proposition de l\'expliquer en 5 minutes au téléphone.' },
+    { day: 'J+7 : un mail', text: 'Le devis en pièce jointe, avec un récapitulatif en trois points de ce qui est compris.' },
+    { day: 'J+12 : un rappel pour vous', text: 'Appeler le client, si rien n\'a bougé.' },
   ],
-  smsIntro: 'Le SMS de J+2, envoyé pendant que le client compare encore. Remplacez les [champs].',
+  smsIntro: 'Le SMS de J+3, envoyé pendant que le client compare encore. Remplacez les [champs].',
   smsTitle: 'Proposer d\'expliquer le devis',
   sms: "Bonjour [Prénom], [Votre prénom] de [Entreprise]. Pour comparer les devis d'électricité, je vous explique en 5 min ce que comprend le mien. Quand puis-je vous appeler ?",
   benefits: [

@@ -12,10 +12,12 @@ export default {
   crumbs: [['Guides']],
   contactTitle: 'Une question sur vos relances ?',
   body: `
-<section class="page-head wrap">
-  <h1>Guides pour relancer vos devis et vos factures</h1>
-  <div class="prose">
-    <p class="lead">Des guides écrits pour les entreprises du bâtiment, avec des modèles prêts à copier. Ils servent tels quels, à la main, avec ou sans outil d'automatisation.</p>
+<section class="hero">
+  <div class="wrap">
+    <h1>Guides pour relancer vos devis et vos factures</h1>
+    <div class="prose">
+      <p class="lead">Des guides écrits pour les entreprises du bâtiment, avec des modèles prêts à copier. Ils servent tels quels, à la main, avec ou sans outil d'automatisation.</p>
+    </div>
   </div>
 </section>
 
@@ -35,6 +37,15 @@ export default {
       { href: '/comment-relancer-un-devis', label: 'Comment relancer un devis sans passer pour insistant', text: 'Quand relancer, par quel canal, avec quels mots, et quand arrêter.' },
       { href: '/modele-sms-relance-devis', label: 'Modèle de SMS de relance de devis', text: 'Huit SMS courts, un par situation, qui tiennent chacun en un seul message.' },
       { href: '/modele-mail-relance-devis', label: 'Modèle de mail de relance de devis', text: "Six mails avec leur objet, du premier rappel au mail de clôture." },
+    ])}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>TVA sur les travaux</h2></div>
+    ${linkList([
+      { href: '/attestation-tva-taux-reduit', label: 'Attestation de TVA à 10 % ou 5,5 % : ce qui a changé', text: "Depuis mars 2025, une mention sur le devis ou la facture remplace l'attestation. Les modèles officiels." },
     ])}
   </div>
 </section>

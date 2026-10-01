@@ -21,7 +21,7 @@ export default {
       <h1>Réponse client automatique, même pendant le chantier</h1>
       <p class="lead">Un client écrit à 21 h ou pendant que vous êtes sur un toit. Sans réponse, il appelle quelqu'un d'autre. L'outil lui répond tout de suite, lui dit quand vous le rappellerez, et vous signale les urgences.</p>
       <p class="actions"><a class="btn" href="tel:${SITE.phone}">Appeler le ${SITE.phoneDisplay}</a><a class="btn-line" href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
-      <p class="small muted">À partir de ${SITE.priceFrom}, prix fixe, sans abonnement.</p>
+      <p class="price-note">${SITE.priceNote}</p>
     </div>
     ${phoneSim({
       who: 'Plomberie Lopez',
@@ -63,7 +63,7 @@ export default {
     ${faq([
       { q: 'Est-ce un chatbot générique ?', a: "Non. Les réponses sont écrites avec vous, à partir des demandes que vous recevez vraiment." },
       { q: "Et si la question n'est pas prévue ?", a: "Le client est remercié, il sait quand vous le rappellerez, et la demande vous est transmise." },
-      { q: 'Combien ça coûte ?', a: `À partir de ${SITE.priceFrom}, prix fixe annoncé après un appel de 15 minutes, sans abonnement obligatoire.` },
+      { q: 'Combien ça coûte ?', a: SITE.priceFaq },
     ])}
     <p class="inline-links">Pour les clients qui ont reçu un devis et ne répondent plus : <a href="/relance-client-automatique">la relance client automatique</a>.</p>
   </div>

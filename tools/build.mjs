@@ -57,7 +57,7 @@ function frenchTypo(doc) {
     if (skip || !part.trim()) continue;
     parts[i] = part
       .replace(/(\d) (?=\d{3}\b)/g, '$1&nbsp;')
-      .replace(/(\d) (€|h\b|min\b|jours?\b|mois\b|ans?\b|m³)/g, '$1&nbsp;$2')
+      .replace(/(\d) (€|%|h\b|min\b|jours?\b|mois\b|ans?\b|m³)/g, '$1&nbsp;$2')
       .replace(/\bh (\d)/g, 'h&nbsp;$1')
       .replace(/ ([:;?!»])/g, '&nbsp;$1')
       .replace(/« /g, '«&nbsp;')

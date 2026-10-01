@@ -15,6 +15,10 @@ export const SITE = {
   city: 'Saint-Étienne',
   dept: 'Loire',
   priceFrom: '800 €',
+  // Formules de prix, identiques sur tout le site.
+  priceNote: 'Mise en place à partir de <strong>800 €</strong>, puis un forfait mensuel.',
+  priceText: 'mise en place à partir de 800 €, puis un forfait mensuel',
+  priceFaq: "La mise en place démarre à 800 €, puis un forfait mensuel couvre le fonctionnement et le suivi de l'outil. Les deux montants sont annoncés après l'appel de 15 minutes, avant de commencer.",
   defaultOgImage: '/assets/img/og-image.png',
 };
 
@@ -26,13 +30,23 @@ export const NAV = [
 
 export const FOOTER = [
   {
-    title: 'Prestations',
+    title: 'Relances',
     links: [
       ['/relance-devis-automatique', 'Relance de devis'],
       ['/gestion-impayes', 'Factures impayées'],
+      ['/relance-client-automatique', 'Relance client automatique'],
       ['/gestion-avis-google', 'Avis Google'],
+      ['/rappel-entretien-chaudiere', "Rappel d'entretien"],
+      ['/sms-rappel-rendez-vous', 'Rappel de rendez-vous'],
+    ],
+  },
+  {
+    title: 'Organisation',
+    links: [
       ['/automatisation-facturation', 'Devis et factures'],
       ['/reponse-client-automatique', 'Réponse client'],
+      ['/veille-appels-offres-btp', "Appels d'offres"],
+      ['/pointage-heures-chantier', 'Pointage des heures'],
       ['/automatisation-taches-repetitives', 'Toutes les prestations'],
     ],
   },
@@ -43,6 +57,7 @@ export const FOOTER = [
       ['/comment-relancer-un-devis', 'Relancer un devis'],
       ['/modele-sms-relance-devis', 'Modèles de SMS'],
       ['/modele-mail-relance-devis', 'Modèles de mail'],
+      ['/attestation-tva-taux-reduit', 'TVA à taux réduit'],
       ['/guides', 'Tous les guides'],
     ],
   },

@@ -18,11 +18,11 @@ export default tradePage({
   problemNote: "La relance part de la date à laquelle le client veut profiter de sa piscine, et remonte le calendrier.",
   sequenceTitle: 'Une relance qui part de la date de baignade',
   sequence: [
-    { day: 'J+3 : un mail', text: 'Le devis est-il bien arrivé ? Les options (abri, chauffage, volet) sont expliquées simplement.' },
-    { day: 'J+10 : un SMS', text: 'Pour se baigner à telle date, le chantier doit démarrer à telle date : proposition de la caler.' },
+    { day: 'J+3 : un SMS', text: 'Pour se baigner à telle date, le chantier doit démarrer à telle date : proposition de la caler.' },
+    { day: 'J+7 : un mail', text: 'Le devis en pièce jointe, avec les options (abri, chauffage, volet) expliquées simplement.' },
     { day: 'À la fin de la saison', text: "Un message aux clients équipés pour l'entretien, l'hivernage et la remise en route." },
   ],
-  smsIntro: 'Le SMS de J+10, qui rappelle le calendrier au client. Remplacez les [champs].',
+  smsIntro: 'Le SMS de J+3, qui rappelle le calendrier au client. Remplacez les [champs].',
   smsTitle: 'Date de baignade et démarrage',
   sms: "Bonjour [Prénom], [Votre prénom] de [Entreprise]. Pour profiter de votre piscine en [mois], le chantier doit démarrer en [mois]. Voulez-vous qu'on cale une date ?",
   benefits: [

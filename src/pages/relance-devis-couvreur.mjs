@@ -18,11 +18,11 @@ export default tradePage({
   problemNote: "La relance doit suivre le dossier d'assurance, puis proposer une date avant la mauvaise saison.",
   sequenceTitle: "Une relance qui suit l'assurance et la météo",
   sequence: [
-    { day: 'J+2 : un SMS', text: "Le devis est-il bien arrivé ? L'expert de l'assurance est-il passé ?" },
-    { day: 'J+10 : un mail', text: "Point sur le dossier d'assurance et rappel des documents utiles : photos, devis détaillé." },
+    { day: 'J+3 : un SMS', text: "Le devis est-il bien arrivé ? L'expert de l'assurance est-il passé ?" },
+    { day: 'J+7 : un mail', text: "Le devis en pièce jointe, et les documents utiles pour l'assurance : photos, devis détaillé." },
     { day: "Avant l'hiver", text: 'Un message pour proposer les derniers créneaux avant les intempéries.' },
   ],
-  smsIntro: "Le SMS de J+2, quand le client attend le passage de l'expert. Remplacez les [champs].",
+  smsIntro: "Le SMS de J+3, quand le client attend le passage de l'expert. Remplacez les [champs].",
   smsTitle: "Dossier d'assurance en cours",
   sms: "Bonjour [Prénom], [Votre prénom] de [Entreprise]. L'expert de votre assurance est-il passé pour la toiture ? Dès que vous avez sa réponse, je vous propose une date.",
   benefits: [

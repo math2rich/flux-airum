@@ -21,16 +21,16 @@ export default {
       <h1>Gestion des impayés : suivi et relance des factures</h1>
       <p class="lead">Une facture que personne ne relance peut traîner des semaines. L'outil suit chaque échéance, relance poliment à J+1, J+7 et J+15, et vous laisse décider de la suite.</p>
       <p class="actions"><a class="btn" href="tel:${SITE.phone}">Appeler le ${SITE.phoneDisplay}</a><a class="btn-line" href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
-      <p class="small muted">À partir de ${SITE.priceFrom}, prix fixe, sans abonnement.</p>
+      <p class="price-note">${SITE.priceNote}</p>
     </div>
     ${phoneSim({
       who: 'M. Roche',
       sub: 'Facture n° 2026-089 · 1 840 €',
       messages: [
-        { dir: 'out', text: "Bonjour M. Roche, c'est Sarah, de l'entreprise Faure. La facture n° 2026-089 (1 840 €) était à régler le 12 septembre. Pouvez-vous me dire quand le virement sera fait ?", meta: 'Relance automatique, J+7' },
-        { dir: 'in', text: 'Désolé, un oubli de ma part. Je fais le virement ce soir.' },
+        { dir: 'out', text: "Bonjour M. Roche, c'est Sarah, de l'entreprise Faure. La facture n° 2026-089 (1 840 €) était à régler le 12 septembre. Vous pouvez la régler par carte ici : [lien de paiement].", meta: 'Relance automatique, J+7' },
+        { dir: 'in', text: "Désolé, un oubli de ma part. C'est payé." },
       ],
-      foot: 'Réponse reçue : la séquence s\'arrête.',
+      foot: 'Paiement reçu : la séquence s\'arrête.',
       caption: 'Exemple fictif.',
     })}
   </div>
@@ -43,7 +43,9 @@ export default {
       <ul class="checklist">
         <li>Il note l'échéance de chaque facture : acompte, situation de travaux, solde.</li>
         <li>Il relance par mail à J+1, par mail et SMS à J+7, puis une dernière fois à J+15.</li>
-        <li>Il s'arrête dès que le client répond ou que la facture est marquée payée.</li>
+        <li>Chaque relance contient un lien pour payer par carte (Stripe), en deux clics.</li>
+        <li>Il s'arrête dès que le client paie ou répond.</li>
+        <li>Il garde la trace de chaque envoi (date, heure, canal), utile si vous devez aller plus loin.</li>
         <li>Il vous alerte avant toute mise en demeure : la décision reste la vôtre.</li>
       </ul>
     </div>
@@ -74,7 +76,7 @@ export default {
     ${faq([
       { q: 'Que se passe-t-il si le client ne paie toujours pas ?', a: "L'outil s'arrête et vous alerte. Mise en demeure, injonction de payer ou arrangement : c'est votre décision." },
       { q: 'Peut-on relancer un acompte avant le démarrage ?', a: "Oui : la facture d'acompte est relancée avant la date de démarrage prévue, et vous êtes prévenu si elle n'est pas réglée." },
-      { q: 'Combien ça coûte ?', a: `À partir de ${SITE.priceFrom}, prix fixe annoncé après un appel de 15 minutes, sans abonnement obligatoire.` },
+      { q: 'Combien ça coûte ?', a: SITE.priceFaq },
     ])}
   </div>
 </section>

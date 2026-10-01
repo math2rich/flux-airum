@@ -19,9 +19,11 @@ export function tradePage(t) {
     waMessage: `Bonjour, je suis ${t.name} et je souhaite discuter de la relance automatique de mes devis.`,
     ogKicker: `Pour ${t.plural}`,
     body: `
-<section class="page-head wrap">
-  <h1>Relance de devis pour ${t.name}</h1>
-  <div class="prose"><p class="lead">${t.lead}</p></div>
+<section class="hero">
+  <div class="wrap">
+    <h1>Relance de devis pour ${t.name}</h1>
+    <div class="prose"><p class="lead">${t.lead}</p></div>
+  </div>
 </section>
 
 <section class="section">
@@ -53,7 +55,7 @@ export function tradePage(t) {
     <p>Chaque message est signé de votre prénom, part en semaine aux heures de bureau et permet au client de ne plus être relancé en répondant STOP. L'outil ne lit pas les réponses : il voit qu'une réponse est arrivée, et c'est vous qui la traitez.</p>
     ${ctaBox({
       title: 'Mettre en place la relance de vos devis',
-      text: `Je construis la séquence à partir de vos outils actuels (logiciel de devis, tableur ou mails), à prix fixe, à partir de ${SITE.priceFrom}. Je démarre : les exemples de cette page sont des simulations, pas des résultats clients.`,
+      text: `Je construis la séquence à partir de vos outils actuels (logiciel de devis, tableur ou mails) : ${SITE.priceText}. Je démarre : les exemples de cette page sont des simulations, pas des résultats clients.`,
       links: [
         { href: '/relance-devis-automatique', label: 'La relance de devis automatique en détail' },
         { href: '/contact', label: 'Me contacter' },

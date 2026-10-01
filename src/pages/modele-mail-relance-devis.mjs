@@ -19,11 +19,11 @@ export default {
     {{meta}}
   </header>
   <div class="prose">
-    <p class="lead">Le mail est le bon canal pour la première relance : il permet de joindre de nouveau le devis et laisse au client le temps de répondre. Voici six modèles avec leur objet, à adapter avec vos [champs].</p>
+    <p class="lead">Le mail est le bon canal pour renvoyer le devis : il arrive en pièce jointe, et le client répond quand il veut. Voici six modèles avec leur objet, à adapter avec vos [champs].</p>
     ${toc([
       ['bon-mail', "Ce qui fait un bon mail de relance"],
       ['objets', "Des objets de mail qui donnent envie d'ouvrir"],
-      ['mail-1', '1. Le premier rappel'],
+      ['mail-1', '1. Le premier mail'],
       ['mail-2', '2. Après une visite'],
       ['mail-3', '3. Avec une variante'],
       ['mail-4', '4. Avant la fin de validité'],
@@ -50,7 +50,7 @@ export default {
     </ul>
     <p>Pour un devis, évitez « Relance », « Rappel » ou « Urgent » dans l'objet : ces mots annoncent une demande, alors que votre mail propose une aide.</p>
 
-    <h2 id="mail-1">1. Le premier rappel (2 à 3 jours après l'envoi)</h2>
+    <h2 id="mail-1">1. Le premier mail (une semaine après l'envoi)</h2>
     ${tpl({
       id: 'mail-premier-rappel',
       kind: 'Mail',
@@ -167,7 +167,7 @@ export default {
     })}
 
     <h2 id="apres">Après le mail</h2>
-    <p>Pas de réponse au mail ? Le canal suivant est le SMS : voir les <a href="/modele-sms-relance-devis">modèles de SMS de relance de devis</a>. Puis un appel, si le chantier en vaut la peine. Pour la méthode complète, lisez <a href="/comment-relancer-un-devis">comment relancer un devis sans passer pour insistant</a>.</p>
+    <p>Le mail va de pair avec un SMS court, envoyé quelques jours avant : voir les <a href="/modele-sms-relance-devis">modèles de SMS de relance de devis</a>. Sans réponse, il reste l'appel, si le chantier en vaut la peine. Pour la méthode complète, lisez <a href="/comment-relancer-un-devis">comment relancer un devis sans passer pour insistant</a>.</p>
     ${ctaBox({
       title: 'Ces mails peuvent partir tout seuls',
       text: "Je mets en place l'envoi automatique de vos relances, avec vos textes et vos délais. Tout s'arrête dès que le client répond.",

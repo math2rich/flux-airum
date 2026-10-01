@@ -5,6 +5,11 @@
     "kicker": "Fluxairum"
   },
   {
+    "file": "assets/og/attestation-tva-taux-reduit.png",
+    "title": "Attestation de TVA à 10 % ou 5,5 % : ce qui a changé pour vos devis",
+    "kicker": "Guide"
+  },
+  {
     "file": "assets/og/automatisation-btp-loire.png",
     "title": "Automatisation pour les entreprises du bâtiment dans la Loire",
     "kicker": "Saint-Étienne · Loire"
@@ -70,6 +75,16 @@
     "kicker": "Guide"
   },
   {
+    "file": "assets/og/pointage-heures-chantier.png",
+    "title": "Pointage des heures sur chantier, depuis le téléphone",
+    "kicker": "Prestation"
+  },
+  {
+    "file": "assets/og/rappel-entretien-chaudiere.png",
+    "title": "Rappel d'entretien de chaudière automatique",
+    "kicker": "Prestation"
+  },
+  {
     "file": "assets/og/relance-client-automatique.png",
     "title": "Relance client automatique : comment ça marche pour une entreprise du bâtiment",
     "kicker": "Guide"
@@ -117,6 +132,16 @@
   {
     "file": "assets/og/reponse-client-automatique.png",
     "title": "Réponse client automatique, même pendant le chantier",
+    "kicker": "Prestation"
+  },
+  {
+    "file": "assets/og/sms-rappel-rendez-vous.png",
+    "title": "SMS de rappel de rendez-vous avant chaque intervention",
+    "kicker": "Prestation"
+  },
+  {
+    "file": "assets/og/veille-appels-offres-btp.png",
+    "title": "Veille des appels d'offres BTP, chaque lundi",
     "kicker": "Prestation"
   }
 ]

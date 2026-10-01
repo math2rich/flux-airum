@@ -21,7 +21,7 @@ export default {
       <h1>Demande d'avis Google après chaque chantier</h1>
       <p class="lead">Peu de clients pensent à laisser un avis d'eux-mêmes. L'outil envoie la demande à tous vos clients, à la fin de chaque chantier, avec le lien direct vers votre fiche Google.</p>
       <p class="actions"><a class="btn" href="tel:${SITE.phone}">Appeler le ${SITE.phoneDisplay}</a><a class="btn-line" href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
-      <p class="small muted">À partir de ${SITE.priceFrom}, prix fixe, sans abonnement.</p>
+      <p class="price-note">${SITE.priceNote}</p>
     </div>
     ${phoneSim({
       who: 'Mme Perrin',
@@ -64,7 +64,7 @@ export default {
     ${faq([
       { q: 'Et si un client est mécontent ?', a: "Il peut laisser un avis négatif, et c'est normal. Répondez-y calmement, par écrit, avec une solution concrète : une réponse posée en dit souvent plus sur votre sérieux que l'avis lui-même." },
       { q: 'Puis-je choisir à qui la demande est envoyée ?', a: 'Non : écarter les clients qui pourraient être mécontents reviendrait à trier les avis, ce que Google interdit.' },
-      { q: 'Combien ça coûte ?', a: `À partir de ${SITE.priceFrom}, prix fixe annoncé après un appel de 15 minutes, sans abonnement obligatoire.` },
+      { q: 'Combien ça coûte ?', a: SITE.priceFaq },
     ])}
     <p class="inline-links">Après la fin du chantier : <a href="/automatisation-facturation">la facture préparée sans ressaisie</a> et <a href="/gestion-impayes">le suivi des factures impayées</a>.</p>
   </div>

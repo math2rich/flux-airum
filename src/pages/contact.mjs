@@ -13,10 +13,12 @@ export default {
   crumbs: [['Contact']],
   contact: false,
   body: `
-<section class="page-head wrap">
-  <h1>Contacter Fluxairum</h1>
-  <div class="prose">
-    <p class="lead">Le plus simple est de m'appeler. Si je ne décroche pas, laissez un message ou écrivez sur WhatsApp : je vous réponds sous 24 h.</p>
+<section class="hero">
+  <div class="wrap">
+    <h1>Contacter Fluxairum</h1>
+    <div class="prose">
+      <p class="lead">Le plus simple est de m'appeler. Si je ne décroche pas, laissez un message ou écrivez sur WhatsApp : je vous réponds sous 24 h.</p>
+    </div>
   </div>
 </section>
 
@@ -46,7 +48,7 @@ export default {
       <ol>
         <li>Je vous rappelle sous 24 h.</li>
         <li>On échange 15 minutes sur la tâche qui vous prend le plus de temps.</li>
-        <li>Si une automatisation vaut le coup, vous recevez sous 48 h une proposition à prix fixe, à partir de ${SITE.priceFrom}.</li>
+        <li>Si une automatisation vaut le coup, vous recevez sous 48 h une proposition chiffrée : ${SITE.priceText}.</li>
         <li>Rien n'est engagé avant votre accord écrit.</li>
       </ol>
     </div>

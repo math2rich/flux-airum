@@ -43,14 +43,17 @@ function header(page) {
 function breadcrumbs(page) {
   if (!page.crumbs) return '';
   const items = [['Accueil', '/'], ...page.crumbs];
+  const tinted = /^\s*<section class="hero"/.test(page.body);
   return `
+<div class="crumbs-bar${tinted ? ' on-tint' : ''}">
 <nav class="crumbs wrap" aria-label="Fil d'Ariane">
   <ol>
     ${items.map(([label, href], i) => (i === items.length - 1
       ? `<li aria-current="page">${label}</li>`
       : `<li><a href="${href}">${label}</a></li>`)).join('\n    ')}
   </ol>
-</nav>`;
+</nav>
+</div>`;
 }
 
 // Bandeau de contact compact en bas des pages ; le formulaire est sur /contact.
@@ -67,7 +70,7 @@ export function contactBlock(page) {
     </div>
     <div>
       <a class="band-tel" href="tel:${SITE.phone}">${SITE.phoneDisplay}</a>
-      <p class="band-links"><a href="${esc(waLink(msg))}" rel="noopener" target="_blank">Écrire sur WhatsApp</a><a href="${SITE.cal}" rel="noopener" target="_blank">Réserver un créneau</a><a href="/contact">Laisser un message</a></p>
+      <p class="band-links"><a class="btn" href="/contact">Laisser un message</a><a href="${esc(waLink(msg))}" rel="noopener" target="_blank">Écrire sur WhatsApp</a><a href="${SITE.cal}" rel="noopener" target="_blank">Réserver un créneau</a></p>
     </div>
   </div>
 </section>`;
@@ -171,7 +174,7 @@ function jsonLd(page) {
       provider: { '@type': 'ProfessionalService', '@id': ORG_ID, name: SITE.name, telephone: SITE.phone, url: `${SITE.url}/` },
       areaServed: page.service.area || AREA,
       ...(page.service.audience ? { audience: { '@type': 'BusinessAudience', audienceType: page.service.audience } } : {}),
-      offers: { '@type': 'Offer', priceCurrency: 'EUR', price: '800', description: 'Tarif de départ, prix fixe annoncé après un échange de 15 minutes.' },
+      offers: { '@type': 'Offer', priceCurrency: 'EUR', price: '800', description: 'Mise en place à partir de 800 €, puis forfait mensuel ; montants annoncés avant de commencer.' },
     });
   }
   if (page.kind === 'article') {

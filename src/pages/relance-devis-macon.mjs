@@ -18,12 +18,12 @@ export default tradePage({
   problemNote: "Le silence du client ne veut pas dire non. Il veut souvent dire « pas encore » : la relance doit suivre l'avancement de son projet.",
   sequenceTitle: "Une relance calée sur l'avancement du projet",
   sequence: [
-    { day: 'J+3 : un mail', text: 'Le devis est-il bien arrivé ? Le message rappelle ce qui est compris : terrassement, évacuation, finitions.' },
-    { day: 'J+10 : un SMS', text: 'Où en est le permis ou le financement ? Proposition de garder un créneau.' },
+    { day: 'J+3 : un SMS', text: 'Où en est le permis ou le financement ? Proposition de garder un créneau.' },
+    { day: 'J+7 : un mail', text: 'Le devis en pièce jointe, avec ce qui est compris : terrassement, évacuation, finitions.' },
     { day: 'À la date donnée par le client', text: 'Un rappel pour vous : « la banque doit répondre le 15, appeler M. Martin ».' },
     { day: 'Avant la fin de validité', text: 'Un dernier message : au-delà, le prix des matériaux devra être revu.' },
   ],
-  smsIntro: "Le SMS de J+10, quand le client attend une réponse de la mairie ou de sa banque. Remplacez les [champs].",
+  smsIntro: "Le SMS de J+3, quand le client attend une réponse de la mairie ou de sa banque. Remplacez les [champs].",
   smsTitle: 'Projet en attente de permis ou de financement',
   sms: "Bonjour [Prénom], [Votre prénom] de [Entreprise]. Où en est le projet de [chantier] ? Si vous attendez le permis ou la banque, je peux garder un créneau en [mois].",
   benefits: [

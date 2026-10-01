@@ -21,7 +21,7 @@ export default {
       <h1>Automatisation des devis et des factures</h1>
       <p class="lead">Le soir, vous recopiez ce que vous avez déjà noté sur le chantier. L'outil prépare devis et factures à partir de ce que vous avez saisi une seule fois, et vous n'avez plus qu'à valider.</p>
       <p class="actions"><a class="btn" href="tel:${SITE.phone}">Appeler le ${SITE.phoneDisplay}</a><a class="btn-line" href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
-      <p class="small muted">À partir de ${SITE.priceFrom}, prix fixe, sans abonnement.</p>
+      <p class="price-note">${SITE.priceNote}</p>
     </div>
     ${mailSim({
       from: 'Thomas, entreprise Lopez',
@@ -65,7 +65,8 @@ export default {
     ${faq([
       { q: 'Faut-il changer de logiciel ?', a: "Non. On part de vos outils actuels, y compris votre logiciel de comptabilité. Si l'un d'eux bloque, on en parle avant de commencer." },
       { q: 'Et les factures non payées ?', a: 'C\'est un sujet à part, traité sur la page <a href="/gestion-impayes">gestion des impayés</a> : relances à J+1, J+7 et J+15, puis alerte avant mise en demeure.' },
-      { q: 'Combien ça coûte ?', a: `À partir de ${SITE.priceFrom}, prix fixe annoncé après un appel de 15 minutes, sans abonnement obligatoire.` },
+      { q: 'Et la TVA à 10 % ou 5,5 % ?', a: 'Depuis mars 2025, une mention sur le devis ou la facture remplace l\'attestation. Le guide <a href="/attestation-tva-taux-reduit">attestation de TVA à taux réduit</a> donne les modèles officiels.' },
+      { q: 'Combien ça coûte ?', a: SITE.priceFaq },
     ])}
   </div>
 </section>

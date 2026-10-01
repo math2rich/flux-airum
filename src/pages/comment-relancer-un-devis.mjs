@@ -63,13 +63,13 @@ export default {
       <table>
         <thead><tr><th>Canal</th><th>Quand l'utiliser</th><th>Avantage</th><th>Limite</th></tr></thead>
         <tbody>
-          <tr><td>Mail</td><td>Première relance, devis à renvoyer</td><td>Pièce jointe, trace écrite</td><td>Peut passer inaperçu</td></tr>
-          <tr><td>SMS</td><td>Deuxième relance, question courte</td><td>Lu rapidement</td><td>Pas de pièce jointe, doit rester court</td></tr>
+          <tr><td>SMS</td><td>Première relance, question courte</td><td>Lu rapidement</td><td>Pas de pièce jointe, doit rester court</td></tr>
+          <tr><td>Mail</td><td>Deuxième relance, devis renvoyé en pièce jointe</td><td>Pièce jointe, trace écrite</td><td>Peut passer inaperçu</td></tr>
           <tr><td>Appel</td><td>Après deux messages sans réponse, ou pour un gros devis</td><td>Les questions se règlent tout de suite</td><td>Prend du temps, peut tomber au mauvais moment</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Un enchaînement simple : mail, puis SMS, puis appel. Chaque canal touche le client d'une autre façon, sans répéter trois fois le même message au même endroit.</p>
+    <p>Un enchaînement simple : SMS, puis mail avec le devis en pièce jointe, puis appel. Chaque canal touche le client d'une autre façon, sans répéter trois fois le même message au même endroit.</p>
 
     <h2 id="ton">Cinq règles pour un ton qui ne force pas</h2>
     <ol>
@@ -95,28 +95,28 @@ export default {
     </div>
 
     <h2 id="exemples">Deux exemples de relance</h2>
-    <p>Un mail pour la première relance, un SMS pour la deuxième. Remplacez les [champs].</p>
+    <p>Un SMS pour la première relance, un mail pour la deuxième. Remplacez les [champs].</p>
+    ${tpl({
+      id: 'sms-exemple',
+      kind: 'SMS',
+      title: 'Première relance',
+      text: 'Bonjour [Prénom], [Votre prénom] de [Entreprise]. Avez-vous pu regarder le devis [chantier] ? Si une ligne pose question, je vous appelle quand vous voulez.',
+    })}
     ${tpl({
       id: 'mail-exemple',
       kind: 'Mail',
-      title: 'Première relance, avec une variante',
+      title: 'Deuxième relance, avec une variante',
       subject: 'Votre devis pour [chantier]',
       text: `
         Bonjour [Prénom Nom],
 
-        Je reviens vers vous au sujet du devis pour [chantier], envoyé le [date]. Je voulais m'assurer qu'il vous est bien parvenu.
+        Je vous renvoie en pièce jointe le devis pour [chantier], envoyé le [date].
 
         Si le montant ne correspond pas à votre budget, je peux vous proposer une variante : [autre matériau / travaux en deux temps]. Dites-moi simplement ce qui vous conviendrait.
 
         Bonne journée,
         [Prénom]
         [Entreprise] · [téléphone]`,
-    })}
-    ${tpl({
-      id: 'sms-exemple',
-      kind: 'SMS',
-      title: 'Deuxième relance',
-      text: 'Bonjour [Prénom], [Votre prénom] de [Entreprise]. Je reviens vers vous pour le devis [chantier] : une ligne vous pose question ? Je peux vous appeler cette semaine.',
     })}
     <p>D'autres modèles pour chaque situation : <a href="/modele-sms-relance-devis">huit modèles de SMS de relance de devis</a> et <a href="/modele-mail-relance-devis">six modèles de mail de relance de devis</a>.</p>
 

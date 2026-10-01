@@ -21,13 +21,13 @@ export default {
       <h1>Relance de devis automatique</h1>
       <p class="lead">Un devis envoyé, puis plus de nouvelles. L'outil relance votre client au bon moment, avec vos mots, et s'arrête dès qu'il répond.</p>
       <p class="actions"><a class="btn" href="tel:${SITE.phone}">Appeler le ${SITE.phoneDisplay}</a><a class="btn-line" href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
-      <p class="small muted">À partir de ${SITE.priceFrom}, prix fixe, sans abonnement.</p>
+      <p class="price-note">${SITE.priceNote}</p>
     </div>
     ${phoneSim({
       who: 'Mme Bernard',
       sub: 'Devis n° 2026-057 · rénovation électrique',
       messages: [
-        { dir: 'out', text: "Bonjour Mme Bernard, c'est Hugo, de l'entreprise Vidal. Avez-vous des questions sur le devis de rénovation électrique ? Je peux vous appeler si besoin.", meta: 'Relance automatique, J+7' },
+        { dir: 'out', text: "Bonjour Mme Bernard, c'est Hugo, de l'entreprise Vidal. Avez-vous des questions sur le devis de rénovation électrique ? Je peux vous appeler si besoin.", meta: 'Relance automatique, J+3' },
         { dir: 'in', text: 'Oui : le tableau électrique est-il compris dans le prix ?' },
       ],
       foot: 'Réponse reçue : plus de relance, Hugo répond lui-même.',
@@ -49,7 +49,7 @@ export default {
       <h2>Ce que fait l'outil</h2>
       <ul class="checklist">
         <li>Il repère chaque devis envoyé, depuis votre logiciel, un tableur ou vos mails.</li>
-        <li>Il envoie un mail à J+3, puis un SMS à J+7, signés de votre prénom.</li>
+        <li>Il envoie un SMS à J+3, puis un mail à J+7 avec le devis en pièce jointe, signés de votre prénom.</li>
         <li>À J+12, il vous rappelle d'appeler le client.</li>
         <li>Il s'arrête dès que le client répond, signe ou dit non.</li>
         <li>Il vous montre les devis en attente, relancés, signés ou perdus.</li>
@@ -75,7 +75,7 @@ export default {
     ${faq([
       { q: 'Et si le client m\'a déjà répondu par téléphone ?', a: 'Vous marquez le devis comme « répondu » et la séquence s\'arrête.' },
       { q: 'Les SMS partent de quel numéro ?', a: "D'un numéro sur lequel le client peut répondre. Le choix précis (numéro dédié ou renvoi vers votre portable) se fait ensemble au départ." },
-      { q: 'Combien ça coûte ?', a: `À partir de ${SITE.priceFrom}, prix fixe annoncé après un appel de 15 minutes, sans abonnement obligatoire. Les frais d'envoi des SMS dépendent du fournisseur choisi et sont chiffrés dans la proposition.` },
+      { q: 'Combien ça coûte ?', a: SITE.priceFaq },
     ])}
     <p class="inline-links">Par métier : <a href="/relance-devis-macon">maçon</a>, <a href="/relance-devis-electricien">électricien</a>, <a href="/relance-devis-plombier-chauffagiste">plombier-chauffagiste</a>, <a href="/relance-devis-paysagiste">paysagiste</a>, <a href="/relance-devis-couvreur">couvreur</a>, <a href="/relance-devis-pisciniste">pisciniste</a>.</p>
     <p class="inline-links">Pour relancer vous-même : <a href="/comment-relancer-un-devis">comment relancer un devis sans insister</a>, <a href="/modele-sms-relance-devis">modèles de SMS</a>, <a href="/modele-mail-relance-devis">modèles de mail</a>.</p>

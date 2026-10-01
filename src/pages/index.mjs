@@ -18,13 +18,13 @@ export default {
       <h1>Automatisation pour les entreprises du bâtiment</h1>
       <p class="lead">Relances de devis, factures impayées, demandes d'avis, messages du soir : je mets en place des outils simples qui s'en chargent à votre place.</p>
       <p class="actions"><a class="btn" href="tel:${SITE.phone}">Appeler le ${SITE.phoneDisplay}</a><a class="btn-line" href="${SITE.cal}" rel="noopener" target="_blank">Réserver un appel de 15 minutes</a></p>
-      <p class="small muted">À partir de ${SITE.priceFrom}, prix fixe, sans abonnement. Basé à Saint-Étienne, partout en France.</p>
+      <p class="price-note">${SITE.priceNote} Basé à Saint-Étienne, partout en France.</p>
     </div>
     ${phoneSim({
       who: 'M. Martin',
       sub: 'Devis n° 2026-041 · mur de clôture',
       messages: [
-        { dir: 'out', text: "Bonjour M. Martin, c'est Julien, de l'entreprise Durand. Avez-vous des questions sur le devis du mur de clôture ? Je peux passer jeudi si besoin.", meta: 'Relance automatique, J+7' },
+        { dir: 'out', text: "Bonjour M. Martin, c'est Julien, de l'entreprise Durand. Avez-vous des questions sur le devis du mur de clôture ? Je peux passer jeudi si besoin.", meta: 'Relance automatique, J+3' },
         { dir: 'in', text: 'Bonjour, oui on valide. Je vous rappelle ce soir pour la date.' },
       ],
       foot: 'Le client a répondu : les relances s\'arrêtent.',
@@ -39,13 +39,14 @@ export default {
       <h2>Ce que j'automatise</h2>
     </div>
     <ul class="svc">
-      <li><h3><a href="/relance-devis-automatique">Relance de devis</a></h3><p>Un mail, un SMS, puis un rappel pour vous. Tout s'arrête dès que le client répond.</p></li>
+      <li><h3><a href="/relance-devis-automatique">Relance de devis</a></h3><p>Un SMS, un mail avec le devis, puis un rappel pour vous. Tout s'arrête dès que le client répond.</p></li>
       <li><h3><a href="/gestion-impayes">Factures impayées</a></h3><p>Des relances à J+1, J+7 et J+15 après l'échéance. La suite reste votre décision.</p></li>
       <li><h3><a href="/gestion-avis-google">Avis Google</a></h3><p>Une demande d'avis à chaque client, à chaque fin de chantier.</p></li>
       <li><h3><a href="/automatisation-facturation">Devis et factures</a></h3><p>Préparés à partir de la fiche d'intervention, sans ressaisie le soir.</p></li>
       <li><h3><a href="/reponse-client-automatique">Messages hors horaires</a></h3><p>Une réponse immédiate au client, et les urgences signalées.</p></li>
-      <li><h3><a href="/automatisation-taches-repetitives">Les autres tâches répétitives</a></h3><p>Rendez-vous, documents à réclamer, acomptes : ce qu'on peut automatiser, et ce qu'il vaut mieux garder.</p></li>
+      <li><h3><a href="/automatisation-taches-repetitives">Les autres tâches répétitives</a></h3><p>Ce qu'on peut automatiser dans une entreprise du bâtiment, et ce qu'il vaut mieux garder.</p></li>
     </ul>
+    <p class="inline-links">Aussi : <a href="/rappel-entretien-chaudiere">rappel d'entretien de chaudière</a>, <a href="/sms-rappel-rendez-vous">SMS de rappel de rendez-vous</a>, <a href="/veille-appels-offres-btp">veille des appels d'offres BTP</a>, <a href="/pointage-heures-chantier">pointage des heures sur chantier</a>.</p>
   </div>
 </section>
 
@@ -56,7 +57,7 @@ export default {
     </div>
     <ol class="steps">
       <li><h3>On en parle 15 minutes</h3><p>Par téléphone ou WhatsApp, pour repérer la tâche qui vous coûte le plus de temps.</p></li>
-      <li><h3>Vous recevez un prix fixe</h3><p>Sous 48 h, à partir de ${SITE.priceFrom}. Rien n'est facturé en plus sans votre accord.</p></li>
+      <li><h3>Vous recevez une proposition chiffrée</h3><p>Sous 48 h : la mise en place, à partir de ${SITE.priceFrom}, et le forfait mensuel. Rien n'est facturé en plus sans votre accord.</p></li>
       <li><h3>L'outil est mis en place</h3><p>Testé sur vos vrais devis avant le premier envoi, puis ajusté les premières semaines.</p></li>
     </ol>
   </div>

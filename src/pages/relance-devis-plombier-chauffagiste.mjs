@@ -18,11 +18,11 @@ export default tradePage({
   problemNote: 'La relance doit suivre le dossier du client, et rappeler que les dates de pose avant l\'hiver partent vite.',
   sequenceTitle: 'Une relance qui suit le dossier du client',
   sequence: [
-    { day: 'J+3 : un mail', text: 'Le devis est-il bien arrivé ? Avez-vous besoin d\'un document pour votre dossier de financement ?' },
-    { day: 'J+10 : un SMS', text: 'Où en est la réponse de la banque ou de l\'organisme d\'aide ?' },
+    { day: 'J+3 : un SMS', text: 'Où en est la réponse de la banque ou de l\'organisme d\'aide ?' },
+    { day: 'J+7 : un mail', text: 'Le devis en pièce jointe, et les documents utiles pour le dossier de financement.' },
     { day: 'Avant la saison de chauffe', text: 'Un message pour proposer une date de pose avant l\'hiver.' },
   ],
-  smsIntro: "Le SMS de J+10, quand le client attend une réponse pour son financement. Remplacez les [champs].",
+  smsIntro: "Le SMS de J+3, quand le client attend une réponse pour son financement. Remplacez les [champs].",
   smsTitle: 'Financement en attente, pose avant l\'hiver',
   sms: "Bonjour [Prénom], [Votre prénom] de [Entreprise]. Avez-vous eu la réponse pour votre financement ? Pour une pose avant l'hiver, mieux vaut caler la date ce mois-ci.",
   benefits: [

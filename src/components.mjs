@@ -45,7 +45,7 @@ export function tpl({ id, kind, title, subject, text, note }) {
   const subjectLine = subject ? `Objet : ${subject}\n\n` : '';
   return `
 <figure class="tpl" id="${id}">
-  <figcaption class="tpl-head"><span class="tpl-kind">${esc(kind)}</span><span class="tpl-title">${esc(title)}</span>${meta}<button type="button" class="tpl-copy" data-copy="${id}-txt" hidden>Copier</button></figcaption>
+  <figcaption class="tpl-head"><span class="tpl-kind k-${kind.toLowerCase()}">${esc(kind)}</span><span class="tpl-title">${esc(title)}</span>${meta}<button type="button" class="tpl-copy" data-copy="${id}-txt" hidden>Copier</button></figcaption>
   <div class="tpl-body" id="${id}-txt">${withFields(subjectLine + body)}</div>
 </figure>${note ? `\n<p class="small muted">${note}</p>` : ''}`;
 }

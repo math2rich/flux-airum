@@ -46,6 +46,12 @@
   force = true
 
 [[redirects]]
+  from = "/attestation-tva-taux-reduit.html"
+  to = "/attestation-tva-taux-reduit"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/automatisation-btp-loire.html"
   to = "/automatisation-btp-loire"
   status = 301
@@ -130,6 +136,18 @@
   force = true
 
 [[redirects]]
+  from = "/pointage-heures-chantier.html"
+  to = "/pointage-heures-chantier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rappel-entretien-chaudiere.html"
+  to = "/rappel-entretien-chaudiere"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/relance-client-automatique.html"
   to = "/relance-client-automatique"
   status = 301
@@ -186,6 +204,18 @@
 [[redirects]]
   from = "/reponse-client-automatique.html"
   to = "/reponse-client-automatique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sms-rappel-rendez-vous.html"
+  to = "/sms-rappel-rendez-vous"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/veille-appels-offres-btp.html"
+  to = "/veille-appels-offres-btp"
   status = 301
   force = true
 

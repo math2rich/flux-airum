@@ -248,11 +248,11 @@ export default {
     <p>Une nouvelle rédaction de l'article L441-10 entre en vigueur le 1er janvier 2027 : vérifiez le texte applicable à la date de votre facture. Cette page résume des règles générales et ne remplace pas un conseil juridique ; en cas de litige, un avocat ou votre organisation professionnelle pourra vous conseiller.</p>`, 'legal')}
 
     <h2 id="automatiser">Automatiser ses relances</h2>
-    <p>Tout ce qui précède peut se faire à la main, avec un tableur et un rappel dans le téléphone. Dès que vous avez plusieurs factures en cours chaque mois, un outil le fait sans oubli : il suit les dates d'échéance, envoie les relances de J+1, J+7 et J+15 à votre nom, s'arrête dès que le client répond ou que la facture est payée, et vous alerte avant la mise en demeure. La décision reste la vôtre.</p>
+    <p>Tout ce qui précède peut se faire à la main, avec un tableur et un rappel dans le téléphone. Dès que vous avez plusieurs factures en cours chaque mois, un outil le fait sans oubli : il suit les dates d'échéance, envoie les relances de J+1, J+7 et J+15 à votre nom, avec un lien pour payer par carte, s'arrête dès que le client paie ou répond, et vous alerte avant la mise en demeure. La décision reste la vôtre.</p>
     <p>Pour comprendre comment se déroule une séquence et ce que reçoit le client, lisez <a href="/relance-client-automatique">le fonctionnement d'une relance client automatique</a>.</p>
     ${ctaBox({
       title: 'Ne plus courir après vos factures',
-      text: `Je mets en place le suivi et la relance automatique de vos factures à partir de vos outils actuels, à prix fixe, à partir de ${SITE.priceFrom}.`,
+      text: `Je mets en place le suivi et la relance automatique de vos factures à partir de vos outils actuels : ${SITE.priceText}.`,
       links: [
         { href: '/gestion-impayes', label: 'La gestion des impayés automatique' },
         { href: '/contact', label: 'Parler de vos factures en 15 minutes' },

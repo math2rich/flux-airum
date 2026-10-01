@@ -22,7 +22,7 @@ export default {
     <p class="lead">Un SMS de relance tient en deux phrases : il dit qui vous êtes et pose une question simple. Voici huit modèles prêts à copier, un par situation. Remplacez les [champs], relisez, envoyez.</p>
     ${toc([
       ['regles', 'Avant de copier : quatre règles'],
-      ['sms-1', '1. Deux jours après l\'envoi'],
+      ['sms-1', '1. Trois jours après l\'envoi'],
       ['sms-2', '2. Une semaine après'],
       ['sms-3', '3. Après une visite ou un métré'],
       ['sms-4', '4. Le client compare plusieurs devis'],
@@ -41,7 +41,7 @@ export default {
       <li><strong>Pas de lien raccourci</strong> ni de majuscules partout : votre SMS doit ressembler à un message d'artisan, pas à une publicité.</li>
     </ul>
 
-    <h2 id="sms-1">1. Deux jours après l'envoi : vérifier la réception</h2>
+    <h2 id="sms-1">1. Trois jours après l'envoi : vérifier la réception</h2>
     <p>La relance la plus facile, parce qu'elle ne demande rien. Elle rattrape aussi les devis partis dans les indésirables.</p>
     ${tpl({ id: 'sms-reception', kind: 'SMS', title: 'Vérifier la réception', text: "Bonjour [Prénom], [Votre prénom] de [Entreprise]. Je vous ai envoyé le devis pour [chantier] par mail le [date]. Est-il bien arrivé ?" })}
 
@@ -77,7 +77,7 @@ export default {
     <p>Un SMS standard compte 160 caractères. Au-delà, il est découpé en plusieurs messages, ce qui compte si vous envoyez vos SMS par une plateforme payée au message.</p>
     <p>Certains caractères font tomber cette limite à 70 caractères par SMS : les lettres ê, â, î, ô, û, ç, l'apostrophe courbe (’) ou les guillemets « ». Les modèles de cette page sont écrits sans ces caractères, et chacun tient dans un seul SMS une fois les champs remplis.</p>
     ${note('Si vous automatisez l\'envoi', "<p>Ajoutez à chaque message une ligne qui permet au client de ne plus être relancé, par exemple : « STOP pour ne plus recevoir de relance ». Et arrêtez la séquence dès qu'il répond.</p>")}
-    <p>Vous préférez commencer par un mail ? Voir les <a href="/modele-mail-relance-devis">modèles de mail de relance de devis</a>. Et pour la méthode complète : <a href="/comment-relancer-un-devis">comment relancer un devis sans passer pour insistant</a>.</p>
+    <p>Après le SMS vient le mail, avec le devis en pièce jointe : voir les <a href="/modele-mail-relance-devis">modèles de mail de relance de devis</a>. Et pour la méthode complète : <a href="/comment-relancer-un-devis">comment relancer un devis sans passer pour insistant</a>.</p>
     ${ctaBox({
       title: 'Ces SMS peuvent partir tout seuls',
       text: "Je mets en place l'envoi automatique de ces relances, à votre nom et au bon moment. La séquence s'arrête dès que le client répond.",
